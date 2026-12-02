@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIZUALIZAČNÍ VZOR · CLDE (jen náhled stylu, není kód webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+  VIZUALIZAČNÍ VZOR — JEN NÁHLED, NEJDE O KÓD WEBU
+=====================================================================
+  Tento soubor ukazuje, JAK BY WEB MĚL VYPADAT. Je to jediný samostatný
+  soubor, ve kterém je schválený styl (kopie style.css), sidebar, pole
+  Hledej, index se skupinami dílů, stránka dílu, pod díl, všechny prvky
+  obsahu, odkazy a patička.
+
+  DŮLEŽITÉ (opakuji záměrně, aby se to nepřehlédlo):
+
+  1. VIZUALIZAČNÍ VZOR. Není to šablona kódu. Nekopírovat odtud HTML,
+     CSS ani JavaScript do webu.
+  2. VIZUÁLNĚ SEDÍ, PROGRAMOVĚ NE. Protože je vše v jednom souboru, je
+     to napsané jinak než ve skutečném webu:
+       - styl je vložený sem (ve webu je v samostatném style.css),
+       - sidebar, hledání, přepínání stránek a generování obsahu jsou
+         tady vlastní demo skript (ve webu je to sidebar-init.js,
+         sidebar-config.js a search-data.js a každý díl je samostatné
+         HTML),
+       - "stránky" se tady jen přepínají uvnitř jednoho souboru.
+  3. TECHNICKÉMU PROMPTU (Technický_prompt.md) tento soubor PROGRAMOVĚ
+     NEODPOVÍDÁ. Pro kód platí jen Technický_prompt.md a style.md.
+  4. Data (kapitoly, pod díly, odkazy, záznamy hledání) jsou kopií
+     aktuální osnovy z obsah.md, sidebar-config.js a search-data.js.
+     Texty příkladů v ukázkách nejsou návod, jen ukázky vzhledu.
+=====================================================================
+-->
+
+<style>
+/* =====================================================================
+   VIZUALIZAČNÍ VZOR — JEN NÁHLED. Část A je KOPIE schváleného style.css.
+   Část B je demo-only styl (příznak vzoru, nápověda pod polem Hledej).
+   Ve skutečném webu je styl v samostatném style.css.
+   ===================================================================== */
+
+/* ---------- ČÁST A: kopie style.css ---------- */
+/* CLDE — Společné CSS */
+
+:root {
+  --bg: #0a0c0f;
+  --surface: #111519;
+  --sidebar-bg: #0d1117;
+  --border: #1e2530;
+  --accent: #e8a020;
+  --accent-dim: rgba(232, 160, 32, 0.1);
+  --text: #f0f6fc;
+  --muted: #b4bdc7;
+  --heading: var(--accent);
+  --white: #ffffff;
+  --green: #3fb950;
+  --blue: #79c0ff;
+  --red: #f85149;
+  --purple: #d2a8ff;
+  --sidebar-w: 297px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
+  min-height: 100vh;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* ===== SIDEBAR ===== */
+
+#sidebar {
+  display: none;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  overflow-y: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  z-index: 999;
+  scrollbar-width: thin;
+}
+
+.sb-home {
+  display: block;
+  padding: 12px 20px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+
+.sb-home:hover {
+  background: var(--surface);
+}
+
+.sb-chapters {
+  list-style: none;
+}
+
+.sb-link {
+  display: block;
+  padding: 10px 20px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+}
+
+.sb-link:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sb-link.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== HAMBURGER MENU (MOBIL) ===== */
+
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 1001;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.hamburger:hover {
+  background: var(--accent-dim);
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.sidebar-backdrop.visible {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 56px 64px;
+  max-width: 1170px;
+  margin-left: var(--sidebar-w);
+}
+
+/* ===== HERO (INDEX) ===== */
+
+.hero {
+  position: relative;
+  padding: 80px 60px 60px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(232, 160, 32, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-label::before {
+  content: '▶';
+  font-size: 0.6rem;
+}
+
+.hero h1 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+
+.hero-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-meta span::before {
+  content: '·';
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+/* ===== SECTION HEADER ===== */
+
+.section-header {
+  padding: 36px 60px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-header h2 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.section-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ===== CARDS (INDEX) ===== */
+
+.chapters {
+  padding: 0 60px 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+}
+
+.card {
+  background: var(--bg);
+  padding: 30px 26px;
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+  transition: background 0.18s;
+  position: relative;
+}
+
+.card:hover {
+  background: var(--surface);
+}
+
+.card:hover .arrow {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+.card-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.card h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.card-tags {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.arrow {
+  position: absolute;
+  bottom: 26px;
+  right: 26px;
+  color: var(--accent);
+  font-size: 1rem;
+  opacity: 0.2;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.card.hl {
+  border-left: 2px solid var(--accent);
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  color: var(--green);
+  border: 1px solid rgba(63, 185, 80, 0.4);
+  padding: 2px 5px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+  padding: 24px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+footer p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== PAGE HEADER (DÍLY) ===== */
+
+.page-header {
+  padding: 36px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+
+.page-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.page-header h1 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.2;
+}
+
+/* ===== PREV/NEXT NAVIGACE ===== */
+
+.pn {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  gap: 16px;
+}
+
+.pn a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.pn a:hover {
+  color: var(--heading);
+}
+
+.pn a.nx {
+  text-align: right;
+  margin-left: auto;
+}
+
+/* ===== OBSAH STRÁNEK ===== */
+
+.content h2 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.2rem;
+  color: var(--heading);
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.content h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.content p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.content strong {
+  color: var(--heading);
+}
+
+.content a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.content a:hover {
+  text-decoration: underline;
+}
+
+/* ===== CALLOUT BOX ===== */
+
+.callout {
+  padding: 16px 20px;
+  margin: 24px 0;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.callout.gn {
+  border-left-color: var(--green);
+}
+
+.callout.rd {
+  border-left-color: var(--red);
+}
+
+.callout.bl {
+  border-left-color: var(--blue);
+}
+
+.callout-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--heading);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.callout p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* ===== CODE BLOCK ===== */
+
+.cb {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.cb-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cb pre {
+  padding: 16px 12px;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c {
+  color: var(--muted);
+}
+
+.k {
+  color: var(--blue);
+}
+
+.v {
+  color: var(--green);
+}
+
+.a {
+  color: var(--accent);
+}
+
+/* ===== TIPLIST ===== */
+
+.tl {
+  list-style: none;
+  margin: 24px 0;
+}
+
+.tl li {
+  padding: 12px 0 12px 24px;
+  position: relative;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.tl li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tl strong {
+  color: var(--heading);
+}
+
+/* ===== STEPS ===== */
+
+.steps {
+  margin: 32px 0;
+}
+
+.step {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+.step-n {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 40px;
+}
+
+.step h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--heading);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.step p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===== TABULKA ===== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.9rem;
+}
+
+th {
+  font-family: 'IBM Plex Mono', monospace;
+  background: var(--surface);
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--heading);
+}
+
+td {
+  padding: 12px;
+  border: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Desktop — sidebar viditelný */
+@media (min-width: 900px) {
+  .sidebar {
+    display: block;
+  }
+
+  .hamburger,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  #sidebar {
+    display: block;
+  }
+
+  .main-content {
+    margin-left: var(--sidebar-w);
+  }
+}
+
+/* Tablet/Mobil — sidebar jako overlay */
+@media (max-width: 899px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  #sidebar {
+    display: block;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 56px 24px;
+  }
+
+  .hero,
+  .section-header,
+  footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .chapters {
+    padding: 0 0 40px;
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .step {
+    flex-direction: column;
+  }
+
+  .pn {
+    flex-direction: column;
+  }
+
+  .pn a.nx {
+    text-align: left;
+    margin-left: 0;
+  }
+}
+
+/* Velmi malý mobil */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 48px 16px;
+  }
+
+  .hero,
+  .section-header,
+  footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+}
+
+/* ============================================================
+   ROZŠÍŘENÍ (úkol 1): pod díly a/b/c, lokální sekce, progress bar,
+   číslování h2, hlavička stránky, karty na indexu generované z configu
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+/* ----- Progress bar ----- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 1002;
+  transition: width 0.1s;
+}
+
+/* ----- Lokální sekce stránky (podkapitoly) ----- */
+.sb-subchapters {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0 6px;
+}
+
+.sb-subchapter {
+  display: block;
+  padding: 5px 20px 5px 36px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.sb-subchapter:hover {
+  color: var(--text);
+}
+
+.sb-subchapter.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.sidebar a,
+.sidebar a:hover {
+  text-decoration: none;
+}
+
+/* ----- Číslo před nadpisem h2 ----- */
+.content h2 .h2-num {
+  color: var(--accent);
+  margin-right: 0.5em;
+}
+
+.content h2[id] {
+  scroll-margin-top: 24px;
+}
+
+/* ----- Hlavička stránky: odkaz na hlavní díl (u pod dílů) ----- */
+.page-parent {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: color 0.2s;
+}
+
+.page-parent:hover {
+  color: var(--accent);
+}
+
+/* ----- Karty na indexu: pod díly ----- */
+.card-parts {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.part-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  padding: 2px 7px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+@media (max-width: 899px) {
+  .content h2[id] {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* ============================================================
+   ÚKOL 2: BARVY TEXTU, ČITELNOST, INDEX, STAVEBNÍ PRVKY OBSAHU
+   ============================================================ */
+
+/* ----- Barvy textu: text bílý, nadpisy oranžové (--heading = akcent) ----- */
+.hero h1 { color: var(--white); }
+.content strong,
+.tl strong { color: var(--white); }
+.pn a:hover { color: var(--white); }
+.callout-title { color: var(--accent); }
+.callout.gn .callout-title { color: var(--green); }
+.callout.bl .callout-title { color: var(--blue); }
+.callout.rd .callout-title { color: var(--red); }
+
+/* ----- Čitelnost: větší malá písma ----- */
+.sb-home { font-size: 0.8rem; }
+.sb-link { font-size: 0.82rem; }
+.sb-subchapter { font-size: 0.76rem; }
+.page-num { font-size: 0.75rem; }
+.hero-meta { font-size: 0.76rem; }
+.card-num { font-size: 0.7rem; }
+.card p { font-size: 0.9rem; }
+.tag, .part-chip { font-size: 0.68rem; }
+.cb-label { font-size: 0.74rem; }
+.callout-title { font-size: 0.82rem; }
+.content p, .tl li { font-size: 1rem; }
+.callout p, .step p { font-size: 0.95rem; }
+table { font-size: 0.95rem; }
+footer p { font-size: 0.72rem; }
+
+/* ----- Index a rámeček obsahu: odsazení řeší jen .main-content ----- */
+.hero { padding: 64px 0 48px; }
+.section-header { padding: 36px 0 16px; }
+.chapters { padding: 0 0 60px; }
+footer { padding: 24px 0; }
+.hero,
+.section-header,
+footer { padding-left: 0; padding-right: 0; }
+
+/* Index: 3 sloupce od 700 px výš, pod 700 px vše pod sebou na výšku */
+@media (min-width: 700px) {
+  .chapters { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 699px) {
+  .chapters { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  table { font-size: 0.85rem; }
+}
+
+/* ----- Seznamy v obsahu ----- */
+.content ul:not(.tl),
+.content ol { margin: 0 0 16px 1.4em; }
+.content ul:not(.tl) li,
+.content ol li { font-size: 1rem; line-height: 1.7; margin-bottom: 6px; }
+
+/* ----- Inline prvky: kód, klávesa, prvek rozhraní ----- */
+.content code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.88em;
+  color: var(--blue);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+kbd {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82em;
+  color: var(--white);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.ui {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.86em;
+  color: var(--white);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.ui .cz {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--muted);
+}
+
+/* ----- Značka úrovně (Základ / Podrobně) v hlavičce ----- */
+.level {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 2px 8px;
+  border: 1px solid;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  vertical-align: middle;
+}
+.level.basic { color: var(--green); border-color: rgba(63, 185, 80, 0.5); background: rgba(63, 185, 80, 0.08); }
+.level.detail { color: var(--blue); border-color: rgba(121, 192, 255, 0.5); background: rgba(121, 192, 255, 0.08); }
+
+/* ----- Ukázka promptu (tlačítko Kopírovat doplní sidebar-init.js) ----- */
+.prompt {
+  margin: 24px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.prompt-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.prompt pre,
+.cb pre {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+}
+
+.prompt pre {
+  margin: 0;
+  padding: 16px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ph {
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.copy-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid rgba(232, 160, 32, 0.5);
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.copy-btn:hover { background: var(--accent-dim); }
+.copy-btn.done { color: var(--green); border-color: rgba(63, 185, 80, 0.55); }
+
+.cb.copyable .cb-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ----- Ukázka odpovědi Claudea ----- */
+.reply {
+  margin: 24px 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 4px;
+}
+
+.reply-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.reply > :last-child { margin-bottom: 0; }
+
+/* ----- Příklad (scénář: situace → prompt → výsledek), i pro Skills a agenty ----- */
+.example {
+  margin: 32px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.example-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.example-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--accent);
+  border: 1px solid rgba(232, 160, 32, 0.5);
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.example-head h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.example-body { padding: 4px 20px 12px; }
+
+.content .ex-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 18px 0 8px;
+}
+
+.example .prompt,
+.example .reply { margin: 8px 0 16px; }
+
+/* ----- Kdy použít / kdy ne ----- */
+.when {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.when > div {
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 4px;
+  border-top: 3px solid;
+}
+
+.when-yes { border-top-color: var(--green) !important; }
+.when-no { border-top-color: var(--red) !important; }
+
+.when h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.when-yes h4 { color: var(--green); }
+.when-no h4 { color: var(--red); }
+
+.content .when ul { list-style: none; margin: 0; padding: 0; }
+.content .when li { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 0.95rem; }
+.when-yes li::before { content: '✓'; position: absolute; left: 0; color: var(--green); }
+.when-no li::before { content: '✗'; position: absolute; left: 0; color: var(--red); }
+
+@media (max-width: 700px) {
+  .when { grid-template-columns: 1fr; }
+}
+
+/* ----- Tabulka: posuvný obal pro mobil, stavy ----- */
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+.table-wrap table { margin: 0; min-width: 520px; }
+.yes { color: var(--green); }
+.no { color: var(--red); }
+.mid { color: var(--accent); }
+
+/* ----- Rámeček "Chceš víc?" / další díly (generuje sidebar-init.js) ----- */
+.more-box {
+  margin: 48px 0 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 4px;
+}
+
+.more-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.more-box ul,
+.content .more-box ul { list-style: none; margin: 0; padding: 0; }
+.more-box li,
+.content .more-box li { margin: 0; border-top: 1px solid var(--border); }
+.more-box li:first-child,
+.content .more-box li:first-child { border-top: none; }
+
+.more-box a,
+.content .more-box a {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+.more-box a:hover,
+.content .more-box a:hover { text-decoration: none; background: rgba(121, 192, 255, 0.06); }
+
+.more-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  min-width: 42px;
+}
+.more-text { flex: 1; }
+.more-name { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.92rem; color: var(--white); }
+.more-desc { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+.more-arrow { color: var(--accent); }
+
+/* ----- Ukázky v mobilu ----- */
+@media (max-width: 600px) {
+  .example-body { padding: 4px 14px 12px; }
+  .example-head { padding: 12px 14px; }
+  .more-box { padding: 16px; }
+}
+
+/* ----- Ochrana proti přetékání na mobilu (široké tabulky, kód) ----- */
+.main-content { min-width: 0; }
+
+/* ----- Mřížka karet: bez šedých výplní prázdných buněk (poslední řádek) ----- */
+.chapters {
+  background: transparent;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.card {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.card.hl { border-left: 2px solid var(--accent); }
+
+/* ============================================================
+   INDEX: skupiny dílů s pod díly a odkazy na konci
+   ============================================================ */
+
+/* Skupina = díl s pod díly: hlavička přes 3 sloupce (poloviční výška) + rámeček se 3 pod díly */
+.group {
+  grid-column: 1 / -1;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 26px 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.18s;
+}
+
+.group-head:hover { background: var(--surface); }
+.group-head .card-num { margin: 0; }
+
+.group-head h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--heading);
+  margin: 0;
+}
+
+.group-head .level { margin-left: auto; }
+
+.group-head p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.group-frame {
+  margin: 0 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+}
+
+.group-frame .card {
+  padding: 20px 22px;
+  border: none;
+  border-right: 1px solid var(--border);
+}
+
+.group-frame .card:last-child { border-right: none; }
+
+/* Mobil: pod díly pod sebou, oddělené čarou */
+@media (max-width: 699px) {
+  .group-head { padding: 16px 18px 12px; }
+  .group-frame { grid-template-columns: 1fr; margin: 0 12px; }
+  .group-frame .card { border-right: none; border-bottom: 1px solid var(--border); }
+  .group-frame .card:last-child { border-bottom: none; }
+}
+
+/* Odkazy & zdroje na konci indexu (generuje sidebar-init.js z config) */
+.resources {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.resources-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.resources h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 12px;
+}
+
+.resources ul { list-style: none; }
+.resources li { margin-bottom: 10px; font-size: 0.95rem; line-height: 1.5; }
+.resources a { color: var(--accent); text-decoration: none; }
+.resources a:hover { text-decoration: underline; }
+.resources .note { color: var(--muted); font-size: 0.85rem; margin-left: 8px; }
+
+@media (max-width: 899px) {
+  .resources-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ============================================================
+   HLEDÁNÍ: pole v sidebaru a výsledky
+   ============================================================ */
+.sb-search { padding: 12px 16px 6px; margin-bottom: 4px; }
+
+.sb-search input {
+  width: 100%;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.sb-search input:focus { border-color: var(--accent); }
+.sb-search input::placeholder { color: var(--muted); }
+
+.search-head {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 12px 0 20px;
+}
+.search-head strong { color: var(--white); }
+
+.search-item {
+  display: block;
+  padding: 18px 22px;
+  margin-bottom: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.18s, background 0.18s;
+}
+.search-item:hover { border-color: var(--accent); background: var(--surface); }
+
+.si-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.si-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: var(--heading);
+  margin-bottom: 10px;
+}
+
+.si-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.si-tags span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.si-tags span.hit { border-color: rgba(232, 160, 32, 0.6); color: var(--accent); }
+
+/* ============================================================
+   SIDEBAR: odlišení pod dílů a roztažení tažením (jen desktop)
+   ============================================================ */
+
+/* Kapitoly bílé, pod díly (a, b, c) menší a tlumenější. Aktivní vždy oranžová. */
+.sb-link:not(.is-part) { color: var(--text); }
+.sb-link.is-part {
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.sb-link:hover,
+.sb-link.is-part:hover { color: var(--text); }
+.sb-link.active,
+.sb-link.is-part.active { color: var(--accent); }
+
+/* Úchyt pro změnu šířky: tenký pruh na pravém okraji sidebaru (generuje sidebar-init.js) */
+.sb-resizer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sidebar-w) - 3px);
+  width: 7px;
+  cursor: col-resize;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.15s;
+  touch-action: none;
+}
+.sb-resizer:hover,
+.sb-resizer:focus-visible,
+body.resizing .sb-resizer { background: rgba(232, 160, 32, 0.35); outline: none; }
+
+body.resizing { user-select: none; cursor: col-resize; }
+
+@media (max-width: 899px) {
+  .sb-resizer { display: none; }
+}
+
+
+
+/* ============================================================
+   ŠTÍTKY PLATFORMY: kde položka existuje (web / aplikace / mobil)
+   ============================================================ */
+.plat {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid;
+  border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.plat + .plat { margin-left: 4px; }
+.plat-web { color: var(--blue); border-color: rgba(121, 192, 255, 0.5); background: rgba(121, 192, 255, 0.08); }
+.plat-app { color: var(--green); border-color: rgba(63, 185, 80, 0.5); background: rgba(63, 185, 80, 0.08); }
+.plat-mob { color: var(--purple); border-color: rgba(210, 168, 255, 0.5); background: rgba(210, 168, 255, 0.08); }
+td .plat:first-child, th .plat:first-child { margin-left: 0; }
+
+/* ---------- ČÁST B: demo-only styl (JEN PRO TENTO VIZUALIZAČNÍ VZOR) ---------- */
+
+/* Příznak "vizualizační vzor", vždy viditelný vpravo nahoře */
+.vzor-flag {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 1004;
+  pointer-events: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid rgba(248, 81, 73, 0.6);
+  background: rgba(10, 12, 15, 0.92);
+  padding: 4px 8px;
+}
+
+.vzor-note { margin-top: 0; }
+
+.vzor-foot {
+  flex-basis: 100%;
+  color: var(--red) !important;
+}
+
+.sb-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 6px 20px 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIZUALIZAČNÍ VZOR — JEN NÁHLED. Příznak vpravo nahoře je záměrně na každé obrazovce. -->
+<div class="vzor-flag">Vizualizační vzor</div>
+
+<!-- Sidebar generuje demo skript níže (ve skutečném webu sidebar-init.js + sidebar-config.js). -->
+<div id="sidebar"></div>
+
+<div class="container">
+  <!-- Obsah: demo skript sem vykresluje index / stránku dílu / pod díl / výsledky hledání. -->
+  <div class="main-content" id="main"></div>
+</div>
+
+<script>
+/* =====================================================================
+   VIZUALIZAČNÍ VZOR — DATA (kopie aktuální osnovy)
+   Kopie z sidebar-config.js (site + chapters) a search-data.js.
+   Ve skutečném webu jsou to samostatné soubory, ne vložená data.
+   ===================================================================== */
+const DEMO_SITE = {"shortTitle": "CLDE", "backLabel": "← Zpět na obsah", "portalLabel": "← Zpět na rozcestník", "portalUrl": "../index.html", "searchPlaceholder": "Hledej…", "footerText": "CLDE průvodce v češtině", "footerLinks": [{"text": "claude.com ↗", "href": "https://claude.com"}, {"text": "dokumentace ↗", "href": "https://docs.anthropic.com"}], "version": "verze 1.0 · únor 2026", "heroMeta": ["{count} dílů", "Česky"], "resourcesTitle": "Odkazy & zdroje", "resources": [{"title": "Oficiální zdroje", "items": [{"text": "claude.com", "href": "https://claude.com", "note": "webová aplikace"}, {"text": "Nápověda (Help Center)", "href": "https://support.claude.com/", "note": "EN, DE"}, {"text": "Release notes (novinky)", "href": "https://support.claude.com/en/articles/12138966-release-notes", "note": "EN"}, {"text": "Jak získat podporu", "href": "https://support.claude.com/en/articles/9015913-how-to-get-support", "note": "EN"}, {"text": "Stav služby (status)", "href": "https://status.claude.com", "note": "EN"}, {"text": "Dokumentace API", "href": "https://docs.claude.com/en/docs/intro", "note": "EN"}]}, {"title": "Učení", "items": [{"text": "Claude Academy", "href": "https://academy.claude.com/", "note": "kurzy a tutoriály, EN"}]}, {"title": "Claude Code", "items": [{"text": "Dokumentace Claude Code", "href": "https://code.claude.com/docs", "note": "EN"}, {"text": "Manuál Claude Code (vlastní)", "href": "../CloudeCode/00_CLDECO_index.html", "note": "česky"}, {"text": "Manuál Claude Code (veřejná verze)", "href": "https://marti1976.github.io/webmanuals/CloudeCode/00_CLDECO_index.html", "note": "česky"}]}]};
+const DEMO_CHAPTERS = [{"num": "00", "name": "Index", "file": "00_CLDE_index.html", "label": "Obsah"}, {"num": "01", "name": "Úvod", "file": "01_CLDE_uvod.html", "title": "Úvod: co je Claude a kde ho používat", "desc": "Co je Claude, kde ho používat (web, desktop, mobil), mapa produktů a co kdy použít.", "tags": ["Úvod", "Co je claude", "Produkty", "Přehled"]}, {"num": "02", "name": "Plány a limity", "file": "02_CLDE_plany_a_limity.html", "title": "Plány, ceny a limity", "desc": "Plány Free, Pro, Max, Team a Enterprise. Jak fungují limity použití, jak je sledovat a jak s nimi vydržet déle.", "tags": ["Plány", "Ceny", "Limity", "Předplatné"]}, {"num": "03", "name": "Instalace a nastavení", "file": "03_CLDE_instalace.html", "desc": "Web, desktopová aplikace (Windows, macOS) a mobil. Přihlášení, hlasový režim, jazyk, téma a profil.", "tags": ["Instalace", "Nastavení", "Účet", "Windows"]}, {"num": "04", "name": "Základy ovládání", "file": "04_CLDE_zaklady.html", "title": "Základy: konverzace a prompty", "desc": "První konverzace, jak psát prompty, úpravy zpráv a práce s historií (hledání, archivace, export).", "tags": ["Základy", "Konverzace", "Prompt", "Historie"], "parts": [{"letter": "a", "name": "Modely a Effort", "file": "04a_CLDE_modely_a_effort.html", "title": "Výběr modelu, Effort a thinking", "desc": "Nabídka modelů a nastavení Effort: co se při změně ovlivní, kolik to stojí z limitu a kdy co zvolit."}, {"letter": "b", "name": "Základní příklady", "file": "04b_CLDE_zakladni_priklady.html", "title": "Základní příklady promptů", "desc": "Jednoduché prompty a odpovědi na běžné věci, krok za krokem."}, {"letter": "c", "name": "Každodenní použití", "file": "04c_CLDE_vsedni_den.html", "title": "Claude ve všedním dni", "desc": "Jak Claude využít během běžného dne: plánování, nákupy, e-maily, rychlé dotazy."}]}, {"num": "05", "name": "Rozšíření promptů", "file": "05_CLDE_rozsireni_promptu.html", "title": "Rozšíření konverzací a promptů", "desc": "Jak z Claude dostat víc: role, kontext, tón, formát, příklady v promptu a iterace.", "tags": ["Role", "Kontext", "Tón", "Formát výstupu"], "parts": [{"letter": "a", "name": "Psaní a komunikace", "file": "05a_CLDE_psani_a_komunikace.html", "desc": "E-maily, dopisy, překlady (CZ, EN, DE), korektury, stylizace textu, sociální sítě a životopis."}, {"letter": "b", "name": "Dokumenty a analýza", "file": "05b_CLDE_dokumenty_a_analyza.html", "title": "Dokumenty, práce a analýza", "desc": "Stylizované dokumenty, zprávy a nabídky, shrnutí, tabulky, plánování, rozhodování a studium."}, {"letter": "c", "name": "Web a tvorba", "file": "05c_CLDE_web_a_tvorba.html", "title": "Web, tvorba a technické úlohy", "desc": "Pomoc s webem (HTML, CSS, JS, struktura, texty), skripty, vzorce, tvůrčí psaní a brainstorming."}]}, {"num": "06", "name": "Projekty", "file": "06_CLDE_projekty.html", "title": "Projekty: základy", "desc": "Co jsou projekty, kdy je použít místo konverzace, jak je vytvořit, nastavit instrukce a znalosti a sdílet.", "tags": ["Projekty", "Instrukce projektu", "Znalosti", "Sdílení"], "parts": [{"letter": "a", "name": "Příprava projektu", "file": "06a_CLDE_priprava_projektu.html", "title": "Projekty: příprava", "desc": "Zadání cíle, výběr souborů, psaní instrukcí projektu a ukázky."}, {"letter": "b", "name": "Rozšíření projektu", "file": "06b_CLDE_rozsireni_projektu.html", "title": "Projekty: rozšíření", "desc": "Větší znalosti, údržba, týmové sdílení a oprávnění, kombinace s pamětí, Skills a konektory."}, {"letter": "c", "name": "Projekty v praxi", "file": "06c_CLDE_projekty_v_praxi.html", "desc": "Hotové ukázkové projekty s instrukcemi a prompty."}]}, {"num": "07", "name": "Soubory a Artifacts", "file": "07_CLDE_soubory_a_artifacts.html", "title": "Soubory, obrázky a Artifacts", "desc": "Nahrávání souborů a obrázků, vytváření souborů, Artifacts (tvorba, úpravy, publikace a sdílení).", "tags": ["Soubory", "Obrázky", "Artifacts", "Nahrávání"]}, {"num": "08", "name": "Vyhledávání a Research", "file": "08_CLDE_vyhledavani_a_research.html", "title": "Web search, Deep Research a extended thinking", "desc": "Rozdíly mezi web search, Deep Research a extended thinking, kdy co použít a jak číst výsledky.", "tags": ["Vyhledávání", "Deep research", "Web search", "Extended thinking"]}, {"num": "09", "name": "Paměť a instrukce", "file": "09_CLDE_pamet_a_instrukce.html", "title": "Paměť, vlastní instrukce a styly", "desc": "Memory (paměť), vlastní instrukce, styly a rozdíl oproti projektům.", "tags": ["Paměť", "Vlastní instrukce", "Styly", "Preference"]}, {"num": "10", "name": "Skills a Konektory", "file": "10_CLDE_skills_konektory.html", "title": "Skills, konektory a pluginy", "desc": "Co jsou Skills, konektory a pluginy, jak se liší, jak je vybrat a zapnout.", "tags": ["Skills", "Konektory", "Pluginy", "Integrace"], "parts": [{"letter": "a", "name": "Skills v praxi", "file": "10a_CLDE_skills_v_praxi.html", "desc": "Použití vestavěných skills na konkrétních zadáních, s příklady promptů."}, {"letter": "b", "name": "Vlastní Skills", "file": "10b_CLDE_vlastni_skills.html", "title": "Rozšíření skillů: vlastní Skills", "desc": "Rozšíření skillů: vlastní skill, struktura, testování, správa a ukázky."}, {"letter": "c", "name": "Konektory v praxi", "file": "10c_CLDE_konektory_v_praxi.html", "title": "Konektory a pluginy v praxi", "desc": "Gmail, Drive, Calendar a další: připojení, oprávnění, pluginy a příklady promptů."}]}, {"num": "11", "name": "Cowork a agenti", "file": "11_CLDE_cowork_agenty.html", "title": "Cowork a agenti: automatizace", "desc": "Co je Cowork a jak se liší od chatu, požadavky, první úkol a oprávnění.", "tags": ["Cowork", "Agenti", "Automatizace", "Oprávnění"], "parts": [{"letter": "a", "name": "Cowork v praxi", "file": "11a_CLDE_cowork_v_praxi.html", "desc": "Příklady úloh a jak je zadávat a kontrolovat."}, {"letter": "b", "name": "Plánované úlohy", "file": "11b_CLDE_planovane_ulohy.html", "title": "Plánované a opakované úlohy", "desc": "Plánované a opakované úlohy a zadávání z mobilu."}, {"letter": "c", "name": "Složité scénáře", "file": "11c_CLDE_slozite_scenare.html", "desc": "Skills, konektory a Cowork dohromady od začátku do konce, ladění a řešení potíží."}]}, {"num": "12", "name": "Aplikace a 3D tisk", "file": "12_CLDE_aplikace.html", "title": "Claude v aplikacích a 3D tisk", "desc": "Přehled všech aplikací a integrací (Chrome, Excel, PowerPoint, Word, Google Workspace, Slack, mobil, desktop), 3D tisk a modelování.", "tags": ["Aplikace", "Integrace", "Chrome", "Excel"], "parts": [{"letter": "a", "name": "3D tisk", "file": "12a_CLDE_3d_tisk.html", "title": "Claude a 3D tisk", "desc": "K čemu Claude při 3D tisku použít, na co si dát pozor, filamenty a kalibrace, modely z fotek, náčrtů a popisu."}, {"letter": "b", "name": "Modelování", "file": "12b_CLDE_modelovani.html", "title": "Modelování a propojení programů", "desc": "Fusion 360, Meshmixer, Blender a slicer: jak je použít a propojit, s prompty."}, {"letter": "c", "name": "Další aplikace", "file": "12c_CLDE_dalsi_aplikace.html", "title": "Další aplikace a jejich použití", "desc": "Chrome, Excel, PowerPoint, Word, Google Workspace a Slack: co umí a konkrétní případy použití s prompty."}]}, {"num": "13", "name": "Claude Code", "file": "13_CLDE_claude_code.html", "title": "Claude Code: základy", "desc": "Co je Claude Code, kde běží (terminál, desktop, web, editory, mobil), první úkol a přenos mezi zařízeními. Odkaz na podrobný manuál.", "tags": ["Claude code", "Terminál", "Desktop", "Web"]}, {"num": "14", "name": "Bezpečnost", "file": "14_CLDE_bezpecnost.html", "title": "Bezpečnost a soukromí", "desc": "Data a soukromí, trénink, smazání a export dat, bezpečné používání konektorů, Skills, Cowork a Code.", "tags": ["Bezpečnost", "Soukromí", "Data", "Smazání dat"]}, {"num": "15", "name": "Troubleshooting", "file": "15_CLDE_troubleshooting.html", "title": "Troubleshooting a pomoc", "desc": "Chyby, limity, konektory, pomalé odpovědi, stav služby a kde hledat pomoc.", "tags": ["Chyby", "Pomoc", "Řešení problémů", "Stav služby"]}];
+const DEMO_SEARCH = [{"id": "kap-00", "title": "Obsah průvodce — rozcestník", "page": "00", "anchor": "", "tags": ["obsah", "index", "rozcestník", "přehled", "hledání", "odkazy", "contents", "overview", "search", "links", "resources"]}, {"id": "kap-01", "title": "Úvod: co je Claude a kde ho používat", "page": "01", "anchor": "", "tags": ["úvod", "co je claude", "produkty", "přehled", "kde použít", "introduction", "what is claude", "products", "overview", "web", "desktop", "mobile"]}, {"id": "kap-02", "title": "Plány, ceny a limity", "page": "02", "anchor": "", "tags": ["plány", "ceny", "limity", "předplatné", "usage credits", "týdenní limit", "plans", "pricing", "usage limits", "subscription", "free", "pro", "max", "team", "enterprise", "weekly limit", "session limit", "usage credits"]}, {"id": "kap-03", "title": "Instalace a nastavení", "page": "03", "anchor": "", "tags": ["instalace", "nastavení", "účet", "windows", "macos", "mobil", "hlasový režim", "přihlášení", "install", "setup", "settings", "account", "desktop app", "mobile app", "voice mode", "sign in", "language", "theme", "profile"]}, {"id": "kap-04", "title": "Základy: konverzace a prompty", "page": "04", "anchor": "", "tags": ["základy", "konverzace", "prompt", "historie", "archivace", "export", "basics", "conversation", "prompt", "chat history", "archive", "export", "search chats", "edit message"]}, {"id": "kap-04a", "title": "Výběr modelu, Effort a thinking", "page": "04a", "anchor": "", "tags": ["model", "effort", "úroveň úsilí", "thinking", "přemýšlení", "výběr modelu", "spotřeba limitu", "model picker", "effort", "extended thinking", "low", "medium", "high", "extra high", "xhigh", "max", "fable", "opus", "sonnet", "haiku", "more models", "model selection"]}, {"id": "kap-04b", "title": "Základní příklady promptů", "page": "04b", "anchor": "", "tags": ["příklady", "základní prompty", "jednoduché úkoly", "examples", "basic prompts", "simple tasks", "prompt examples"]}, {"id": "kap-04c", "title": "Claude ve všedním dni", "page": "04c", "anchor": "", "tags": ["všední den", "každodenní použití", "plánování", "nákupy", "e-maily", "everyday use", "daily tasks", "planning", "shopping", "emails", "quick questions"]}, {"id": "kap-05", "title": "Rozšíření konverzací a promptů", "page": "05", "anchor": "", "tags": ["role", "kontext", "tón", "formát výstupu", "iterace", "lepší prompt", "advanced prompting", "role prompting", "context", "tone", "output format", "few-shot", "iteration", "prompt engineering"]}, {"id": "kap-05a", "title": "Psaní a komunikace", "page": "05a", "anchor": "", "tags": ["e-maily", "dopisy", "překlady", "korektura", "stylizace", "životopis", "sociální sítě", "emails", "letters", "translation", "proofreading", "style", "resume", "cv", "social media", "writing"]}, {"id": "kap-05b", "title": "Dokumenty, práce a analýza", "page": "05b", "anchor": "", "tags": ["dokumenty", "zprávy", "shrnutí", "tabulky", "plánování", "rozhodování", "učení", "studium", "documents", "reports", "summary", "tables", "planning", "decision making", "analysis", "learning", "study"]}, {"id": "kap-05c", "title": "Web, tvorba a technické úlohy", "page": "05c", "anchor": "", "tags": ["web", "html", "css", "javascript", "skripty", "vzorce", "tvůrčí psaní", "brainstorming", "website", "web development", "html", "css", "javascript", "scripts", "formulas", "excel", "creative writing", "brainstorming"]}, {"id": "kap-06", "title": "Projekty: základy", "page": "06", "anchor": "", "tags": ["projekty", "instrukce projektu", "znalosti", "sdílení", "projects", "project instructions", "project knowledge", "sharing"]}, {"id": "kap-06a", "title": "Projekty: příprava", "page": "06a", "anchor": "", "tags": ["příprava projektu", "instrukce", "soubory projektu", "zadání", "project setup", "instructions", "project files", "goal"]}, {"id": "kap-06b", "title": "Projekty: rozšíření", "page": "06b", "anchor": "", "tags": ["rozšíření projektu", "týmové sdílení", "oprávnění", "údržba", "extend project", "team sharing", "permissions", "maintenance", "memory", "skills", "connectors"]}, {"id": "kap-06c", "title": "Projekty v praxi", "page": "06c", "anchor": "", "tags": ["projekty v praxi", "příklady projektů", "šablony", "project examples", "templates", "real-world projects"]}, {"id": "kap-07", "title": "Soubory, obrázky a Artifacts", "page": "07", "anchor": "", "tags": ["soubory", "obrázky", "artifacts", "nahrávání", "vytváření souborů", "publikace", "files", "images", "artifacts", "upload", "create files", "publish", "share"]}, {"id": "kap-08", "title": "Web search, Deep Research a extended thinking", "page": "08", "anchor": "", "tags": ["vyhledávání", "deep research", "web search", "extended thinking", "zdroje", "web search", "deep research", "research", "extended thinking", "sources", "citations"]}, {"id": "kap-09", "title": "Paměť, vlastní instrukce a styly", "page": "09", "anchor": "", "tags": ["paměť", "vlastní instrukce", "styly", "preference", "memory", "custom instructions", "styles", "preferences"]}, {"id": "kap-10", "title": "Skills, konektory a pluginy", "page": "10", "anchor": "", "tags": ["skills", "konektory", "pluginy", "integrace", "skills", "connectors", "plugins", "integrations", "extensions"]}, {"id": "kap-10a", "title": "Skills v praxi", "page": "10a", "anchor": "", "tags": ["skills v praxi", "použití skills", "příklady skills", "skills in practice", "using skills", "skill examples"]}, {"id": "kap-10b", "title": "Rozšíření skillů: vlastní Skills", "page": "10b", "anchor": "", "tags": ["vlastní skill", "tvorba skillu", "správa skills", "custom skill", "create skill", "skill creator", "skill.md"]}, {"id": "kap-10c", "title": "Konektory a pluginy v praxi", "page": "10c", "anchor": "", "tags": ["gmail", "google drive", "kalendář", "připojení konektoru", "pluginy", "gmail", "google drive", "google calendar", "connect connector", "plugins", "permissions"]}, {"id": "kap-11", "title": "Cowork a agenti: automatizace", "page": "11", "anchor": "", "tags": ["cowork", "agenti", "automatizace", "oprávnění", "cowork", "agents", "automation", "permissions", "first task"]}, {"id": "kap-11a", "title": "Cowork v praxi", "page": "11a", "anchor": "", "tags": ["cowork v praxi", "příklady úloh", "zadávání úkolů", "cowork in practice", "task examples", "assigning tasks"]}, {"id": "kap-11b", "title": "Plánované a opakované úlohy", "page": "11b", "anchor": "", "tags": ["plánované úlohy", "opakované úlohy", "z mobilu", "scheduled tasks", "recurring tasks", "mobile dispatch"]}, {"id": "kap-11c", "title": "Složité scénáře", "page": "11c", "anchor": "", "tags": ["složité scénáře", "vícekrokové úlohy", "ladění", "complex scenarios", "multi-step tasks", "debugging", "end to end"]}, {"id": "kap-12", "title": "Claude v aplikacích a 3D tisk", "page": "12", "anchor": "", "tags": ["aplikace", "integrace", "chrome", "excel", "powerpoint", "word", "slack", "3d tisk", "apps", "integrations", "claude in chrome", "claude in excel", "claude in powerpoint", "claude in word", "google workspace", "slack", "3d printing"]}, {"id": "kap-12a", "title": "Claude a 3D tisk", "page": "12a", "anchor": "", "tags": ["3d tisk", "tisk", "vady tisku", "pomoc s tiskem", "filament", "kalibrace", "teplota", "retrakce", "modely", "náčrt", "foto", "generování", "openscad", "3d printing", "print problems", "troubleshooting prints", "fdm", "filament", "calibration", "temperature", "retraction", "flow", "pla", "petg", "3d models", "sketch", "photo to model", "generate", "openscad", "svg"]}, {"id": "kap-12b", "title": "Modelování a propojení programů", "page": "12b", "anchor": "", "tags": ["fusion 360", "meshmixer", "blender", "slicer", "export", "stl", "fusion 360", "meshmixer", "blender", "slicer", "stl", "3mf", "workflow"]}, {"id": "kap-12c", "title": "Další aplikace a jejich použití", "page": "12c", "anchor": "", "tags": ["aplikace", "chrome", "excel", "powerpoint", "word", "slack", "google workspace", "apps", "claude in chrome", "claude in excel", "claude in powerpoint", "claude in word", "google workspace", "slack", "integrations"]}, {"id": "kap-13", "title": "Claude Code: základy", "page": "13", "anchor": "", "tags": ["claude code", "terminál", "desktop", "web", "mobil", "editor", "claude code", "terminal", "cli", "desktop app", "web", "mobile", "vs code", "jetbrains", "ide"]}, {"id": "kap-14", "title": "Bezpečnost a soukromí", "page": "14", "anchor": "", "tags": ["bezpečnost", "soukromí", "data", "smazání dat", "security", "privacy", "data", "data deletion", "training data", "permissions"]}, {"id": "kap-15", "title": "Troubleshooting a pomoc", "page": "15", "anchor": "", "tags": ["chyby", "pomoc", "řešení problémů", "stav služby", "troubleshooting", "errors", "help", "support", "status", "bug report"]}, {"id": "06-callouty", "title": "Callouty (ukázkový záznam sekce)", "page": "06", "anchor": "#callouty", "tags": ["callout", "info", "tip", "pozor", "nebezpečí", "tip box"]}, {"id": "06-prompty", "title": "Ukázka promptu s kopírováním (ukázkový záznam sekce)", "page": "06", "anchor": "#prompty", "tags": ["prompt", "kopírovat", "zástupné místo", "copy prompt"]}, {"id": "06-tabulky", "title": "Tabulky (ukázkový záznam sekce)", "page": "06", "anchor": "#tabulky", "tags": ["tabulka", "srovnání", "table"]}];
+</script>
+
+<script>
+/* =====================================================================
+   VIZUALIZAČNÍ VZOR — DEMO SKRIPT. NENÍ TO KÓD WEBU.
+   Napodobuje vzhled a chování sidebaru, indexu, stránek a hledání,
+   ale programově je to napsané JINAK než sidebar-init.js. Důvod: vše je
+   v jednom souboru a "stránky" se tu jen přepínají.
+   Technický_prompt.md se tento kód NEŘÍDÍ. Nekopírovat.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  const SITE = DEMO_SITE, CH = DEMO_CHAPTERS, IDX = DEMO_SEARCH;
+  const PORTAL_LABEL = SITE.portalLabel;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Hledání bez ohledu na diakritiku a velikost písmen (rozhodnutí 2 v kap. 9.5 technického promptu)
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  // Plochý seznam stránek: díl, jeho pod díly a, b, c, další díl...
+  const pages = [];
+  CH.forEach((ch) => {
+    pages.push({ num: ch.num, label: ch.label || ('DÍL ' + ch.num), name: ch.name, title: ch.title || ch.name, file: ch.file, chapter: ch, part: null, desc: ch.desc || '' });
+    (ch.parts || []).forEach((p) => {
+      pages.push({ num: ch.num + p.letter, label: 'DÍL ' + ch.num + p.letter, name: p.name, title: p.title || p.name, file: p.file, chapter: ch, part: p, desc: p.desc || '' });
+    });
+  });
+  const byNum = (n) => pages.find((p) => p.num === n);
+
+  // Sekce ukázkové stránky (ve skutečném webu by je dávalo page-chapters JSON)
+  const SECTIONS = [
+    ['typografie', 'Barvy a typografie'],
+    ['callouty', 'Callouty'],
+    ['prompty', 'Ukázka promptu s kopírováním'],
+    ['odpovedi', 'Ukázka odpovědi Claudea'],
+    ['priklady', 'Příklady (scénáře)'],
+    ['kdy', 'Kdy použít a kdy ne'],
+    ['kroky', 'Kroky'],
+    ['tabulky', 'Tabulky'],
+    ['znacky', 'Značky úrovně a rámeček Chceš víc']
+  ];
+
+  const state = { num: '00', query: '' };
+
+  // ---------- Pevná kostra sidebaru (obsah seznamu se překresluje) ----------
+  const sidebarEl = document.getElementById('sidebar');
+  const mainEl = document.getElementById('main');
+  sidebarEl.innerHTML = `<nav class="sidebar" aria-label="Navigace">
+    <div id="sb-top"></div>
+    <div class="sb-search"><input id="q" type="search" placeholder="${esc(SITE.searchPlaceholder)}" autocomplete="off" aria-label="Hledej"></div>
+    <div class="sb-hint">Vzor: na indexu se hledá hned při psaní, na ostatních stránkách stačí Enter.</div>
+    <ul class="sb-chapters" id="sb-list"></ul>
+  </nav>`;
+  const sidebar = sidebarEl.querySelector('.sidebar');
+  const qInput = document.getElementById('q');
+
+  // ---------- Hamburger a progress bar (mobil, vzhled jako ve webu) ----------
+  const progress = document.createElement('div');
+  progress.className = 'progress-bar';
+  document.body.prepend(progress);
+
+  const hamburger = document.createElement('button');
+  hamburger.className = 'hamburger';
+  hamburger.type = 'button';
+  hamburger.setAttribute('aria-label', 'Otevřít menu');
+  hamburger.textContent = '☰';
+  const backdrop = document.createElement('div');
+  backdrop.className = 'sidebar-backdrop';
+  document.body.append(hamburger, backdrop);
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('visible');
+    document.body.classList.remove('menu-open');
+  }
+  hamburger.addEventListener('click', () => {
+    const open = sidebar.classList.toggle('open');
+    backdrop.classList.toggle('visible', open);
+    document.body.classList.toggle('menu-open', open);
+  });
+  backdrop.addEventListener('click', closeSidebar);
+
+  // ---------- Roztažení sidebaru tažením (DEMO verze; ve webu je to v sidebar-init.js) ----------
+  const SB_MIN = 220;
+  const sbMax = () => Math.max(SB_MIN, Math.min(520, window.innerWidth - 480));
+  const clampW = (w) => Math.min(sbMax(), Math.max(SB_MIN, w));
+  let sbWidth = null;
+  const applyW = () => {
+    if (window.innerWidth < 900 || sbWidth === null) document.documentElement.style.removeProperty('--sidebar-w');
+    else document.documentElement.style.setProperty('--sidebar-w', clampW(sbWidth) + 'px');
+  };
+  window.addEventListener('resize', applyW);
+  const resizer = document.createElement('div');
+  resizer.className = 'sb-resizer';
+  resizer.title = 'Tažením změníš šířku menu, dvojklik vrátí výchozí';
+  document.body.append(resizer);
+  resizer.addEventListener('pointerdown', (e) => { e.preventDefault(); resizer.setPointerCapture(e.pointerId); document.body.classList.add('resizing'); });
+  resizer.addEventListener('pointermove', (e) => { if (!resizer.hasPointerCapture(e.pointerId)) return; sbWidth = clampW(e.clientX); applyW(); });
+  const endDrag = (e) => { if (resizer.hasPointerCapture(e.pointerId)) resizer.releasePointerCapture(e.pointerId); document.body.classList.remove('resizing'); };
+  resizer.addEventListener('pointerup', endDrag);
+  resizer.addEventListener('pointercancel', endDrag);
+  resizer.addEventListener('dblclick', () => { sbWidth = null; applyW(); });
+
+  // ---------- Sidebar: Zpět, seznam dílů, pod díly, sekce ----------
+  function localSections(cur) {
+    if (!cur || cur.num === '00') return [];
+    const base = String(parseInt(cur.chapter.num, 10)) + (cur.part ? cur.part.letter : '');
+    return SECTIONS.map((s, i) => ({ id: s[0], name: s[1], num: base + '.' + (i + 1) }));
+  }
+
+  function renderSidebar() {
+    const cur = byNum(state.num);
+    document.getElementById('sb-top').innerHTML = state.num === '00'
+      ? `<a href="#" class="sb-home" data-act="portal" title="Ve skutečném webu vede na ../index.html (jen ukázka)">${esc(PORTAL_LABEL)}</a>`
+      : `<a href="#" class="sb-home" data-go="00">${esc(SITE.backLabel)}</a>`;
+
+    const local = localSections(cur);
+    const localHtml = (extra) => (local.length
+      ? `<ul class="sb-subchapters${extra}">${local.map((s) => `<li><a href="#${s.id}" class="sb-subchapter">${esc(s.num)} · ${esc(s.name)}</a></li>`).join('')}</ul>` : '');
+
+    // Plochý seznam všech souborů (kapitoly i pod díly), sekce jen pod otevřenou stránkou
+    document.getElementById('sb-list').innerHTML = pages.map((p) => {
+      const on = p.num === cur.num;
+      return `<li><a class="sb-link${p.part ? ' is-part' : ''}${on ? ' active' : ''}" href="#" data-go="${esc(p.num)}">${esc(p.num)} · ${esc(p.name)}</a>${on ? localHtml('') : ''}</li>`;
+    }).join('');
+  }
+
+  // ---------- Společné části ----------
+  const NOTE = `<div class="callout rd vzor-note">
+    <div class="callout-title">Vizualizační vzor — není kód webu</div>
+    <p>Tohle je <strong>jen náhled vzhledu</strong>. Sidebar, pole Hledej, přepínání stránek i generování obsahu jsou tady napsané jinak (vše v jednom souboru) než ve skutečném webu. <strong>Programově neodpovídá</strong> technickému promptu (Technický_prompt.md) ani souborům style.css, sidebar-config.js, sidebar-init.js a search-data.js. Kód z tohoto souboru nekopírovat, platí jen vzhled.</p>
+  </div>`;
+
+  function footerHtml() {
+    const links = (SITE.footerLinks || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.text)}</a>`).join(' · ');
+    return `<footer><p>${esc(SITE.footerText)}${links ? ' · ' + links : ''}</p><p>${esc(SITE.version)}</p>
+      <p class="vzor-foot">Vizualizační vzor · jen náhled stylu · není kód webu · programově neodpovídá technickému promptu</p></footer>`;
+  }
+
+  function pnHtml(cur) {
+    const i = pages.indexOf(cur);
+    const prev = pages[i - 1], next = pages[i + 1];
+    return `<div class="pn">
+      ${prev ? `<a href="#" data-go="${esc(prev.num)}">← ${esc(prev.num)} · ${esc(prev.name)}</a>` : '<span></span>'}
+      ${next ? `<a href="#" data-go="${esc(next.num)}" class="nx">${esc(next.num)} · ${esc(next.name)} →</a>` : '<span></span>'}
+    </div>`;
+  }
+
+  // ---------- Index: skupiny dílů + samostatné karty + odkazy ----------
+  function indexView() {
+    const cards = CH.filter((c) => c.num !== '00').map((ch) => {
+      const label = ch.label || ('DÍL ' + ch.num);
+      if (!(ch.parts && ch.parts.length)) {
+        const tags = (ch.tags || []).length ? `<div class="card-tags">${ch.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '';
+        return `<a href="#" class="card" data-go="${esc(ch.num)}"><div class="card-num">${esc(label)}</div><h3>${esc(ch.title || ch.name)}</h3>${ch.desc ? `<p>${esc(ch.desc)}</p>` : ''}${tags}<div class="arrow">→</div></a>`;
+      }
+      const parts = ch.parts.map((p) => `<a href="#" class="card" data-go="${esc(ch.num + p.letter)}"><div class="card-num">DÍL ${esc(ch.num + p.letter)}</div><h3>${esc(p.title || p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}<div class="arrow">→</div></a>`).join('');
+      return `<div class="group"><a href="#" class="group-head" data-go="${esc(ch.num)}"><span class="card-num">${esc(label)}</span><h3>${esc(ch.title || ch.name)}</h3><span class="level basic">Základ</span>${ch.desc ? `<p>${esc(ch.desc)}</p>` : ''}</a><div class="group-frame">${parts}</div></div>`;
+    }).join('');
+
+    const count = CH.filter((c) => c.num !== '00').length;
+    const meta = (SITE.heroMeta || []).map((t) => `<span>${esc(t.replace('{count}', count))}</span>`).join('');
+    const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '');
+    const res = (SITE.resources || []).map((g) => `<div><h3>${esc(g.title)}</h3><ul>${g.items.map((i) => {
+      const live = /^https?:/.test(i.href);
+      return `<li><a href="${live ? esc(i.href) : '#'}"${ext(i.href)}${live ? '' : ' title="Ve skutečném webu: ' + esc(i.href) + ' (jen ukázka)"'}>${esc(i.text)}</a>${i.note ? `<span class="note">${esc(i.note)}</span>` : ''}</li>`;
+    }).join('')}</ul></div>`).join('');
+
+    return NOTE + `
+      <div class="hero">
+        <div class="hero-label">průvodce · claude</div>
+        <h1>CLDE<br><span>Průvodce</span></h1>
+        <p class="hero-sub">Vizualizační vzor úvodní stránky: samostatné díly po třech, díly s pod díly jako skupina (hlavička + rámeček s a, b, c). Na mobilu vše pod sebou.</p>
+        <div class="hero-meta">${meta}</div>
+      </div>
+      <div class="section-header"><h2>Obsah průvodce</h2></div>
+      <div class="chapters">${cards}</div>
+      <div class="resources"><div class="resources-title">${esc(SITE.resourcesTitle || 'Odkazy & zdroje')}</div><div class="resources-grid">${res}</div></div>`;
+  }
+
+  // ---------- Výsledky hledání ----------
+  function searchView() {
+    const q = norm(state.query);
+    const found = IDX.map((r) => {
+      const t = norm(r.title);
+      let score = 0;
+      if (t.includes(q)) score += t.startsWith(q) ? 4 : 3;
+      if (r.tags.some((x) => norm(x).includes(q))) score += 1;
+      return { r, score };
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+
+    const items = found.map(({ r }) => {
+      const hit = r.tags.filter((t) => norm(t).includes(q));
+      const rest = r.tags.filter((t) => !hit.includes(t));
+      const shown = hit.concat(rest).slice(0, 8);
+      const pg = byNum(r.page);
+      return `<a href="#" class="search-item" data-go="${esc(r.page)}" data-anchor="${esc(r.anchor)}">
+        <div class="si-label">${esc(pg ? pg.label : 'DÍL ' + r.page)}${r.anchor ? ' · sekce' : ''}</div>
+        <div class="si-title">${esc(r.title)}</div>
+        <div class="si-tags">${shown.map((t) => `<span class="${hit.includes(t) ? 'hit' : ''}">#${esc(t)}</span>`).join('')}</div>
+      </a>`;
+    }).join('');
+
+    return NOTE + `<div class="section-header"><h2>Nalezeno</h2></div>
+      <div class="search-head">${found.length ? 'Výsledků: <strong>' + found.length + '</strong>' : 'Nic nenalezeno'} pro „<strong>${esc(state.query)}</strong>“ (hledá se v názvech a tazích, bez ohledu na diakritiku)</div>
+      ${items}`;
+  }
+
+  // ---------- Stránka dílu / pod dílu (obsah je stejný, mění se hlavička) ----------
+  function partsBox(cur) {
+    const ch = cur.chapter;
+    const fam = !!cur.part || (ch.parts && ch.parts.length);
+    if (!fam) return '';
+    const others = pages.filter((p) => p.chapter === ch && p !== cur);
+    const title = cur.part ? 'Další díly k tématu' : 'Chceš víc? Podrobně a s příklady';
+    return `<div class="more-box"><div class="more-title">${esc(title)}</div><ul>${others.map((p) =>
+      `<li><a href="#" data-go="${esc(p.num)}"><span class="more-num">${esc(p.num)}</span><span class="more-text"><span class="more-name">${esc(p.name)}</span>${p.part && p.desc ? `<span class="more-desc">${esc(p.desc)}</span>` : ''}</span><span class="more-arrow">→</span></a></li>`).join('')}</ul></div>`;
+  }
+
+  function pageView(cur) {
+    const ch = cur.chapter;
+    const fam = !!cur.part || (ch.parts && ch.parts.length);
+    const level = fam ? (cur.part ? '<span class="level detail">Podrobně</span>' : '<span class="level basic">Základ</span>') : '';
+    const parentLink = cur.part ? `<a class="page-parent" href="#" data-go="${esc(ch.num)}">← ${esc(ch.num)} · ${esc(ch.name)}</a>` : '';
+    const loc = localSections(cur);
+    return NOTE + `<div class="page-header">${parentLink}<div class="page-num">${esc(cur.label)}${level}</div><h1>${esc(cur.title)}</h1></div>
+      <div class="content">${showcase(loc)}</div>
+      ${partsBox(cur)}${pnHtml(cur)}`;
+  }
+
+  // ---------- Ukázka všech prvků obsahu ----------
+  function showcase(loc) {
+    const h2 = (i) => `<h2 id="${loc[i].id}"><span class="h2-num">${esc(loc[i].num)}</span>${esc(loc[i].name)}</h2>`;
+    return `
+    <p>Tato část ukazuje <strong>všechny stavební prvky obsahu</strong> ze <code>style.md</code>. Je to <strong>vizualizační vzor</strong>, texty jsou jen ukázky. Zkus <span class="ui">Hledej <span class="cz">(pole v sidebaru)</span></span>: napiš třeba „sdileni“ nebo „effort“. Klikej na díly a pod díly v sidebaru, uvidíš, jak se rozbalují pod díly a sekce.</p>
+
+    ${h2(0)}
+    <p>Běžný text je bílý, nadpisy oranžové, <strong>tučný text čistě bílý</strong>, <a href="#typografie">odkaz</a>, kód <code>config.js</code>, klávesová zkratka <kbd>Ctrl</kbd> + <kbd>K</kbd> a název prvku v rozhraní <span class="ui">Settings <span class="cz">(nastavení)</span></span>. Zástupné místo v promptu: <span class="ph">[jméno]</span>.</p>
+    <h3>Nadpis třetí úrovně</h3>
+    <ul><li>Odrážkový seznam</li><li>Druhá položka s <strong>tučným</strong> slovem</li></ul>
+    <ol><li>Číslovaný seznam</li><li>Druhá položka</li></ol>
+    <ul class="tl"><li><strong>Seznam tipů</strong> — šipky místo odrážek, pro krátká pravidla</li><li><strong>Druhý tip</strong> — krátká rada</li></ul>
+
+    ${h2(1)}
+    <p>Čtyři barvy se stálým významem. Třídy: <code>.callout</code>, <code>.bl</code>, <code>.gn</code>, <code>.rd</code>.</p>
+    <div class="callout"><div class="callout-title">Pozor</div><p>Oranžový callout: na co si dát pozor.</p></div>
+    <div class="callout bl"><div class="callout-title">Info</div><p>Modrý callout: doplňující informace.</p></div>
+    <div class="callout gn"><div class="callout-title">Tip</div><p>Zelený callout: praktická rada.</p></div>
+    <div class="callout rd"><div class="callout-title">Nebezpečí</div><p>Červený callout: riziko ztráty dat nebo bezpečnostní riziko.</p></div>
+
+    ${h2(2)}
+    <p>Třída <code>.prompt</code>. Tlačítko <span class="ui">Kopírovat</span> doplňuje skript, text v <code>&lt;pre&gt;</code> se zkopíruje. Zástupná místa <code>.ph</code>.</p>
+    <div class="prompt" data-label="Prompt — e-mail s pozváním">
+<pre>Napiš profesionální e-mail pro [jméno adresáta], kterým ho zvu na schůzku o [téma].
+Schůzka je [den] v [čas] v naší kanceláři.
+Tón: formální, ale přátelský. Délka: maximálně 5 vět.</pre>
+    </div>
+    <p>Blok kódu s kopírováním (<code>.cb.copyable</code>) a bez něj (<code>.cb</code>, špatný příklad):</p>
+    <div class="cb copyable"><div class="cb-label">Dobře — jedna zpráva</div>
+<pre>Napiš krátký e-mail, přidej čárku a nastav tón na profesionální.</pre></div>
+    <div class="cb"><div class="cb-label">Špatně — tři zprávy</div>
+<pre>Napiš e-mail
+Udělej to kratší
+Změň tón</pre></div>
+
+    ${h2(3)}
+    <p>Třída <code>.reply</code>: modrý pruh odliší odpověď od promptu (oranžový pruh).</p>
+    <div class="reply"><div class="reply-label">Odpověď Claudea</div><p>Dobrý den, pane Nováku,</p><p>rád bych Vás pozval na schůzku k novému projektu.</p></div>
+
+    ${h2(4)}
+    <p>Třída <code>.example</code>: situace, prompt, výsledek. Stejný rámec pro prompty, Skills i agenty, liší se štítek.</p>
+    <div class="example">
+      <div class="example-head"><span class="example-tag">Příklad · Prompt</span><h4>Shrnutí dlouhého textu</h4></div>
+      <div class="example-body">
+        <p class="ex-label">Situace</p><p>Máš dlouhý článek a potřebuješ z něj tři hlavní body pro poradu.</p>
+        <p class="ex-label">Prompt</p>
+        <div class="prompt" data-label="Prompt"><pre>Shrň tento text do tří bodů pro poradu. Každý bod maximálně jedna věta.
+
+[vlož text]</pre></div>
+        <p class="ex-label">Výsledek</p>
+        <div class="reply"><div class="reply-label">Odpověď Claudea</div><p>Tři body ve formátu, který jsi zadal.</p></div>
+      </div>
+    </div>
+    <div class="example">
+      <div class="example-head"><span class="example-tag">Příklad · Skill</span><h4>Šablona příkladu se skillem</h4></div>
+      <div class="example-body"><p class="ex-label">Zadání</p><div class="prompt" data-label="Prompt"><pre>Vytvoř z přiložených poznámek [typ dokumentu] ve formátu [formát].</pre></div></div>
+    </div>
+    <div class="example">
+      <div class="example-head"><span class="example-tag">Příklad · Agent</span><h4>Šablona příkladu s agentem</h4></div>
+      <div class="example-body"><p class="ex-label">Postup</p><p>Ukázkový rámec: kroky, nastavení a kontrola výsledku.</p></div>
+    </div>
+
+    ${h2(5)}
+    <p>Třída <code>.when</code> s <code>.when-yes</code> a <code>.when-no</code>. Na mobilu pod sebou.</p>
+    <div class="when">
+      <div class="when-yes"><h4>Kdy použít</h4><ul><li>Úkol se opakuje</li><li>Potřebuješ stejný formát výstupu</li></ul></div>
+      <div class="when-no"><h4>Kdy nepoužít</h4><ul><li>Jednorázová drobnost</li><li>Úkol bez jasného zadání</li></ul></div>
+    </div>
+
+    ${h2(6)}
+    <p>Třída <code>.steps</code> a <code>.step</code>. Na mobilu je číslo nad textem.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div><h4>Otevři <span class="ui">Settings <span class="cz">(nastavení)</span></span></h4><p>Číslovaný postup.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div><h4>Stiskni <kbd>Ctrl</kbd> + <kbd>Enter</kbd></h4><p>Druhý krok.</p></div></div>
+    </div>
+
+    ${h2(7)}
+    <p>Tabulka je vždy v <code>.table-wrap</code> (na mobilu se posouvá do strany). Stavy buněk: <code>.yes</code>, <code>.no</code>, <code>.mid</code>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Funkce</th><th>Varianta A</th><th>Varianta B</th></tr></thead>
+      <tbody>
+        <tr><td><strong>První funkce</strong></td><td class="yes">✓ ano</td><td class="no">✗ ne</td></tr>
+        <tr><td><strong>Druhá funkce</strong></td><td class="mid">částečně</td><td class="yes">✓ ano</td></tr>
+        <tr><td><strong>Třetí funkce</strong></td><td>text</td><td>text</td></tr>
+      </tbody>
+    </table></div>
+
+    ${h2(8)}
+    <p>Štítky platformy: <span class="plat plat-web">Jen web</span> <span class="plat plat-app">Jen aplikace</span> <span class="plat plat-mob">Jen mobil</span>. Použití: <code>&lt;span class="plat plat-web"&gt;Jen web&lt;/span&gt;</code>. Označuje se jen odchylka (položka platná všude štítek nemá). Příklad v tabulce: Hlasový režim <span class="plat plat-app">Aplikace</span><span class="plat plat-mob">Mobil</span><span class="plat plat-web">Web</span>.</p>
+    <p>V hlavičce stránky je značka <span class="level basic">Základ</span> (hlavní díl s pod díly) nebo <span class="level detail">Podrobně</span> (pod díl a, b, c). Pod pod dílem je odkaz zpět na hlavní díl. Dole na stránce je rámeček „Chceš víc?“ s odkazy na pod díly, generovaný z configu (<code>#parts-box</code>).</p>
+    <div class="callout bl"><div class="callout-title">Ověřeno podle</div><p>Na konci každé stránky bude řádek „Ověřeno podle: odkaz, datum“ (šablona stránky z <code>obsah.md</code>). Vzhled řádku je zatím v tomto vzoru znázorněn modrým calloutem.</p></div>
+    `;
+  }
+
+  // ---------- Po vykreslení: kopírování, scroll ----------
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* záloha */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function wireCopy() {
+    mainEl.querySelectorAll('.prompt, .cb.copyable').forEach((box) => {
+      const pre = box.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Kopírovat';
+      btn.addEventListener('click', async () => {
+        const ok = await copyText(pre.innerText.trim());
+        btn.textContent = ok ? 'Zkopírováno ✓' : 'Nelze zkopírovat';
+        btn.classList.toggle('done', ok);
+        setTimeout(() => { btn.textContent = 'Kopírovat'; btn.classList.remove('done'); }, 1800);
+      });
+      if (box.classList.contains('prompt')) {
+        const head = document.createElement('div');
+        head.className = 'prompt-head';
+        const label = document.createElement('span');
+        label.className = 'prompt-label';
+        label.textContent = box.dataset.label || 'Prompt';
+        head.append(label, btn);
+        box.prepend(head);
+      } else {
+        (box.querySelector('.cb-label') || box).append(btn);
+      }
+    });
+  }
+
+  function spy() {
+    const links = sidebar.querySelectorAll('.sb-subchapter');
+    if (!links.length) return;
+    const targets = SECTIONS.map((s) => document.getElementById(s[0])).filter(Boolean);
+    if (!targets.length) return;
+    let cur = targets[0];
+    const line = window.innerHeight * 0.3;
+    targets.forEach((t) => { if (t.getBoundingClientRect().top <= line) cur = t; });
+    const doc = document.documentElement;
+    if (doc.scrollHeight > window.innerHeight + 4 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) cur = targets[targets.length - 1];
+    links.forEach((l) => {
+      const on = l.getAttribute('href') === '#' + cur.id;
+      l.classList.toggle('active', on);
+      if (on) {
+        const r = l.getBoundingClientRect(), sr = sidebar.getBoundingClientRect();
+        if (r.top < sr.top + 60) sidebar.scrollTop += r.top - sr.top - 60;
+        else if (r.bottom > sr.bottom - 20) sidebar.scrollTop += r.bottom - sr.bottom + 20;
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const d = document.documentElement;
+    const h = d.scrollHeight - d.clientHeight;
+    progress.style.width = (h > 0 ? (d.scrollTop / h) * 100 : 0) + '%';
+    spy();
+  }, { passive: true });
+  window.addEventListener('resize', spy);
+
+  // ---------- Vykreslení a navigace ----------
+  function renderMain() {
+    const cur = byNum(state.num);
+    let html;
+    if (state.num === '00') html = state.query.length >= 2 ? searchView() : indexView();
+    else html = pageView(cur);
+    mainEl.innerHTML = html + footerHtml();
+    wireCopy();
+    spy();
+  }
+
+  function toTop() { window.scrollTo({ top: 0, behavior: 'instant' }); }
+
+  function go(num, anchor, keepQuery) {
+    if (!byNum(num)) return;
+    state.num = num;
+    if (!keepQuery) { state.query = ''; qInput.value = ''; }
+    closeSidebar();
+    renderSidebar();
+    renderMain();
+    const el = anchor ? document.getElementById(anchor.replace('#', '')) : null;
+    if (el) el.scrollIntoView({ behavior: 'instant' }); else toTop();
+    spy();
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-go], a[data-act], .resources a[href="#"]');
+    if (!a) return;
+    if (a.getAttribute('href') === '#' || a.dataset.go || a.dataset.act) e.preventDefault();
+    if (a.dataset.go) go(a.dataset.go, a.dataset.anchor || null);
+  });
+
+  qInput.addEventListener('input', () => {
+    if (state.num !== '00') return;               // mimo index se hledá až po Enter
+    state.query = qInput.value.trim();
+    renderMain();
+    toTop();
+  });
+
+  qInput.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const v = qInput.value.trim();
+    if (v.length < 2) return;
+    state.num = '00';
+    state.query = v;
+    closeSidebar();
+    renderSidebar();
+    renderMain();
+    toTop();
+  });
+
+  renderSidebar();
+  renderMain();
+})();
+</script>
+
+</body>
+</html>
