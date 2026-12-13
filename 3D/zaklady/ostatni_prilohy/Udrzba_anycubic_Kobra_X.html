@@ -114,6 +114,17 @@
     .tool-table{grid-template-columns:repeat(2,1fr);}
   }
 </style>
+<script>
+/* Nouzové řešení pro chybějící obrázek: zkusí se načíst jen jednou,
+   při chybě se místo obrázku zobrazí rámeček s popisem (alt). */
+function imgFallback(img){
+  img.onerror=null;
+  var box=document.createElement('div');
+  box.textContent='🖼 Obrázek se nepodařilo načíst: '+(img.alt||img.getAttribute('src'));
+  box.style.cssText='padding:14px;border:1px dashed var(--border,#555);color:var(--muted,#888);font-size:13px;text-align:center;';
+  img.replaceWith(box);
+}
+</script>
 </head>
 <body>
 
@@ -130,9 +141,9 @@
 </div>
 
 <div class="back-bar">
-  <a href="11_3D_udrzba.html">← Zpět na kapitolu 11 · Údržba & spotřební materiál</a>
+  <a href="../11_3D_udrzba.html">← Zpět na kapitolu 11 · Údržba & spotřební materiál</a>
   &nbsp;·&nbsp;
-  <a href="00_3D_index.html">← Obsah průvodce</a>
+  <a href="../00_3D_index.html">← Obsah průvodce</a>
 </div>
 
 <div class="wrapper">
@@ -175,7 +186,7 @@
 
     <div class="tool-table">
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_hadrik_cisteni.png" alt="Bezprašný hadřík" onerror="this.src='pic/udrzba_hadrik_cisteni.png'">
+        <img class="tool-img" src="pic/udrzba_hadrik_cisteni.png" alt="Bezprašný hadřík" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">01</div>
           <div class="tool-name">Bezprašný hadřík</div>
@@ -183,7 +194,7 @@
         </div>
       </div>
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_mazivo_sacek.png" alt="Mazivo / olej" onerror="this.src='pic/udrzba_mazivo_sacek.png'">
+        <img class="tool-img" src="pic/udrzba_mazivo_sacek.png" alt="Mazivo / olej" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">02</div>
           <div class="tool-name">Mazací olej</div>
@@ -191,7 +202,7 @@
         </div>
       </div>
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_mazivo_sacek.png" alt="Tuk (mazivo)" onerror="this.src='pic/udrzba_mazivo_sacek.png'">
+        <img class="tool-img" src="pic/udrzba_mazivo_sacek.png" alt="Tuk (mazivo)" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">03</div>
           <div class="tool-name">Tuk (mazivo)</div>
@@ -199,7 +210,7 @@
         </div>
       </div>
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_jehlove_pinzety.png" alt="Pinzeta / jehly" onerror="this.src='pic/udrzba_jehlove_pinzety.png'">
+        <img class="tool-img" src="pic/udrzba_jehlove_pinzety.png" alt="Pinzeta / jehly" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">04</div>
           <div class="tool-name">Pinzeta / jehlová pinzeta</div>
@@ -207,7 +218,7 @@
         </div>
       </div>
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_imbusove_klice.png" alt="Imbusové klíče" onerror="this.src='pic/udrzba_imbusove_klice.png'">
+        <img class="tool-img" src="pic/udrzba_imbusove_klice.png" alt="Imbusové klíče" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">05</div>
           <div class="tool-name">Allen key (imbusové klíče)</div>
@@ -215,7 +226,7 @@
         </div>
       </div>
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_nafukovaci_balicek.png" alt="Stlačený vzduch / pumpička" onerror="this.src='pic/udrzba_nafukovaci_balicek.png'">
+        <img class="tool-img" src="pic/udrzba_nafukovaci_balicek.png" alt="Stlačený vzduch / pumpička" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">06</div>
           <div class="tool-name">Air blower (gumová pumpička)</div>
@@ -223,7 +234,7 @@
         </div>
       </div>
       <div class="tool-item">
-        <img class="tool-img" src="pic/udrzba_kartacek_tryska.png" alt="Kartáček na čištění trysky" onerror="this.src='pic/udrzba_kartacek_tryska.png'">
+        <img class="tool-img" src="pic/udrzba_kartacek_tryska.png" alt="Kartáček na čištění trysky" onerror="imgFallback(this)">
         <div class="tool-label">
           <div class="tool-num">07</div>
           <div class="tool-name">Kartáček pro osu Y</div>
@@ -342,11 +353,11 @@
 
     <div class="photo-block double">
       <div class="photo-wrap">
-        <img src="pic/udrzba_x_lista_detail.png" alt="X osa vodicí lišta" onerror="this.src='pic/udrzba_x_lista_detail.png'">
+        <img src="pic/udrzba_x_lista_detail.png" alt="X osa vodicí lišta" onerror="imgFallback(this)">
         <div class="photo-caption">Vodicí lišta osy X — oblast pro kontrolu a mazání</div>
       </div>
       <div class="photo-wrap">
-        <img src="pic/udrzba_x_lista_mazani.png" alt="X osa mazání" onerror="this.src='pic/udrzba_x_lista_mazani.png'">
+        <img src="pic/udrzba_x_lista_mazani.png" alt="X osa mazání" onerror="imgFallback(this)">
         <div class="photo-caption">Mazání lišty — pohyb tiskové hlavy pro rovnoměrné rozetření</div>
       </div>
     </div>
@@ -386,11 +397,11 @@
 
     <div class="photo-block double">
       <div class="photo-wrap">
-        <img src="pic/udrzba_y_osa_srouby.png" alt="Y osa šrouby krytu" onerror="this.src='pic/udrzba_y_osa_srouby.png'">
+        <img src="pic/udrzba_y_osa_srouby.png" alt="Y osa šrouby krytu" onerror="imgFallback(this)">
         <div class="photo-caption">Krok 2a: Šrouby krytu lišty Y osy — červené šipky ukazují na šrouby k povolení</div>
       </div>
       <div class="photo-wrap">
-        <img src="pic/udrzba_y_osa_kryt.png" alt="Y osa kryt lišty" onerror="this.src='pic/udrzba_y_osa_kryt.png'">
+        <img src="pic/udrzba_y_osa_kryt.png" alt="Y osa kryt lišty" onerror="imgFallback(this)">
         <div class="photo-caption">Krok 2b: Kryt lišty Y osy po sundání — přístup k liště pro čištění a mazání</div>
       </div>
     </div>
@@ -408,11 +419,11 @@
 
     <div class="photo-block double">
       <div class="photo-wrap">
-        <img src="pic/udrzba_y_kryt_sundavani.png" alt="Y osa kryt sundávání" onerror="this.src='pic/udrzba_y_kryt_sundavani.png'">
+        <img src="pic/udrzba_y_kryt_sundavani.png" alt="Y osa kryt sundávání" onerror="imgFallback(this)">
         <div class="photo-caption">Sundávání krytu Y lišty — modrá šipka ukazuje směr posunutí krytu</div>
       </div>
       <div class="photo-wrap">
-        <img src="pic/udrzba_y_lista_detail.png" alt="Y osa lišta detail" onerror="this.src='pic/udrzba_y_lista_detail.png'">
+        <img src="pic/udrzba_y_lista_detail.png" alt="Y osa lišta detail" onerror="imgFallback(this)">
         <div class="photo-caption">Detail vodicí lišty Y osy po sundání krytu</div>
       </div>
     </div>
@@ -421,11 +432,11 @@
 
     <div class="photo-block double">
       <div class="photo-wrap">
-        <img src="pic/udrzba_zakladna_srouby.png" alt="Základna šrouby" onerror="this.src='pic/udrzba_zakladna_srouby.png'">
+        <img src="pic/udrzba_zakladna_srouby.png" alt="Základna šrouby" onerror="imgFallback(this)">
         <div class="photo-caption">Šrouby základny tiskárny — červené tečky označují polohu šroubů k povolení</div>
       </div>
       <div class="photo-wrap">
-        <img src="pic/udrzba_hotend_kabelaz.png" alt="Hotend kabeláž" onerror="this.src='pic/udrzba_hotend_kabelaz.png'">
+        <img src="pic/udrzba_hotend_kabelaz.png" alt="Hotend kabeláž" onerror="imgFallback(this)">
         <div class="photo-caption">Kabeláž — při demontáži krytu zkontrolujte stav konektorů</div>
       </div>
     </div>
@@ -466,7 +477,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_trapezovy_sroub.png" alt="Trapézový šroub Z osy" onerror="this.src='pic/udrzba_trapezovy_sroub.png'">
+        <img src="pic/udrzba_trapezovy_sroub.png" alt="Trapézový šroub Z osy" onerror="imgFallback(this)">
         <div class="photo-caption">Trapézový šroub osy Z — červený rámeček označuje oblast pro namazání tukem</div>
       </div>
     </div>
@@ -499,11 +510,11 @@
 
     <div class="photo-block double">
       <div class="photo-wrap">
-        <img src="pic/udrzba_purge_wiper.png" alt="Purge wiper" onerror="this.src='pic/udrzba_purge_wiper.png'">
+        <img src="pic/udrzba_purge_wiper.png" alt="Purge wiper" onerror="imgFallback(this)">
         <div class="photo-caption">Purge wiper — silikonová hubička čisticí trysky s mechanismem pojezdu</div>
       </div>
       <div class="photo-wrap">
-        <img src="pic/udrzba_purge_wiper_vnitrni.png" alt="Purge wiper vnitřní ozubení" onerror="this.src='pic/udrzba_purge_wiper_vnitrni.png'">
+        <img src="pic/udrzba_purge_wiper_vnitrni.png" alt="Purge wiper vnitřní ozubení" onerror="imgFallback(this)">
         <div class="photo-caption">Vnitřní ozubení purge wiperu — červená šipka ukazuje ozubené kolo pro namazání</div>
       </div>
     </div>
@@ -541,7 +552,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_ventilatory.png" alt="Ventilátory tiskárny" onerror="this.src='pic/udrzba_ventilatory.png'">
+        <img src="pic/udrzba_ventilatory.png" alt="Ventilátory tiskárny" onerror="imgFallback(this)">
         <div class="photo-caption">Axonální ventilátor (vlevo) a radiální ventilátor (vpravo) — červený rámeček označuje oblast čištění</div>
       </div>
     </div>
@@ -574,7 +585,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_silikonova_vycistka.png" alt="Silikonová hubička" onerror="this.src='pic/udrzba_silikonova_vycistka.png'">
+        <img src="pic/udrzba_silikonova_vycistka.png" alt="Silikonová hubička" onerror="imgFallback(this)">
         <div class="photo-caption">Silicone sleeve (silikonová hubička) na heat blocku — chrání blok a izoluje teplo</div>
       </div>
     </div>
@@ -603,7 +614,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_tryska_znecistena.png" alt="Znečištěná tryska a heating block" onerror="this.src='pic/udrzba_tryska_znecistena.png'">
+        <img src="pic/udrzba_tryska_znecistena.png" alt="Znečištěná tryska a heating block" onerror="imgFallback(this)">
         <div class="photo-caption">Znečištěná tryska a ohřívací blok — červený rámeček ukazuje oblast pro čištění od usazenin</div>
       </div>
     </div>
@@ -640,7 +651,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_silikonova_hubicka.png" alt="Silikonová tryska cutter mechanismus" onerror="this.src='pic/udrzba_silikonova_hubicka.png'">
+        <img src="pic/udrzba_silikonova_hubicka.png" alt="Silikonová tryska cutter mechanismus" onerror="imgFallback(this)">
         <div class="photo-caption">Mechanismus cutter (nůžek) — střihač filametu při přepínání kanálů</div>
       </div>
     </div>
@@ -664,7 +675,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_silikonova_vycistka.png" alt="Silikonová tryska purge" onerror="this.src='pic/udrzba_silikonova_vycistka.png'">
+        <img src="pic/udrzba_silikonova_vycistka.png" alt="Silikonová tryska purge" onerror="imgFallback(this)">
         <div class="photo-caption">Silikonová tryska — umístění na purge station (čisticí stanici)</div>
       </div>
     </div>
@@ -688,11 +699,11 @@
 
     <div class="photo-block double">
       <div class="photo-wrap">
-        <img src="pic/udrzba_ptfe_konektory.png" alt="PTFE konektory 4 kanály" onerror="this.src='pic/udrzba_ptfe_konektory.png'">
+        <img src="pic/udrzba_ptfe_konektory.png" alt="PTFE konektory 4 kanály" onerror="imgFallback(this)">
         <div class="photo-caption">4 PTFE trubice v konektorech — Kobra X má 4 kanály filametu</div>
       </div>
       <div class="photo-wrap">
-        <img src="pic/udrzba_ptfe_trubice_detail.png" alt="PTFE trubice detail konektoru" onerror="this.src='pic/udrzba_ptfe_trubice_detail.png'">
+        <img src="pic/udrzba_ptfe_trubice_detail.png" alt="PTFE trubice detail konektoru" onerror="imgFallback(this)">
         <div class="photo-caption">Detail konce PTFE trubice v quick-release konektoru — červené šipky ukazují místo kontroly</div>
       </div>
     </div>
@@ -708,7 +719,7 @@
       </div>
       <div class="step-row">
         <span class="step-num">Výměna</span>
-        <div class="step-text">Při výměně označte trubici číslem kanálu (1–4) před odpojením. Nová trubice musí dosáhnout až k trysce bez mezery. Detailní postup viz <a href="11_3D_udrzba.html#sekce-3" style="color:var(--blue);">Kapitola 11 · Sekce 3</a>.</div>
+        <div class="step-text">Při výměně označte trubici číslem kanálu (1–4) před odpojením. Nová trubice musí dosáhnout až k trysce bez mezery. Detailní postup viz <a href="../11_3D_udrzba.html#sekce-3" style="color:var(--blue);">Kapitola 11 · Sekce 3</a>.</div>
       </div>
     </div>
 
@@ -729,7 +740,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_pei_podlozka_stopy.png" alt="PEI podložka stopy" onerror="this.src='pic/udrzba_pei_podlozka_stopy.png'">
+        <img src="pic/udrzba_pei_podlozka_stopy.png" alt="PEI podložka stopy" onerror="imgFallback(this)">
         <div class="photo-caption">PEI tisková podložka se stopami od tisku — červené šipky ukazují znečištěné oblasti pro čištění</div>
       </div>
     </div>
@@ -752,7 +763,7 @@
 
     <div class="alert alert-tip">
       <div class="alert-icon">✓</div>
-      <div><strong>Tip:</strong> Po každém tisku odmastěte podložku IPA před spuštěním dalšího tisku — mastné otisky prstů jsou nejčastější příčina špatné přilnavosti první vrstvy. Viz také <a href="11_3D_udrzba.html#sekce-4" style="color:var(--blue);">Kapitola 11 · Sekce 4 — Péče o tiskovou podložku</a>.</div>
+      <div><strong>Tip:</strong> Po každém tisku odmastěte podložku IPA před spuštěním dalšího tisku — mastné otisky prstů jsou nejčastější příčina špatné přilnavosti první vrstvy. Viz také <a href="../11_3D_udrzba.html#sekce-4" style="color:var(--blue);">Kapitola 11 · Sekce 4 — Péče o tiskovou podložku</a>.</div>
     </div>
   </div>
 
@@ -767,7 +778,7 @@
 
     <div class="photo-block single">
       <div class="photo-wrap">
-        <img src="pic/udrzba_kamera_objektiv.png" alt="Kamera objektiv" onerror="this.src='pic/udrzba_kamera_objektiv.png'">
+        <img src="pic/udrzba_kamera_objektiv.png" alt="Kamera objektiv" onerror="imgFallback(this)">
         <div class="photo-caption">Kamera Kobry X — červená šipka ukazuje na objektiv pro čištění</div>
       </div>
     </div>
@@ -782,9 +793,9 @@
 
   <!-- FOOTER NAV -->
   <div class="page-footer">
-    <a href="11_3D_udrzba.html">← Kapitola 11 · Údržba & spotřební mat.</a>
+    <a href="../11_3D_udrzba.html">← Kapitola 11 · Údržba & spotřební mat.</a>
     <a href="https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x/maintenance-recommendations" target="_blank" style="color:var(--blue);">↗ Originál (Anycubic Wiki EN)</a>
-    <a href="00_3D_index.html">Obsah průvodce →</a>
+    <a href="../00_3D_index.html">Obsah průvodce →</a>
   </div>
 
 </div><!-- /wrapper -->
