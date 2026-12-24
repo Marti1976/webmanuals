@@ -4,7 +4,7 @@ Název: Práce s PowerShell ve Win11 (CZ)
 Zkratka: powershell
 O čem: kompletní návod na PowerShell ve Windows 11 od úplného začátku, včetně skriptů, sítě, plánovaných úloh a UPS. Pro čtenáře, kteří s PowerShellem nikdy nepracovali.
 GitHub: Ostatni/powershell.html
-Verze: 01.02
+Verze: 01.03
 Možnosti: Style c, Sidebar c1-1, ukazatel čtení b, terminologie en_cz
 Výjimky:
 - Výchozí vzhled je den (jako původní stránka); noc je ze Style & Toolkit s modrou z původních oken příkazů.
@@ -12,11 +12,13 @@ Výjimky:
 - Písma z původní stránky: Rajdhani (nadpisy), Inter (text), JetBrains Mono (kód). Sada čísel A.
 - Okna příkazů jsou ve dne světlá (původně tmavá), jako u ostatních webů.
 - Výjimka ve stylu: názvy příkazů v 1. sloupci tabulek se na PC nezalamují.
+- V Toolkitu je zapnutá volba keepLongWords: přepínače a názvy s pomlčkou (-Argument, Get-ChildItem) se při zalomení nerozdělí ani v textu, v obecném zápisu a v tabulkách.
 - Terminologie, ponecháno česky vpředu: vysvětlivky operátorů („not equal“, „greater than“, „less than“) a „Vzhled (Appearance)“, protože české Windows ukazují český název.
 Historie:
 - 01.00 | 2026-12-24 | převod do jednotného stylu; opravená čísla kapitol a překlepy, doplněné popisy příkazů v kapitole 04
 - 01.01 | 2026-12-24 | sjednocené názvosloví: integer, load, performance counters
 - 01.02 | 2026-12-24 | nová verze vzhledu: dlouhé příkazy se zalamují a tlačítka je nezakrývají, nadpis po skoku na mobilu není pod tlačítkem menu, tlačítko Nahoru nezakrývá patičku; opravené chyby v textu (zápis winget v kapitole 02, pwsh.exe v kapitole 22, uvozovky)
+- 01.03 | 2026-12-25 | přepínače a názvy s pomlčkou se nedělí ani v textu, v obecném zápisu a v tabulkách; dlouhá adresa v odkazu se zalomí
 -->
 <html lang="cs">
 <head>
@@ -24,8 +26,8 @@ Historie:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Práce s PowerShell ve Win11 (CZ)</title>
 <style>
-/* style.css · r2026-12-24c · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 8a0ac662407d) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
+/* style.css · r2026-12-24d · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 0572617189b0) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
 /* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
    Barva smí být jen v definici proměnné; jinde jen var(--…). */
 
@@ -250,7 +252,7 @@ h3 { font-size: var(--heading-3-size); color: var(--web-heading-3); scroll-margi
 h4 { font-size: var(--heading-4-size); color: var(--web-heading-4); scroll-margin-top: var(--space); }
 @media (max-width: 899px) { h1 { font-size: calc(var(--heading-1-size) * .72); } h2 { font-size: calc(var(--heading-2-size) * .9); } }
 p { margin: 0 0 .9em; }
-a { color: var(--link-internal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a { color: var(--link-internal); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: break-word; } /* adresa delší než řádek se zalomí */
 a:hover { text-decoration-thickness: 2px; }
 strong { color: var(--web-heading); }
 ul, ol { margin: 0 0 1em; padding-left: 1.5em; }
@@ -554,6 +556,9 @@ body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
 .toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
 pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
 .toolkit-keep-word { white-space: nowrap; }
+/* zapnutá volba keepLongWords: slovo přejde na nový řádek celé, rozdělí se jen delší než řádek; v tabulce nikdy */
+.toolkit-keep-long-word { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+td .toolkit-keep-long-word, th .toolkit-keep-long-word { display: inline; white-space: nowrap; }
 .table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
 .toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
 .toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
@@ -2690,7 +2695,7 @@ const site = {
   breakpoint: 900,
   width: { default: 280, min: 220, max: 520 },
   texts: { portal: '← Zpět na rozcestník' },
-  footer: { text: 'PowerShell · Kompletní návod od základů', links: [], year: '2026', version: '01.02', created: '10/2026', updated: '24. 12. 2026' }
+  footer: { text: 'PowerShell · Kompletní návod od základů', links: [], year: '2026', version: '01.03', created: '10/2026', updated: '25. 12. 2026' }
 };
 const chapters = [
   { num: '00', name: 'Práce s PowerShellem ve Windows 11', file: 'powershell.html' }
@@ -3143,8 +3148,8 @@ const chapters = [
 // ===== SIDEBAR-INIT - konec =====
 </script>
 <script>
-/* toolkit.js · r2026-12-24c · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk 9f7aa4556227) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
+/* toolkit.js · r2026-12-24d · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk a5a1e8bd2d6e) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
 /* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
    značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
    Stránka musí jít číst i bez tohoto skriptu.
@@ -3158,6 +3163,7 @@ var TOOLKIT_SETTINGS = {
   fontRange: [-5, 5],           // rozsah A− / A+ v px
   topPosition: 'right',         // tlačítko Nahoru: 'left' | 'right' | 'center'
   printPage: false,             // tlačítko „Tisk / PDF celé stránky“ nahoře na stránce
+  keepLongWords: true,          // true = při zalomení se nerozdělí ani dlouhý název s pomlčkou, název souboru a název v běžném textu
   texts: {
     copy: 'Kopírovat',
     copied: 'Zkopírováno ✓',
@@ -3340,15 +3346,17 @@ var TOOLKIT_SETTINGS = {
   // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
   // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
   // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  // Zapnutá volba keepLongWords = bez hranice délky, i s tečkou (seznam-aplikaci.json) a i v .syntax, b, strong a code.
+  var KEEP = S.keepLongWords ? /^[\w.-]*-[\w.-]*\w[=:]?$/ : /^[\w-]*-[\w-]*\w[=:]?$/;
   function keepWords(code) {
     var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
     while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
     texts.forEach(function (node) {
       var part = document.createDocumentFragment();
       node.data.split(/(\s+)/).forEach(function (word) {
-        if (/^[\w-]*-[\w-]*\w[=:]?$/.test(word) && word.length < 25) {
+        if (KEEP.test(word) && (S.keepLongWords || word.length < 25)) {
           var s = document.createElement('span');
-          s.className = 'toolkit-keep-word';
+          s.className = S.keepLongWords ? 'toolkit-keep-long-word' : 'toolkit-keep-word';
           s.textContent = word;
           part.appendChild(s);
         } else part.appendChild(document.createTextNode(word));
@@ -3358,6 +3366,9 @@ var TOOLKIT_SETTINGS = {
   }
   function setupWrap() {
     each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
+    if (S.keepLongWords) each('.syntax, .main-content b, .main-content strong, .main-content :not(pre) > code', function (el) {
+      if (!off(el, 'wrap') && !el.parentNode.closest('pre, .syntax, b, strong, code')) keepWords(el);
+    });
     function check() {
       each('.code-block pre, .command pre, .output pre', function (pre) {
         var box = pre.parentNode;

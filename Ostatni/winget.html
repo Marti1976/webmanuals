@@ -4,16 +4,18 @@ Název: Alternativa instalace programů – Winget (CZ)
 Zkratka: winget
 O čem: návod na winget, správce balíčků ve Windows 11 – hledání, instalace, aktualizace a odinstalace aplikací příkazem a jejich přenos na nový počítač.
 GitHub: Ostatni/winget.html
-Verze: 01.00
+Verze: 01.01
 Možnosti: Style c, Sidebar c2-1, ukazatel čtení b, terminologie en_cz
 Výjimky:
 - Výchozí vzhled je den (jako původní stránka); noc je ze Style & Toolkit s modrou z původních oken příkazů.
 - Paleta podle původní stránky; hlavní modrá je kvůli čitelnosti tmavší (#115aa2 místo #0b6fd1), stejně jako barvy upozornění. Barvy jsou shodné s návodem PowerShell, jen pozadí je původní (#eef4fa).
 - Písma z původní stránky: Rajdhani (nadpisy), Inter (text), JetBrains Mono (kód). Sada čísel A.
 - Okna příkazů jsou ve dne světlá (původně tmavá), jako u ostatních webů.
-- Výjimka ve stylu a v Toolkitu (oddíl TOOLKIT: WRAP): přepínače jako --accept-package-agreements a názvy souborů s pomlčkou se nerozdělují, ani dlouhé, ani v běžném textu; při další verzi segmentu zachovat.
+- Zapnutá volba Toolkitu keepLongWords: dlouhé přepínače a názvy souborů s pomlčkou se při zalomení nerozdělují, ani v běžném textu.
+- Výjimky webu ve stylu: žádné.
 Historie:
 - 01.00 | 2026-12-24 | převod do jednotného stylu; opravené chyby v textu (import nedostupné aplikace, parametr --id, čárka v souboru JSON, názvosloví, uvozovky)
+- 01.01 | 2026-12-25 | nová verze vzhledu (Style & Toolkit 01.06): volba keepLongWords místo výjimek webu, dlouhá adresa v odkazu se zalomí
 -->
 <html lang="cs">
 <head>
@@ -21,8 +23,8 @@ Historie:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alternativa instalace programů – Winget (CZ)</title>
 <style>
-/* style.css · r2026-12-24c · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 8000ca685646) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
+/* style.css · r2026-12-24d · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 565ce016f21f) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
 /* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
    Barva smí být jen v definici proměnné; jinde jen var(--…). */
 
@@ -247,7 +249,7 @@ h3 { font-size: var(--heading-3-size); color: var(--web-heading-3); scroll-margi
 h4 { font-size: var(--heading-4-size); color: var(--web-heading-4); scroll-margin-top: var(--space); }
 @media (max-width: 899px) { h1 { font-size: calc(var(--heading-1-size) * .72); } h2 { font-size: calc(var(--heading-2-size) * .9); } }
 p { margin: 0 0 .9em; }
-a { color: var(--link-internal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a { color: var(--link-internal); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: break-word; } /* adresa delší než řádek se zalomí */
 a:hover { text-decoration-thickness: 2px; }
 strong { color: var(--web-heading); }
 ul, ol { margin: 0 0 1em; padding-left: 1.5em; }
@@ -539,8 +541,10 @@ body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
 .toolkit-button-wrap { position: absolute; top: .35em; right: 6.6em; z-index: 2; font-size: .72rem; height: 1.5rem; background: color-mix(in srgb, var(--state-danger) 20%, var(--web-card)); }
 .toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
 pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
-/* VÝJIMKA WEBU: i dlouhý přepínač přejde na nový řádek celý, rozdělí se jen když je delší než řádek – důvod: přepínače wingetu mají i 27 znaků */
-.toolkit-keep-word { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.toolkit-keep-word { white-space: nowrap; }
+/* zapnutá volba keepLongWords: slovo přejde na nový řádek celé, rozdělí se jen delší než řádek; v tabulce nikdy */
+.toolkit-keep-long-word { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+td .toolkit-keep-long-word, th .toolkit-keep-long-word { display: inline; white-space: nowrap; }
 .table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
 .toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
 .toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
@@ -1041,7 +1045,7 @@ const site = {
   breakpoint: 900,
   width: { default: 280, min: 220, max: 520 },
   texts: { portal: '← Zpět na rozcestník' },
-  footer: { text: 'Winget · Alternativa instalace programů ve Windows 11', links: [], year: '2026', version: '01.00', created: '10/2026', updated: '24. 12. 2026' }
+  footer: { text: 'Winget · Alternativa instalace programů ve Windows 11', links: [], year: '2026', version: '01.01', created: '10/2026', updated: '25. 12. 2026' }
 };
 const chapters = [
   { num: '00', name: 'Instalace programů bez instalátoru', file: 'winget.html' }
@@ -1494,8 +1498,8 @@ const chapters = [
 // ===== SIDEBAR-INIT - konec =====
 </script>
 <script>
-/* toolkit.js · r2026-12-24c · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk bf89811b1e1e) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
+/* toolkit.js · r2026-12-24d · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk e25387b39e9e) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
 /* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
    značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
    Stránka musí jít číst i bez tohoto skriptu.
@@ -1509,6 +1513,7 @@ var TOOLKIT_SETTINGS = {
   fontRange: [-5, 5],           // rozsah A− / A+ v px
   topPosition: 'right',         // tlačítko Nahoru: 'left' | 'right' | 'center'
   printPage: false,             // tlačítko „Tisk / PDF celé stránky“ nahoře na stránce
+  keepLongWords: true,          // true = při zalomení se nerozdělí ani dlouhý název s pomlčkou, název souboru a název v běžném textu
   texts: {
     copy: 'Kopírovat',
     copied: 'Zkopírováno ✓',
@@ -1691,16 +1696,17 @@ var TOOLKIT_SETTINGS = {
   // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
   // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
   // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  // Zapnutá volba keepLongWords = bez hranice délky, i s tečkou (seznam-aplikaci.json) a i v .syntax, b, strong a code.
+  var KEEP = S.keepLongWords ? /^[\w.-]*-[\w.-]*\w[=:]?$/ : /^[\w-]*-[\w-]*\w[=:]?$/;
   function keepWords(code) {
     var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
     while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
     texts.forEach(function (node) {
       var part = document.createDocumentFragment();
       node.data.split(/(\s+)/).forEach(function (word) {
-        /* VÝJIMKA WEBU: bez hranice délky a i s tečkou – důvod: přepínače wingetu mají i 27 znaků, soubor seznam-aplikaci.json se nemá rozdělit */
-        if (/^[\w.-]*-[\w.-]*\w[=:]?$/.test(word)) {
+        if (KEEP.test(word) && (S.keepLongWords || word.length < 25)) {
           var s = document.createElement('span');
-          s.className = 'toolkit-keep-word';
+          s.className = S.keepLongWords ? 'toolkit-keep-long-word' : 'toolkit-keep-word';
           s.textContent = word;
           part.appendChild(s);
         } else part.appendChild(document.createTextNode(word));
@@ -1710,8 +1716,9 @@ var TOOLKIT_SETTINGS = {
   }
   function setupWrap() {
     each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
-    /* VÝJIMKA WEBU: přepínač se nerozdělí ani v běžném textu – důvod: vysvětlivky jsou plné názvů jako --ignore-versions */
-    each('.main-content b, .main-content strong, .main-content :not(pre) > code', function (el) { if (!off(el, 'wrap')) keepWords(el); });
+    if (S.keepLongWords) each('.syntax, .main-content b, .main-content strong, .main-content :not(pre) > code', function (el) {
+      if (!off(el, 'wrap') && !el.parentNode.closest('pre, .syntax, b, strong, code')) keepWords(el);
+    });
     function check() {
       each('.code-block pre, .command pre, .output pre', function (pre) {
         var box = pre.parentNode;
