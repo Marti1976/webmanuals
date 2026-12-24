@@ -4,18 +4,19 @@ Název: Práce s PowerShell ve Win11 (CZ)
 Zkratka: powershell
 O čem: kompletní návod na PowerShell ve Windows 11 od úplného začátku, včetně skriptů, sítě, plánovaných úloh a UPS. Pro čtenáře, kteří s PowerShellem nikdy nepracovali.
 GitHub: Ostatni/powershell.html
-Verze: 01.01
+Verze: 01.02
 Možnosti: Style c, Sidebar c1-1, ukazatel čtení b, terminologie en_cz
 Výjimky:
 - Výchozí vzhled je den (jako původní stránka); noc je ze Style & Toolkit s modrou z původních oken příkazů.
 - Paleta podle původní stránky; hlavní modrá je kvůli čitelnosti tmavší (#115aa2 místo #0b6fd1), stejně tak zelená, modrá a tyrkysová u upozornění.
 - Písma z původní stránky: Rajdhani (nadpisy), Inter (text), JetBrains Mono (kód). Sada čísel A.
 - Okna příkazů jsou ve dne světlá (původně tmavá), jako u ostatních webů.
-- Výjimky ve stylu: legenda syntaxe pod sebou a větším písmem; názvy příkazů v 1. sloupci tabulek se na PC nezalamují.
+- Výjimka ve stylu: názvy příkazů v 1. sloupci tabulek se na PC nezalamují.
 - Terminologie, ponecháno česky vpředu: vysvětlivky operátorů („not equal“, „greater than“, „less than“) a „Vzhled (Appearance)“, protože české Windows ukazují český název.
 Historie:
 - 01.00 | 2026-12-24 | převod do jednotného stylu; opravená čísla kapitol a překlepy, doplněné popisy příkazů v kapitole 04
 - 01.01 | 2026-12-24 | sjednocené názvosloví: integer, load, performance counters
+- 01.02 | 2026-12-24 | nová verze vzhledu: dlouhé příkazy se zalamují a tlačítka je nezakrývají, nadpis po skoku na mobilu není pod tlačítkem menu, tlačítko Nahoru nezakrývá patičku; opravené chyby v textu (zápis winget v kapitole 02, pwsh.exe v kapitole 22, uvozovky)
 -->
 <html lang="cs">
 <head>
@@ -23,8 +24,8 @@ Historie:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Práce s PowerShell ve Win11 (CZ)</title>
 <style>
-/* style.css · r2026-12-24b · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 4d518bc0f203) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
+/* style.css · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 8a0ac662407d) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
 /* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
    Barva smí být jen v definici proměnné; jinde jen var(--…). */
 
@@ -327,8 +328,8 @@ img { max-width: 100%; height: auto; }
 }
 .code-block code, .command code { background: none; padding: 0; color: inherit; font-size: inherit; }
 .code-block-text pre { white-space: pre-wrap; }
-/* příkaz s výzvou (výzva se nekopíruje) */
-.command pre { padding-left: 1em; padding-right: 6.5em; }
+/* příkaz s výzvou (výzva se nekopíruje); dlouhý se zalomí, vpravo je místo pro tlačítko Kopírovat */
+.command pre { padding-left: 1em; padding-right: 8.5em; white-space: pre-wrap; overflow-wrap: anywhere; }
 .command-prompt { color: var(--web-accent); user-select: none; margin-right: .6em; }
 /* výstup */
 
@@ -344,10 +345,8 @@ img { max-width: 100%; height: auto; }
 .syntax-optional { color: var(--web-text-muted); }
 .syntax-optional::before { content: "["; }
 .syntax-optional::after { content: "]"; }
-.syntax-legend { margin-top: .6em; padding-top: .5em; border-top: 1px dashed var(--web-border); font-family: var(--font-text); font-size: .8rem; color: var(--web-text-muted); display: flex; flex-wrap: wrap; gap: .4em 1.2em; }
+.syntax-legend { margin-top: .6em; padding-top: .5em; border-top: 1px dashed var(--web-border); font-family: var(--font-text); font-size: .9rem; color: var(--web-text); display: flex; flex-direction: column; gap: .4em; }
 /* příklad */
-/* VÝJIMKA WEBU: legenda syntaxe pod sebou a větším písmem – důvod: jsou v ní celé věty s vysvětlením pro začátečníky, ne jen krátké popisky */
-.syntax-legend { flex-direction: column; font-size: .9rem; color: var(--web-text); }
 /* VÝJIMKA WEBU: název příkazu v 1. sloupci tabulky se na PC nezalamuje – důvod: příkazy s pomlčkou (Get-ChildItem) se jinak lámou na dva řádky */
 @media (min-width: 900px) { td:first-child > code { white-space: nowrap; } }
 .example { margin: var(--space) 0; border: 1px solid var(--web-border); border-radius: var(--radius); background: var(--web-card); }
@@ -554,6 +553,7 @@ body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
 .toolkit-button-wrap { position: absolute; top: .35em; right: 6.6em; z-index: 2; font-size: .72rem; height: 1.5rem; background: color-mix(in srgb, var(--state-danger) 20%, var(--web-card)); }
 .toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
 pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
+.toolkit-keep-word { white-space: nowrap; }
 .table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
 .toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
 .toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
@@ -630,6 +630,12 @@ h2:hover .toolkit-button-link, .toolkit-button-link:focus-visible { opacity: .8;
 .toolkit-button-top[hidden] { display: none; }
 .toolkit-button-top-left { right: auto; left: 1.2rem; }
 .toolkit-button-top-center { right: auto; left: 50%; transform: translateX(-50%); }
+/* patička nechává tlačítku místo, aby nezakrylo její text */
+@media screen {
+  body:has(> .toolkit-button-top) .site-footer { padding-right: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-left) .site-footer { padding-right: calc(var(--space) * 1.25); padding-left: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-center) .site-footer { padding-right: calc(var(--space) * 1.25); padding-bottom: calc(var(--toolkit-top-size) + 2.4rem); }
+}
 
 /* ===== SIDEBAR ===== */
 /* Hodnoty vzhledu sidebaru píše Style (sada čísel A výchozí). */
@@ -744,6 +750,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
   .sidebar-hamburger { display: block; }
   .sidebar-resizer { display: none; }
   body:has(#sidebar) .main-content { padding-top: 3.6rem; }
+  body:has(#sidebar) h2, body:has(#sidebar) h3, body:has(#sidebar) h4 { scroll-margin-top: 3.4rem; } /* po skoku na kapitolu nadpis pod tlačítkem menu */
   .sidebar-brand { padding-left: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
@@ -778,7 +785,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <div class="card-stack">
 <div class="card">
 <h4 id="priklad-rozdilu-text-vs-objekt">PŘÍKLAD ROZDÍLU — TEXT VS. OBJEKT</h4>
-<p>Když v PowerShellu spustíte příkaz, který vypíše seznam běžících programů, výsledek nevypadá jen jako text na obrazovce — je to ve skutečnosti seznam objektů, z nichž každý má vlastnosti jako <code>Name</code> (název), <code>Id</code> (číslo procesu) nebo <code>CPU</code> (vytížení procesoru). Obrazovka vám ukáže jen přehlednou tabulku, ale „pod kapotou" máte k dispozici všechny tyto vlastnosti zvlášť — a to je důvod, proč je PowerShell tak silný pro automatizaci.</p>
+<p>Když v PowerShellu spustíte příkaz, který vypíše seznam běžících programů, výsledek nevypadá jen jako text na obrazovce — je to ve skutečnosti seznam objektů, z nichž každý má vlastnosti jako <code>Name</code> (název), <code>Id</code> (číslo procesu) nebo <code>CPU</code> (vytížení procesoru). Obrazovka vám ukáže jen přehlednou tabulku, ale „pod kapotou“ máte k dispozici všechny tyto vlastnosti zvlášť — a to je důvod, proč je PowerShell tak silný pro automatizaci.</p>
 </div>
 </div>
 <h3 id="k-cemu-se-powershell-v-praxi-hodi">K čemu se PowerShell v praxi hodí</h3>
@@ -790,7 +797,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <li><b>Správa systému</b> — uživatelské účty, služby, plánované úlohy, nastavení sítě.</li>
 </ul>
 <h3 id="jak-se-prikazy-jmenuji">Jak se příkazy jmenují</h3>
-<p>Naprostá většina příkazů PowerShellu (říká se jim <b>cmdlety</b>, čti „komandlety") má tvar <b>Sloveso-Podstatné jméno</b>, například <code>Get-Process</code> nebo <code>Set-Location</code>. Tahle důsledná konvence je obrovská výhoda — jakmile znáte pár základních sloves, dokážete odhadnout, co dělá i příkaz, který jste nikdy předtím neviděli.</p>
+<p>Naprostá většina příkazů PowerShellu (říká se jim <b>cmdlety</b>, čti „komandlety“) má tvar <b>Sloveso-Podstatné jméno</b>, například <code>Get-Process</code> nebo <code>Set-Location</code>. Tahle důsledná konvence je obrovská výhoda — jakmile znáte pár základních sloves, dokážete odhadnout, co dělá i příkaz, který jste nikdy předtím neviděli.</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Sloveso</th><th>Co obvykle znamená</th></tr></thead>
 <tbody>
@@ -804,7 +811,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </table></div>
 <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">V dalších kapitolách narazíte na spoustu konkrétních příkazů — vždy u nich najdete nejdřív obecný zápis s vysvětlením každé části, a pak několik reálných příkladů s popisem, co přesně dělají a co uvidíte na výstupu. Nic se tedy nemusíte učit nazpaměť bez pochopení.</div></div>
 <h3 id="co-vas-v-navodu-ceka-mapa-kapitol">Co vás v návodu čeká — mapa kapitol</h3>
-<p>Rychlý přehled, co znamená každá kapitola, včetně pojmů, které zatím nemusí nic říkat — ať víte, co vás čeká, než se k tomu dostanete. Příkazy nejsou v jedné velké kapitole „seznam příkazů" — každý příkaz je vysvětlený v té kapitole, kam tematicky patří (třeba práce se soubory je celá v kapitole 05).</p>
+<p>Rychlý přehled, co znamená každá kapitola, včetně pojmů, které zatím nemusí nic říkat — ať víte, co vás čeká, než se k tomu dostanete. Příkazy nejsou v jedné velké kapitole „seznam příkazů“ — každý příkaz je vysvětlený v té kapitole, kam tematicky patří (třeba práce se soubory je celá v kapitole 05).</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Kapitola</th><th>Co tam najdete</th></tr></thead>
 <tbody>
@@ -819,9 +826,9 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <tr><td>10</td><td>Formátování výstupu — jak si výsledek nechat zobrazit přehledně (tabulka, seznam, jen vybrané sloupce).</td></tr>
 <tr><td>11</td><td><b>Execution Policy</b> — bezpečnostní pojistka Windows, která řídí, jestli smí na počítači vůbec běžet skripty.</td></tr>
 <tr><td>12</td><td>Vlastní skripty <b>.ps1</b> — jak napsat soubor s víc příkazy za sebou a spustit je najednou jedním povelem.</td></tr>
-<tr><td>13</td><td>Podmínky a cykly — jak nechat PowerShell sám rozhodovat („když nastane tohle, udělej tamto") a opakovat akci víckrát.</td></tr>
+<tr><td>13</td><td>Podmínky a cykly — jak nechat PowerShell sám rozhodovat („když nastane tohle, udělej tamto“) a opakovat akci víckrát.</td></tr>
 <tr><td>14</td><td>Vlastní funkce — jak si vytvořit vlastní pojmenovaný příkaz složený z jiných, pro opakované použití.</td></tr>
-<tr><td>15</td><td>Ošetření chyb — jak skript ochránit, aby celý „nespadl", když se něco nepovede.</td></tr>
+<tr><td>15</td><td>Ošetření chyb — jak skript ochránit, aby celý „nespadl“, když se něco nepovede.</td></tr>
 <tr><td>16</td><td>Proměnné prostředí a <b>PATH</b> — systémové nastavení, které říká Windows, kde hledat spustitelné programy.</td></tr>
 <tr><td>17</td><td>Vlastní profil — skript, který se automaticky spustí pokaždé, když PowerShell otevřete.</td></tr>
 <tr><td>18</td><td>Nastavení a vzhled — jak si konzoli přizpůsobit (barvy, předvídání příkazů, vzhled).</td></tr>
@@ -856,19 +863,19 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </table></div>
 <p>Obě verze jdou mít nainstalované současně a nepřekáží si — v tomto návodu budeme pracovat s <b>PowerShell 7+</b>.</p>
 <h3 id="instalace-powershell-7">Instalace PowerShell 7+</h3>
-<p>Nejjednodušší cesta je přes winget (pokud ho ještě nemáte, podívejte se do samostatného návodu „Alternativa instalace programů"):</p>
+<p>Nejjednodušší cesta je přes winget (pokud ho ještě nemáte, podívejte se do samostatného návodu „Alternativa instalace programů“):</p>
 <p><strong>Obecný zápis</strong></p>
-<div class="syntax"><span class="placeholder">winget</span> install <span class="placeholder">Microsoft.PowerShell</span>
+<div class="syntax">winget install Microsoft.PowerShell
 <div class="syntax-legend"><span><code>winget install</code> — vždy stejné, spouští instalaci balíčku.</span>
 <span><code>Microsoft.PowerShell</code> <span class="syntax-required">POVINNÉ</span> — přesné ID balíčku, které se v tomto případě nikdy nemění — vždy nainstaluje PowerShell 7+.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Microsoft.PowerShell</code></pre></div>
-<p>Stáhne a nainstaluje nejnovější PowerShell 7+. Po dokončení ho najdete ve Windows Terminálu jako novou kartu „PowerShell".</p>
+<p>Stáhne a nainstaluje nejnovější PowerShell 7+. Po dokončení ho najdete ve Windows Terminálu jako novou kartu „PowerShell“.</p>
 </div></div>
 <h4 id="druha-podoba-stejneho-prikazu-aktualizace">Druhá podoba stejného příkazu — aktualizace</h4>
 <p>Stejný nástroj winget, kterým jste PowerShell nainstalovali, ho umí i <b>aktualizovat</b>, pokud vyšla novější verze. Mění se jen sloveso v příkazu — z <code>install</code> na <code>upgrade</code>, zbytek zápisu zůstává stejný:</p>
 <p><strong>Obecný zápis</strong></p>
-<div class="syntax"><span class="placeholder">winget</span> upgrade <span class="placeholder">Microsoft.PowerShell</span>
+<div class="syntax">winget upgrade Microsoft.PowerShell
 <div class="syntax-legend"><span><code>winget upgrade</code> — vždy stejné, zkontroluje a nainstaluje novější verzi, pokud existuje.</span>
 <span><code>Microsoft.PowerShell</code> <span class="syntax-required">POVINNÉ</span> — stejné ID balíčku jako u instalace — musí přesně sedět s tím, co chcete aktualizovat.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
@@ -886,7 +893,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <h3 id="jak-powershell-otevrit">Jak PowerShell otevřít</h3>
 <ul>
 <li>Klikněte pravým tlačítkem na <b>Start</b> (nebo <kbd>Win + X</kbd>) a vyberte <b>Terminál</b> — otevře se Windows Terminal, kde si kartu PowerShell 7 vyberete v malé šipce ▾ vedle plus.</li>
-<li>Nebo dejte do vyhledávání na Start „PowerShell" a klikněte na výsledek s ikonou tmavě modré/černé konzole (odlišuje ho od staré modré ikony Windows PowerShell 5.1).</li>
+<li>Nebo dejte do vyhledávání na Start „PowerShell“ a klikněte na výsledek s ikonou tmavě modré/černé konzole (odlišuje ho od staré modré ikony Windows PowerShell 5.1).</li>
 </ul>
 <h3 id="spusteni-jako-spravce">Spuštění jako správce</h3>
 <p>Pro úkony, které mění systém (ne jen váš účet), potřebujete zvýšená práva:</p>
@@ -901,7 +908,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p>Zobrazí přesné číslo verze PowerShellu, ve kterém právě pracujete (např. 7.4.6).</p>
 <p><b>Co z toho vyčtete:</b> sloupce Major/Minor/Patch — hlavní číslo verze, vedlejší a opravná verze. Pro kontrolu, že máte PowerShell 7 (ne 5), stačí, že <code>Major</code> je 7 nebo víc.</p>
 </div></div>
-<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Jak verzi aktualizovat, pokud <code>Major</code> ukazuje starou verzi, je popsané výše v „Druhá podoba stejného příkazu — aktualizace".</div></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Jak verzi aktualizovat, pokud <code>Major</code> ukazuje starou verzi, je popsané výše v „Druhá podoba stejného příkazu — aktualizace“.</div></div>
 </section>
 
 <section class="section">
@@ -932,10 +939,10 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Get-Command *<span class="placeholder">klíčové_slovo</span>*
 <div class="syntax-legend"><span><code>Get-Command</code> — vždy stejné.</span>
-<span><code>*klíčové_slovo*</code> <span class="syntax-required">POVINNÉ</span> — hvězdičky znamenají „cokoliv před/za" — najde příkaz, i když neznáte celý jeho název, jen část.</span></div></div>
+<span><code>*klíčové_slovo*</code> <span class="syntax-required">POVINNÉ</span> — hvězdičky znamenají „cokoliv před/za“ — najde příkaz, i když neznáte celý jeho název, jen část.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-Command *process*</code></pre></div>
-<p>Najde úplně všechny příkazy, které mají v názvu slovo „process" — <code>Get-Process</code>, <code>Stop-Process</code>, <code>Start-Process</code> a další.</p>
+<p>Najde úplně všechny příkazy, které mají v názvu slovo „process“ — <code>Get-Process</code>, <code>Stop-Process</code>, <code>Start-Process</code> a další.</p>
 <p><b>Co z toho vyčtete:</b> sloupec <code>CommandType</code> (je to cmdlet, funkce, alias...) a <code>Name</code> — přesný název, který pak použijete s <code>Get-Help</code>.</p>
 </div></div>
 <div class="example"><div class="example-body">
@@ -946,7 +953,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p>Při psaní příkazu stačí napsat jeho začátek a zmáčknout <kbd>Tab</kbd> — PowerShell automaticky doplní zbytek. Opakovaným mačkáním <kbd>Tab</kbd> procházíte všechny možnosti, které odpovídají tomu, co máte napsané.</p>
 <div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Tab doplňování funguje i u parametrů (napište <code>-</code> a <kbd>Tab</kbd>) a u cest k souborům — ušetří spoustu psaní a překlepů.</div></div>
 <h3 id="aliasy-zkratky-pro-caste-prikazy">Aliasy — zkratky pro časté příkazy</h3>
-<p>Některé příkazy mají kratší „přezdívku", kterou můžete použít místo plného názvu — hlavně kvůli zvyku z CMD nebo Linuxu.</p>
+<p>Některé příkazy mají kratší „přezdívku“, kterou můžete použít místo plného názvu — hlavně kvůli zvyku z CMD nebo Linuxu.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Get-Alias <span class="placeholder">zkratka</span>
 <div class="syntax-legend"><span><code>Get-Alias</code> — vždy stejné.</span>
@@ -961,7 +968,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <section class="section">
 <h2 id="seznam-prikazu">Seznam příkazů PowerShellu</h2>
 <p>PowerShell má ve skutečnosti několik tisíc příkazů (cmdletů) — většinu z nich ale běžně nepoužijete, protože patří ke specializovaným modulům (Azure, Exchange, SQL...), které nemáte ani nainstalované. Tahle kapitola je přehledový index těch <b>běžných a užitečných</b> příkazů, seřazených podle tématu.</p>
-<p>U příkazu, který je podrobně vysvětlený v jiné kapitole (s obecným zápisem i příklady), najdete jen odkaz <b>„Dále vysvětleno v kapitole X"</b> — nic zde znovu neopisujeme. U příkazů, které nemají vlastní podrobnou kapitolu, je stručný popis přímo v tabulce.</p>
+<p>U příkazu, který je podrobně vysvětlený v jiné kapitole (s obecným zápisem i příklady), najdete jen odkaz <b>„Dále vysvětleno v kapitole X“</b> — nic zde znovu neopisujeme. U příkazů, které nemají vlastní podrobnou kapitolu, je stručný popis přímo v tabulce.</p>
 <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Tahle kapitola slouží jako <b>rozcestník</b> — když nevíte, jestli na váš úkol existuje hotový příkaz, najdete ho tady podle kategorie a pak kliknete na odkaz do příslušné kapitoly s plným vysvětlením.</div></div>
 <h3 id="soubory-a-slozky">Soubory a složky</h3>
 <div class="table-scroll"><table>
@@ -991,7 +998,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <tr><td><code>@() a @{}</code> (pole, hashtabulka)</td><td><a href="#kolekce">Dále vysvětleno v kapitole 07</a></td></tr>
 <tr><td><code>ConvertTo-Json / ConvertFrom-Json</code></td><td><code>ConvertTo-Json</code> převede objekt na text ve formátu JSON, <code>ConvertFrom-Json</code> udělá z takového textu zpátky objekt. Hodí se pro soubory s nastavením a pro data z webových služeb. U víc zanořených dat přidejte <code>-Depth</code>, jinak se hlubší úrovně zkrátí.</td></tr>
 <tr><td><code>Import-Csv / Export-Csv</code></td><td><a href="#format">Dále vysvětleno v kapitole 10</a></td></tr>
-<tr><td><code>Compare-Object</code></td><td>Porovná dva seznamy a vypíše, v čem se liší, např. <code>Compare-Object (Get-Content stary.txt) (Get-Content novy.txt)</code>. Šipka <code>&lt;=</code> znamená „jen v prvním", <code>=&gt;</code> „jen ve druhém".</td></tr>
+<tr><td><code>Compare-Object</code></td><td>Porovná dva seznamy a vypíše, v čem se liší, např. <code>Compare-Object (Get-Content stary.txt) (Get-Content novy.txt)</code>. Šipka <code>&lt;=</code> znamená „jen v prvním“, <code>=&gt;</code> „jen ve druhém“.</td></tr>
 </tbody>
 </table></div>
 <h3 id="filtrovani-trideni-a-formatovani">Filtrování, třídění a formátování</h3>
@@ -1069,12 +1076,12 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <tr><td><code>Get-Random</code></td><td>Vrátí náhodné číslo. S parametry <code>-Minimum</code>/<code>-Maximum</code> jde omezit rozsah, např. <code>Get-Random -Minimum 1 -Maximum 100</code>.</td></tr>
 <tr><td><code>Get-History</code></td><td>Vypíše historii příkazů, které jste v aktuální relaci zadali — rychlejší než scrollovat šipkou nahoru.</td></tr>
 <tr><td><code>Clear-Host</code></td><td>Vyčistí obrazovku konzole od dosavadního výpisu — stejné jako <code>cls</code> v CMD.</td></tr>
-<tr><td><code>Write-Host</code></td><td>Vypíše text přímo na obrazovku pro vás jako uživatele, volitelně s barvou (<code>-ForegroundColor</code>, kapitola 18). Výstup nejde dál poslat přes pipeline — je to „slepá ulička", jen k zobrazení. Používáno prakticky ve všech kapitolách.</td></tr>
-<tr><td><code>Write-Output</code></td><td>Na rozdíl od <code>Write-Host</code> pošle hodnotu jako skutečný výstup příkazu — jde ji zachytit do proměnné nebo poslat dál pipeline (kapitola 08). Ve funkcích (kapitola 14) se stejného efektu dosáhne i bez explicitního zápisu, prostým „vypadnutím" hodnoty z funkce.</td></tr>
+<tr><td><code>Write-Host</code></td><td>Vypíše text přímo na obrazovku pro vás jako uživatele, volitelně s barvou (<code>-ForegroundColor</code>, kapitola 18). Výstup nejde dál poslat přes pipeline — je to „slepá ulička“, jen k zobrazení. Používáno prakticky ve všech kapitolách.</td></tr>
+<tr><td><code>Write-Output</code></td><td>Na rozdíl od <code>Write-Host</code> pošle hodnotu jako skutečný výstup příkazu — jde ji zachytit do proměnné nebo poslat dál pipeline (kapitola 08). Ve funkcích (kapitola 14) se stejného efektu dosáhne i bez explicitního zápisu, prostým „vypadnutím“ hodnoty z funkce.</td></tr>
 <tr><td><code>Write-Warning</code></td><td>Vypíše žlutý varovný text — signalizuje, že se stalo něco, co není chyba, ale stojí za pozornost.</td></tr>
 <tr><td><code>Read-Host</code></td><td>Vypíše otázku a počká na vaši textovou odpověď, kterou uloží do proměnné. Použito v praktickém scénáři (kapitola 23) k potvrzení smazání souborů.</td></tr>
 <tr><td><code>Get-ComputerInfo</code></td><td>Vrátí rozsáhlý souhrn informací o počítači — verze Windows, výrobce, paměť, procesor, vše najednou v jednom výstupu.</td></tr>
-<tr><td><code>Get-CimInstance</code></td><td>Obecnější a podrobnější nástroj pro dotazy na hardware a systém, např. <code>Get-CimInstance Win32_BIOS</code> pro informace o BIOSu, nebo <code>Win32_Processor</code> pro procesor. <code>Get-ComputerInfo</code> výše je ve skutečnosti jednodušší „obal" nad tímhle příkazem pro nejčastější případy.</td></tr>
+<tr><td><code>Get-CimInstance</code></td><td>Obecnější a podrobnější nástroj pro dotazy na hardware a systém, např. <code>Get-CimInstance Win32_BIOS</code> pro informace o BIOSu, nebo <code>Win32_Processor</code> pro procesor. <code>Get-ComputerInfo</code> výše je ve skutečnosti jednodušší „obal“ nad tímhle příkazem pro nejčastější případy.</td></tr>
 <tr><td><code>Get-Disk / Get-Volume</code></td><td><code>Get-Disk</code> zobrazí fyzické disky v počítači, <code>Get-Volume</code> logické oddíly s informací o volném místě — obdoba toho, co vidíte v grafické Správě disků.</td></tr>
 <tr><td><code>Get-LocalUser</code></td><td>Vypíše lokální uživatelské účty na počítači — jména, zda jsou účty povolené, kdy bylo naposledy použito heslo.</td></tr>
 <tr><td><code>Get-WinEvent</code></td><td>Čte protokoly událostí Windows (to, co vidíte v grafickém Prohlížeči událostí) — např. <code>Get-WinEvent -LogName System -MaxEvents 20</code> pro posledních 20 systémových událostí.</td></tr>
@@ -1100,7 +1107,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Set-Location <span class="placeholder">cesta</span>
 <div class="syntax-legend"><span><code>Set-Location</code> — vždy stejné.</span>
-<span><code>&lt;cesta&gt;</code> <span class="syntax-required">POVINNÉ</span> — kam se má přepnout. Může být celá cesta (<code>C:\Users\Jan</code>), nebo relativní vůči tomu, kde právě jste (<code>..</code> pro „o složku výš", <code>Dokumenty</code> pro podsložku tady).</span></div></div>
+<span><code>&lt;cesta&gt;</code> <span class="syntax-required">POVINNÉ</span> — kam se má přepnout. Může být celá cesta (<code>C:\Users\Jan</code>), nebo relativní vůči tomu, kde právě jste (<code>..</code> pro „o složku výš“, <code>Dokumenty</code> pro podsložku tady).</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Set-Location C:\Users\Jan\Dokumenty</code></pre></div>
 <p>Přepne přímo do zadané složky, bez ohledu na to, kde jste byli předtím.</p>
@@ -1111,7 +1118,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Set-Location "C:\Program Files"</code></pre></div>
-<p>Cesta obsahuje mezeru, proto je v uvozovkách — bez nich by PowerShell „Program" a „Files" pochopil jako dva různé parametry a příkaz by selhal.</p>
+<p>Cesta obsahuje mezeru, proto je v uvozovkách — bez nich by PowerShell „Program“ a „Files“ pochopil jako dva různé parametry a příkaz by selhal.</p>
 </div></div>
 <h3 id="get-childitem-co-je-ve-slozce">Get-ChildItem — co je ve složce</h3>
 <p>Vypíše obsah zadané (nebo aktuální) složky — soubory i podsložky, s informacemi jako velikost a datum poslední změny.</p>
@@ -1123,7 +1130,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>-Recurse</code> <span class="syntax-optional">VOLITELNÉ</span> — bez vlastní hodnoty (jen přepínač). Když je přítomný, prohledá i všechny podsložky, ne jen tu jednu zadanou.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-ChildItem</code></pre></div>
-<p>Bez parametrů — vypíše obsah aktuální složky. Nejčastější použití, rychlý pohled, co je „tady".</p>
+<p>Bez parametrů — vypíše obsah aktuální složky. Nejčastější použití, rychlý pohled, co je „tady“.</p>
 <p><b>Co z toho vyčtete:</b> sloupec <code>Mode</code> (začíná-li na <code>d</code>, je to složka), <code>LastWriteTime</code> (poslední úprava), <code>Length</code> (velikost v bajtech, jen u souborů), <code>Name</code> (název).</p>
 </div></div>
 <div class="example"><div class="example-body">
@@ -1145,7 +1152,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>-Name &lt;název&gt;</code> <span class="syntax-required">POVINNÉ</span> — jak se má nová položka jmenovat.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>New-Item -ItemType Directory -Name "Nový projekt"</code></pre></div>
-<p>Vytvoří novou prázdnou složku s názvem „Nový projekt" v aktuální složce.</p>
+<p>Vytvoří novou prázdnou složku s názvem „Nový projekt“ v aktuální složce.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>New-Item -ItemType File -Name "poznamky.txt"</code></pre></div>
@@ -1161,7 +1168,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>-Recurse</code> <span class="syntax-optional">VOLITELNÉ</span> — potřebné jen při kopírování celé <b>složky</b> i s jejím obsahem. U jednotlivého souboru se nepoužívá.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Copy-Item -Path .\faktura.pdf -Destination .\Zaloha\faktura.pdf</code></pre></div>
-<p>Zkopíruje jeden soubor do podsložky Zaloha. Tečka na začátku cesty znamená „aktuální složka".</p>
+<p>Zkopíruje jeden soubor do podsložky Zaloha. Tečka na začátku cesty znamená „aktuální složka“.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Copy-Item -Path C:\Dokumenty -Destination D:\Zaloha -Recurse</code></pre></div>
@@ -1194,7 +1201,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <div class="syntax-legend"><span><code>Remove-Item</code> — vždy stejné.</span>
 <span><code>-Path &lt;položka&gt;</code> <span class="syntax-required">POVINNÉ</span> — co se má smazat.</span>
 <span><code>-Recurse</code> <span class="syntax-optional">VOLITELNÉ</span> — potřebné při mazání složky, která není prázdná — bez toho PowerShell smazání neprázdné složky odmítne.</span>
-<span><code>-Force</code> <span class="syntax-optional">VOLITELNÉ</span> — smaže i skryté nebo „jen pro čtení" položky, které by jinak příkaz přeskočil.</span></div></div>
+<span><code>-Force</code> <span class="syntax-optional">VOLITELNÉ</span> — smaže i skryté nebo „jen pro čtení“ položky, které by jinak příkaz přeskočil.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Remove-Item -Path .\docasny-soubor.txt</code></pre></div>
 <p>Smaže jeden konkrétní soubor.</p>
@@ -1240,7 +1247,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>-Pattern &lt;hledaný_text&gt;</code> <span class="syntax-required">POVINNÉ</span> — jaký text hledat.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Select-String -Path .\log.txt -Pattern "chyba"</code></pre></div>
-<p>Projde soubor a vypíše jen řádky, které obsahují slovo „chyba" — nemusíte procházet celý log ručně.</p>
+<p>Projde soubor a vypíše jen řádky, které obsahují slovo „chyba“ — nemusíte procházet celý log ručně.</p>
 <p><b>Co z toho vyčtete:</b> sloupec <code>LineNumber</code> — přesné číslo řádku v souboru, kde se shoda našla, takže se tam snadno dostanete i v textovém editoru.</p>
 </div></div>
 <h3 id="test-path-existuje-to-vubec">Test-Path — existuje to vůbec?</h3>
@@ -1258,7 +1265,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 
 <section class="section">
 <h2 id="promenne">Proměnné a datové typy</h2>
-<p>Proměnná je pojmenované „škatulka", do které uložíte hodnotu, abyste ji mohli znovu použít dál v příkazech, aniž byste ji museli pokaždé psát znovu. V PowerShellu proměnná vždy začíná znakem <code>$</code>.</p>
+<p>Proměnná je pojmenované „škatulka“, do které uložíte hodnotu, abyste ji mohli znovu použít dál v příkazech, aniž byste ji museli pokaždé psát znovu. V PowerShellu proměnná vždy začíná znakem <code>$</code>.</p>
 <h3 id="vytvoreni-promenne">Vytvoření proměnné</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">$<span class="placeholder">název</span> = <span class="placeholder">hodnota</span>
@@ -1267,7 +1274,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>hodnota</code> <span class="syntax-required">POVINNÉ</span> — co se má do proměnné uložit. Text dejte do uvozovek, čísla ne.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$jmeno = "Jan"</code></pre></div>
-<p>Uloží text „Jan" do proměnné <code>$jmeno</code>. Text (řetězec) se vždy píše v uvozovkách.</p>
+<p>Uloží text „Jan“ do proměnné <code>$jmeno</code>. Text (řetězec) se vždy píše v uvozovkách.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$vek = 30</code></pre></div>
@@ -1275,7 +1282,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$jmeno</code></pre></div>
-<p>Samotný název proměnné (bez přiřazení) vypíše její aktuální hodnotu — v tomto případě „Jan".</p>
+<p>Samotný název proměnné (bez přiřazení) vypíše její aktuální hodnotu — v tomto případě „Jan“.</p>
 </div></div>
 <h3 id="jak-zjistit-jaky-typ-dat-promenna-obsahuje">Jak zjistit, jaký typ dat proměnná obsahuje</h3>
 <p>Na rozdíl od některých jiných jazyků nemusíte typ (text/číslo/...) u proměnné předem určovat — PowerShell ho sám pozná podle toho, co do proměnné vložíte. Pokud chcete vědět, co si PowerShell myslí, že tam je, zeptáte se ho:</p>
@@ -1285,7 +1292,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>.GetType()</code> — vždy stejné, na konci musí být kulaté závorky.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$jmeno.GetType()</code></pre></div>
-<p>U proměnné s textem „Jan" ukáže ve sloupci <code>Name</code> hodnotu <code>String</code> — to je oficiální označení pro text/řetězec v PowerShellu.</p>
+<p>U proměnné s textem „Jan“ ukáže ve sloupci <code>Name</code> hodnotu <code>String</code> — to je oficiální označení pro text/řetězec v PowerShellu.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$vek.GetType()</code></pre></div>
@@ -1300,7 +1307,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <span><code>$název</code> <span class="syntax-required">POVINNÉ</span> — proměnná, jejíž hodnota se má do textu vložit.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Write-Host "Ahoj, jmenuji se $jmeno a je mi $vek let."</code></pre></div>
-<p>Vypíše: „Ahoj, jmenuji se Jan a je mi 30 let." — PowerShell sám dosadil aktuální hodnoty proměnných na jejich místo.</p>
+<p>Vypíše: „Ahoj, jmenuji se Jan a je mi 30 let.“ — PowerShell sám dosadil aktuální hodnoty proměnných na jejich místo.</p>
 </div></div>
 <h3 id="automaticke-promenne-uz-existuji-nic-nevytvarite">Automatické proměnné — už existují, nic nevytváříte</h3>
 <p>Kromě vlastních proměnných má PowerShell několik vestavěných, které jsou vždy k dispozici a obsahují užitečné informace o aktuálním stavu.</p>
@@ -1316,7 +1323,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 
 <section class="section">
 <h2 id="kolekce">Pole a hashtabulky</h2>
-<p>Zatím jsme do proměnné ukládali vždy jen jednu hodnotu. Někdy ale potřebujete uložit víc hodnot najednou — třeba seznam jmen, nebo dvojice „klíč a k němu patřící hodnota". Na to slouží dvě základní datové struktury: <b>pole</b> a <b>hashtabulka</b>.</p>
+<p>Zatím jsme do proměnné ukládali vždy jen jednu hodnotu. Někdy ale potřebujete uložit víc hodnot najednou — třeba seznam jmen, nebo dvojice „klíč a k němu patřící hodnota“. Na to slouží dvě základní datové struktury: <b>pole</b> a <b>hashtabulka</b>.</p>
 <h3 id="pole-seznam-hodnot">Pole — seznam hodnot</h3>
 <p>Pole je jednoduchý seznam hodnot pod jednou proměnnou, uložených v určitém pořadí.</p>
 <p><strong>Obecný zápis</strong></p>
@@ -1328,7 +1335,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$ovoce[0]</code></pre></div>
-<p>Vrátí první prvek pole — „jablko". <b>Pořadí se počítá od nuly</b>, ne od jedné — první prvek má index 0, druhý index 1, atd.</p>
+<p>Vrátí první prvek pole — „jablko“. <b>Pořadí se počítá od nuly</b>, ne od jedné — první prvek má index 0, druhý index 1, atd.</p>
 <p><b>Co z toho vyčtete:</b> pokud napíšete index, který v poli neexistuje (třeba <code>$ovoce[10]</code>, ale pole má jen 3 prvky), nedostanete chybu, jen prázdný výsledek.</p>
 </div></div>
 <div class="example"><div class="example-body">
@@ -1351,11 +1358,11 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$osoba.Mesto</code></pre></div>
-<p>Vrátí hodnotu uloženou pod klíčem „Mesto" — v tomto případě „Praha". Na rozdíl od pole tedy nehledáte podle čísla pořadí, ale podle jména.</p>
+<p>Vrátí hodnotu uloženou pod klíčem „Mesto“ — v tomto případě „Praha“. Na rozdíl od pole tedy nehledáte podle čísla pořadí, ale podle jména.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$osoba.Email = "jan@email.cz"</code></pre></div>
-<p>Přidá do hashtabulky nový klíč „Email" s hodnotou — stejný zápis funguje jak pro přidání nového klíče, tak pro změnu hodnoty u existujícího.</p>
+<p>Přidá do hashtabulky nový klíč „Email“ s hodnotou — stejný zápis funguje jak pro přidání nového klíče, tak pro změnu hodnoty u existujícího.</p>
 </div></div>
 <h3 id="kdy-pouzit-co">Kdy použít co</h3>
 <div class="table-scroll"><table>
@@ -1369,14 +1376,14 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 
 <section class="section">
 <h2 id="pipeline">Pipeline</h2>
-<p>Pipeline (čti „pajplajn", česky něco jako „potrubí") je jeden z nejdůležitějších konceptů PowerShellu. Umožňuje poslat <b>výstup jednoho příkazu rovnou jako vstup dalšímu</b> příkazu — bez toho, abyste výsledek museli nejdřív ukládat do proměnné a pak ho znovu zadávat jinam.</p>
+<p>Pipeline (čti „pajplajn“, česky něco jako „potrubí“) je jeden z nejdůležitějších konceptů PowerShellu. Umožňuje poslat <b>výstup jednoho příkazu rovnou jako vstup dalšímu</b> příkazu — bez toho, abyste výsledek museli nejdřív ukládat do proměnné a pak ho znovu zadávat jinam.</p>
 <h3 id="znak-pipeline">Znak pipeline</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax"><span class="placeholder">příkaz1</span> | <span class="placeholder">příkaz2</span>
 <div class="syntax-legend"><span><code>příkaz1</code> <span class="syntax-required">POVINNÉ</span> — první příkaz, jehož výsledek chcete dál zpracovat.</span>
-<span><code>|</code> <span class="syntax-required">POVINNÉ</span> — svislá čára (na české klávesnici obvykle <kbd>AltGr + W</kbd>). Říká: „výsledek vlevo pošli jako vstup příkazu vpravo".</span>
+<span><code>|</code> <span class="syntax-required">POVINNÉ</span> — svislá čára (na české klávesnici obvykle <kbd>AltGr + W</kbd>). Říká: „výsledek vlevo pošli jako vstup příkazu vpravo“.</span>
 <span><code>příkaz2</code> <span class="syntax-required">POVINNÉ</span> — druhý příkaz, který dostane výstup z prvního příkazu jako svůj vstup.</span></div></div>
-<p>Pamatujete si z kapitoly 01, že PowerShell posílá mezi příkazy <b>objekty</b>, ne text? Pipeline je přesně ten mechanismus, kterým se to děje — co vyleze z prvního příkazu jako objekt, to „propadne" do druhého příkazu k dalšímu zpracování.</p>
+<p>Pamatujete si z kapitoly 01, že PowerShell posílá mezi příkazy <b>objekty</b>, ne text? Pipeline je přesně ten mechanismus, kterým se to děje — co vyleze z prvního příkazu jako objekt, to „propadne“ do druhého příkazu k dalšímu zpracování.</p>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-Process | Sort-Object CPU</code></pre></div>
 <p>Vlevo <code>Get-Process</code> vrátí seznam všech běžících procesů. Místo abyste je museli ukládat do proměnné, jde výsledek rovnou do <code>Sort-Object</code>, který ho seřadí podle vytížení procesoru (<code>CPU</code>, podrobně v kapitole 09).</p>
@@ -1389,7 +1396,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p>Pipeline nekončí po jednom kroku — můžete jich spojit libovolně mnoho za sebe, každý <code>|</code> přidá další krok zpracování.</p>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-Process | Sort-Object CPU -Descending | Select-Object -First 3 Name, CPU</code></pre></div>
-<p>Čtěte to jako větu zleva doprava: „vezmi všechny procesy → seřaď podle CPU sestupně → vyber jen první 3 a jen sloupce Name a CPU". Všechny tři konkrétní příkazy (<code>Sort-Object</code>, <code>Select-Object</code>) rozebereme podrobně v kapitolách 09–10 — tady jde hlavně o princip řetězení.</p>
+<p>Čtěte to jako větu zleva doprava: „vezmi všechny procesy → seřaď podle CPU sestupně → vyber jen první 3 a jen sloupce Name a CPU“. Všechny tři konkrétní příkazy (<code>Sort-Object</code>, <code>Select-Object</code>) rozebereme podrobně v kapitolách 09–10 — tady jde hlavně o princip řetězení.</p>
 <p><b>Co z toho vyčtete:</b> výsledkem je přehledná tabulka jen tří řádků — tří procesů, které zrovna nejvíc zatěžují procesor.</p>
 </div></div>
 <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Dlouhý řetězec přes pipeline je naprosto běžný a žádaný způsob psaní v PowerShellu — čím víc kroků umíte takhle spojit, tím míň potřebujete samostatných proměnných a dočasných kroků.</div></div>
@@ -1411,7 +1418,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-ChildItem | Where-Object Name -like "*.pdf"</code></pre></div>
-<p>Ponechá jen soubory, jejichž název odpovídá vzoru — hvězdička znamená „cokoliv před touto příponou". Všimněte si rozdílu oproti <code>-eq</code>: ten by vyžadoval přesnou shodu celého textu.</p>
+<p>Ponechá jen soubory, jejichž název odpovídá vzoru — hvězdička znamená „cokoliv před touto příponou“. Všimněte si rozdílu oproti <code>-eq</code>: ten by vyžadoval přesnou shodu celého textu.</p>
 <p><b>Co z toho vyčtete:</b> výsledek obsahuje jen soubory PDF, i když byl vstup třeba stovky souborů různých typů.</p>
 </div></div>
 <div class="example"><div class="example-body">
@@ -1482,7 +1489,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p>Hodí se, když má jedna položka hodně vlastností, které by se vedle sebe do tabulky nevešly.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax"><span class="placeholder">příkaz</span> | Format-List *
-<div class="syntax-legend"><span><code>*</code> <span class="syntax-optional">VOLITELNÉ</span> — hvězdička znamená „úplně všechny vlastnosti". Můžete ji nahradit konkrétním výčtem jako u <code>Format-Table</code>.</span></div></div>
+<div class="syntax-legend"><span><code>*</code> <span class="syntax-optional">VOLITELNÉ</span> — hvězdička znamená „úplně všechny vlastnosti“. Můžete ji nahradit konkrétním výčtem jako u <code>Format-Table</code>.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-Process -Name chrome | Format-List *</code></pre></div>
 <p>Vypíše naprosto všechny dostupné vlastnosti procesu Chrome, každou na samostatném řádku — mnohem víc informací, než kolik by se vešlo do tabulky.</p>
@@ -1511,7 +1518,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$data = Import-Csv -Path seznam.csv</code></pre></div>
 <p>Načte obsah CSV souboru zpátky jako objekty, se kterými pak můžete v PowerShellu normálně pracovat — filtrovat (<code>Where-Object</code>), třídit (<code>Sort-Object</code>) a podobně, přesně jako s výstupem jiných příkazů.</p>
-<p><b>Co z toho vyčtete:</b> sloupce z CSV souboru (první řádek) se stanou vlastnostmi objektu — pokud CSV mělo sloupec „Jmeno", přistoupíte k němu jako <code>$data[0].Jmeno</code>.</p>
+<p><b>Co z toho vyčtete:</b> sloupce z CSV souboru (první řádek) se stanou vlastnostmi objektu — pokud CSV mělo sloupec „Jmeno“, přistoupíte k němu jako <code>$data[0].Jmeno</code>.</p>
 </div></div>
 <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Všimněte si vzoru <code>Export-</code> / <code>Import-</code> — stejně jako u <code>install</code>/<code>upgrade</code> ve wingetu jde o dvě strany téže mince: jeden příkaz data ukládá ven, druhý je stejným způsobem čte zpátky.</div></div>
 </section>
@@ -1552,13 +1559,13 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <p>Vrátí nastavení zpátky na výchozí, nejpřísnější úroveň — skripty znovu přestanou běžet.</p>
 </div></div>
 <h3 id="unblock-file-odemknout-skript-stazeny-z-internetu">Unblock-File — odemknout skript stažený z internetu</h3>
-<p>I při politice <code>RemoteSigned</code> Windows označí každý soubor stažený z internetu (prohlížečem, e-mailem...) neviditelným příznakem „pochází zvenčí". PowerShell takový skript odmítne spustit, dokud příznak neodstraníte.</p>
+<p>I při politice <code>RemoteSigned</code> Windows označí každý soubor stažený z internetu (prohlížečem, e-mailem...) neviditelným příznakem „pochází zvenčí“. PowerShell takový skript odmítne spustit, dokud příznak neodstraníte.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Unblock-File -Path <span class="placeholder">skript.ps1</span>
 <div class="syntax-legend"><span><code>-Path &lt;skript.ps1&gt;</code> <span class="syntax-required">POVINNÉ</span> — cesta ke skriptu, který chcete odemknout.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Unblock-File -Path .\stazeny-skript.ps1</code></pre></div>
-<p>Odstraní příznak „staženo z internetu" — skript pak půjde spustit, pokud to vaše Execution Policy jinak dovoluje.</p>
+<p>Odstraní příznak „staženo z internetu“ — skript pak půjde spustit, pokud to vaše Execution Policy jinak dovoluje.</p>
 </div></div>
 <div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body">Execution Policy je pojistka proti <b>nechtěnému</b> spuštění skriptu, ne neprůstřelná bezpečnostní hranice — dá se záměrně obejít. Spouštějte proto vždy jen skripty, kterým důvěřujete, bez ohledu na to, jak je nastavená politika.</div></div>
 </section>
@@ -1581,11 +1588,11 @@ Get-Date</code></pre></div>
 <h3 id="spusteni-skriptu">Spuštění skriptu</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">.\<span class="placeholder">název_skriptu</span>.ps1
-<div class="syntax-legend"><span><code>.\</code> <span class="syntax-required">POVINNÉ</span> — tečka a zpětné lomítko na začátku. Říká PowerShellu „hledej v aktuální složce" — bez toho PowerShell z bezpečnostních důvodů soubor ve vaší aktuální složce automaticky nenajde, i kdyby tam ležel.</span>
+<div class="syntax-legend"><span><code>.\</code> <span class="syntax-required">POVINNÉ</span> — tečka a zpětné lomítko na začátku. Říká PowerShellu „hledej v aktuální složce“ — bez toho PowerShell z bezpečnostních důvodů soubor ve vaší aktuální složce automaticky nenajde, i kdyby tam ležel.</span>
 <span><code>název_skriptu.ps1</code> <span class="syntax-required">POVINNÉ</span> — přesný název souboru, včetně přípony <code>.ps1</code>.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>.\pozdrav.ps1</code></pre></div>
-<p>Spustí skript ze předchozí ukázky. V konzoli postupně uvidíte „Ahoj!", pak „Dnešní datum je:" a nakonec výstup <code>Get-Date</code>.</p>
+<p>Spustí skript ze předchozí ukázky. V konzoli postupně uvidíte „Ahoj!“, pak „Dnešní datum je:“ a nakonec výstup <code>Get-Date</code>.</p>
 </div></div>
 <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Pokud skript nejde spustit a objeví se hláška o zakázaném spouštění skriptů, zkontrolujte Execution Policy z <a href="#policy">kapitoly 11</a> — to je zdaleka nejčastější příčina.</div></div>
 <h3 id="parametry-skriptu-param">Parametry skriptu — param()</h3>
@@ -1609,27 +1616,27 @@ Get-Date</code></pre></div>
 Write-Host "Ahoj, $Jmeno!"</code></pre></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>.\pozdrav.ps1</code></pre></div>
-<p>Spuštěno bez parametru — použije se výchozí hodnota „Host". Vypíše: „Ahoj, Host!"</p>
+<p>Spuštěno bez parametru — použije se výchozí hodnota „Host“. Vypíše: „Ahoj, Host!“</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>.\pozdrav.ps1 -Jmeno "Petra"</code></pre></div>
-<p>Jméno parametru se při volání píše s pomlčkou (<code>-Jmeno</code>), přesně jako u vestavěných cmdletů. Vypíše: „Ahoj, Petra!"</p>
+<p>Jméno parametru se při volání píše s pomlčkou (<code>-Jmeno</code>), přesně jako u vestavěných cmdletů. Vypíše: „Ahoj, Petra!“</p>
 <p><b>Co z toho vyčtete:</b> stejný skript se bez úpravy kódu zachová jinak podle toho, co mu při spuštění zadáte — to je celý smysl parametrů.</p>
 </div></div>
 </section>
 
 <section class="section">
 <h2 id="podminky">Podmínky a cykly</h2>
-<p>Doteď skript vždy prováděl všechny příkazy popořadě, bez výjimky. Podmínky nechají PowerShell <b>sám rozhodovat</b> („pokud nastane tohle, udělej tamto, jinak udělej support jiného"), a cykly mu umožní <b>opakovat</b> stejnou akci víckrát, aniž byste ji museli psát pořád dokola.</p>
+<p>Doteď skript vždy prováděl všechny příkazy popořadě, bez výjimky. Podmínky nechají PowerShell <b>sám rozhodovat</b> („pokud nastane tohle, udělej tamto, jinak udělej support jiného“), a cykly mu umožní <b>opakovat</b> stejnou akci víckrát, aniž byste ji museli psát pořád dokola.</p>
 <h3 id="porovnavaci-operatory">Porovnávací operátory</h3>
 <p>Podmínky potřebují způsob, jak dvě hodnoty porovnat. PowerShell na rozdíl od mnoha jiných jazyků nepoužívá znaky jako <code>==</code> nebo <code>&gt;</code> — porovnání se píše slovně, vždy s pomlčkou na začátku.</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Operátor</th><th>Význam</th></tr></thead>
 <tbody>
-<tr><td><code>-eq</code></td><td>rovná se (z anglického „equal")</td></tr>
-<tr><td><code>-ne</code></td><td>nerovná se („not equal")</td></tr>
-<tr><td><code>-gt</code></td><td>větší než („greater than")</td></tr>
-<tr><td><code>-lt</code></td><td>menší než („less than")</td></tr>
+<tr><td><code>-eq</code></td><td>rovná se (z anglického „equal“)</td></tr>
+<tr><td><code>-ne</code></td><td>nerovná se („not equal“)</td></tr>
+<tr><td><code>-gt</code></td><td>větší než („greater than“)</td></tr>
+<tr><td><code>-lt</code></td><td>menší než („less than“)</td></tr>
 <tr><td><code>-ge / -le</code></td><td>větší nebo rovno / menší nebo rovno</td></tr>
 <tr><td><code>-like</code></td><td>textová podobnost se zástupným znakem <code>*</code> (viz kapitola 09)</td></tr>
 </tbody>
@@ -1649,7 +1656,7 @@ if ($vek -ge 18) {
 } else {
     Write-Host "Ještě nejste plnoletí."
 }</code></pre></div>
-<p>Protože <code>$vek</code> (20) je větší nebo rovno 18, vypíše se „Jste plnoletí." — kdyby bylo <code>$vek</code> třeba 15, proběhla by místo toho větev <code>else</code>.</p>
+<p>Protože <code>$vek</code> (20) je větší nebo rovno 18, vypíše se „Jste plnoletí.“ — kdyby bylo <code>$vek</code> třeba 15, proběhla by místo toho větev <code>else</code>.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>$volnoMB = 3000
@@ -1674,8 +1681,8 @@ if ($volnoMB -lt 5000) {
 foreach ($kus in $ovoce) {
     Write-Host "Mám: $kus"
 }</code></pre></div>
-<p>Projde pole se třemi položkami a pro každou z nich vypíše samostatný řádek — výsledkem budou tři řádky: „Mám: jablko", „Mám: hruska", „Mám: banan".</p>
-<p><b>Co z toho vyčtete:</b> <code>$kus</code> se v každém průchodu cyklu změní na další položku — v prvním průchodu je to „jablko", ve druhém „hruska" atd.</p>
+<p>Projde pole se třemi položkami a pro každou z nich vypíše samostatný řádek — výsledkem budou tři řádky: „Mám: jablko“, „Mám: hruska“, „Mám: banan“.</p>
+<p><b>Co z toho vyčtete:</b> <code>$kus</code> se v každém průchodu cyklu změní na další položku — v prvním průchodu je to „jablko“, ve druhém „hruska“ atd.</p>
 </div></div>
 <h3 id="while-opakuj-dokud-plati-podminka">While — opakuj, dokud platí podmínka</h3>
 <p><strong>Obecný zápis</strong></p>
@@ -1688,7 +1695,7 @@ while ($pokus -le 3) {
     Write-Host "Pokus číslo $pokus"
     $pokus++
 }</code></pre></div>
-<p>Vypíše tři řádky („Pokus číslo 1" až „Pokus číslo 3"). Řádek <code>$pokus++</code> zvyšuje proměnnou o 1 při každém průchodu — bez něj by podmínka platila navždy a cyklus by se nikdy nezastavil.</p>
+<p>Vypíše tři řádky („Pokus číslo 1“ až „Pokus číslo 3“). Řádek <code>$pokus++</code> zvyšuje proměnnou o 1 při každém průchodu — bez něj by podmínka platila navždy a cyklus by se nikdy nezastavil.</p>
 </div></div>
 <div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body">Pokud zapomenete uvnitř cyklu nějak měnit proměnnou z podmínky, vznikne <b>nekonečný cyklus</b> — skript se nikdy nedokončí. Spuštění zastavíte klávesovou zkratkou <kbd>Ctrl + C</kbd>.</div></div>
 <h3 id="for-cyklus-s-pocitanim">For — cyklus s počítáním</h3>
@@ -1696,12 +1703,12 @@ while ($pokus -le 3) {
 <div class="syntax">for ($i = <span class="placeholder">start</span>; $i -lt <span class="placeholder">konec</span>; $i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="placeholder">co opakovat</span><br>}
 <div class="syntax-legend"><span><code>$i = start</code> <span class="syntax-required">POVINNÉ</span> — počáteční hodnota počítadla (<code>$i</code> je jen zvyklost, může se jmenovat jakkoliv).</span>
 <span><code>$i -lt konec</code> <span class="syntax-required">POVINNÉ</span> — podmínka, dokud platí, cyklus pokračuje.</span>
-<span><code>$i++</code> <span class="syntax-required">POVINNÉ</span> — co se má s počítadlem stát po každém průchodu. <code>++</code> znamená „zvětši o 1".</span></div></div>
+<span><code>$i++</code> <span class="syntax-required">POVINNÉ</span> — co se má s počítadlem stát po každém průchodu. <code>++</code> znamená „zvětši o 1“.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>for ($i = 0; $i -lt 5; $i++) {
     Write-Host "Index: $i"
 }</code></pre></div>
-<p>Vypíše pět řádků, s hodnotami <code>$i</code> od 0 do 4 (protože podmínka je <code>-lt 5</code>, tedy „menší než 5" — hodnota 5 už se nevypíše).</p>
+<p>Vypíše pět řádků, s hodnotami <code>$i</code> od 0 do 4 (protože podmínka je <code>-lt 5</code>, tedy „menší než 5“ — hodnota 5 už se nevypíše).</p>
 </div></div>
 <div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">V praxi se pro procházení seznamu dat (soubory, procesy, výsledky příkazu) mnohem častěji než <code>foreach</code> používá <code>ForEach-Object</code> přímo v pipeline — syntakticky trochu jiné, ale dělá podobnou věc. To si ukážeme v navazujících kapitolách, až budeme pipeline kombinovat s vlastními akcemi nad každou položkou.</div></div>
 </section>
@@ -1719,7 +1726,7 @@ while ($pokus -le 3) {
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>function Pozdrav-Uzivatele {
     Write-Host "Ahoj, $env:USERNAME!"
 }</code></pre></div>
-<p>Definuje funkci. Definování samo o sobě nic nevypíše — funkce se jen „připraví" k pozdějšímu použití.</p>
+<p>Definuje funkci. Definování samo o sobě nic nevypíše — funkce se jen „připraví“ k pozdějšímu použití.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Pozdrav-Uzivatele</code></pre></div>
@@ -1738,13 +1745,13 @@ while ($pokus -le 3) {
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Pozdrav -Jmeno "Petra"</code></pre></div>
-<p>Vypíše „Ahoj, Petra!" — volání funkce s parametrem vypadá úplně stejně jako volání kteréhokoliv vestavěného cmdletu.</p>
+<p>Vypíše „Ahoj, Petra!“ — volání funkce s parametrem vypadá úplně stejně jako volání kteréhokoliv vestavěného cmdletu.</p>
 </div></div>
 <h3 id="navratova-hodnota">Návratová hodnota</h3>
 <p>Funkce nemusí jen něco vypsat na obrazovku (<code>Write-Host</code>) — může také <b>vrátit hodnotu</b>, kterou pak uložíte do proměnné a dál s ní pracujete, přesně jako s výsledkem vestavěného příkazu.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">function <span class="placeholder">Nazev-Funkce</span> {<br>&nbsp;&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&nbsp;return <span class="placeholder">hodnota</span><br>}
-<div class="syntax-legend"><span><code>return</code> <span class="syntax-optional">VOLITELNÉ</span> — vrátí zadanou hodnotu jako výsledek funkce a ukončí její běh. Dá se vynechat — i bez <code>return</code> se jako výsledek funkce bere poslední hodnota, která „vypadla" ven.</span></div></div>
+<div class="syntax-legend"><span><code>return</code> <span class="syntax-optional">VOLITELNÉ</span> — vrátí zadanou hodnotu jako výsledek funkce a ukončí její běh. Dá se vynechat — i bez <code>return</code> se jako výsledek funkce bere poslední hodnota, která „vypadla“ ven.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>function Secti-Cisla {
     param([int]$A, [int]$B)
@@ -1773,7 +1780,7 @@ while ($pokus -le 3) {
     )
     Copy-Item -Path $Zdroj -Destination $Cil -Recurse
 }</code></pre></div>
-<p>Pokud zavoláte <code>New-Zalohy</code> bez zadání <code>-Zdroj</code> nebo <code>-Cil</code>, PowerShell sám vypíše výzvu „cmdlet New-Zalohy at command pipeline position 1 — supply values for the following parameters: Zdroj" a počká, až hodnotu doplníte, místo aby funkce selhala s nejasnou chybou.</p>
+<p>Pokud zavoláte <code>New-Zalohy</code> bez zadání <code>-Zdroj</code> nebo <code>-Cil</code>, PowerShell sám vypíše výzvu „cmdlet New-Zalohy at command pipeline position 1 — supply values for the following parameters: Zdroj“ a počká, až hodnotu doplníte, místo aby funkce selhala s nejasnou chybou.</p>
 </div></div>
 </section>
 
@@ -1795,7 +1802,7 @@ while ($pokus -le 3) {
 <p><b>Co z toho vyčtete:</b> <code>$_.Exception.Message</code> je uvnitř <code>catch</code> speciální zápis, který obsahuje přesný text chyby, která nastala — díky tomu víte, co přesně se pokazilo, ne jen že se něco pokazilo.</p>
 </div></div>
 <h3 id="erroraction-stop-proc-je-potreba">-ErrorAction Stop — proč je potřeba</h3>
-<p>Všimněte si v předchozím příkladu parametru <code>-ErrorAction Stop</code> za <code>Get-Content</code>. Spousta vestavěných příkazů totiž chybu jen <b>vypíše jako text</b> a tiše pokračuje dál — takovou chybu <code>catch</code> vůbec nezachytí, protože z pohledu PowerShellu „technicky nenastala". <code>-ErrorAction Stop</code> donutí příkaz, aby při chybě opravdu zastavil běh a <code>catch</code> blok ji mohl zachytit.</p>
+<p>Všimněte si v předchozím příkladu parametru <code>-ErrorAction Stop</code> za <code>Get-Content</code>. Spousta vestavěných příkazů totiž chybu jen <b>vypíše jako text</b> a tiše pokračuje dál — takovou chybu <code>catch</code> vůbec nezachytí, protože z pohledu PowerShellu „technicky nenastala“. <code>-ErrorAction Stop</code> donutí příkaz, aby při chybě opravdu zastavil běh a <code>catch</code> blok ji mohl zachytit.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax"><span class="placeholder">příkaz</span> -ErrorAction <span class="placeholder">chování</span></div>
 <div class="table-scroll"><table>
@@ -1818,7 +1825,7 @@ while ($pokus -le 3) {
 } finally {
     Write-Host "Zpracování dokončeno."
 }</code></pre></div>
-<p>„Zpracování dokončeno." se vypíše vždy — ať soubor existoval, nebo ne. Kdyby soubor existoval, <code>catch</code> by se přeskočil, ale <code>finally</code> by proběhlo stejně.</p>
+<p>„Zpracování dokončeno.“ se vypíše vždy — ať soubor existoval, nebo ne. Kdyby soubor existoval, <code>catch</code> by se přeskočil, ale <code>finally</code> by proběhlo stejně.</p>
 </div></div>
 <h3 id="error-historie-chyb-v-aktualni-relaci">$Error — historie chyb v aktuální relaci</h3>
 <p>PowerShell si automaticky pamatuje všechny chyby, které od otevření konzole nastaly — i ty, které jste nezachytili v <code>try/catch</code>.</p>
@@ -1839,7 +1846,7 @@ while ($pokus -le 3) {
 <h3 id="cteni-promenne-prostredi">Čtení proměnné prostředí</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">$env:<span class="placeholder">NÁZEV_PROMĚNNÉ</span>
-<div class="syntax-legend"><span><code>$env:</code> <span class="syntax-required">POVINNÉ</span> — předpona, která říká PowerShellu „čti ze systémových proměnných prostředí", ne z vlastních proměnných (kapitola 06).</span>
+<div class="syntax-legend"><span><code>$env:</code> <span class="syntax-required">POVINNÉ</span> — předpona, která říká PowerShellu „čti ze systémových proměnných prostředí“, ne z vlastních proměnných (kapitola 06).</span>
 <span><code>NÁZEV_PROMĚNNÉ</code> <span class="syntax-required">POVINNÉ</span> — přesný název proměnné, velikost písmen obvykle nezáleží.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$env:USERNAME</code></pre></div>
@@ -1862,7 +1869,7 @@ while ($pokus -le 3) {
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$env:Path -split ";"</code></pre></div>
 <p>Vypíše všechny složky z proměnné PATH přehledně pod sebou.</p>
-<p><b>Co z toho vyčtete:</b> pokud program „není rozpoznán jako příkaz", i když je nainstalovaný, často je příčina právě tady — jeho složka v tomto seznamu chybí.</p>
+<p><b>Co z toho vyčtete:</b> pokud program „není rozpoznán jako příkaz“, i když je nainstalovaný, často je příčina právě tady — jeho složka v tomto seznamu chybí.</p>
 </div></div>
 <h3 id="pridani-nove-slozky-do-path">Přidání nové složky do PATH</h3>
 <p>Pokud máte vlastní program nebo skript, který chcete spouštět odkudkoliv jen podle názvu, musíte jeho složku přidat do PATH. Existují dvě varianty — dočasná a trvalá.</p>
@@ -1928,12 +1935,12 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 
 <section class="section">
 <h2 id="vzhled">Nastavení a vzhled</h2>
-<p>PowerShell samotný je jen „motor" na zpracování příkazů — jak vypadá a jak se chová okno, ve kterém s ním pracujete, řídí dvě odlišné věci: <b>Windows Terminal</b> (samotné okno, barvy, písmo) a <b>PSReadLine</b> (modul, který se stará o to, jak se chová psaní uvnitř konzole — historie, barvy syntaxe, předvídání).</p>
+<p>PowerShell samotný je jen „motor“ na zpracování příkazů — jak vypadá a jak se chová okno, ve kterém s ním pracujete, řídí dvě odlišné věci: <b>Windows Terminal</b> (samotné okno, barvy, písmo) a <b>PSReadLine</b> (modul, který se stará o to, jak se chová psaní uvnitř konzole — historie, barvy syntaxe, předvídání).</p>
 <h3 id="windows-terminal-vzhled-okna">Windows Terminal — vzhled okna</h3>
 <p>Windows Terminal je aplikace, ve které PowerShell (i CMD, i PowerShell 7) běží. Nastavení vzhledu (barevné schéma, průhlednost, písmo, velikost) se dělá přímo v něm, ne v samotném PowerShellu.</p>
 <ol>
 <li>V otevřeném Windows Terminálu klikněte na šipku ▾ vedle plus a vyberte <b>Nastavení</b> (nebo <kbd>Ctrl + ,</kbd>).</li>
-<li>V sekci <b>Profily</b> vyberte konkrétní profil (např. „PowerShell") a upravte barevné schéma, písmo nebo průhlednost pozadí.</li>
+<li>V sekci <b>Profily</b> vyberte konkrétní profil (např. „PowerShell“) a upravte barevné schéma, písmo nebo průhlednost pozadí.</li>
 <li>V sekci <b>Vzhled</b> (Appearance) jde nastavit i to, zda má terminál kopírovat tmavý/světlý režim celého Windows.</li>
 </ol>
 <div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Tohle nastavení se týká jen toho, jak okno <b>vypadá</b> — nemění chování samotných příkazů ani PowerShellu. Je to čistě kosmetická úprava podobná změně motivu v jiných aplikacích.</div></div>
@@ -1956,7 +1963,7 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install JanDeDobbeleer.OhMyPosh</code></pre></div>
 <p>Nainstaluje Oh My Posh pomocí wingetu (viz samostatný návod o wingetu).</p>
 </div></div>
-<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Po instalaci je potřeba Oh My Posh ještě „zapojit" do vašeho profilu (kapitola 17) řádkem <code>oh-my-posh init pwsh | Invoke-Expression</code> a vybrat si jeden z hotových vzhledů (tzv. témat) — je to samostatný nástroj s vlastní dokumentací, zmiňujeme ho tu jako možnost, kam se dá jít dál, ne jako povinnou součást PowerShellu.</div></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Po instalaci je potřeba Oh My Posh ještě „zapojit“ do vašeho profilu (kapitola 17) řádkem <code>oh-my-posh init pwsh | Invoke-Expression</code> a vybrat si jeden z hotových vzhledů (tzv. témat) — je to samostatný nástroj s vlastní dokumentací, zmiňujeme ho tu jako možnost, kam se dá jít dál, ne jako povinnou součást PowerShellu.</div></div>
 <h3 id="barvy-textu-v-konzoli-primo-z-prikazu">Barvy textu v konzoli přímo z příkazu</h3>
 <p>Bez instalace čehokoliv navíc jde obarvit i jednotlivé výpisy — vlastnost, kterou jsme už mimochodem použili v předchozích kapitolách u <code>Write-Host</code>.</p>
 <p><strong>Obecný zápis</strong></p>
@@ -1999,7 +2006,7 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <p>Stáhne a nainstaluje modul z PowerShell Gallery.</p>
 </div></div>
 <h3 id="import-module-aktivace-v-aktualni-relaci">Import-Module — aktivace v aktuální relaci</h3>
-<p>Nainstalovaný modul se automaticky nenačte — je potřeba ho „zapnout" pro aktuální okno, podobně jako jsme u skriptů potřebovali <code>.\</code> na začátku.</p>
+<p>Nainstalovaný modul se automaticky nenačte — je potřeba ho „zapnout“ pro aktuální okno, podobně jako jsme u skriptů potřebovali <code>.\</code> na začátku.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Import-Module <span class="placeholder">název_modulu</span></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
@@ -2014,7 +2021,7 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <h2 id="sit">Síť — diagnostika</h2>
 <p>PowerShell nahrazuje všechny klasické síťové nástroje, které možná znáte z CMD (<code>ping</code>, <code>ipconfig</code>, <code>nslookup</code>) vlastními cmdlety — a navíc umí s výsledkem rovnou dál pracovat jako s objektem (filtrovat, ukládat, porovnávat), ne jen číst text na obrazovce.</p>
 <h3 id="test-connection-overeni-dostupnosti-ping">Test-Connection — ověření dostupnosti (ping)</h3>
-<p>Pošle na zadanou adresu nebo název testovací „pingy" a zjistí, jestli cíl odpovídá a jak rychle.</p>
+<p>Pošle na zadanou adresu nebo název testovací „pingy“ a zjistí, jestli cíl odpovídá a jak rychle.</p>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Test-Connection <span class="placeholder">cíl</span> -Count <span class="placeholder">počet</span> -Quiet
 <div class="syntax-legend"><span><code>Test-Connection</code> — vždy stejné.</span>
@@ -2103,7 +2110,7 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>(Invoke-WebRequest -Uri "https://api.ipify.org").Content</code></pre></div>
 <p>Zjistí vaši aktuální veřejnou IP adresu (tedy tu, kterou vás vidí internet, ne lokální síť). <code>.Content</code> na konci vybere jen samotný text odpovědi, bez technických hlaviček.</p>
-<p><b>Co z toho vyčtete:</b> jednoduchý textový řetězec s IP adresou — rychlejší způsob, než otevírat prohlížeč a hledat „jaká je moje IP" na webu.</p>
+<p><b>Co z toho vyčtete:</b> jednoduchý textový řetězec s IP adresou — rychlejší způsob, než otevírat prohlížeč a hledat „jaká je moje IP“ na webu.</p>
 </div></div>
 <h3 id="ipconfig-flushdns-vymazani-dns-cache">ipconfig /flushdns — vymazání DNS cache</h3>
 <p>Jediný příkaz v téhle kapitole, který zůstává ve své <b>původní, staré podobě</b> — nemá PowerShell alternativu, protože ve skutečnosti nejde o cmdlet, ale o volání starého nástroje <code>ipconfig.exe</code>, které v PowerShellu funguje stejně jako v CMD.</p>
@@ -2113,12 +2120,12 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>ipconfig /flushdns</code></pre></div>
 <p>Vyprázdní lokální mezipaměť DNS překladů — osvědčený první krok, když se vám nedaří načíst konkrétní web, i když zbytek internetu funguje normálně.</p>
 </div></div>
-<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Typický postup při řešení „nejde mi internet": <code>Get-NetAdapter</code> (je adaptér vůbec Up?) → <code>Test-Connection</code> na IP adresu routeru (funguje lokální síť?) → <code>Resolve-DnsName</code> (funguje překlad jmen?) → <code>Test-Connection</code> na veřejnou adresu jako 8.8.8.8 (funguje internet jako takový?). Tímhle postupem zúžíte, kde přesně problém vzniká.</div></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Typický postup při řešení „nejde mi internet“: <code>Get-NetAdapter</code> (je adaptér vůbec Up?) → <code>Test-Connection</code> na IP adresu routeru (funguje lokální síť?) → <code>Resolve-DnsName</code> (funguje překlad jmen?) → <code>Test-Connection</code> na veřejnou adresu jako 8.8.8.8 (funguje internet jako takový?). Tímhle postupem zúžíte, kde přesně problém vzniká.</div></div>
 </section>
 
 <section class="section">
 <h2 id="procesy">Procesy a služby</h2>
-<p>Procesy jsou programy, které zrovna běží na vašem počítači — to, co vidíte ve Správci úloh na záložce „Procesy". Služby jsou speciální typ programů, které běží na pozadí bez vlastního okna, obvykle od spuštění počítače, a starají se o systémové věci (tiskárny, síť, aktualizace).</p>
+<p>Procesy jsou programy, které zrovna běží na vašem počítači — to, co vidíte ve Správci úloh na záložce „Procesy“. Služby jsou speciální typ programů, které běží na pozadí bez vlastního okna, obvykle od spuštění počítače, a starají se o systémové věci (tiskárny, síť, aktualizace).</p>
 <h3 id="get-process-co-prave-bezi">Get-Process — co právě běží</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Get-Process -Name <span class="placeholder">název</span>
@@ -2149,7 +2156,7 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Stop-Process -Id 4821</code></pre></div>
 <p>Ukončí jen jeden konkrétní proces podle jeho čísla (zjištěného např. z <code>Get-Process</code> výše) — přesnější než <code>-Name</code>, pokud běží víc procesů stejného programu.</p>
 </div></div>
-<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body">Ukončení procesu je stejně tvrdé jako „Ukončit úlohu" ve Správci úloh — neuložená práce v daném programu se ztratí. Nejde o bezpečné zavření.</div></div>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body">Ukončení procesu je stejně tvrdé jako „Ukončit úlohu“ ve Správci úloh — neuložená práce v daném programu se ztratí. Nejde o bezpečné zavření.</div></div>
 <h3 id="start-process-spustit-program">Start-Process — spustit program</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Start-Process <span class="placeholder">program</span></div>
@@ -2175,11 +2182,11 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <div class="syntax">Restart-Service -Name <span class="placeholder">název_služby</span>
 <div class="syntax-legend"><span><code>Start-Service</code> — spustí zastavenou službu.</span>
 <span><code>Stop-Service</code> — zastaví běžící službu.</span>
-<span><code>Restart-Service</code> — zastaví a hned zase spustí — nejčastější volba, když služba „zlobí" a potřebuje restart.</span>
+<span><code>Restart-Service</code> — zastaví a hned zase spustí — nejčastější volba, když služba „zlobí“ a potřebuje restart.</span>
 <span><code>-Name &lt;název_služby&gt;</code> <span class="syntax-required">POVINNÉ</span> — interní název služby (ne vždy stejný jako zobrazovaný název v grafickém okně služeb).</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Restart-Service -Name Spooler</code></pre></div>
-<p>Restartuje službu tiskové fronty — klasické řešení, když se tiskárna „zasekne" a nejde tisknout, i když je zapnutá a připojená.</p>
+<p>Restartuje službu tiskové fronty — klasické řešení, když se tiskárna „zasekne“ a nejde tisknout, i když je zapnutá a připojená.</p>
 <p><b>Co z toho vyčtete:</b> pokud příkaz selže s chybou oprávnění, potřebujete PowerShell spuštěný jako správce (kapitola 02) — správa služeb vyžaduje zvýšená práva.</p>
 </div></div>
 </section>
@@ -2197,11 +2204,11 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <h3 id="new-scheduledtaskaction-co-se-ma-spustit">New-ScheduledTaskAction — co se má spustit</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">New-ScheduledTaskAction -Execute <span class="placeholder">program</span> -Argument <span class="placeholder">parametry</span>
-<div class="syntax-legend"><span><code>-Execute &lt;program&gt;</code> <span class="syntax-required">POVINNÉ</span> — jaký program spustit. Pro spuštění PowerShell skriptu je to vždy <code>powershell.exe</code>.</span>
+<div class="syntax-legend"><span><code>-Execute &lt;program&gt;</code> <span class="syntax-required">POVINNÉ</span> — jaký program spustit. Pro spuštění PowerShell skriptu je to <code>pwsh.exe</code> (PowerShell 7+), nebo <code>powershell.exe</code> (starší Windows PowerShell 5.1).</span>
 <span><code>-Argument &lt;parametry&gt;</code> <span class="syntax-optional">VOLITELNÉ</span> — co se má programu předat. Pro skript to je <code>-File</code> a cesta k <code>.ps1</code> souboru.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$akce = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-File C:\Skripty\zaloha.ps1"</code></pre></div>
-<p>Vytvoří popis akce „spusť PowerShell a nech ho provést skript zaloha.ps1" a uloží ho do proměnné pro další krok. Samotná akce se tímhle příkazem ještě nic nespustí ani nenaplánuje — jen připraví.</p>
+<p>Vytvoří popis akce „spusť PowerShell a nech ho provést skript zaloha.ps1“ a uloží ho do proměnné pro další krok. Samotná akce se tímhle příkazem ještě nic nespustí ani nenaplánuje — jen připraví.</p>
 </div></div>
 <h3 id="new-scheduledtasktrigger-kdy-se-to-ma-spustit">New-ScheduledTaskTrigger — kdy se to má spustit</h3>
 <p><strong>Obecný zápis</strong></p>
@@ -2210,7 +2217,7 @@ Write-Host "Dnes je $(Get-Date -Format 'dddd dd.MM.yyyy')."</code></pre></div>
 <span><code>-At &lt;čas&gt;</code> <span class="syntax-required">POVINNÉ u Daily/Weekly/Once</span> — v kolik hodin, např. <code>9am</code> nebo <code>"14:30"</code>.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$spoust = New-ScheduledTaskTrigger -Daily -At 9am</code></pre></div>
-<p>Spouštěč „každý den v 9:00 ráno", opět jen uložený do proměnné pro další krok.</p>
+<p>Spouštěč „každý den v 9:00 ráno“, opět jen uložený do proměnné pro další krok.</p>
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$spoust = New-ScheduledTaskTrigger -AtLogOn</code></pre></div>
@@ -2277,7 +2284,7 @@ Register-ScheduledTask -TaskName "DenniZaloha" -Action $akce -Trigger $spoust -D
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>    $hranice = (Get-Date).AddDays(-$DniStari)
     $stareSoubory = Get-ChildItem -Path $Slozka -Recurse -File |
         Where-Object LastWriteTime -lt $hranice</code></pre></div>
-<p><code>$hranice</code> spočítá konkrétní datum — „dnešek mínus $DniStari dní". <code>Get-ChildItem -Recurse</code> (kapitola 05) projde složku i se všemi podsložkami, <code>-File</code> navíc řekne „jen soubory, ne podsložky samotné". Výsledek jde přes pipeline (kapitola 08) do <code>Where-Object</code> (kapitola 09), který ponechá jen soubory s datem poslední úpravy starším než naše vypočítaná hranice.</p>
+<p><code>$hranice</code> spočítá konkrétní datum — „dnešek mínus $DniStari dní“. <code>Get-ChildItem -Recurse</code> (kapitola 05) projde složku i se všemi podsložkami, <code>-File</code> navíc řekne „jen soubory, ne podsložky samotné“. Výsledek jde přes pipeline (kapitola 08) do <code>Where-Object</code> (kapitola 09), který ponechá jen soubory s datem poslední úpravy starším než naše vypočítaná hranice.</p>
 <h3 id="segment-4-zadne-stare-soubory-nenalezeny">Segment 4 — žádné staré soubory nenalezeny</h3>
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>    if ($stareSoubory.Count -eq 0) {
         Write-Host "Žádné soubory starší než $DniStari dní nenalezeny." -ForegroundColor Green
@@ -2303,7 +2310,7 @@ Register-ScheduledTask -TaskName "DenniZaloha" -Action $akce -Trigger $spoust -D
 } catch {
     Write-Host "Chyba: $($_.Exception.Message)" -ForegroundColor Red
 }</code></pre></div>
-<p>Podmínka <code>if</code> (kapitola 13) porovná odpověď s textem „ano" — pokud sedí, <code>foreach</code> cyklus (kapitola 13) projde každý nalezený soubor a smaže ho (<code>Remove-Item</code>, kapitola 05). Pokud ne, nic se nestane a jen se to oznámí. Úplně na konci uzavíráme <code>catch</code> blok z první části — pokud by cokoliv v celém skriptu selhalo (třeba chybějící oprávnění při mazání), chyba se tady zachytí a vypíše srozumitelně, místo aby skript spadl s technickou hláškou.</p>
+<p>Podmínka <code>if</code> (kapitola 13) porovná odpověď s textem „ano“ — pokud sedí, <code>foreach</code> cyklus (kapitola 13) projde každý nalezený soubor a smaže ho (<code>Remove-Item</code>, kapitola 05). Pokud ne, nic se nestane a jen se to oznámí. Úplně na konci uzavíráme <code>catch</code> blok z první části — pokud by cokoliv v celém skriptu selhalo (třeba chybějící oprávnění při mazání), chyba se tady zachytí a vypíše srozumitelně, místo aby skript spadl s technickou hláškou.</p>
 <h3 id="cely-skript-pohromade">Celý skript pohromadě</h3>
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code><span class="code-token-comment"># uklid-stazenych.ps1</span>
 
@@ -2397,7 +2404,7 @@ try {
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>ssh admin@192.168.1.50</code></pre></div>
-<p>Připojí se přes SSH pod uživatelským jménem „admin" (nahraďte skutečným jménem pro dané zařízení) na zadanou adresu. Při prvním připojení se zeptá, zda důvěřujete otisku serveru — potvrdíte <kbd>ano</kbd>, pak zadáte heslo.</p>
+<p>Připojí se přes SSH pod uživatelským jménem „admin“ (nahraďte skutečným jménem pro dané zařízení) na zadanou adresu. Při prvním připojení se zeptá, zda důvěřujete otisku serveru — potvrdíte <kbd>ano</kbd>, pak zadáte heslo.</p>
 <p><b>Co z toho vyčtete:</b> syntaxe <code>uživatel@adresa</code> je standardní zápis SSH, funguje stejně u jakéhokoliv SSH serveru, nejen u PowerShellu.</p>
 </div></div>
 <h3 id="prakticky-priklad-ovladani-ups-pres-telnet">Praktický příklad — ovládání UPS přes telnet</h3>
@@ -2409,7 +2416,7 @@ try {
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>ups -st</code></pre></div>
 <p>Vrátí základní stavové hlášení — typicky něco jako <code>UPS status: ON LINE</code> (běží z elektřiny) nebo <code>ON BATTERY</code> (běží z baterie, tzn. je výpadek proudu).</p>
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>ups -soc</code></pre></div>
-<p>Vrátí stav nabití baterie v procentech (<code>soc</code> = state of charge) — rychlá odpověď na „kolik vydrží, kdyby teď vypadl proud".</p>
+<p>Vrátí stav nabití baterie v procentech (<code>soc</code> = state of charge) — rychlá odpověď na „kolik vydrží, kdyby teď vypadl proud“.</p>
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>detstatus -all</code></pre></div>
 <p>Podrobný výpis — na rozdíl od <code>ups -st</code> ukáže najednou všechno dostupné: napětí na vstupu i výstupu, zátěž v procentech, teplotu, zbývající čas běhu na baterii, výsledek posledního samotestu.</p>
 <p><b>Co z toho vyčtete:</b> pokud ve výstupu vidíte load (zátěž) trvale nad 80–90 %, UPS je poddimenzovaná pro připojené zařízení — stojí za zvážení přidat další UPS nebo odlehčit zátěž.</p>
@@ -2423,7 +2430,7 @@ try {
 <span><code>"&lt;nový_název&gt;"</code> <span class="syntax-required">POVINNÉ</span> — nové jméno v uvozovkách. Uvozovky jsou povinné vždy, když název obsahuje mezeru — bez mezery jdou vynechat, ale s nimi to funguje taky, takže je jednodušší je psát vždy.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>system -n "Serverovna UPS"</code></pre></div>
-<p>Přejmenuje UPS na „Serverovna UPS" — tenhle název se pak zobrazí ve webovém rozhraní, v SNMP odpovědích (kapitola 25) i v e-mailových upozorněních od UPS, takže se v nich snadno pozná, o kterou konkrétní jednotku jde (hodí se hlavně, když jich spravujete víc najednou).</p>
+<p>Přejmenuje UPS na „Serverovna UPS“ — tenhle název se pak zobrazí ve webovém rozhraní, v SNMP odpovědích (kapitola 25) i v e-mailových upozorněních od UPS, takže se v nich snadno pozná, o kterou konkrétní jednotku jde (hodí se hlavně, když jich spravujete víc najednou).</p>
 </div></div>
 <p>Stejným způsobem, jen jiným přepínačem, se nastavuje i umístění a kontaktní osoba:</p>
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>system -l "Serverovna, regál 3"</code></pre></div>
@@ -2431,12 +2438,12 @@ try {
 <h4 id="krok-5-odhlaseni">Krok 5 — odhlášení</h4>
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>exit</code></pre></div>
 <p>Ukončí telnetovou relaci. Funguje i <code>quit</code> se stejným efektem.</p>
-<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Příkazy výše (<code>ups -st</code>, <code>detstatus</code>, <code>system -n</code>) platí konkrétně pro APC Network Management Card. Jiný výrobce (Eaton, CyberPower, Legrand...) bude mít vlastní sadu příkazů s jinými názvy, ale princip — připojit se telnetem/SSH, zadat krátký textový příkaz, dostat odpověď — je u všech stejný. Přesný seznam příkazů pro váš konkrétní model najdete v manuálu k síťové kartě, obvykle pod názvem „CLI Guide" nebo „Command Line Interface Guide".</div></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Příkazy výše (<code>ups -st</code>, <code>detstatus</code>, <code>system -n</code>) platí konkrétně pro APC Network Management Card. Jiný výrobce (Eaton, CyberPower, Legrand...) bude mít vlastní sadu příkazů s jinými názvy, ale princip — připojit se telnetem/SSH, zadat krátký textový příkaz, dostat odpověď — je u všech stejný. Přesný seznam příkazů pro váš konkrétní model najdete v manuálu k síťové kartě, obvykle pod názvem „CLI Guide“ nebo „Command Line Interface Guide“.</div></div>
 <h3 id="specificky-pripad-ups-pripojena-pres-synology-nas-napr-ds118">Specifický případ — UPS připojená přes Synology NAS (např. DS118)</h3>
 <p>Pokud UPS nemá vlastní síťovou kartu, ale je připojená kabelem USB přímo do Synology NAS, mění se postup — nepřipojujete se telnetem přímo na UPS, ale <b>přes SSH na samotný Synology server</b>, který pak UPS vidí jako své lokální zařízení. DSM k tomu pod kapotou používá open-source nástroj <b>NUT</b> (Network UPS Tools), se kterým Synology dlouhodobě oficiálně spolupracuje.</p>
 <ol>
 <li>V DSM zapněte vzdálený přístup: <b>Ovládací panely → Terminál a SNMP (nebo Služby) → Zapnout službu SSH</b>. Telnet Synology kvůli bezpečnosti nenabízí, náhradou je právě SSH ze <a href="#telnet-ssh">začátku této kapitoly</a>.</li>
-<li>V <b>Ovládací panely → Hardware a napájení → UPS</b> zaškrtněte „Povolit podporu UPS" — tím DSM začne UPS sledovat a nastaví zmíněný NUT na pozadí.</li>
+<li>V <b>Ovládací panely → Hardware a napájení → UPS</b> zaškrtněte „Povolit podporu UPS“ — tím DSM začne UPS sledovat a nastaví zmíněný NUT na pozadí.</li>
 <li>Připojte se: <code>ssh admin@192.168.1.X</code> (IP adresa vašeho DS118).</li>
 </ol>
 <div class="example"><div class="example-head">Příklady použití — po přihlášení přes SSH</div><div class="example-body">
@@ -2455,7 +2462,7 @@ try {
 <div class="command"><pre><code><span class="command-prompt">$</span>upsc ups@localhost battery.charge</code></pre></div>
 <p>Nabití baterie v procentech — stejná informace jako <code>ups -soc</code> u přímo síťové UPS.</p>
 </div></div>
-<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Konfigurační soubory NUT na DSM najdete v <code>/usr/syno/etc/ups/</code> (<code>ups.conf</code>, <code>upsmon.conf</code>...) — tam se dá i ručně doladit chování, které DSM grafika nenabízí. V <b>Ovládací panely → Hardware a napájení → UPS</b> je navíc volba „Povolit síťový UPS server", díky které stejnou USB připojenou UPS mohou sledovat i další Synology zařízení ve stejné síti.</div></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Konfigurační soubory NUT na DSM najdete v <code>/usr/syno/etc/ups/</code> (<code>ups.conf</code>, <code>upsmon.conf</code>...) — tam se dá i ručně doladit chování, které DSM grafika nenabízí. V <b>Ovládací panely → Hardware a napájení → UPS</b> je navíc volba „Povolit síťový UPS server“, díky které stejnou USB připojenou UPS mohou sledovat i další Synology zařízení ve stejné síti.</div></div>
 <h3 id="bez-telnetu-prime-tcp-spojeni-ciste-v-powershellu">Bez telnetu — přímé TCP spojení čistě v PowerShellu</h3>
 <p>Pokud telnet klienta nechcete instalovat vůbec, nebo potřebujete poslat jen jeden jednoduchý příkaz ze skriptu (ne interaktivní relaci), jde se k zařízení připojit přímo z PowerShellu přes syrové síťové spojení.</p>
 <div class="code-block code-block-powershell"><div class="code-block-head"><span>PowerShell</span></div><pre><code>$spojeni = New-Object System.Net.Sockets.TcpClient("192.168.1.50", 23)
@@ -2475,7 +2482,7 @@ $spojeni.Close()</code></pre></div>
 
 <section class="section">
 <h2 id="snmp">SNMP dotazy na zařízení</h2>
-<p>SNMP je protokol stavěný přímo pro monitoring síťových zařízení — UPS, switche, tiskárny. Na rozdíl od telnetu/SSH (kapitola 24) nejde o přihlášení do textového menu, ale o jednoduchý dotaz „dej mi hodnotu téhle konkrétní věci" (napětí baterie, zátěž, teplota), podle čísla zvaného <b>OID</b>.</p>
+<p>SNMP je protokol stavěný přímo pro monitoring síťových zařízení — UPS, switche, tiskárny. Na rozdíl od telnetu/SSH (kapitola 24) nejde o přihlášení do textového menu, ale o jednoduchý dotaz „dej mi hodnotu téhle konkrétní věci“ (napětí baterie, zátěž, teplota), podle čísla zvaného <b>OID</b>.</p>
 <h3 id="powershell-nema-snmp-vestavene-potrebujete-modul">PowerShell nemá SNMP vestavěné — potřebujete modul</h3>
 <p>Stejně jako <code>Out-GridView</code> v <a href="#format">kapitole 10</a>, ani SNMP není v základní instalaci PowerShellu. Nejpoužívanější veřejný modul se jmenuje <b>Proxx.SNMP</b>.</p>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
@@ -2487,7 +2494,7 @@ $spojeni.Close()</code></pre></div>
 <div class="syntax">Invoke-SnmpGet -IpAddress <span class="placeholder">adresa</span> -OID <span class="placeholder">identifikátor</span> -Community <span class="placeholder">heslo</span>
 <div class="syntax-legend"><span><code>-IpAddress &lt;adresa&gt;</code> <span class="syntax-required">POVINNÉ</span> — IP adresa zařízení.</span>
 <span><code>-OID &lt;identifikátor&gt;</code> <span class="syntax-required">POVINNÉ</span> — číselný identifikátor hodnoty, kterou chcete zjistit (např. <code>1.3.6.1.2.1.1.1.0</code> pro popis zařízení) — najdete ho v MIB dokumentaci výrobce.</span>
-<span><code>-Community &lt;heslo&gt;</code> <span class="syntax-optional">VOLITELNÉ</span> — jakési „heslo" pro SNMP, u starších/výchozích nastavení bývá <code>public</code>. Bez zadání se <code>public</code> použije automaticky.</span></div></div>
+<span><code>-Community &lt;heslo&gt;</code> <span class="syntax-optional">VOLITELNÉ</span> — jakési „heslo“ pro SNMP, u starších/výchozích nastavení bývá <code>public</code>. Bez zadání se <code>public</code> použije automaticky.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Invoke-SnmpGet -IpAddress 192.168.1.50 -OID 1.3.6.1.2.1.1.1.0</code></pre></div>
 <p>Zjistí základní popis zařízení (standardní OID, funguje téměř univerzálně) — ideální první test, že SNMP na zařízení vůbec odpovídá.</p>
@@ -2502,7 +2509,7 @@ $spojeni.Close()</code></pre></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Invoke-SnmpGet -IpAddress 192.168.1.50 -OID 1.3.6.1.2.1.33.1.2.4.0</code></pre></div>
 <p>Zeptá se na <code>upsEstimatedChargeRemaining</code> — odhadované nabití baterie v procentech. Je to SNMP obdoba příkazu <code>ups -soc</code>, který jsme použili přes telnet v <a href="#telnet-ssh">kapitole 24</a> — jen tenhle způsob jde snáz automatizovat a pravidelně sbírat do grafu.</p>
-<p><b>Co z toho vyčtete:</b> pokud dotaz vrátí chybu „no such object" místo čísla, znamená to, že konkrétní UPS standardní UPS-MIB nepodporuje a je potřeba najít ekvivalentní OID ve výrobcem specifickém MIB.</p>
+<p><b>Co z toho vyčtete:</b> pokud dotaz vrátí chybu „no such object“ místo čísla, znamená to, že konkrétní UPS standardní UPS-MIB nepodporuje a je potřeba najít ekvivalentní OID ve výrobcem specifickém MIB.</p>
 </div></div>
 <div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Další užitečné standardní OID ze stejné skupiny: <code>1.3.6.1.2.1.33.1.2.1.0</code> (stav baterie — normální/vybitá/nízká), <code>1.3.6.1.2.1.33.1.2.3.0</code> (odhadovaný zbývající čas běhu v minutách), <code>1.3.6.1.2.1.33.1.4.1.0</code> (zdroj výstupní energie — síť, nebo baterie).</div></div>
 </section>
@@ -2552,7 +2559,7 @@ $spojeni.Close()</code></pre></div>
 <span><code>-FullAccess &lt;uživatel&gt;</code> <span class="syntax-optional">VOLITELNÉ</span> — kdo má mít plný přístup. Bez zadání se sdílení vytvoří, ale se základním oprávněním jen pro čtení.</span></div></div>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>New-SmbShare -Name "Zaloha" -Path "D:\Zaloha" -FullAccess "Everyone"</code></pre></div>
-<p>Sdílí složku D:\Zaloha pod síťovým názvem „Zaloha", přístupnou pro kohokoliv v síti. Vyžaduje práva správce.</p>
+<p>Sdílí složku D:\Zaloha pod síťovým názvem „Zaloha“, přístupnou pro kohokoliv v síti. Vyžaduje práva správce.</p>
 </div></div>
 <h3 id="get-smbsession-kdo-je-prave-pripojeny">Get-SmbSession — kdo je právě připojený</h3>
 <div class="example"><div class="example-head">Příklad použití</div><div class="example-body">
@@ -2592,12 +2599,12 @@ $spojeni.Close()</code></pre></div>
 
 <section class="section">
 <h2 id="certifikaty">Certifikáty</h2>
-<p>Pokud se na UPS, switch nebo jiné zařízení připojujete přes zabezpečené webové rozhraní (HTTPS) nebo SSH, používá certifikát — a ten má datum platnosti. PowerShell k certifikátům přistupuje stejně jako k souborům, přes speciální „disk" <code>Cert:\</code>.</p>
+<p>Pokud se na UPS, switch nebo jiné zařízení připojujete přes zabezpečené webové rozhraní (HTTPS) nebo SSH, používá certifikát — a ten má datum platnosti. PowerShell k certifikátům přistupuje stejně jako k souborům, přes speciální „disk“ <code>Cert:\</code>.</p>
 <h3 id="prochazeni-ulozenych-certifikatu">Procházení uložených certifikátů</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Get-ChildItem -Path <span class="placeholder">Cert:\CurrentUser\My</span>
 <div class="syntax-legend"><span><code>Get-ChildItem</code> — stejný příkaz z <a href="#soubory">kapitoly 05</a>, jen tentokrát míří na certifikáty místo souborů.</span>
-<span><code>Cert:\CurrentUser\My</code> <span class="syntax-required">POVINNÉ</span> — umístění v „úložišti" certifikátů. <code>CurrentUser\My</code> jsou osobní certifikáty vašeho účtu, <code>LocalMachine\My</code> certifikáty celého počítače.</span></div></div>
+<span><code>Cert:\CurrentUser\My</code> <span class="syntax-required">POVINNÉ</span> — umístění v „úložišti“ certifikátů. <code>CurrentUser\My</code> jsou osobní certifikáty vašeho účtu, <code>LocalMachine\My</code> certifikáty celého počítače.</span></div></div>
 <div class="example"><div class="example-head">Příklady použití</div><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Get-ChildItem -Path Cert:\CurrentUser\My</code></pre></div>
 <p>Vypíše osobní certifikáty uložené pro váš uživatelský účet.</p>
@@ -2683,7 +2690,7 @@ const site = {
   breakpoint: 900,
   width: { default: 280, min: 220, max: 520 },
   texts: { portal: '← Zpět na rozcestník' },
-  footer: { text: 'PowerShell · Kompletní návod od základů', links: [], year: '2026', version: '01.01', created: '10/2026', updated: '24. 12. 2026' }
+  footer: { text: 'PowerShell · Kompletní návod od základů', links: [], year: '2026', version: '01.02', created: '10/2026', updated: '24. 12. 2026' }
 };
 const chapters = [
   { num: '00', name: 'Práce s PowerShellem ve Windows 11', file: 'powershell.html' }
@@ -3136,8 +3143,8 @@ const chapters = [
 // ===== SIDEBAR-INIT - konec =====
 </script>
 <script>
-/* toolkit.js · r2026-12-24b · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk 9d1f91bcd7bb) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
+/* toolkit.js · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk 9f7aa4556227) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
 /* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
    značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
    Stránka musí jít číst i bez tohoto skriptu.
@@ -3332,7 +3339,25 @@ var TOOLKIT_SETTINGS = {
   /* ===== TOOLKIT: WRAP ===== */
   // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
   // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
+  // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  function keepWords(code) {
+    var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
+    texts.forEach(function (node) {
+      var part = document.createDocumentFragment();
+      node.data.split(/(\s+)/).forEach(function (word) {
+        if (/^[\w-]*-[\w-]*\w[=:]?$/.test(word) && word.length < 25) {
+          var s = document.createElement('span');
+          s.className = 'toolkit-keep-word';
+          s.textContent = word;
+          part.appendChild(s);
+        } else part.appendChild(document.createTextNode(word));
+      });
+      node.parentNode.replaceChild(part, node);
+    });
+  }
   function setupWrap() {
+    each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
     function check() {
       each('.code-block pre, .command pre, .output pre', function (pre) {
         var box = pre.parentNode;

@@ -1,483 +1,959 @@
 <!DOCTYPE html>
+<!-- O WEBU
+Název: Alternativa instalace programů – Winget (CZ)
+Zkratka: winget
+O čem: návod na winget, správce balíčků ve Windows 11 – hledání, instalace, aktualizace a odinstalace aplikací příkazem a jejich přenos na nový počítač.
+GitHub: Ostatni/winget.html
+Verze: 01.00
+Možnosti: Style c, Sidebar c2-1, ukazatel čtení b, terminologie en_cz
+Výjimky:
+- Výchozí vzhled je den (jako původní stránka); noc je ze Style & Toolkit s modrou z původních oken příkazů.
+- Paleta podle původní stránky; hlavní modrá je kvůli čitelnosti tmavší (#115aa2 místo #0b6fd1), stejně jako barvy upozornění. Barvy jsou shodné s návodem PowerShell, jen pozadí je původní (#eef4fa).
+- Písma z původní stránky: Rajdhani (nadpisy), Inter (text), JetBrains Mono (kód). Sada čísel A.
+- Okna příkazů jsou ve dne světlá (původně tmavá), jako u ostatních webů.
+- Výjimka ve stylu a v Toolkitu (oddíl TOOLKIT: WRAP): přepínače jako --accept-package-agreements a názvy souborů s pomlčkou se nerozdělují, ani dlouhé, ani v běžném textu; při další verzi segmentu zachovat.
+Historie:
+- 01.00 | 2026-12-24 | převod do jednotného stylu; opravené chyby v textu (import nedostupné aplikace, parametr --id, čárka v souboru JSON, názvosloví, uvozovky)
+-->
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alternativa instalace programů – Winget (CZ)</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:      #eef4fa;
-    --panel:   #ffffff;
-    --deep:    #063a6e;
-    --blue:    #0b6fd1;
-    --blue2:   #1668b8;
-    --line:    #cfe0f0;
-    --text:    #0e1f33;
-    --muted:   #4b6a89;
-    --dim:     #7d99b4;
-    --green:   #1a9e6b;
-    --amber:   #c2790f;
-    --mono:    'JetBrains Mono', monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* style.css · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 8000ca685646) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
+/* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
+   Barva smí být jen v definici proměnné; jinde jen var(--…). */
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
-  }
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
-  /* ── PROGRESS BAR ── */
-  .progress-bar {
-    position: fixed; top: 0; left: 0; height: 2px;
-    background: linear-gradient(90deg, var(--blue), var(--deep));
-    z-index: 999; width: 0%; transition: width .1s;
-  }
+/* ===== STYLE: PROMENNE ===== */
+:root {
+  --web-theme-default: day;
 
-  /* ── SIDEBAR ── */
-  .sidebar {
-    position: fixed; left: 0; top: 0; width: 260px; height: 100vh;
-    background: var(--panel);
-    border-right: 1px solid var(--line);
-    overflow-y: auto; z-index: 200;
-  }
-  .sidebar::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--blue), var(--deep));
-  }
-  .sidebar-brand { padding: 28px 22px 18px; border-bottom: 1px solid var(--line); }
-  .sidebar-back {
-    display: flex; align-items: center; gap: 6px; color: var(--muted);
-    text-decoration: none; font-family: var(--mono); font-size: 11px;
-    letter-spacing: .06em; text-transform: uppercase; margin-bottom: 16px;
-  }
-  .sidebar-back:hover { color: var(--blue); }
-  .sidebar-title { display: flex; align-items: center; gap: 10px; }
-  .sidebar-badge {
-    background: var(--blue); color: #fff; font-family: var(--mono);
-    font-size: 9px; font-weight: 600; letter-spacing: 2px; padding: 3px 7px;
-    clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
-  }
-  .sidebar-name { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; color: var(--deep); }
-  .sidebar-name small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; color: var(--dim); font-weight: 400; margin-top: 2px; }
+  /* paleta (výchozí vzhled = den) */
+  --web-accent: #115aa2;
+  --web-background: #eef4fa;
+  --web-surface: #ffffff;
+  --web-card: #ffffff;
+  --web-border: #cfe0f0;
+  --web-text: #0e1f33;
+  --web-text-muted: #4b6a89;
+  --web-heading: #063a6e;
+  --web-heading-1: var(--web-heading);
+  --web-heading-2: var(--web-heading);
+  --web-heading-3: var(--web-heading);
+  --web-heading-4: var(--web-heading);
+  --web-on-accent: #ffffff;
+  --web-on-state: #ffffff;
+  --web-shadow: rgba(0, 0, 0, .35);
+  --web-overlay: rgba(0, 0, 0, .6);
+  --mockup-bios-background: #0000aa;
+  --mockup-bios-text: #ffffff;
+  --mockup-bios-border: #5555ff;
+  --mockup-bios-head: #aaaaaa;
+  --mockup-bios-head-text: #000000;
+  /* pracovní list (papír – stejný v noci i ve dne) a hodnoty nákresu BIOSu */
+  --worksheet-paper: #ffffff;
+  --worksheet-ink: #111111;
+  --worksheet-strong: #000000;
+  --worksheet-line: #888888;
+  --worksheet-soft: #bbbbbb;
+  --worksheet-formula: #f5f5f5;
+  --mockup-bios-value: #ffff55;
+  --mockup-bios-on: #55ff55;
+  --mockup-bios-off: #ff5555;
 
-  .nav-label {
-    padding: 16px 22px 6px; font-family: var(--mono); font-size: 9px;
-    letter-spacing: .16em; text-transform: uppercase; color: var(--dim);
-  }
-  .nav-item {
-    display: flex; align-items: center; gap: 9px; padding: 7px 22px;
-    color: var(--muted); text-decoration: none; font-size: 13px;
-    border-left: 2px solid transparent; transition: all .2s;
-  }
-  .nav-item:hover, .nav-item.active { color: var(--deep); background: rgba(11,111,209,.06); border-left-color: var(--blue); }
-  .nav-item.sub { padding-left: 34px; font-size: 12px; }
-  .nav-num {
-    font-family: var(--mono); font-size: 9px; color: var(--blue);
-    background: rgba(11,111,209,.1); border: 1px solid rgba(11,111,209,.25);
-    padding: 1px 5px; min-width: 24px; text-align: center; flex-shrink: 0;
-  }
 
-  /* ── LAYOUT ── */
-  .main { margin-left: 260px; max-width: 1470px; padding: 56px 56px 20px; }
-  footer { margin-left: 260px; padding: 24px 56px; border-top: 1px solid var(--line); }
+  /* skupinové barvy štítků */
+  --group-2: #1f7f76;
+  --group-3: #3557c4;
+  --group-4: #7b45b0;
+  --group-5: #b0386a;
+  --group-6: #4f7f1f;
 
-  /* ── HERO (terminal window motiv) ── */
-  .hero {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-    overflow: hidden; margin-bottom: 48px; box-shadow: 0 10px 30px rgba(11,111,209,.08);
-  }
-  .hero-bar { background: var(--deep); padding: 9px 18px; display: flex; align-items: center; gap: 7px; }
-  .hero-dot { width: 9px; height: 9px; border-radius: 50%; background: #9cc3e8; }
-  .hero-bar span.label { margin-left: 8px; color: #cfe4fb; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
-  .hero-body { padding: 32px 34px; }
-  .hero h1 { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 34px; color: var(--deep); letter-spacing: -.3px; }
-  .hero p { color: var(--muted); font-size: 14.5px; margin-top: 10px; max-width: 620px; }
-  .hero-cmd {
-    margin-top: 20px; background: var(--text); border-radius: 6px; padding: 12px 16px;
-    font-family: var(--mono); font-size: 13px; color: #8fd3ff;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .hero-cmd .prompt { color: #5fb6ff; }
+  /* odkazy */
+  --link-external: #1b5fd1;
+  --link-video: #c62828;
 
-  /* ── SEKCE ── */
-  .section { margin-bottom: 52px; scroll-margin-top: 24px; }
-  .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  .section-num {
-    font-family: var(--mono); font-size: 11px; color: var(--blue);
-    background: rgba(11,111,209,.08); border: 1px solid rgba(11,111,209,.25);
-    padding: 3px 8px;
-  }
-  .section h2 { font-family: 'Rajdhani', sans-serif; font-size: 23px; font-weight: 700; color: var(--deep); }
+  /* role a stavy */
+  --state-success: #17703f;
+  --state-danger: #c62828;
+  --state-warning: #a3500b;
+  --state-info: #155cad;
+  --state-note: #6b4fc0;
+  --state-tip: #0d6b61;
+  /* proužek podle jazyka kódu (data-code-stripe) */
+  --code-stripe-bash: #1e8a4f;
+  --code-stripe-cmd: #5c6370;
+  --code-stripe-css: #1b6fd1;
+  --code-stripe-html: #c2410c;
+  --code-stripe-js: #a16207;
+  --code-stripe-json: #7b45b0;
+  --code-stripe-powershell: #1f5fbf;
+  --code-stripe-python: #a16207;
+  --code-stripe-sql: #12867a;
+  --code-stripe-text: #5c6370;
+  --code-stripe-vba: #7b45b0;
+  --code-stripe-yaml: #b0386a;
+  /* barvy slov v kódu (code-token-*) */
+  --code-token-comment: #6a737d;
+  --code-token-command: #b35900;
+  --code-token-key: #005cc5;
+  --code-token-value: #032f62;
+  --code-token-keyword: #d73a49;
+  --code-token-string: #032f62;
 
-  .section > p { color: var(--muted); margin-bottom: 14px; }
+  /* okna kódu */
+  --code-background: #f0f2f7;
+  --code-text: #0e1f33;
+  --code-head: #e2e6ef;
 
-  h3.sub-title {
-    font-family: 'Rajdhani', sans-serif; font-size: 17px; font-weight: 700;
-    color: var(--deep); margin: 26px 0 8px;
-  }
+  /* písma */
+  --font-text: "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Rajdhani", var(--font-text);
+  --font-code: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
 
-  /* ── PŘÍKAZOVÝ BLOK (terminál styl) ── */
-  .cmd {
-    background: var(--text); border-radius: 6px; margin: 10px 0;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px; font-family: var(--mono); font-size: 13px; color: #8fd3ff;
-  }
-  .cmd .prompt { color: #5fb6ff; margin-right: 2px; }
-  .copy-btn {
-    font-family: var(--mono); font-size: 10px; color: #8fd3ff;
-    background: rgba(143,211,255,.12); border: 1px solid rgba(143,211,255,.3);
-    border-radius: 4px; padding: 3px 9px; cursor: pointer; flex-shrink: 0; margin-left: 14px;
-    transition: background .2s;
-  }
-  .copy-btn:hover { background: rgba(143,211,255,.22); }
+  /* velikosti nadpisů (rem – rostou s písmem webu i s A− / A+) */
+  --heading-1-size: 2.6rem;
+  --heading-2-size: 1.55rem;
+  --heading-3-size: 1.25rem;
+  --heading-4-size: 1.1rem;
 
-  /* ── VÍCEŘÁDKOVÝ BLOK ── */
-  .cmd-block {
-    background: var(--text); border-radius: 6px; margin: 10px 0; padding: 14px 16px;
-    font-family: var(--mono); font-size: 13px; color: #8fd3ff;
-  }
-  .cmd-block pre { white-space: pre; overflow-x: auto; margin: 0 0 10px; line-height: 1.6; }
-  .cmd-block .cmd-block-actions { display: flex; justify-content: flex-end; }
+  /* rozměry */
+  --radius: 6px;
+  --callout-radius: var(--radius);
+  --space: 1rem;
+  --line-height: 1.65;
+  --font-size: 14px;
+  --content-width: 100%;
 
-  /* ── KARTA PŘÍKAZU ── */
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--blue);
-    border-radius: 4px; padding: 18px 22px; margin-bottom: 14px;
-  }
-  .card h4 { font-family: var(--mono); font-size: 13px; color: var(--deep); letter-spacing: .3px; margin-bottom: 6px; }
-  .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+  /* symboly komponent */
+  --menu-separator: "›";
+  --steps-connector: "↓";
+  --diagram-connector: "→";
+  --diagram-connector-vertical: "↓";
 
-  /* ── ALERT BOXY ── */
-  .alert { display: flex; gap: 12px; border: 1px solid; border-radius: 6px; padding: 13px 16px; margin: 16px 0; font-size: 13.5px; }
-  .alert-tip  { border-color: rgba(26,158,107,.35); background: rgba(26,158,107,.06); }
-  .alert-warn { border-color: rgba(194,121,15,.35); background: rgba(194,121,15,.06); }
-  .alert-info { border-color: rgba(11,111,209,.3);  background: rgba(11,111,209,.05); }
-  .alert-icon { flex-shrink: 0; }
-  .alert b { color: var(--deep); }
+}
 
-  /* ── KROKY (číslované) ── */
-  .steps { list-style: none; counter-reset: step; }
-  .steps li {
-    counter-increment: step; display: flex; gap: 14px; align-items: flex-start;
-    padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .steps li:last-child { border-bottom: none; }
-  .steps li::before {
-    content: counter(step); font-family: var(--mono); font-size: 11px; color: #fff;
-    background: var(--blue); min-width: 22px; height: 22px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
-  }
-  .steps li b { color: var(--deep); }
-  .steps code { font-family: var(--mono); font-size: 12.5px; color: var(--blue2); background: rgba(11,111,209,.08); padding: 1px 6px; border-radius: 3px; }
+/* proměnné odvozené z hlavní barvy – na <body>, aby je přepočítala i barva části (.part-…) a druhý vzhled */
+body {
+  --web-accent-light: color-mix(in srgb, var(--web-accent) 55%, #ffffff);
+  --web-accent-soft: color-mix(in srgb, var(--web-accent) 14%, transparent);
+  --web-accent-dim: color-mix(in srgb, var(--web-accent) 70%, var(--web-background));
+  --group-1: var(--web-accent);
+  --link-internal: var(--web-accent);
 
-  a.inline-link { color: var(--blue); font-weight: 500; }
+  /* čísla – sada A (výchozí): šikmý tvar, podbarvení; vybraná položka plná */
+  --number-skew: -14deg;
+  --number-radius: 2px;
+  --number-color: var(--web-accent);
+  --number-background: color-mix(in srgb, var(--web-accent) 16%, transparent);
+  --number-border: color-mix(in srgb, var(--web-accent) 45%, transparent);
+  --number-title-color: var(--number-color);
+  --number-title-background: var(--number-background);
+  --number-title-border: var(--number-border);
+  --number-active-color: var(--web-on-accent);
+  --number-active-background: var(--web-accent);
+  --number-active-border: var(--web-accent);
+}
 
-  footer p { font-size: 12px; color: var(--dim); font-family: var(--mono); }
-  footer a { color: var(--blue); text-decoration: none; }
-  .footer-back {
-    display: inline-flex; align-items: center; gap: 6px; color: var(--blue);
-    text-decoration: none; font-family: var(--mono); font-size: 11px;
-    background: rgba(11,111,209,.08); border: 1px solid rgba(11,111,209,.25);
-    padding: 6px 14px; margin-top: 8px;
-  }
-  .footer-back:hover { background: rgba(11,111,209,.15); }
+/* druhý vzhled (noc) – samostatná sada barev, ne kopie dne */
+html[data-toolkit-theme="night"] {
+  --web-accent: #5fb6ff;
+  --web-background: #0d0f14;
+  --web-surface: #13161e;
+  --web-card: #181c27;
+  --web-border: #252b3b;
+  --web-text: #d8dce8;
+  --web-text-muted: #8b93a7;
+  --web-heading: #f1f3f8;
+  --web-on-accent: #14100a;
+  --group-2: #4fb3a9;
+  --group-3: #6f8fe8;
+  --group-4: #b07ce0;
+  --group-5: #e06f9b;
+  --group-6: #8fc25a;
+  --link-external: #6fa8ff;
+  --link-video: #ff5c5c;
+  --state-success: #3ec27a;
+  --state-danger: #ff5c5c;
+  --state-warning: #ff8c1a;
+  --state-info: #4fa3ff;
+  --state-note: #a98bf0;
+  --state-tip: #3ec2b0;
+  /* proužek podle jazyka kódu (data-code-stripe) */
+  --code-stripe-bash: #3fb950;
+  --code-stripe-cmd: #9da5b4;
+  --code-stripe-css: #4fa3ff;
+  --code-stripe-html: #ff7b54;
+  --code-stripe-js: #e3b341;
+  --code-stripe-json: #d2a8ff;
+  --code-stripe-powershell: #58a6ff;
+  --code-stripe-python: #f0c43c;
+  --code-stripe-sql: #3ec2b0;
+  --code-stripe-text: #8b949e;
+  --code-stripe-vba: #b07ce0;
+  --code-stripe-yaml: #ff6f91;
+  /* barvy slov v kódu (code-token-*) */
+  --code-token-comment: #7d8590;
+  --code-token-command: #ffa657;
+  --code-token-key: #79c0ff;
+  --code-token-value: #a5d6ff;
+  --code-token-keyword: #ff7b72;
+  --code-token-string: #a5d6ff;
+  --code-background: #0a0c10;
+  --code-text: #d8dce8;
+  --code-head: #1a1f2b;
+}
 
-  /* ── MOBILNÍ HAMBURGER MENU ── */
-  .menu-toggle {
-    display: none; position: fixed; top: 14px; left: 14px; z-index: 300;
-    width: 42px; height: 42px; align-items: center; justify-content: center;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-    font-size: 20px; color: var(--deep); cursor: pointer;
-    box-shadow: 0 4px 14px rgba(11,111,209,.15);
-  }
-  .sidebar-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(6,20,36,.45); z-index: 190;
-  }
+html[data-toolkit-theme="night"] body {
+  --web-accent-light: color-mix(in srgb, var(--web-accent) 70%, #ffffff);
+  --web-accent-dim: color-mix(in srgb, var(--web-accent) 60%, var(--web-background));
+}
 
-  @media (max-width: 900px) {
-    .menu-toggle { display: flex; }
-    .sidebar {
-      transform: translateX(-100%);
-      transition: transform .25s ease;
-      box-shadow: 6px 0 24px rgba(0,0,0,.2);
-    }
-    .sidebar.open { transform: translateX(0); }
-    .sidebar-backdrop.open { display: block; }
-    .main, footer { margin-left: 0; padding: 36px 24px 36px 72px; max-width: none; }
-    .hero h1 { font-size: 27px; }
+
+/* šířka okna: písmo webu a největší šířka textu */
+@media (min-width: 900px)  { :root { --font-size: 15px; --content-width: 1000px; } }
+@media (min-width: 1350px) { :root { --font-size: 16px; --content-width: 1300px; } }
+@media (min-width: 1700px) { :root { --font-size: 17px; --content-width: 1700px; } }
+@media (min-width: 2240px) { :root { --font-size: 18px; --content-width: 2100px; } }
+
+/* ===== STYLE: ZAKLAD ===== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: calc(var(--font-size) + var(--toolkit-font-shift, 0px)); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--web-background);
+  color: var(--web-text);
+  font-family: var(--font-text);
+  line-height: var(--line-height);
+}
+.main-content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 1.25) calc(var(--space) * 3);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; margin: 1.6em 0 .6em; }
+h1 { font-size: var(--heading-1-size); color: var(--web-heading-1); margin-top: .4em; }
+h2 {
+  font-size: var(--heading-2-size); color: var(--web-heading-2);
+  padding-bottom: .3em; border-bottom: 1px solid var(--web-border);
+  display: flex; align-items: center; gap: .5em; scroll-margin-top: var(--space);
+}
+h3 { font-size: var(--heading-3-size); color: var(--web-heading-3); scroll-margin-top: var(--space); display: flex; align-items: center; gap: .5em; }
+h4 { font-size: var(--heading-4-size); color: var(--web-heading-4); scroll-margin-top: var(--space); }
+@media (max-width: 899px) { h1 { font-size: calc(var(--heading-1-size) * .72); } h2 { font-size: calc(var(--heading-2-size) * .9); } }
+p { margin: 0 0 .9em; }
+a { color: var(--link-internal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+strong { color: var(--web-heading); }
+ul, ol { margin: 0 0 1em; padding-left: 1.5em; }
+li { margin: .25em 0; }
+ol li::marker { color: var(--web-accent); font-weight: 700; }
+hr { border: 0; border-top: 1px solid var(--web-border); margin: 2em 0; }
+code {
+  font-family: var(--font-code); font-size: .9em;
+  background: var(--web-accent-soft); color: var(--web-heading);
+  padding: .08em .35em; border-radius: calc(var(--radius) * .6);
+}
+:not(pre) > code { overflow-wrap: anywhere; } /* dlouhá cesta v textu se zalomí, okna kódu ne */
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--web-accent); outline-offset: 2px; }
+::selection { background: var(--web-accent); color: var(--web-on-accent); }
+
+/* ===== STYLE: KOMPONENTY - TEXT A UPOZORNENI ===== */
+/* hlavička stránky */
+.page-header { margin: 0 0 calc(var(--space) * 2); }
+.page-header h1 { display: flex; align-items: center; gap: .45em; margin: .1em 0 .3em; }
+.page-header-label { font-family: var(--font-code); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--web-accent); }
+
+.page-header-terminal { background: var(--code-background); border: 1px solid var(--web-border); border-radius: var(--radius); padding: var(--space) calc(var(--space) * 1.25); font-family: var(--font-code); }
+.page-header-terminal h1 { font-family: var(--font-code); }
+.page-header-terminal .page-header-label::before { content: "$ "; color: var(--web-text-muted); }
+
+/* úvod, čtecí blok, dělič, tučně v barvě webu */
+.lead { font-size: 1.12rem; color: var(--web-text-muted); max-width: 70ch; }
+
+.section { margin: calc(var(--space) * 2) 0; }
+
+/* odkazy ven a na video */
+.link-external { color: var(--link-external); }
+.link-external::after { content: " ↗"; font-size: .85em; }
+.link-video { color: var(--link-video); }
+.link-video::before { content: "▶ "; font-size: .8em; }
+
+/* upozornění – 1. stupeň (ikona + podbarvení), 2. stupeň callout-framed */
+.callout {
+  --callout-color: var(--state-info);
+  display: flex; gap: .75em; align-items: flex-start;
+  margin: var(--space) 0; padding: .8em 1em;
+  background: color-mix(in srgb, var(--callout-color) 12%, transparent);
+  border-left: 3px solid var(--callout-color);
+  border-radius: 0 var(--callout-radius) var(--callout-radius) 0;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout-icon { flex-shrink: 0; font-size: 1.15em; line-height: 1.4; }
+
+.callout-info { --callout-color: var(--state-info); }
+.callout-tip { --callout-color: var(--state-tip); }
+.callout-warning { --callout-color: var(--state-warning); }
+
+/* 3. stupeň – alert: plná barva, bílý text, jen výjimečně */
+
+/* zdroj, otázka a odpověď */
+
+/* ===== STYLE: KOMPONENTY - KOD A TABULKY ===== */
+/* okno kódu */
+.code-block, .command {
+  position: relative; margin: var(--space) 0;
+  background: var(--code-background); color: var(--code-text);
+  border: 1px solid var(--web-border); border-radius: var(--radius); overflow: hidden;
+}
+.code-block-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5em;
+  padding: .35em .8em; background: var(--code-head);
+  font-family: var(--font-code); font-size: .75rem; letter-spacing: .04em; color: var(--web-text-muted);
+  border-bottom: 1px solid var(--web-border);
+}
+.code-block pre, .command pre {
+  margin: 0; padding: .8em 1em; overflow-x: auto;
+  font-family: var(--font-code); font-size: .86rem; line-height: 1.55; white-space: pre;
+}
+.code-block code, .command code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.code-block-text pre { white-space: pre-wrap; }
+/* příkaz s výzvou (výzva se nekopíruje); dlouhý se zalomí, vpravo je místo pro tlačítko Kopírovat */
+.command pre { padding-left: 1em; padding-right: 8.5em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.command-prompt { color: var(--web-accent); user-select: none; margin-right: .6em; }
+/* výstup */
+
+/* prompt pro AI */
+
+/* zástupný text */
+
+/* syntaxe s legendou */
+
+/* příklad */
+
+/* tabulky */
+table { border-collapse: collapse; margin: var(--space) 0; font-size: .92rem; width: auto; max-width: 100%; }
+th, td { padding: .45em .8em; border: 1px solid var(--web-border); text-align: left; vertical-align: top; }
+th { background: var(--web-surface); color: var(--web-heading); font-weight: 700; }
+
+.table-striped tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--web-surface) 60%, transparent); }
+
+.align-left { text-align: left; }
+.align-center { text-align: center; }
+
+.align-right-indent { text-align: right; padding-right: 1.6em; }
+.table-scroll { overflow-x: auto; margin: var(--space) 0; }
+.table-scroll > table { margin: 0; }
+
+/* prvek rozhraní, klávesa, cesta v menu */
+
+kbd { display: inline-block; min-width: 1.6em; padding: .05em .45em; font-family: var(--font-code); font-size: .85em; text-align: center; color: var(--web-heading); background: var(--web-card); border: 1px solid var(--web-border); border-bottom: 3px solid var(--web-accent); border-radius: calc(var(--radius) * .6); }
+
+/* proužek podle jazyka kódu: <html data-code-stripe="left|top">; jedno okno data-code-stripe="left|top|none" */
+.code-block { --code-stripe: var(--web-accent-dim); }
+
+.code-block-json { --code-stripe: var(--code-stripe-json); }
+
+.code-block-text { --code-stripe: var(--code-stripe-text); }
+
+html[data-code-stripe="left"] .code-block:not([data-code-stripe]), .code-block[data-code-stripe="left"] { border-left: 4px solid var(--code-stripe); }
+html[data-code-stripe="top"] .code-block:not([data-code-stripe]), .code-block[data-code-stripe="top"] { border-top: 3px solid var(--code-stripe); }
+.code-block[data-code-stripe="none"] { border-left-width: 1px; border-top-width: 1px; }
+
+/* barvy slov v kódu */
+
+/* schéma kreslené znaky: nezalamuje, bez Kopírovat, posun do strany */
+
+/* ===== STYLE: KOMPONENTY - KARTY A POSTUPY ===== */
+/* karta */
+.card { display: flex; flex-direction: column; gap: .35em; padding: 1em 1.1em; background: var(--web-card); border: 1px solid var(--web-border); border-radius: var(--radius); color: var(--web-text); text-decoration: none; }
+a.card:hover { border-color: var(--web-accent); }
+.card > h3, .card > h4 { margin-top: 0; }
+
+.card-title { display: block; font-weight: 700; color: var(--web-heading); }
+.card-text { display: block; font-size: .9rem; color: var(--web-text-muted); }
+.card-text > :last-child { margin-bottom: 0; }
+
+.card-stack { display: flex; flex-direction: column; gap: .6em; margin: var(--space) 0; }
+
+/* odkazy jako prvky */
+
+/* kroky a časová osa */
+
+/* název kroku nebo karty jako nadpis s kotvou: bez horního okraje běžného h4 */
+h4.card-title { margin: 0 0 .2em; }
+
+/* obrázky */
+.image { margin: var(--space) 0; }
+.image img { display: block; border-radius: var(--radius); border: 1px solid var(--web-border); cursor: zoom-in; }
+
+.image-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4em; min-height: 160px; padding: var(--space); border: 2px dashed var(--web-border); border-radius: var(--radius); background: var(--web-surface); color: var(--web-text-muted); text-align: center; font-size: .88rem; }
+.image-placeholder-name { font-family: var(--font-code); color: var(--web-heading); word-break: break-all; }
+
+/* problém → řešení */
+
+/* kontrolní seznam (ovládání dává Toolkit) */
+.checklist { list-style: none; padding: 0; margin: var(--space) 0; }
+.checklist > li { display: flex; gap: .6em; align-items: flex-start; padding: .35em .2em; border-bottom: 1px dashed var(--web-border); }
+.checklist > li::before { content: ""; flex-shrink: 0; width: 1.05em; height: 1.05em; margin-top: .25em; border: 2px solid var(--web-accent); border-radius: 50%; }
+
+.checklist > li.is-checked { color: var(--web-text-muted); text-decoration: line-through; }
+.checklist > li.is-checked::before { background: var(--web-accent); box-shadow: inset 0 0 0 2px var(--web-background); }
+
+/* ukázka průběhu (jen ke čtení) */
+
+/* štítky */
+
+/* karta s obrázkem vlevo, řada tlačítek dole */
+
+a.button { text-decoration: none; }
+
+/* paleta pro kroky a časovou osu: role, skupiny, volná barva --step-color / --timeline-color */
+
+/* ===== STYLE: KOMPONENTY - OSTATNI ===== */
+/* čísla stránky, kapitoly a kroku – společný tvar ze sady čísel */
+.page-number, .chapter-number {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  min-width: 2.5em; height: 1.6em; padding: 0 .45em;
+  font-family: var(--font-code); font-size: .72rem; font-weight: 700; line-height: 1;
+  color: var(--number-color); background: var(--number-background);
+  border: 1.5px solid var(--number-border); border-radius: var(--number-radius);
+  transform: skewX(var(--number-skew));
+}
+.page-number > *, .chapter-number > * { transform: skewX(calc(var(--number-skew) * -1)); }
+
+.page-number:empty, .chapter-number:empty { display: none; }
+h1 > .page-number { font-size: .42em; height: 1.7em; color: var(--number-title-color); background: var(--number-title-background); border-color: var(--number-title-border); }
+h2 > .chapter-number { font-size: .5em; height: 1.7em; }
+h3 > .chapter-number { font-size: .55em; height: 1.7em; }
+
+/* velké číslo, stavová tečka */
+
+/* nákres programu */
+
+/* schéma z boxů a spojek */
+
+/* hodnocení hvězdičkami */
+
+/* hodnota v položce nákresu (vpravo); zapnuto / vypnuto barvou role */
+
+/* barva rámečku schématu podle palety: role, skupiny, volná barva --diagram-color */
+
+/* pracovní list A4 k tisku a vyplnění rukou (tlačítka Uložit kopii a Tisk přidá Toolkit) */
+
+/* formulář */
+
+.button { min-height: 2.3em; padding: .35em 1em; font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; border-radius: var(--radius); border: 1px solid var(--web-accent); background: var(--web-accent); color: var(--web-on-accent); }
+
+input[type="range"] { accent-color: var(--web-accent); }
+
+/* vyhledání ceny (odkaz ven) */
+
+/* sloupce */
+
+/* graf z pruhů (šířku dopočítá Toolkit z data-toolkit-value) */
+
+/* srovnání */
+
+/* rychlá navigace na stránce */
+
+/* záložky (bez Toolkitu jsou všechny pod sebou) */
+
+/* patička */
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4em 1.2em;
+  max-width: var(--content-width); margin: calc(var(--space) * 2) auto 0;
+  padding: .6em calc(var(--space) * 1.25) calc(var(--space) * 1.5);
+  border-top: 1px solid var(--web-border); font-family: var(--font-code); font-size: .72rem; color: var(--web-text-muted);
+}
+.site-footer:empty { display: none; }
+.footer-left, .footer-center, .footer-right { flex: 1 1 auto; }
+.footer-center { text-align: center; }
+.footer-right { text-align: right; }
+
+/* ===== STYLE: TISK ===== */
+@media print {
+  :root, html[data-toolkit-theme="day"] {
+    --web-background: #ffffff; --web-surface: #f4f4f4; --web-card: #ffffff; --web-border: #c8c8c8;
+    --web-text: #111111; --web-text-muted: #555555; --web-heading: #000000; --web-accent: #8a5200;
+    --code-background: #f4f4f4; --code-text: #111111; --code-head: #e8e8e8;
   }
+  html { font-size: 11pt; }
+  .main-content { max-width: none; padding: 0; }
+  a { color: inherit; }
+  .link-external[href]::after { content: " (" attr(href) ")"; font-size: .8em; }
+  h2, h3 { break-after: avoid; }
+  .code-block, .callout, .alert, .card, table, .image { break-inside: avoid; }
+  details > *:not(summary) { display: block; }
+  .worksheet { max-width: none; margin: 0; padding: 0; border: 0; break-inside: auto; }
+  .worksheet-section, .worksheet-item { break-inside: avoid; }
+}
+
+/* ===== TOOLKIT: NASTAVENI ===== */
+:root {
+  --toolkit-font-shift: 0px;
+  --toolkit-button-size: 1.9rem;
+  --toolkit-top-size: 2.8rem;
+  --toolkit-top-radius: 50%;
+}
+body {
+  --toolkit-top-color: var(--web-on-accent);
+  --toolkit-top-background: var(--web-accent);
+}
+.toolkit-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3em;
+  min-width: var(--toolkit-button-size); height: var(--toolkit-button-size); padding: 0 .55em;
+  font: inherit; font-size: .8rem; line-height: 1; cursor: pointer;
+  color: var(--web-text); background: var(--web-card);
+  border: 1px solid var(--web-border); border-radius: var(--radius);
+}
+.toolkit-button:hover { border-color: var(--web-accent); color: var(--web-heading); }
+.toolkit-button.is-done { border-color: var(--state-success); color: var(--state-success); }
+
+/* ===== TOOLKIT: THEME ===== */
+.toolkit-tools { display: inline-flex; gap: .3em; position: relative; }
+.toolkit-tools-corner { position: fixed; top: .6rem; right: .6rem; z-index: 40; }
+body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
+.toolkit-menu { position: absolute; top: calc(100% + .35em); right: 0; z-index: 45; min-width: 13em; padding: .45em; background: var(--web-card); border: 1px solid var(--web-border); border-radius: var(--radius); box-shadow: 0 6px 22px var(--web-shadow); font-size: .82rem; }
+.toolkit-menu[hidden] { display: none; }
+.toolkit-menu-row { display: flex; align-items: center; justify-content: space-between; gap: .5em; padding: .3em .15em; }
+.toolkit-menu-row + .toolkit-menu-row { border-top: 1px solid var(--web-border); }
+.toolkit-menu-row .toolkit-button { font-size: .78rem; }
+.toolkit-button-reset { width: 100%; }
+
+/* ===== TOOLKIT: COPY ===== */
+.toolkit-button-copy { position: absolute; top: .35em; right: .4em; z-index: 2; font-size: .72rem; height: 1.7rem; opacity: .85; }
+.code-block-head ~ pre ~ .toolkit-button-copy, .ai-prompt-head ~ pre ~ .toolkit-button-copy { top: .25em; }
+.toolkit-copy { border-bottom: 1px dotted var(--web-accent); cursor: copy; }
+.toolkit-copy-number { display: inline-flex; align-items: center; justify-content: center; min-width: 1.3em; height: 1.3em; margin-left: .15em; font-size: .7em; vertical-align: super; border-radius: 50%; background: var(--web-accent); color: var(--web-on-accent); }
+.toolkit-copy-buttons { display: flex; flex-wrap: wrap; gap: .4em; margin: -.4em 0 1em; }
+
+/* ===== TOOLKIT: WRAP ===== */
+.toolkit-button-wrap { position: absolute; top: .35em; right: 6.6em; z-index: 2; font-size: .72rem; height: 1.5rem; background: color-mix(in srgb, var(--state-danger) 20%, var(--web-card)); }
+.toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
+pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
+/* VÝJIMKA WEBU: i dlouhý přepínač přejde na nový řádek celý, rozdělí se jen když je delší než řádek – důvod: přepínače wingetu mají i 27 znaků */
+.toolkit-keep-word { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
+.toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
+.toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
+.toolkit-button-table.is-active { background: var(--state-success); }
+
+/* ===== TOOLKIT: IMAGES ===== */
+.toolkit-zoom { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 2rem; background: var(--web-overlay); cursor: zoom-out; }
+.toolkit-zoom img { max-width: 100%; max-height: 100%; border-radius: var(--radius); }
+.toolkit-button-copy-name, .toolkit-button-image-search { font-size: .75rem; height: 1.6rem; }
+
+/* ===== TOOLKIT: CHECKLIST ===== */
+.checklist > li { cursor: pointer; }
+.toolkit-checklist-bar { display: flex; align-items: center; gap: .6em; margin: -.4em 0 1em; font-size: .82rem; color: var(--web-text-muted); }
+.toolkit-checklist-progress { flex: 1; height: .45em; border-radius: 999px; background: var(--web-border); overflow: hidden; }
+.toolkit-checklist-progress > span { display: block; height: 100%; width: var(--toolkit-progress, 0%); background: var(--web-accent); }
+
+/* ===== TOOLKIT: PULSE ===== */
+@keyframes toolkit-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--alert-color) 60%, transparent); } 50% { box-shadow: 0 0 0 .55em transparent; } }
+.alert.is-pulsing { animation: toolkit-pulse 1.4s ease-out 3; }
+.alert.is-pulsing-always { animation: toolkit-pulse 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .alert.is-pulsing, .alert.is-pulsing-always { animation: none; box-shadow: 0 0 0 .3em color-mix(in srgb, var(--alert-color) 35%, transparent); }
+}
+
+/* ===== TOOLKIT: POPUP ===== */
+.toolkit-popup { position: fixed; inset: 0; z-index: 55; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--web-overlay); }
+.toolkit-popup .alert { max-width: 34em; flex-direction: column; margin: 0; }
+.toolkit-popup .toolkit-button { align-self: flex-end; background: var(--web-on-state); color: var(--alert-color); border: 0; font-weight: 700; }
+
+/* ===== TOOLKIT: LINK ===== */
+.toolkit-button-link { margin-left: auto; min-width: 0; height: 1.5rem; padding: 0 .4em; font-size: .8rem; opacity: 0; transition: opacity .15s; }
+h2:hover .toolkit-button-link, .toolkit-button-link:focus-visible { opacity: .8; }
+@media (hover: none) { .toolkit-button-link { opacity: .6; } }
+
+/* ===== TOOLKIT: TABS ===== */
+.toolkit-tab-list { display: flex; flex-wrap: wrap; gap: .25em; margin: var(--space) 0 0; border-bottom: 1px solid var(--web-border); }
+.toolkit-tab { padding: .35em .9em; font: inherit; font-size: .88rem; cursor: pointer; color: var(--web-text-muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.toolkit-tab.is-active { color: var(--web-heading); border-bottom-color: var(--web-accent); font-weight: 700; }
+.toolkit-tabs-ready .tab-panel { display: none; }
+.toolkit-tabs-ready .tab-panel.is-active { display: block; }
+.toolkit-tabs-ready .tab-panel-title { display: none; }
+
+/* ===== TOOLKIT: TIMER ===== */
+.toolkit-timer { display: inline-flex; align-items: center; gap: .4em; padding: .2em .4em .2em .7em; border: 1px solid var(--web-border); border-radius: 999px; background: var(--web-card); font-family: var(--font-code); }
+.toolkit-timer-time { min-width: 3.2em; font-weight: 700; color: var(--web-heading); }
+.toolkit-timer.is-done { border-color: var(--state-success); }
+.toolkit-timer.is-done .toolkit-timer-time { color: var(--state-success); }
+
+/* ===== TOOLKIT: CONFIRM ===== */
+.toolkit-confirm { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--web-overlay); }
+.toolkit-confirm-box { width: min(22em, 100%); aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; gap: .8em; padding: 1.4em; background: var(--web-card); border: 2px solid var(--web-accent); border-radius: var(--radius); text-align: center; }
+.toolkit-confirm-icons { display: flex; justify-content: center; align-items: center; gap: .6em; font-size: 2.2em; }
+.toolkit-confirm-icon { position: relative; }
+.toolkit-confirm-age { position: absolute; right: -.6em; bottom: -.3em; font-size: .4em; padding: .1em .35em; border-radius: 999px; background: var(--state-danger); color: var(--web-on-state); font-weight: 800; }
+.toolkit-confirm-title { font-weight: 800; color: var(--web-heading); }
+.toolkit-confirm-buttons { display: flex; gap: .6em; justify-content: center; }
+.toolkit-confirm-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4em; font-size: .75rem; }
+.toolkit-confirm-tiles span { padding: .5em .2em; border: 1px solid var(--web-border); border-radius: var(--radius); }
+
+/* ===== TOOLKIT: PRINT ===== */
+.toolkit-print-bar { display: flex; justify-content: flex-end; margin: .3em 0 var(--space); }
+@media print {
+  body.toolkit-printing-part .main-content > *:not(.toolkit-print-target) { display: none !important; }
+  .toolkit-button, .toolkit-tools, .toolkit-button-top, .toolkit-print-bar, .toolkit-checklist-bar { display: none !important; }
+}
+
+/* ===== TOOLKIT: FILLABLE ===== */
+[data-toolkit-fillable] input.toolkit-fill { width: 6em; padding: .1em .4em; font: inherit; color: var(--web-heading); background: var(--web-card); border: 1px solid var(--web-border); border-radius: calc(var(--radius) * .6); }
+.toolkit-fill-result { font-weight: 700; color: var(--web-accent); }
+.toolkit-fill-bar { display: flex; gap: .5em; justify-content: flex-end; margin-top: .5em; }
+
+/* ===== TOOLKIT: TOP ===== */
+.toolkit-button-top { position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 35; width: var(--toolkit-top-size); height: var(--toolkit-top-size); border: 0; border-radius: var(--toolkit-top-radius); background: var(--toolkit-top-background); color: var(--toolkit-top-color); font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 14px var(--web-shadow); }
+.toolkit-button-top[hidden] { display: none; }
+.toolkit-button-top-left { right: auto; left: 1.2rem; }
+.toolkit-button-top-center { right: auto; left: 50%; transform: translateX(-50%); }
+/* patička nechává tlačítku místo, aby nezakrylo její text */
+@media screen {
+  body:has(> .toolkit-button-top) .site-footer { padding-right: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-left) .site-footer { padding-right: calc(var(--space) * 1.25); padding-left: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-center) .site-footer { padding-right: calc(var(--space) * 1.25); padding-bottom: calc(var(--toolkit-top-size) + 2.4rem); }
+}
+
+/* ===== SIDEBAR ===== */
+/* Hodnoty vzhledu sidebaru píše Style (sada čísel A výchozí). */
+body {
+  --sidebar-width: 280px;
+  --sidebar-background: var(--web-surface);
+  --sidebar-border: var(--web-border);
+  --sidebar-text: var(--web-text);
+  --sidebar-muted: var(--web-text-muted);
+  --sidebar-hover: var(--web-accent-soft);
+  --sidebar-number-gap: .55rem;
+  --sidebar-number-width: calc(1.95rem + 3px); /* sloupec čísel: vejdou se tři znaky (05a), texty začínají v jedné linii */
+  /* sada A: otevřená stránka bez pruhu, střední podbarvení, tučně; kapitola bez pruhu, slabé podbarvení, tučně */
+  --sidebar-active-bar: transparent;
+  --sidebar-active-background: color-mix(in srgb, var(--web-accent) 15%, transparent);
+  --sidebar-active-color: var(--web-heading);
+  --sidebar-current-bar: transparent;
+  --sidebar-current-background: color-mix(in srgb, var(--web-accent) 8%, transparent);
+  --sidebar-current-color: var(--web-heading);
+  /* postup čtení: čára průběhu (A) */
+  --sidebar-progress-line: var(--web-border);
+  --sidebar-progress-done: var(--web-accent);
+  --sidebar-read-color: var(--sidebar-text);
+  --sidebar-read-mark: "";
+}
+#sidebar { display: contents; }
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 30;
+  width: var(--sidebar-width); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--sidebar-background); border-right: 1px solid var(--sidebar-border);
+  font-size: .86rem; color: var(--sidebar-text);
+}
+.sidebar::before { content: ""; position: sticky; top: 0; display: block; height: 3px; background: var(--web-accent); z-index: 2; }
+.sidebar-brand { display: flex; align-items: center; gap: .5rem; padding: .7rem .8rem .4rem; font-weight: 700; color: var(--web-heading); }
+.sidebar-badge { flex-shrink: 0; padding: 0 .35rem; border: 1.5px solid var(--web-accent); border-radius: 4px; color: var(--web-accent); font-size: .68rem; font-weight: 800; line-height: 1.4; }
+.sidebar-brand-name { flex: 1; min-width: 0; line-height: 1.25; }
+.sidebar-brand-sub { display: block; font-weight: 400; font-size: .72rem; color: var(--sidebar-muted); }
+#sidebar-tools { display: inline-flex; gap: .25rem; flex-shrink: 0; }
+#sidebar-tools .toolkit-button { --toolkit-button-size: 1.55rem; font-size: .75rem; }
+.sidebar-portal { display: block; padding: .1rem .8rem .5rem; font-size: .78rem; color: var(--sidebar-muted); text-decoration: none; }
+.sidebar-portal:hover { color: var(--web-accent); }
+.sidebar-search { position: relative; margin: .1rem .8rem .7rem; }
+.sidebar-search input { width: 100%; padding: .4rem 1.8rem .4rem .55rem; font-family: var(--font-code); font-size: .78rem; color: var(--web-text); background: var(--web-background); border: 1px solid var(--sidebar-border); border-radius: 5px; outline: none; }
+.sidebar-search input:focus { border-color: var(--web-accent); }
+.sidebar-list { list-style: none; margin: 0; padding: 0 0 1rem; }
+.sidebar-list li { margin: 0; }
+.sidebar-list > .sidebar-group { margin: .9rem .8rem .25rem; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sidebar-muted); }
+.sidebar-link, .sidebar-sublink, .sidebar-label {
+  display: flex; align-items: flex-start; gap: var(--sidebar-number-gap);
+  padding: .3rem .8rem .3rem calc(.8rem + 1px);
+  color: var(--sidebar-text); text-decoration: none; border-left: 3px solid transparent;
+}
+.sidebar-label { color: var(--sidebar-muted); }
+.sidebar-link:hover, .sidebar-sublink:hover { background: var(--sidebar-hover); }
+.sidebar-link.is-active, .sidebar-sublink.is-active {
+  background: var(--sidebar-active-background); color: var(--sidebar-active-color);
+  border-left-color: var(--sidebar-active-bar); font-weight: 700;
+}
+.sidebar-link.is-active > .page-number, .sidebar-sublink.is-active > .page-number { color: var(--number-active-color); background: var(--number-active-background); border-color: var(--number-active-border); }
+.sidebar-text { padding-top: .05rem; }
+.sidebar-sublist { list-style: none; margin: 0; padding: 0; }
+.sidebar-extra-label { flex-shrink: 0; min-width: var(--sidebar-number-width); padding: 0 .3em; font-size: .62rem; font-weight: 700; line-height: 1.6; text-align: center; text-transform: uppercase; color: var(--sidebar-muted); border: 1px solid var(--sidebar-border); border-radius: 3px; }
+.sidebar .page-number, .sidebar .chapter-number { margin-top: .1rem; }
+.sidebar .page-number { min-width: var(--sidebar-number-width); }
+.sidebar-chapter-1, .sidebar-chapter-2 { list-style: none; margin: .1rem 0 .4rem; padding: 0; position: relative; }
+.sidebar-chapter-1 > li { position: relative; }
+.sidebar-chapter-link { display: flex; align-items: flex-start; gap: var(--sidebar-number-gap); padding: .22rem .8rem .22rem 1.6rem; font-size: .82rem; color: var(--sidebar-text); text-decoration: none; position: relative; }
+.sidebar-chapter-2 .sidebar-chapter-link { padding-left: 2.6rem; font-size: .78rem; }
+.sidebar-chapter-link:hover { background: var(--sidebar-hover); }
+li.is-current > .sidebar-chapter-link { background: var(--sidebar-current-background); color: var(--sidebar-current-color); font-weight: 700; box-shadow: inset 3px 0 0 var(--sidebar-current-bar); }
+li.is-current > .sidebar-chapter-link > .chapter-number { color: var(--number-active-color); background: var(--number-active-background); border-color: var(--number-active-border); }
+li.is-open > .sidebar-chapter-link { color: var(--sidebar-current-color); }
+/* postup čtení podle kapitol (přečtené = kapitoly nad aktuální; třídu is-read dává Sidebar) */
+.sidebar-chapter-1::before { content: ""; position: absolute; left: 1.05rem; top: .3rem; bottom: .3rem; width: 2px; background: var(--sidebar-progress-line); }
+.sidebar-chapter-1 > li.is-read::before, .sidebar-chapter-1 > li.is-open::before, .sidebar-chapter-1 > li.is-current::before { content: ""; position: absolute; left: 1.05rem; top: 0; bottom: 0; width: 2px; background: var(--sidebar-progress-done); }
+.sidebar-chapter-1 > li.is-read > .sidebar-chapter-link { color: var(--sidebar-read-color); }
+.sidebar-chapter-1 > li.is-read > .sidebar-chapter-link::after { content: var(--sidebar-read-mark); margin-left: auto; color: var(--web-accent); font-size: .75rem; }
+/* předchozí / další */
+#sidebar-pager:empty { display: none; }
+.sidebar-pager { display: flex; justify-content: space-between; gap: .8rem; margin: calc(var(--space) * 2) 0 0; }
+.sidebar-pager > span { flex: 1 1 0; }
+.sidebar-pager a { flex: 1 1 0; display: flex; align-items: center; gap: .5em; padding: .6em .9em; background: var(--web-card); border: 1px solid var(--web-border); border-radius: var(--radius); color: var(--web-text); text-decoration: none; font-size: .88rem; }
+.sidebar-pager a:hover { border-color: var(--web-accent); }
+.sidebar-pager-next { justify-content: flex-end; text-align: right; }
+.sidebar-pager-home { color: var(--web-accent); }
+/* karty dílů na indexu */
+#sidebar-index-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space); margin: var(--space) 0; }
+.sidebar-card { display: flex; flex-direction: column; gap: .3em; padding: .9em 1em; background: var(--web-card); border: 1px solid var(--web-border); border-radius: var(--radius); color: var(--web-text); text-decoration: none; }
+.sidebar-card:hover { border-color: var(--web-accent); }
+.sidebar-card > .page-number { align-self: flex-start; }
+.sidebar-card-title { font-weight: 700; color: var(--web-heading); }
+.sidebar-card-desc { font-size: .85rem; color: var(--web-text-muted); }
+.sidebar-cards-group { grid-column: 1 / -1; margin-top: .6em; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--web-text-muted); }
+.sidebar-card-family { display: flex; flex-direction: column; gap: .5em; }
+.sidebar-card-family-head { display: flex; align-items: center; gap: .5em; font-weight: 700; color: var(--web-heading); }
+.sidebar-card-family-parts { display: flex; flex-direction: column; gap: .5em; padding-left: .8em; border-left: 2px solid var(--web-border); }
+/* mobil: hamburger a zatmavení */
+.sidebar-hamburger { display: none; position: fixed; top: .6rem; left: .6rem; z-index: 32; width: 2.4rem; height: 2.4rem; font-size: 1.15rem; line-height: 1; cursor: pointer; color: var(--web-text); background: var(--web-card); border: 1px solid var(--web-border); border-radius: var(--radius); }
+.sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 29; background: var(--web-overlay); }
+.sidebar-backdrop.is-visible { display: block; }
+/* tažítko šířky (neviditelné, při najetí barevné) */
+.sidebar-resizer { position: fixed; top: 0; left: calc(var(--sidebar-width) - 3px); bottom: 0; width: 6px; cursor: col-resize; z-index: 3; }
+.sidebar-resizer:hover, .sidebar-resizer:focus-visible, body.sidebar-resizing .sidebar-resizer { background: color-mix(in srgb, var(--web-accent) 55%, transparent); outline: none; }
+body.sidebar-resizing { cursor: col-resize; user-select: none; }
+/* rozložení stránky se sidebarem */
+@media (min-width: 900px) {
+  body:has(#sidebar) .main-content, body:has(#sidebar) .site-footer { margin-left: calc(var(--sidebar-width) + max(var(--space), (100vw - var(--sidebar-width) - var(--content-width)) / 2)); margin-right: auto; }
+}
+@media (max-width: 899px) {
+  .sidebar { width: min(85vw, 320px); transform: translateX(-100%); transition: transform .2s; }
+  .sidebar.is-open { transform: none; }
+  .sidebar-hamburger { display: block; }
+  .sidebar-resizer { display: none; }
+  body:has(#sidebar) .main-content { padding-top: 3.6rem; }
+  body:has(#sidebar) h2, body:has(#sidebar) h3, body:has(#sidebar) h4 { scroll-margin-top: 3.4rem; } /* po skoku na kapitolu nadpis pod tlačítkem menu */
+  .sidebar-brand { padding-left: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+@media print { .sidebar, .sidebar-hamburger, .sidebar-backdrop, .sidebar-pager { display: none !important; } body:has(#sidebar) .main-content, body:has(#sidebar) .site-footer { margin-left: 0; } }
+
+/* ===== UKAZATEL-CTENI ===== */
+/* reading-progress.css · r2026-12-24 */
+/* Proužek průběhu čtení. --reading-progress (0 až 1) zapisuje blok UKAZATEL-CTENI ve skriptu. Barva = hlavní barva webu, v noci i ve dne.
+   Na PC začíná až u pravého okraje sidebaru (nad ním má sidebar vlastní čáru), na mobilu je přes celou šířku. */
+.reading-progress { --reading-start: 0px; position: fixed; top: 0; left: var(--reading-start); width: calc((100% - var(--reading-start)) * var(--reading-progress, 0)); height: 3px; z-index: 999;
+  background: var(--web-accent); transition: width .1s; pointer-events: none; }
+@media (min-width: 900px) { body:has(#sidebar) .reading-progress { --reading-start: var(--sidebar-width); } }
+@media (prefers-reduced-motion: reduce) { .reading-progress { transition: none; } }
+@media print { .reading-progress { display: none; } }
 </style>
 </head>
-<body>
-
-<div class="progress-bar" id="progressBar"></div>
-
-<button class="menu-toggle" id="menuToggle" aria-label="Otevřít menu kapitol">☰</button>
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-<nav class="sidebar" id="sidebar">
-  <div class="sidebar-brand">
-    <a href="../index.html" class="sidebar-back">← Zpět na rozcestník</a>
-    <div class="sidebar-title">
-      <span class="sidebar-badge">CZ</span>
-      <div class="sidebar-name">Winget<small>Alternativa instalace programů</small></div>
-    </div>
-  </div>
-
-  <div class="nav-label">Obsah</div>
-  <a href="#uvod" class="nav-item active"><span class="nav-num">01</span>Úvod</a>
-  <a href="#kontrola" class="nav-item"><span class="nav-num">02</span>Kontrola a aktualizace</a>
-  <a href="#powershell" class="nav-item"><span class="nav-num">03</span>Co je PowerShell</a>
-  <a href="#prikazy" class="nav-item"><span class="nav-num">04</span>Základní příkazy</a>
-  <a href="#search-install" class="nav-item sub">↳ Vyhledání a instalace</a>
-  <a href="#sprava" class="nav-item sub">↳ Správa aplikací</a>
-  <a href="#export-import" class="nav-item sub">↳ Export a import</a>
-  <a href="#prenos" class="nav-item"><span class="nav-num">05</span>Přenos na nový PC</a>
-  <a href="#zdroje" class="nav-item"><span class="nav-num">06</span>Zdroje</a>
-</nav>
-
-<main class="main">
-
-  <div class="hero">
-    <div class="hero-bar"><span class="hero-dot"></span><span class="hero-dot"></span><span class="hero-dot"></span><span class="label">WINGET.EXE</span></div>
-    <div class="hero-body">
-      <h1>Instalace programů bez instalátoru</h1>
-      <p>Winget je oficiální správce balíčků pro Windows 11. Jedním příkazem vyhledáte, nainstalujete, aktualizujete nebo odinstalujete aplikaci — bez hledání instalátorů na webu.</p>
-      <div class="hero-cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Mozilla.Firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    </div>
-  </div>
-
-  <!-- 01 ÚVOD -->
-  <section class="section" id="uvod">
-    <div class="section-header"><span class="section-num">01</span><h2>Úvod – co je winget</h2></div>
-    <p>Winget (Windows Package Manager) je nástroj zabudovaný do Windows 11, který funguje jako „obchod s aplikacemi" ovládaný z příkazové řádky. Místo hledání instalátoru na webu, stahování a klikání přes instalační průvodce stačí zadat jeden příkaz.</p>
-    <p>Aplikace se stahují přímo od ověřených zdrojů — výchozím zdrojem je <b>winget-pkgs</b>, veřejný repozitář na GitHubu spravovaný Microsoftem a komunitou vývojářů, kde má každá aplikace vlastní „manifest" (soubor s informacemi, odkud a jak se má stáhnout a nainstalovat). Druhým vestavěným zdrojem je <b>msstore</b> — tedy přímo Microsoft Store. Díky tomu odpadá riziko stažení instalátoru z pochybné stránky plné reklam nebo přibalených „bonusových" programů.</p>
-    <p>Celý postup v praxi vypadá takto, krok po kroku (detailně rozebráno dál v návodu):</p>
-    <div class="card">
-      <h4>1 · NAJDU APLIKACI</h4>
-      <p>Nevím přesný název ani ID — hledám podle části textu.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="card">
-      <h4>2 · NAINSTALUJI JI</h4>
-      <p>Z výpisu vezmu přesné ID aplikace a nainstaluji ji.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Mozilla.Firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="card">
-      <h4>3 · PRŮBĚŽNĚ AKTUALIZUJI</h4>
-      <p>Časem zkontroluji, co má novou verzi, a aktualizuji vše najednou.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget upgrade --all</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span>Toto je jen rychlá ukázka. Všechny tři kroky — hledání, instalace i aktualizace — mají vlastní podrobnou sekci níže (04), včetně dalších možností a parametrů.</span>
-    </div>
-  </section>
-
-  <!-- 02 KONTROLA A AKTUALIZACE -->
-  <section class="section" id="kontrola">
-    <div class="section-header"><span class="section-num">02</span><h2>Kontrola a aktualizace wingetu</h2></div>
-    <p>Winget bývá na Windows 11 předinstalovaný. Nejprve ověřte, jakou verzi máte:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget --version</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <p>Pokud příkaz nefunguje, nebo máte starou verzi, stáhněte nejnovější balíček zde:</p>
-    <div class="card">
-      <h4>NEJNOVĚJŠÍ VERZE</h4>
-      <p><a class="inline-link" href="https://aka.ms/getwinget" target="_blank" rel="noopener">aka.ms/getwinget</a> — stáhne soubor s příponou <code style="font-family:var(--mono); color:var(--blue2);">.msixbundle</code></p>
-    </div>
-    <p>Stažený balíček pak nainstalujete tímto příkazem v PowerShellu:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> Add-APPXPackage .\soubor.msixbundle</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span><code style="font-family:var(--mono); color:var(--blue2);">soubor.msixbundle</code> nahraďte skutečným názvem staženého souboru.</span>
-    </div>
-
-    <h3 class="sub-title">Jak winget aktualizovat, když mám starší verzi</h3>
-    <p>Winget je ve skutečnosti součástí aplikace <b>App Installer</b>, kterou spravuje Microsoft Store. V naprosté většině případů se tedy aktualizuje <b>automaticky na pozadí</b> — není potřeba nic ručně stahovat. Pokud ale chcete mít jistotu nebo update „popohnat", máte tři možnosti, seřazené od nejjednodušší:</p>
-    <ul class="steps">
-      <li>Otevřete <b>Microsoft Store</b>, do vyhledávání napište <code>App Installer</code> a pokud je u aplikace k dispozici tlačítko <b>Aktualizovat</b>, klikněte na něj.</li>
-      <li>Zkuste nechat winget aktualizovat sám sebe přímo z příkazové řádky.</li>
-      <li>Pokud ani jedno nefunguje (např. firemní počítač s omezeným přístupem do Store), stáhněte balíček ručně přes <code style="font-family:var(--mono); color:var(--blue2);">aka.ms/getwinget</code> výše a nainstalujte ho příkazem <code style="font-family:var(--mono); color:var(--blue2);">Add-APPXPackage</code>.</li>
-    </ul>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget upgrade --id Microsoft.AppInstaller</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-tip">
-      <span class="alert-icon">💡</span>
-      <span>Ruční stahování z <code style="font-family:var(--mono); color:var(--blue2);">aka.ms/getwinget</code> je tedy spíš <b>záchranná varianta</b> pro případ, že winget vůbec nefunguje nebo chybí — běžnou aktualizaci zvládne systém i winget sám.</span>
-    </div>
-
-    <h3 class="sub-title">Časté problémy při instalaci a jak je řešit</h3>
-
-    <div class="card">
-      <h4>„winget" NENÍ ROZPOZNÁN JAKO PŘÍKAZ</h4>
-      <p>Nejčastější příčina: chybí nebo je zastaralá aplikace App Installer, případně PowerShell nevidí jeho složku v proměnné PATH.</p>
-    </div>
-    <ul class="steps">
-      <li>Otevřete Microsoft Store, vyhledejte <b>App Installer</b> a zkontrolujte/klikněte na <b>Aktualizovat</b>.</li>
-      <li>Pokud to nepomůže, stáhněte a nainstalujte balíček ručně přes <code style="font-family:var(--mono); color:var(--blue2);">aka.ms/getwinget</code> (viz výše).</li>
-      <li>Zavřete a znovu otevřete PowerShell/Terminál — po instalaci se musí načíst nová proměnná PATH.</li>
-      <li>Jako poslední krok zkontrolujte, že proměnná PATH obsahuje cestu <code>%LOCALAPPDATA%\Microsoft\WindowsApps</code> (Nastavení systému → Upřesnit nastavení systému → Proměnné prostředí).</li>
-    </ul>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>INSTALACE SE ZEPTÁ NA LICENČNÍ PODMÍNKY A ZASTAVÍ SE</h4>
-      <p>Při prvním použití zdroje (nebo u některých aplikací) winget vyžaduje odsouhlasení licenčních podmínek. V interaktivním použití stačí potvrdit <kbd style="font-family:var(--mono); background:var(--bg); border:1px solid var(--line); padding:1px 6px; border-radius:3px;">Y</kbd>. Pro bezobslužný běh (např. ve skriptu) přidejte k příkazu:</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Mozilla.Firefox --accept-package-agreements --accept-source-agreements</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>„NO APPLICABLE INSTALLER FOUND" / NEVHODNÝ INSTALÁTOR</h4>
-      <p>Aplikace pro vaši architekturu (např. ARM místo x64) nebo verzi Windows není v repozitáři dostupná. Zkuste vyhledat alternativní zdroj příkazem <code style="font-family:var(--mono); color:var(--blue2);">winget search &lt;název&gt; -s msstore</code>, nebo aplikaci nainstalujte klasicky z webu výrobce.</p>
-    </div>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>INSTALACE SE ZASEKNE NA KONTROLE HASHE INSTALÁTORU</h4>
-      <p>Winget před instalací ověřuje otisk (hash) staženého souboru proti tomu, co je uvedeno v manifestu — jde o bezpečnostní pojistku proti poškozenému nebo pozměněnému souboru. Pokud výrobce vydal novou verzi instalátoru a manifest v repozitáři ještě neaktualizoval, instalace selže. Řešení je obvykle jen počkat pár dní, než komunita manifest opraví, případně aplikaci zatím stáhnout ručně.</p>
-    </div>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>INSTALACE VYŽADUJE PRÁVA SPRÁVCE</h4>
-      <p>Některé aplikace (hlavně s instalací pro „celý počítač" — <code style="font-family:var(--mono); color:var(--blue2);">--scope machine</code>) vyžadují administrátorská práva. Pokud instalace hlásí chybu oprávnění, spusťte PowerShell/Terminál pravým tlačítkem → <b>Spustit jako správce</b> a zkuste to znovu.</p>
-    </div>
-
-    <div class="alert alert-info" style="margin-top:18px;">
-      <span class="alert-icon">ℹ</span>
-      <span>Pro podrobnější diagnostiku libovolné chyby najdete protokoly (logy) ve složce <code style="font-family:var(--mono); color:var(--blue2); font-size:12px;">%LOCALAPPDATA%\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\</code>.</span>
-    </div>
-  </section>
-
-  <!-- 03 CO JE POWERSHELL -->
-  <section class="section" id="powershell">
-    <div class="section-header"><span class="section-num">03</span><h2>Co je PowerShell</h2></div>
-    <p>PowerShell je příkazová řádka a skriptovací prostředí ve Windows — modernější náhrada za starší CMD. Všechny příkazy v tomto návodu (včetně <code style="font-family:var(--mono); color:var(--blue2);">winget</code>) se zadávají právě v něm.</p>
-    <p>Podrobný samostatný návod, jak PowerShell otevřít a používat, najdete zde: <a class="inline-link" href="powershell.html">Manuál PowerShell →</a></p>
-  </section>
-
-  <!-- 04 ZÁKLADNÍ PŘÍKAZY -->
-  <section class="section" id="prikazy">
-    <div class="section-header"><span class="section-num">04</span><h2>Základní příkazy</h2></div>
-    <p>Přehled nejpoužívanějších příkazů s příklady. Každý příkaz jde zkopírovat tlačítkem vedle něj.</p>
-
-    <h3 class="sub-title" id="search-install">Vyhledání a instalace</h3>
-    <div class="card">
-      <h4>WINGET SEARCH</h4>
-      <p>Hledá v názvu, ID i monikeru (zkratce) aplikace. Je to tzv. „substring" shoda bez rozlišování velkých/malých písmen — stačí tedy zadat libovolnou část textu, nemusí to být přesný název.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search "Visual Studio Code"</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-
-    <p style="margin-top:14px;">Výpis jde dál filtrovat přesnějšími parametry:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search --id Mozilla.Firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search --moniker vscode</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search "Visual Studio Code" -s msstore</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget search --tag "text editor"</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span>
-        <b>--id</b> hledá jen podle přesného identifikátoru balíčku &middot;
-        <b>--moniker</b> podle krátké zkratky (např. <code style="font-family:var(--mono);">vscode</code>) &middot;
-        <b>-s / --source</b> omezí hledání na konkrétní zdroj (<code style="font-family:var(--mono);">winget</code> nebo <code style="font-family:var(--mono);">msstore</code>) &middot;
-        <b>--tag</b> hledá podle tematického štítku aplikace &middot;
-        <b>-e / --exact</b> vyžaduje přesnou shodu včetně velikosti písmen.
-      </span>
-    </div>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>WINGET INSTALL</h4>
-      <p>Nainstaluje aplikaci podle názvu nebo přesného ID balíčku. Pokud zadaný text odpovídá víc aplikacím, winget vás vyzve k upřesnění.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Mozilla.Firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install 7zip.7zip</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Discord.Discord</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-
-    <p style="margin-top:14px;">Užitečné parametry instalace:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install --id Microsoft.PowerToys --version 0.91.1</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install --id Git.Git -e --source winget</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Mozilla.Firefox --scope machine</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget install Mozilla.Firefox Discord.Discord 7zip.7zip</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span>
-        <b>-v / --version</b> nainstaluje přesně danou verzi místo nejnovější &middot;
-        <b>-e / --exact</b> vynutí přesnou shodu (case-sensitive) &middot;
-        <b>-s / --source</b> vybere konkrétní zdroj &middot;
-        <b>--scope user</b> (výchozí) instaluje jen pro vašeho uživatele, <b>--scope machine</b> pro všechny účty v počítači (vyžaduje práva správce) &middot;
-        více ID za sebou nainstaluje více aplikací jedním příkazem.
-      </span>
-    </div>
-
-    <h3 class="sub-title" id="sprava">Správa nainstalovaných aplikací</h3>
-    <div class="card">
-      <h4>WINGET LIST</h4>
-      <p>Zobrazí seznam nainstalovaných aplikací — i těch, které jste nenainstalovali přes winget (systém je spáruje podle názvu, pokud je najde v repozitáři).</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget list</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget list --upgrade-available</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget list firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span><b>--upgrade-available</b> zobrazí jen aplikace, které mají dostupnou novější verzi — rychlý přehled před hromadnou aktualizací.</span>
-    </div>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>WINGET UPGRADE</h4>
-      <p>Aktualizuje jednu aplikaci, nebo všechny najednou. Samotný příkaz bez parametrů zobrazí přehled dostupných aktualizací.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget upgrade</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget upgrade Mozilla.Firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget upgrade --all</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget upgrade --all --include-unknown</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span><b>--include-unknown</b> se pokusí aktualizovat i aplikace, u kterých winget nezná přesně nainstalovanou verzi (typicky ty, co jste nainstalovali mimo winget) — bez něj je raději přeskočí, aby omylem nepřepsal něco jiného.</span>
-    </div>
-
-    <div class="card" style="margin-top:22px;">
-      <h4>WINGET UNINSTALL</h4>
-      <p>Odinstaluje aplikaci podle názvu nebo ID. Funguje stejně jako <code style="font-family:var(--mono); color:var(--blue2);">install</code> — pokud je shoda nejednoznačná, winget vás nechá upřesnit.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget uninstall Mozilla.Firefox</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget uninstall --id Discord.Discord -e</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-
-    <h3 class="sub-title" id="export-import">Export a import</h3>
-    <div class="card">
-      <h4>WINGET EXPORT / IMPORT</h4>
-      <p>Uloží seznam nainstalovaných aplikací do souboru, nebo podle souboru aplikace nainstaluje. Podrobný postup s maximem detailů je v další sekci.</p>
-    </div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget export -o seznam-aplikaci.json</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget import -i seznam-aplikaci.json</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span>Jak přesně soubor vypadá, jak si ho upravit a co dělat, když import některou aplikaci nenajde, rozebírá do detailu sekce <b>05 – Přenos na nový počítač</b> níže.</span>
-    </div>
-  </section>
-
-  <!-- 05 PŘENOS NA NOVÝ PC -->
-  <section class="section" id="prenos">
-    <div class="section-header"><span class="section-num">05</span><h2>Přenos aplikací na nový počítač</h2></div>
-    <p>Nejpraktičtější využití exportu a importu: na starém počítači vytvoříte seznam všech aplikací a na novém je necháte automaticky doinstalovat.</p>
-
-    <h3 class="sub-title">Krok 1 – export seznamu na starém PC</h3>
-    <ul class="steps">
-      <li>Otevřete PowerShell <b>jako správce</b> (pravé tlačítko na Start → Terminál (Správce)).</li>
-      <li>Spusťte příkaz níže. Vytvoří se soubor <code>seznam-aplikaci.json</code> ve složce, ze které příkaz spouštíte.</li>
-    </ul>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget export -o seznam-aplikaci.json</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <p>Pokud chcete na nový počítač přenést i <b>přesně stejné verze</b> aplikací (ne vždy nejnovější), přidejte parametr <code style="font-family:var(--mono); color:var(--blue2);">--include-versions</code>:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget export -o seznam-aplikaci.json --include-versions</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span>Bez <code style="font-family:var(--mono);">--include-versions</code> se verze do souboru nezapisuje a import vždy stáhne <b>nejnovější dostupnou verzi</b> — pro běžný přenos na nový počítač je to obvykle to, co chcete.</span>
-    </div>
-
-    <h3 class="sub-title">Jak soubor vypadá a co si v něm můžete upravit</h3>
-    <p>Je to obyčejný textový soubor ve formátu JSON, který jde otevřít a upravit v libovolném textovém editoru (Poznámkový blok, VS Code...). Zjednodušená ukázka obsahu:</p>
-    <div class="cmd-block">
-      <pre>{
+<body data-page="00">
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<div id="sidebar"></div>
+<!-- ===== OBSAH ===== -->
+<main class="main-content">
+<header class="page-header page-header-terminal">
+<span class="page-header-label">WINGET.EXE</span>
+<h1>Instalace programů bez instalátoru</h1>
+<p class="lead">Winget je oficiální správce balíčků pro Windows 11. Jedním příkazem vyhledáte, nainstalujete, aktualizujete nebo odinstalujete aplikaci — bez hledání instalátorů na webu.</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Mozilla.Firefox</code></pre></div>
+</header>
+<section class="section">
+<h2 id="uvod">Úvod – co je winget</h2>
+<p>Winget (Windows Package Manager) je nástroj zabudovaný do Windows 11, který funguje jako „obchod s aplikacemi“ ovládaný z příkazové řádky. Místo hledání instalátoru na webu, stahování a klikání přes instalační průvodce stačí zadat jeden příkaz.</p>
+<p>Aplikace se stahují přímo od ověřených zdrojů — výchozím zdrojem je <b>winget-pkgs</b>, veřejný repozitář na GitHubu spravovaný Microsoftem a komunitou vývojářů, kde má každá aplikace vlastní „manifest“ (soubor s informacemi, odkud a jak se má stáhnout a nainstalovat). Druhým vestavěným zdrojem je <b>msstore</b> — tedy přímo Microsoft Store. Díky tomu odpadá riziko stažení instalátoru z pochybné stránky plné reklam nebo přibalených „bonusových“ programů.</p>
+<p>Celý postup v praxi vypadá takto, krok po kroku (detailně rozebráno dál v návodu):</p>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">1 · NAJDU APLIKACI</h4>
+<div class="card-text"><p>Nevím přesný název ani ID — hledám podle části textu.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search firefox</code></pre></div>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">2 · NAINSTALUJI JI</h4>
+<div class="card-text"><p>Z výpisu vezmu přesné ID aplikace a nainstaluji ji.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Mozilla.Firefox</code></pre></div>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">3 · PRŮBĚŽNĚ AKTUALIZUJI</h4>
+<div class="card-text"><p>Časem zkontroluji, co má novou verzi, a aktualizuji vše najednou.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget upgrade --all</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Toto je jen rychlá ukázka. Všechny tři kroky — hledání, instalace i aktualizace — mají vlastní podrobnou <a href="#prikazy">sekci níže (04)</a>, včetně dalších možností a parametrů.</div></div>
+</section>
+<section class="section">
+<h2 id="kontrola">Kontrola a aktualizace wingetu</h2>
+<p>Winget bývá na Windows 11 předinstalovaný. Nejprve ověřte, jakou verzi máte:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget --version</code></pre></div>
+<p>Pokud příkaz nefunguje, nebo máte starou verzi, stáhněte nejnovější balíček zde:</p>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">NEJNOVĚJŠÍ VERZE</h4>
+<div class="card-text"><p><a class="link-external" href="https://aka.ms/getwinget" target="_blank" rel="noopener">aka.ms/getwinget</a> — stáhne soubor s příponou <code>.msixbundle</code></p></div>
+</div>
+</div>
+<p>Stažený balíček pak nainstalujete tímto příkazem v PowerShellu:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>Add-APPXPackage .\soubor.msixbundle</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body"><code>soubor.msixbundle</code> nahraďte skutečným názvem staženého souboru.</div></div>
+<h3 id="jak-winget-aktualizovat-kdyz-mam-starsi-verzi">Jak winget aktualizovat, když mám starší verzi</h3>
+<p>Winget je ve skutečnosti součástí aplikace <b>App Installer</b>, kterou spravuje Microsoft Store. V naprosté většině případů se tedy aktualizuje <b>automaticky na pozadí</b> — není potřeba nic ručně stahovat. Pokud ale chcete mít jistotu nebo update „popohnat“, máte tři možnosti, seřazené od nejjednodušší:</p>
+<ol>
+<li>Otevřete <b>Microsoft Store</b>, do vyhledávání napište <code>App Installer</code> a pokud je u aplikace k dispozici tlačítko <b>Aktualizovat</b>, klikněte na něj.</li>
+<li>Zkuste nechat winget aktualizovat sám sebe přímo z příkazové řádky.</li>
+<li>Pokud ani jedno nefunguje (např. firemní počítač s omezeným přístupem do Store), stáhněte balíček ručně přes <code>aka.ms/getwinget</code> výše a nainstalujte ho příkazem <code>Add-APPXPackage</code>.</li>
+</ol>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget upgrade --id Microsoft.AppInstaller</code></pre></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Ruční stahování z <code>aka.ms/getwinget</code> je tedy spíš <b>záchranná varianta</b> pro případ, že winget vůbec nefunguje nebo chybí — běžnou aktualizaci zvládne systém i winget sám.</div></div>
+<h3 id="caste-problemy-pri-instalaci-a-jak-je-resit">Časté problémy při instalaci a jak je řešit</h3>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">„winget“ NENÍ ROZPOZNÁN JAKO PŘÍKAZ</h4>
+<div class="card-text"><p>Nejčastější příčina: chybí nebo je zastaralá aplikace App Installer, případně PowerShell nevidí jeho složku v proměnné PATH.</p></div>
+</div>
+</div>
+<ol>
+<li>Otevřete Microsoft Store, vyhledejte <b>App Installer</b> a zkontrolujte/klikněte na <b>Aktualizovat</b>.</li>
+<li>Pokud to nepomůže, stáhněte a nainstalujte balíček ručně přes <code>aka.ms/getwinget</code> (viz výše).</li>
+<li>Zavřete a znovu otevřete PowerShell/Terminál — po instalaci se musí načíst nová proměnná PATH.</li>
+<li>Jako poslední krok zkontrolujte, že proměnná PATH obsahuje cestu <code>%LOCALAPPDATA%\Microsoft\WindowsApps</code> (Nastavení systému → Upřesnit nastavení systému → Proměnné prostředí).</li>
+</ol>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">INSTALACE SE ZEPTÁ NA LICENČNÍ PODMÍNKY A ZASTAVÍ SE</h4>
+<div class="card-text"><p>Při prvním použití zdroje (nebo u některých aplikací) winget vyžaduje odsouhlasení licenčních podmínek. V interaktivním použití stačí potvrdit <kbd>Y</kbd>. Pro bezobslužný běh (např. ve skriptu) přidejte k příkazu:</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Mozilla.Firefox --accept-package-agreements --accept-source-agreements</code></pre></div>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">„NO APPLICABLE INSTALLER FOUND“ / NEVHODNÝ INSTALÁTOR</h4>
+<div class="card-text"><p>Aplikace pro vaši architekturu (např. ARM místo x64) nebo verzi Windows není v repozitáři dostupná. Zkuste vyhledat alternativní zdroj příkazem <code>winget search &lt;název&gt; -s msstore</code>, nebo aplikaci nainstalujte klasicky z webu výrobce.</p></div>
+</div>
+<div class="card">
+<h4 class="card-title">INSTALACE SE ZASEKNE NA KONTROLE HASHE INSTALÁTORU</h4>
+<div class="card-text"><p>Winget před instalací ověřuje hash (otisk) staženého souboru proti tomu, co je uvedeno v manifestu — jde o bezpečnostní pojistku proti poškozenému nebo pozměněnému souboru. Pokud výrobce vydal novou verzi instalátoru a manifest v repozitáři ještě neaktualizoval, instalace selže. Řešení je obvykle jen počkat pár dní, než komunita manifest opraví, případně aplikaci zatím stáhnout ručně.</p></div>
+</div>
+<div class="card">
+<h4 class="card-title">INSTALACE VYŽADUJE PRÁVA SPRÁVCE</h4>
+<div class="card-text"><p>Některé aplikace (hlavně s instalací pro „celý počítač“ — <code>--scope machine</code>) vyžadují administrátorská práva. Pokud instalace hlásí chybu oprávnění, spusťte PowerShell/Terminál pravým tlačítkem → <b>Spustit jako správce</b> a zkuste to znovu.</p></div>
+</div>
+</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Pro podrobnější diagnostiku libovolné chyby najdete protokoly (logy) ve složce <code>%LOCALAPPDATA%\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\</code>.</div></div>
+</section>
+<section class="section">
+<h2 id="powershell">Co je PowerShell</h2>
+<p>PowerShell je příkazová řádka a skriptovací prostředí ve Windows — modernější náhrada za starší CMD. Všechny příkazy v tomto návodu (včetně <code>winget</code>) se zadávají právě v něm.</p>
+<p>Podrobný samostatný návod, jak PowerShell otevřít a používat, najdete zde: <a href="powershell.html">Manuál PowerShell →</a></p>
+</section>
+<section class="section">
+<h2 id="prikazy">Základní příkazy</h2>
+<p>Přehled nejpoužívanějších příkazů s příklady. Každý příkaz jde zkopírovat tlačítkem vedle něj.</p>
+<h3 id="search-install">Vyhledání a instalace</h3>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">WINGET SEARCH</h4>
+<div class="card-text"><p>Hledá v názvu, ID i monikeru (zkratce) aplikace. Je to tzv. „substring“ shoda bez rozlišování velkých/malých písmen — stačí tedy zadat libovolnou část textu, nemusí to být přesný název.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search firefox</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search "Visual Studio Code"</code></pre></div>
+<p>Výpis jde dál filtrovat přesnějšími parametry:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search --id Mozilla.Firefox</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search --moniker vscode</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search "Visual Studio Code" -s msstore</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget search --tag "text editor"</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body"><b>--id</b> hledá jen v ID balíčku (stačí jeho část) &middot;
+<b>--moniker</b> podle krátké zkratky (např. <code>vscode</code>) &middot;
+<b>-s / --source</b> omezí hledání na konkrétní zdroj (<code>winget</code> nebo <code>msstore</code>) &middot;
+<b>--tag</b> hledá podle tematického štítku aplikace &middot;
+<b>-e / --exact</b> vyžaduje přesnou shodu včetně velikosti písmen.</div></div>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">WINGET INSTALL</h4>
+<div class="card-text"><p>Nainstaluje aplikaci podle názvu nebo přesného ID balíčku. Pokud zadaný text odpovídá víc aplikacím, winget vás vyzve k upřesnění.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Mozilla.Firefox</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install 7zip.7zip</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Discord.Discord</code></pre></div>
+<p>Užitečné parametry instalace:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install --id Microsoft.PowerToys --version 0.91.1</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install --id Git.Git -e --source winget</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Mozilla.Firefox --scope machine</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget install Mozilla.Firefox Discord.Discord 7zip.7zip</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body"><b>-v / --version</b> nainstaluje přesně danou verzi místo nejnovější &middot;
+<b>-e / --exact</b> vynutí přesnou shodu včetně velikosti písmen &middot;
+<b>-s / --source</b> vybere konkrétní zdroj &middot;
+<b>--scope user</b> (výchozí) instaluje jen pro vašeho uživatele, <b>--scope machine</b> pro všechny účty v počítači (vyžaduje práva správce) &middot;
+více ID za sebou nainstaluje více aplikací jedním příkazem.</div></div>
+<h3 id="sprava">Správa nainstalovaných aplikací</h3>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">WINGET LIST</h4>
+<div class="card-text"><p>Zobrazí seznam nainstalovaných aplikací — i těch, které jste nenainstalovali přes winget (systém je spáruje podle názvu, pokud je najde v repozitáři).</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget list</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget list --upgrade-available</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget list firefox</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body"><b>--upgrade-available</b> zobrazí jen aplikace, které mají dostupnou novější verzi — rychlý přehled před hromadnou aktualizací.</div></div>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">WINGET UPGRADE</h4>
+<div class="card-text"><p>Aktualizuje jednu aplikaci, nebo všechny najednou. Samotný příkaz bez parametrů zobrazí přehled dostupných aktualizací.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget upgrade</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget upgrade Mozilla.Firefox</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget upgrade --all</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget upgrade --all --include-unknown</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body"><b>--include-unknown</b> se pokusí aktualizovat i aplikace, u kterých winget nezná přesně nainstalovanou verzi (typicky ty, co jste nainstalovali mimo winget) — bez něj je raději přeskočí, aby omylem nepřepsal něco jiného.</div></div>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">WINGET UNINSTALL</h4>
+<div class="card-text"><p>Odinstaluje aplikaci podle názvu nebo ID. Funguje stejně jako <code>install</code> — pokud je shoda nejednoznačná, winget vás nechá upřesnit.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget uninstall Mozilla.Firefox</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget uninstall --id Discord.Discord -e</code></pre></div>
+<h3 id="export-import">Export a import</h3>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">WINGET EXPORT / IMPORT</h4>
+<div class="card-text"><p>Uloží seznam nainstalovaných aplikací do souboru, nebo podle souboru aplikace nainstaluje. Podrobný postup s maximem detailů je v další sekci.</p></div>
+</div>
+</div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget export -o seznam-aplikaci.json</code></pre></div>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget import -i seznam-aplikaci.json</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Jak přesně soubor vypadá, jak si ho upravit a co dělat, když import některou aplikaci nenajde, rozebírá do detailu sekce <a href="#prenos"><b>05 – Přenos na nový počítač</b></a> níže.</div></div>
+</section>
+<section class="section">
+<h2 id="prenos">Přenos aplikací na nový počítač</h2>
+<p>Nejpraktičtější využití exportu a importu: na starém počítači vytvoříte seznam všech aplikací a na novém je necháte automaticky doinstalovat.</p>
+<h3 id="krok-1-export-seznamu-na-starem-pc">Krok 1 – export seznamu na starém PC</h3>
+<ol>
+<li>Otevřete PowerShell <b>jako správce</b> (pravé tlačítko na Start → Terminál (Správce)).</li>
+<li>Spusťte příkaz níže. Vytvoří se soubor <code>seznam-aplikaci.json</code> ve složce, ze které příkaz spouštíte.</li>
+</ol>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget export -o seznam-aplikaci.json</code></pre></div>
+<p>Pokud chcete na nový počítač přenést i <b>přesně stejné verze</b> aplikací (ne vždy nejnovější), přidejte parametr <code>--include-versions</code>:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget export -o seznam-aplikaci.json --include-versions</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Bez <code>--include-versions</code> se verze do souboru nezapisuje a import vždy stáhne <b>nejnovější dostupnou verzi</b> — pro běžný přenos na nový počítač je to obvykle to, co chcete.</div></div>
+<h3 id="jak-soubor-vypada-a-co-si-v-nem-muzete-upravit">Jak soubor vypadá a co si v něm můžete upravit</h3>
+<p>Je to obyčejný textový soubor ve formátu JSON, který jde otevřít a upravit v libovolném textovém editoru (Poznámkový blok, VS Code...). Zjednodušená ukázka obsahu:</p>
+<div class="code-block code-block-json"><div class="code-block-head"><span>JSON</span></div><pre><code>{
   "$schema": "https://aka.ms/winget-packages.schema.2.0.json",
   "CreationDate": "2026-10-02T10:00:00.000-00:00",
   "Sources": [
@@ -494,146 +970,1209 @@
       ]
     }
   ]
-}</pre>
-      <div class="cmd-block-actions"><span class="copy-btn" onclick="copyBlock(this)">kopírovat</span></div>
-    </div>
-    <p>Nejčastější ruční úpravy:</p>
-    <ul class="steps">
-      <li><b>Odebrání aplikace:</b> smažte celý řádek s příslušným <code>PackageIdentifier</code> (i s čárkou, pokud je poslední v seznamu).</li>
-      <li><b>Přidání aplikace:</b> doplňte nový řádek se správným <code>PackageIdentifier</code> — přesné ID zjistíte příkazem <code style="font-family:var(--mono); color:var(--blue2);">winget search &lt;název&gt;</code> (sloupec <b>Id</b> ve výpisu).</li>
-      <li><b>Pevná verze:</b> pokud jste exportovali s <code style="font-family:var(--mono);">--include-versions</code>, uvidíte u balíčku i <code>"Version": "..."</code> — smazáním tohoto řádku donutíte import nainstalovat nejnovější verzi místo té zapsané.</li>
-    </ul>
-
-    <h3 class="sub-title">Krok 2 – přenesení souboru</h3>
-    <p>Soubor <code style="font-family:var(--mono); color:var(--blue2);">seznam-aplikaci.json</code> přeneste na nový počítač — USB diskem, přes cloud (OneDrive, Google Disk) nebo e-mailem. Je to malý textový soubor.</p>
-
-    <h3 class="sub-title">Krok 3 – příprava nového PC</h3>
-    <p>Na novém počítači ověřte, že je winget nainstalovaný a aktuální (viz sekce 02 výše).</p>
-
-    <h3 class="sub-title">Krok 4 – import seznamu</h3>
-    <ul class="steps">
-      <li>Otevřete PowerShell <b>jako správce</b> ve složce, kam jste soubor přenesli.</li>
-      <li>Spusťte příkaz pro import. Winget projde seznam <b>postupně, aplikaci po aplikaci</b>, a každou stáhne a nainstaluje.</li>
-    </ul>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget import -i seznam-aplikaci.json</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <p>Pro bezobslužný průběh (bez ručního potvrzování licenčních podmínek u každé aplikace) použijte:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget import -i seznam-aplikaci.json --accept-package-agreements --accept-source-agreements</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <p>Pro co nejhladší, plně automatický přenos (doporučeno) kombinujte i tyto parametry:</p>
-    <div class="cmd"><span><span class="prompt">PS C:\&gt;</span> winget import -i seznam-aplikaci.json --ignore-unavailable --ignore-versions --accept-package-agreements --accept-source-agreements</span><span class="copy-btn" onclick="copyCmd(this)">kopírovat</span></div>
-    <div class="alert alert-info">
-      <span class="alert-icon">ℹ</span>
-      <span>
-        <b>--ignore-unavailable</b> potlačí chybovou hlášku u aplikací, které se nepodaří najít, a pokračuje dál &middot;
-        <b>--ignore-versions</b> ignoruje přesnou verzi uloženou v souboru a nainstaluje vždy nejnovější dostupnou &middot;
-        <b>--no-upgrade</b> přeskočí aplikaci, pokud už nějaká verze na počítači existuje, místo aby ji aktualizoval.
-      </span>
-    </div>
-
-    <h3 class="sub-title">Co se stane, když import u některé aplikace selže</h3>
-    <p>Import zpracovává seznam postupně — pokud se u jedné aplikace něco nepovede (není dostupná, je už nainstalovaná, selže stažení), winget vás o tom informuje přímo ve výpisu a <b>pokračuje dál s dalšími aplikacemi v seznamu</b>. Celý proces se kvůli jedné chybě nezastaví.</p>
-    <div class="alert alert-warn">
-      <span class="alert-icon">⚠</span>
-      <span><b>Ne všechny aplikace se doinstalují automaticky.</b> Aplikace mimo repozitář winget-pkgs (např. interní firemní nástroje, portable programy nebo aplikace jen z Microsoft Store pod jiným ID) winget nemusí najít — tyto je potřeba po importu doinstalovat ručně. Na konci běhu doporučujeme projet výpis v terminálu a zkontrolovat, co se nepovedlo.</span>
-    </div>
-    <div class="alert alert-tip">
-      <span class="alert-icon">💡</span>
-      <span>Import spouštějte vždy jako <b>správce</b> — část aplikací vyžaduje administrátorská práva k instalaci a bez nich proces skončí chybou oprávnění.</span>
-    </div>
-    <div class="alert alert-tip">
-      <span class="alert-icon">💡</span>
-      <span>Pokud import „zamrzne" na jedné aplikaci nebo hlásí chybu stažení, zkontrolujte připojení k internetu a zkuste příkaz spustit znovu — už nainstalované aplikace se díky <code style="font-family:var(--mono);">--no-upgrade</code>/výchozímu chování přeskočí a pokračuje se zbytkem seznamu.</span>
-    </div>
-  </section>
-
-  <!-- 06 ZDROJE -->
-  <section class="section" id="zdroje">
-    <div class="section-header"><span class="section-num">06</span><h2>Zdroje</h2></div>
-    <p>Návod vychází primárně z tohoto videa:</p>
-    <div class="card">
-      <h4>VIDEO · NOVÝ A NEJLEPŠÍ ZPŮSOB, JAK INSTALOVAT PROGRAMY NA WINDOWS</h4>
-      <p><a class="inline-link" href="https://www.youtube.com/watch?v=iuqwplq3n4I" target="_blank" rel="noopener">youtube.com/watch?v=iuqwplq3n4I</a></p>
-    </div>
-    <div class="card">
-      <h4>VIDEO · WINGET: PACKAGE MANAGER PRO WINDOWS A SNADNOU INSTALACI PROGRAMŮ</h4>
-      <p><a class="inline-link" href="https://www.youtube.com/watch?v=kHSHhpJPdQ0" target="_blank" rel="noopener">youtube.com/watch?v=kHSHhpJPdQ0</a></p>
-    </div>
-    <div class="card">
-      <h4>STAŽENÍ · NEJNOVĚJŠÍ VERZE WINGETU</h4>
-      <p><a class="inline-link" href="https://aka.ms/getwinget" target="_blank" rel="noopener">aka.ms/getwinget</a> — oficiální odkaz od Microsoftu</p>
-    </div>
-    <div class="card">
-      <h4>DOKUMENTACE · OFICIÁLNÍ NÁVOD OD MICROSOFTU</h4>
-      <p><a class="inline-link" href="https://learn.microsoft.com/windows/package-manager/winget/" target="_blank" rel="noopener">learn.microsoft.com/windows/package-manager/winget</a> — kompletní referenční dokumentace ke všem příkazům a parametrům (anglicky).</p>
-    </div>
-  </section>
-
+}</code></pre></div>
+<p>Nejčastější ruční úpravy:</p>
+<ol>
+<li><b>Odebrání aplikace:</b> smažte celý řádek s příslušným <code>PackageIdentifier</code> (u posledního řádku smažte i čárku na konci řádku před ním).</li>
+<li><b>Přidání aplikace:</b> doplňte nový řádek se správným <code>PackageIdentifier</code> — přesné ID zjistíte příkazem <code>winget search &lt;název&gt;</code> (sloupec <b>Id</b> ve výpisu).</li>
+<li><b>Pevná verze:</b> pokud jste exportovali s <code>--include-versions</code>, uvidíte u balíčku i <code>"Version": "..."</code> — smazáním tohoto řádku donutíte import nainstalovat nejnovější verzi místo té zapsané.</li>
+</ol>
+<h3 id="krok-2-preneseni-souboru">Krok 2 – přenesení souboru</h3>
+<p>Soubor <code>seznam-aplikaci.json</code> přeneste na nový počítač — USB diskem, přes cloud (OneDrive, Google Disk) nebo e-mailem. Je to malý textový soubor.</p>
+<h3 id="krok-3-priprava-noveho-pc">Krok 3 – příprava nového PC</h3>
+<p>Na novém počítači ověřte, že je winget nainstalovaný a aktuální (viz <a href="#kontrola">sekce 02</a> výše).</p>
+<h3 id="krok-4-import-seznamu">Krok 4 – import seznamu</h3>
+<ol>
+<li>Otevřete PowerShell <b>jako správce</b> ve složce, kam jste soubor přenesli.</li>
+<li>Spusťte příkaz pro import. Winget projde seznam <b>postupně, aplikaci po aplikaci</b>, a každou stáhne a nainstaluje.</li>
+</ol>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget import -i seznam-aplikaci.json</code></pre></div>
+<p>Pro bezobslužný průběh (bez ručního potvrzování licenčních podmínek u každé aplikace) použijte:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget import -i seznam-aplikaci.json --accept-package-agreements --accept-source-agreements</code></pre></div>
+<p>Pro co nejhladší, plně automatický přenos (doporučeno) kombinujte i tyto parametry:</p>
+<div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>winget import -i seznam-aplikaci.json --ignore-unavailable --ignore-versions --accept-package-agreements --accept-source-agreements</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body"><b>--ignore-unavailable</b> potlačí chybovou hlášku u aplikací, které se nepodaří najít, a pokračuje dál &middot;
+<b>--ignore-versions</b> ignoruje přesnou verzi uloženou v souboru a nainstaluje vždy nejnovější dostupnou &middot;
+<b>--no-upgrade</b> přeskočí aplikaci, pokud už nějaká verze na počítači existuje, místo aby ji aktualizoval.</div></div>
+<h3 id="co-se-stane-kdyz-import-u-nektere-aplikace-selze">Co se stane, když import u některé aplikace selže</h3>
+<p>Import zpracovává seznam postupně — pokud se u jedné aplikace něco nepovede (není dostupná, je už nainstalovaná, selže stažení), winget vás o tom informuje přímo ve výpisu a <b>pokračuje dál s dalšími aplikacemi v seznamu</b>. Celý proces se kvůli jedné chybě nezastaví. Není-li některá aplikace dostupná, platí to jen s parametrem <code>--ignore-unavailable</code>; bez něj import skončí celý.</p>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body"><b>Ne všechny aplikace se doinstalují automaticky.</b> Aplikace mimo repozitář winget-pkgs (např. interní firemní nástroje, portable programy nebo aplikace jen z Microsoft Store pod jiným ID) winget nemusí najít — tyto je potřeba po importu doinstalovat ručně. Na konci běhu doporučujeme projet výpis v terminálu a zkontrolovat, co se nepovedlo.</div></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Import spouštějte vždy jako <b>správce</b> — část aplikací vyžaduje administrátorská práva k instalaci a bez nich proces skončí chybou oprávnění.</div></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">Pokud import „zamrzne“ na jedné aplikaci nebo hlásí chybu stažení, zkontrolujte připojení k internetu a zkuste příkaz spustit znovu — už nainstalované aplikace se díky <code>--no-upgrade</code>/výchozímu chování přeskočí a pokračuje se zbytkem seznamu.</div></div>
+</section>
+<section class="section">
+<h2 id="zdroje">Zdroje</h2>
+<p>Návod vychází primárně z těchto videí:</p>
+<div class="card-stack">
+<div class="card">
+<h4 class="card-title">VIDEO · NOVÝ A NEJLEPŠÍ ZPŮSOB, JAK INSTALOVAT PROGRAMY NA WINDOWS</h4>
+<div class="card-text"><p><a class="link-video" href="https://www.youtube.com/watch?v=iuqwplq3n4I" target="_blank" rel="noopener">youtube.com/watch?v=iuqwplq3n4I</a></p></div>
+</div>
+<div class="card">
+<h4 class="card-title">VIDEO · WINGET: PACKAGE MANAGER PRO WINDOWS A SNADNOU INSTALACI PROGRAMŮ</h4>
+<div class="card-text"><p><a class="link-video" href="https://www.youtube.com/watch?v=kHSHhpJPdQ0" target="_blank" rel="noopener">youtube.com/watch?v=kHSHhpJPdQ0</a></p></div>
+</div>
+<div class="card">
+<h4 class="card-title">STAŽENÍ · NEJNOVĚJŠÍ VERZE WINGETU</h4>
+<div class="card-text"><p><a class="link-external" href="https://aka.ms/getwinget" target="_blank" rel="noopener">aka.ms/getwinget</a> — oficiální odkaz od Microsoftu</p></div>
+</div>
+<div class="card">
+<h4 class="card-title">DOKUMENTACE · OFICIÁLNÍ NÁVOD OD MICROSOFTU</h4>
+<div class="card-text"><p><a class="link-external" href="https://learn.microsoft.com/windows/package-manager/winget/" target="_blank" rel="noopener">learn.microsoft.com/windows/package-manager/winget</a> — kompletní referenční dokumentace ke všem příkazům a parametrům (anglicky).</p></div>
+</div>
+</div>
+</section>
 </main>
-
-<footer>
-  <p>Winget · Alternativa instalace programů ve Windows 11</p>
-  <a href="../index.html" class="footer-back">← Zpět na rozcestník</a>
-</footer>
-
+<footer class="site-footer"></footer>
 <script>
-  window.addEventListener('scroll', () => {
-    const bar = document.getElementById('progressBar');
-    const st = document.documentElement.scrollTop;
-    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    bar.style.width = (st / h * 100) + '%';
-  });
+// ===== SIDEBAR-CONFIG - začátek =====
+/* sidebar-config.js · r2026-12-24 */
+// Data sidebaru (jen data, žádná logika). Popis: segment Sidebar.
+// Zkratka webu shortName = TOOLKIT_SETTINGS.site (malými písmeny).
+const sidebarLayout = {
+  option: 'c2-1',
+  description: 'Vše v jednom HTML; v sidebaru kapitoly (h2) a podkapitoly (h3).'
+};
+const site = {
+  title: 'Alternativa instalace programů – Winget (CZ)',
+  shortName: 'winget',
+  brand: { badge: 'CZ', name: 'Winget', sub: 'Alternativa instalace programů' },
+  portalHref: '../index.html',
+  breakpoint: 900,
+  width: { default: 280, min: 220, max: 520 },
+  texts: { portal: '← Zpět na rozcestník' },
+  footer: { text: 'Winget · Alternativa instalace programů ve Windows 11', links: [], year: '2026', version: '01.00', created: '10/2026', updated: '24. 12. 2026' }
+};
+const chapters = [
+  { num: '00', name: 'Instalace programů bez instalátoru', file: 'winget.html' }
+];
+// ===== SIDEBAR-CONFIG - konec =====
+</script>
+<script>
+// ===== SIDEBAR-INIT - začátek =====
+/* sidebar-init.js · r2026-12-24 */
+// ============================================================
+// sidebar-init.js — mechanika sidebaru
+// ------------------------------------------------------------
+// NEUPRAVOVAT RUČNĚ. Soubor je stejný ve všech webech (možnosti a, b);
+// u možnosti c je stejný kód vložený v HTML mezi značky
+// SIDEBAR-INIT - začátek / konec.
+// Měnit jen výměnou za novou verzi ze segmentu Sidebar (_NASTROJE/).
+// Data a texty jsou v sidebar-config.js (u c v HTML):
+//   sidebarLayout — kód možnosti (a2-1, b2-1, c1-1, c2-1) a popis; volitelně
+//                   leadingZero: false (čísla bez úvodní nuly: 1, 5a, 1.1),
+//                   u b pageNumbers: false (stránky bez čísel)
+//   site          — texty a odkazy webu, šířka, extras, patička
+//   chapters      — seznam stránek (pod-díly v parts)
+//
+// Pořadí skriptů na konci <body>:
+//   sidebar-config.js → search-data.js → sidebar-init.js → search-engine.js → toolkit.js
+//
+// Kontejnery ve stránce (prázdné, plní je tento skript; chybějící se přeskočí):
+//   #sidebar  #sidebar-pager  footer.site-footer   (c: jen #sidebar a footer)
+//   jen index (a, b): #sidebar-index-cards
+// Vykreslí #sidebar-tools (místo pro ☾ a ⚙; naplní toolkit.js).
+//
+// Rozhraní pro Search: #sidebar-search-input (jen a, b a jen když je na stránce
+//   skript s atributem data-search-mode), window.sidebarClose(), chapters.
+// Rozhraní pro Style: názvy v _NASTROJE/names_registry.md segmentu Sidebar;
+//   hranice mobil/PC = site.breakpoint.
+// Čísla: stránky .page-number, kapitoly .chapter-number (vzhled dává Style).
+// V textu webu se neodkazuje čísly kapitol (čísla se dopočítávají).
+// ============================================================
+(function () {
+  'use strict';
 
-  const sections = document.querySelectorAll('[id]');
-  const navItems = document.querySelectorAll('.nav-item');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navItems.forEach(l => l.classList.remove('active'));
-        const t = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
-        if (t) t.classList.add('active');
+  var SCRIPT = document.currentScript;
+  // Kořen webu = složka, ze které je načtený tento skript (u vloženého
+  // skriptu složka stránky). Díky tomu sedí odkazy i z podsložky (možnost b).
+  var ROOT = new URL('.', (SCRIPT && SCRIPT.src) || location.href);
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function href(file) { return esc(new URL(file, ROOT).href); }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function folderOf(file) { var i = String(file).lastIndexOf('/'); return i < 0 ? '' : file.slice(0, i); }
+  function err(msg) { if (window.console) console.error('sidebar-init: ' + msg); }
+  function extLink(h) { return /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''; }
+
+  function start() {
+    if (typeof sidebarLayout === 'undefined' || typeof site === 'undefined' || typeof chapters === 'undefined') {
+      err('chybí sidebarLayout, site nebo chapters – web nemá nastavení podle segmentu Sidebar (nutná rekonstrukce)');
+      return;
+    }
+    // kód možnosti: písmeno = možnost, číslice = počet úrovní v sidebaru
+    // (a2-1, b2-1: stránka + h2; c1-1: h2; c2-1: h2 + h3)
+    var code = String(sidebarLayout.option || '');
+    var option = code.charAt(0);
+    if (!/^(a2|b2|c1|c2)-1$/.test(code)) { err('neznámý kód možnosti „' + code + '“ (povolené: a2-1, b2-1, c1-1, c2-1)'); return; }
+    var isC = option === 'c';
+    var depth = isC ? parseInt(code.charAt(1), 10) : 1;     // kolik úrovní nadpisů je v sidebaru
+    var T = site.texts || {};
+    // čísla stránek: u b je lze vypnout (pageNumbers: false) – stránky, karty a předchozí/další
+    // jsou bez čísla, kapitoly se číslují 01, 02 … (num v chapters zůstává jako označení stránky)
+    var pageNums = !(option === 'b' && sidebarLayout.pageNumbers === false);
+    // úvodní nula: jedno nastavení pro celý web (leadingZero: false → 1, 5a, 1.1, N1.1); num se nemění
+    var zeros = sidebarLayout.leadingZero !== false;
+    function shown(n) { return zeros ? String(n) : String(n).replace(/(^|[^0-9])0+(?=[0-9])/g, '$1'); }
+    // vnitřní <span> = text čísla; Style ho u šikmého tvaru narovná
+    function number(n, cls) { return '<span class="' + cls + '">' + (n ? '<span>' + esc(shown(n)) + '</span>' : '') + '</span>'; }
+    function numSpan(n, cls) { return pageNums ? number(n, cls) : ''; }
+    var bp = site.breakpoint || 900;
+    var desktop = window.matchMedia('(min-width: ' + bp + 'px)');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // ---------- seznam stránek (plochý: rodič-stránka, pak její pod-díly) ----------
+    var pages = [];
+    chapters.forEach(function (c) {
+      if (c.file) pages.push({ num: c.num, name: c.name, file: c.file, desc: c.desc, ch: c, part: null });
+      (c.parts || []).forEach(function (p) {
+        pages.push({ num: c.num + p.letter, name: p.name, file: p.file, desc: p.desc, ch: c, part: p });
+      });
+    });
+    var currentNum = document.body.getAttribute('data-page');
+    var cur = null;
+    pages.forEach(function (p) { if (p.num === currentNum) cur = p; });
+    if (!cur) { err('stránka data-page="' + currentNum + '" není v chapters – sidebar se nevykreslí'); return; }
+    var index = pages[0];
+    var isIndex = cur === index;
+
+    if (site.title) document.title = site.title;            // záloha: stejný text je v <title> ve stránce
+
+    // ---------- kapitoly otevřené stránky z nadpisů ----------
+    // a2-1, b2-1, c1-1: h2.  c2-1: h2 a h3.
+    var main = document.querySelector('main.main-content') || document.body;
+    var tags = isC && depth === 2 ? ['h2', 'h3'] : ['h2'];
+    function headingName(h) {
+      var short = h.getAttribute('data-sidebar-label');
+      if (short) return short;
+      var clone = h.cloneNode(true);
+      var old = clone.querySelector('.chapter-number');
+      if (old) old.remove();
+      return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+    var tree = [];                                         // [{h, id, name, num, kids:[…]}]
+    var last1 = null;
+    Array.prototype.forEach.call(main.querySelectorAll(tags.join(',')), function (h) {
+      if (h.closest('#sidebar, .search-panel, .site-footer, #sidebar-index-cards')) return;
+      var tag = h.tagName.toLowerCase();
+      if (tag === 'h3' && !last1) return;
+      if (!h.id) { err('nadpis bez id se do sidebaru nedá: „' + h.textContent.trim() + '“'); return; }
+      var node = { h: h, id: h.id, name: headingName(h), kids: [] };
+      if (tag === 'h2') {
+        node.num = isC ? pad2(tree.length + 1) : isIndex ? '' : (pageNums ? cur.num + '.' : '') + pad2(tree.length + 1);   // index se nečísluje
+        tree.push(node); last1 = node;
+      } else {
+        node.num = last1.num + '.' + pad2(last1.kids.length + 1);
+        last1.kids.push(node);
       }
     });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  sections.forEach(s => observer.observe(s));
 
-  function copyCmd(btn) {
-    const line = btn.closest('.cmd') || btn.closest('.hero-cmd');
-    const text = line.querySelector('.prompt').nextSibling.textContent.trim();
-    navigator.clipboard.writeText(text).then(() => {
-      const old = btn.textContent;
-      btn.textContent = 'zkopírováno!';
-      setTimeout(() => btn.textContent = old, 1800);
-    });
+    // číslo stránky u nadpisu stránky (h1) – z data-page, nikdy ručně; index bez čísla
+    var h1 = main.querySelector('h1');
+    if (h1 && !isIndex && pageNums && !h1.querySelector('.page-number')) {
+      var pn1 = document.createElement('span');
+      pn1.className = 'page-number';
+      pn1.innerHTML = '<span>' + esc(shown(cur.num)) + '</span>';
+      h1.insertBefore(pn1, h1.firstChild);
+    }
+
+    // odznak čísla u nadpisu (jen u nadpisů zobrazených v sidebaru)
+    (function badge(list) {
+      list.forEach(function (n) {
+        if (n.num && !n.h.querySelector('.chapter-number')) {
+          var s = document.createElement('span');
+          s.className = 'chapter-number';
+          s.innerHTML = '<span>' + esc(shown(n.num)) + '</span>';
+          n.h.insertBefore(s, n.h.firstChild);
+        }
+        badge(n.kids);
+      });
+    })(tree);
+
+    // ---------- HTML seznamu kapitol ----------
+    // úroveň 1 = .sidebar-chapter-1 (h2), úroveň 2 = .sidebar-chapter-2 (h3, jen c2-1)
+    function chaptersHtml(list, level) {
+      if (!list.length) return '';
+      return '<ul class="sidebar-chapter-' + level + '">' + list.map(function (n) {
+        return '<li data-sidebar-id="' + esc(n.id) + '"><a class="sidebar-chapter-link" href="#' + esc(n.id) + '">' +
+          (n.num ? number(n.num, 'chapter-number') : '') + '<span class="sidebar-text">' + esc(n.name) + '</span></a>' +
+          chaptersHtml(n.kids, level + 1) + '</li>';
+      }).join('') + '</ul>';
+    }
+    function pageLink(p, isPart) {
+      var active = p === cur;
+      var cls = (isPart ? 'sidebar-sublink' : 'sidebar-link') + (active ? ' is-active' : '');
+      return '<a class="' + cls + '" href="' + href(p.file) + '"' + (active ? ' aria-current="page"' : '') + '>' +
+        numSpan(p.num, 'page-number') + '<span class="sidebar-text">' + esc(p.name) + '</span></a>' +
+        (active ? chaptersHtml(tree, 1) : '');
+    }
+
+    var listHtml = '';
+    if (isC) {
+      listHtml = chaptersHtml(tree, 1);
+    } else {
+      chapters.forEach(function (c) {
+        if (c.group) listHtml += '<li class="sidebar-group">' + esc(c.group) + '</li>';
+        var own = c.file ? pages.filter(function (p) { return p.ch === c && !p.part; })[0] : null;
+        var subs = pages.filter(function (p) { return p.ch === c && p.part; });
+        if (!subs.length) { listHtml += '<li class="sidebar-item">' + pageLink(own, false) + '</li>'; return; }
+        // sekce s pod-díly: se stranou (má file) nebo bez strany (jen nápis, bez file)
+        listHtml += '<li class="sidebar-item sidebar-parent">' + (own ? pageLink(own, false)
+          : '<span class="sidebar-label">' + numSpan(c.num, 'page-number') + '<span class="sidebar-text">' + esc(c.name) + '</span></span>') +
+          '<ul class="sidebar-sublist">' + subs.map(function (p) { return '<li>' + pageLink(p, true) + '</li>'; }).join('') + '</ul></li>';
+      });
+      (site.extras || []).forEach(function (x) {
+        if (x.group) listHtml += '<li class="sidebar-group">' + esc(x.group) + '</li>';
+        listHtml += '<li class="sidebar-item"><a class="sidebar-link sidebar-extra" href="' + href(x.href) + '">' +
+          '<span class="sidebar-extra-label">' + esc(x.badge || '') + '</span><span class="sidebar-text">' + esc(x.name) + '</span></a></li>';
+      });
+    }
+
+    // ---------- sidebar ----------
+    var box = document.getElementById('sidebar');
+    var hasSearch = !isC && !!document.querySelector('script[data-search-mode]');
+    var brand = site.brand || {};
+    if (box) {
+      box.innerHTML = '<nav class="sidebar" aria-label="Navigace">' +
+        '<div class="sidebar-brand">' + (brand.badge ? '<span class="sidebar-badge">' + esc(brand.badge) + '</span>' : '') +
+        '<span class="sidebar-brand-name">' + esc(brand.name || site.title || '') +
+        (brand.sub ? '<small class="sidebar-brand-sub">' + esc(brand.sub) + '</small>' : '') + '</span>' +
+        '<div id="sidebar-tools"></div></div>' +
+        '<a class="sidebar-portal" href="' + href(site.portalHref || '../index.html') + '">' + esc(T.portal || '← Zpět na rozcestník') + '</a>' +
+        (hasSearch ? '<div class="sidebar-search"><input type="text" id="sidebar-search-input" placeholder="' +
+          esc(T.searchPlaceholder || '🔍 Hledat…') + '" autocomplete="off"></div>' : '') +
+        '<ul class="sidebar-list">' + listHtml + '</ul></nav>';
+    }
+    var sidebar = box && box.querySelector('.sidebar');
+
+    // ---------- zvýraznění kapitoly: proměnné (používá je i klik) ----------
+    var flat = [];
+    (function walk(list, parent) { list.forEach(function (n) { n.parent = parent; flat.push(n); walk(n.kids, n); }); })(tree, null);
+    var byId = {};
+    flat.forEach(function (n) { byId[n.id] = n; });
+    var picked = null;                                     // kapitola vybraná klikem; platí, dokud uživatel neposune
+
+    // ---------- mobil: hamburger, zatmavení, Esc ----------
+    var burger = null, backdrop = null;
+    function closeSidebar() {
+      if (!sidebar) return;
+      sidebar.classList.remove('is-open');
+      document.body.classList.remove('sidebar-open');
+      if (backdrop) backdrop.classList.remove('is-visible');
+      if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.textContent = '☰'; }
+    }
+    function openSidebar() {
+      sidebar.classList.add('is-open');
+      document.body.classList.add('sidebar-open');
+      backdrop.classList.add('is-visible');
+      burger.setAttribute('aria-expanded', 'true');
+      burger.textContent = '✕';
+    }
+    window.sidebarClose = closeSidebar;
+    if (sidebar) {
+      burger = document.createElement('button');
+      burger.type = 'button';
+      burger.className = 'sidebar-hamburger';
+      burger.setAttribute('aria-label', 'Otevřít menu');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.textContent = '☰';
+      backdrop = document.createElement('div');
+      backdrop.className = 'sidebar-backdrop';
+      burger.addEventListener('click', function () { sidebar.classList.contains('is-open') ? closeSidebar() : openSidebar(); });
+      backdrop.addEventListener('click', closeSidebar);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSidebar(); });
+      sidebar.addEventListener('click', function (e) {
+        var a = e.target.closest('a');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (hash && hash.charAt(0) === '#') {                 // kapitola na stejné stránce: skok + aktivace
+          var target = document.getElementById(hash.slice(1));
+          if (target) {
+            e.preventDefault();
+            picked = byId[target.id] || null;
+            mark(picked);
+            target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+            if (history.pushState) history.pushState(null, '', hash);
+          }
+        }
+        if (!desktop.matches) closeSidebar();
+      });
+      document.body.appendChild(burger);
+      document.body.appendChild(backdrop);
+    }
+
+    // ---------- šířka (jen PC): tažítko, šipky, dvojklik = výchozí ----------
+    // a, c: jedna šířka pro celý web; b: šířka pro každou stránku zvlášť
+    var W = site.width || {};
+    var wDef = W.default || 300, wMin = W.min || 220, wMax = W.max || 520;
+    var key = (site.shortName || 'web') + '-sidebar-width' + (option === 'b' ? '-' + cur.num : '');
+    var width = null;
+    try { var sv = parseInt(localStorage.getItem(key), 10); if (sv >= wMin && sv <= wMax) width = sv; } catch (e) { /* bez úložiště */ }
+    function clamp(w) { return Math.round(Math.max(wMin, Math.min(wMax, Math.min(w, window.innerWidth * 0.6)))); }
+    function applyWidth() {
+      var root = document.body;                             // Style má --sidebar-width na <body>
+      if (desktop.matches) root.style.setProperty('--sidebar-width', (width ? clamp(width) : wDef) + 'px');
+      else root.style.removeProperty('--sidebar-width');
+    }
+    function saveWidth() { try { if (width) localStorage.setItem(key, String(width)); else localStorage.removeItem(key); } catch (e) { /* bez úložiště */ } }
+    if (sidebar) {
+      var rz = document.createElement('div');
+      rz.className = 'sidebar-resizer';
+      rz.setAttribute('role', 'separator');
+      rz.setAttribute('aria-orientation', 'vertical');
+      rz.setAttribute('aria-label', 'Změnit šířku menu');
+      rz.title = 'Tažením změníte šířku menu, dvojklik = výchozí šířka';
+      rz.tabIndex = 0;
+      var move = function (e) { width = clamp(e.clientX); applyWidth(); };
+      var up = function () {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.body.classList.remove('sidebar-resizing');
+        saveWidth();
+      };
+      rz.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        document.body.classList.add('sidebar-resizing');
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+      });
+      rz.addEventListener('dblclick', function () { width = null; saveWidth(); applyWidth(); });
+      rz.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        width = clamp((width || wDef) + (e.key === 'ArrowRight' ? 20 : -20));
+        applyWidth(); saveWidth();
+      });
+      sidebar.appendChild(rz);
+    }
+    applyWidth();
+    window.addEventListener('resize', applyWidth);
+    if (desktop.addEventListener) desktop.addEventListener('change', applyWidth);
+
+    // aktivní stránka viditelná v sidebaru
+    var act = sidebar && sidebar.querySelector('.is-active');
+    if (act && act.offsetTop > sidebar.clientHeight - 80) sidebar.scrollTop = act.offsetTop - 140;
+
+    // ---------- zvýraznění kapitoly ----------
+    // Klik v sidebaru (nebo odkaz s #kotvou při načtení) kapitolu zvýrazní hned
+    // a zvýraznění drží, dokud uživatel sám neposune (kolečko, dotyk, klávesy,
+    // posuvník). Pak zvýraznění sleduje posun: hranice je ve 30 % výšky okna;
+    // v posledním úseku stránky (nejvýš 60 % okna, u krátké stránky jen skutečná
+    // délka posunu) se plynule posouvá ke spodnímu okraji, aby šly zvýraznit
+    // i krátké kapitoly na konci. Před první kapitolou je zvýrazněná první.
+    // Nadřazená položka (h2 nad zvýrazněnou h3) dostane is-open,
+    // kapitoly nad zvýrazněnou is-read (postup čtení; vzhled dává Style).
+    var links = {};
+    var lastId = null;
+    function mark(current) {
+      if (!current || current.id === lastId) return;
+      lastId = current.id;
+      Object.keys(links).forEach(function (id) {
+        var li = links[id];
+        li.classList.remove('is-current', 'is-open', 'is-read');
+        if (li.firstChild) li.firstChild.removeAttribute('aria-current');
+      });
+      for (var n = current; n; n = n.parent) {
+        var li = links[n.id];
+        if (!li) continue;
+        li.classList.add(n === current ? 'is-current' : 'is-open');
+        if (n === current && li.firstChild) li.firstChild.setAttribute('aria-current', 'location');
+      }
+      flat.slice(0, flat.indexOf(current)).forEach(function (n) {
+        var li = links[n.id];
+        if (li && !li.classList.contains('is-open')) li.classList.add('is-read');
+      });
+      var li2 = links[current.id];
+      if (li2 && sidebar) {
+        var r = li2.getBoundingClientRect(), s = sidebar.getBoundingClientRect();
+        if (r.top < s.top + 60) sidebar.scrollTop += r.top - s.top - 60;
+        else if (r.bottom > s.bottom - 20) sidebar.scrollTop += r.bottom - s.bottom + 20;
+      }
+    }
+    function spy() {
+      if (picked) { mark(picked); return; }
+      var doc = document.documentElement;
+      var H = window.innerHeight;
+      var maxScroll = doc.scrollHeight - H;                 // jak daleko jde stránka posunout
+      var rest = maxScroll - window.scrollY;                 // kolik zbývá do konce
+      var zone = Math.min(H * 0.6, maxScroll);
+      var line = H * 0.3;
+      if (zone > 4 && rest < zone) line += (1 - Math.max(0, rest) / zone) * (H - line - 8);
+      var current = flat[0];
+      flat.forEach(function (n) { if (n.h.getBoundingClientRect().top <= line) current = n; });
+      mark(current);
+    }
+    function release() { if (picked) { picked = null; spy(); } }
+    if (sidebar && flat.length) {
+      Array.prototype.forEach.call(sidebar.querySelectorAll('li[data-sidebar-id]'), function (li) { links[li.getAttribute('data-sidebar-id')] = li; });
+      var hashNode = location.hash && byId[decodeURIComponent(location.hash.slice(1))];
+      if (hashNode) picked = hashNode;                       // příchod na #kotvu = jako klik
+      window.addEventListener('scroll', spy, { passive: true });
+      window.addEventListener('resize', spy);
+      window.addEventListener('load', spy);                  // obrázky mění výšku stránky
+      ['wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, release, { passive: true }); });
+      document.addEventListener('keydown', function (e) {
+        if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) && !e.target.closest('input, textarea')) release();
+      });
+      document.addEventListener('pointerdown', function (e) {   // posuvník okna / klik do obsahu
+        if (!e.target.closest('#sidebar')) release();
+      });
+      window.addEventListener('hashchange', function () {
+        var n = byId[decodeURIComponent(location.hash.slice(1))];
+        if (n) { picked = n; mark(n); }
+      });
+      setTimeout(spy, 0);                                    // až po vykreslení karet a patičky
+    }
+
+    // ---------- index (a, b): karty dílů ----------
+    if (!isC && isIndex) {
+      var cards = document.getElementById('sidebar-index-cards');
+      if (cards) {
+        var out = '';
+        var card = function (p) {
+          return '<a class="sidebar-card" href="' + href(p.file) + '">' +
+            numSpan(p.num, 'page-number') +
+            '<span class="sidebar-card-title">' + esc(p.name) + '</span>' +
+            (p.desc ? '<span class="sidebar-card-desc">' + esc(p.desc) + '</span>' : '') + '</a>';
+        };
+        chapters.forEach(function (c) {
+          if (c.file === index.file) return;
+          if (c.group) out += '<div class="sidebar-cards-group">' + esc(c.group) + '</div>';
+          var own = pages.filter(function (p) { return p.ch === c && !p.part; })[0];
+          var subs = pages.filter(function (p) { return p.ch === c && p.part; });
+          if (!subs.length) { out += card(own); return; }
+          out += '<div class="sidebar-card-family">' + (own ? card(own)
+            : '<div class="sidebar-card-family-head">' + numSpan(c.num, 'page-number') + '<span class="sidebar-card-title">' + esc(c.name) + '</span></div>') +
+            '<div class="sidebar-card-family-parts">' + subs.map(card).join('') + '</div></div>';
+        });
+        cards.innerHTML = out;
+      }
+    }
+
+    // ---------- předchozí / další ----------
+    // a: index → 01 → … → poslední → „Zpět na obsah“ (index).
+    // b: jen uvnitř jedné části (složky); poslední stránka části → „Zpět na rozcestník webu“; na rozcestníku nic.
+    // c: není.
+    var pn = document.getElementById('sidebar-pager');
+    if (pn && !isC && !(option === 'b' && isIndex)) {
+      var seq = option === 'b' ? pages.filter(function (p) { return p !== index && folderOf(p.file) === folderOf(cur.file); }) : pages;
+      var i = seq.indexOf(cur);
+      var prev = isIndex ? null : seq[i - 1] || null;
+      var next = seq[i + 1] || null;
+      var link = function (p, cls, text) { return '<a class="' + cls + '" href="' + href(p.file) + '">' + text + '</a>'; };
+      var named = function (p) { return numSpan(p.num, 'page-number') + '<span class="sidebar-text">' + esc(p.name) + '</span>'; };
+      var homeText = T.lastNext || (option === 'b' ? 'Zpět na rozcestník webu' : 'Zpět na obsah');
+      pn.innerHTML = '<nav class="sidebar-pager" aria-label="Předchozí a další díl">' +
+        (prev ? link(prev, 'sidebar-pager-prev', '← ' + named(prev)) : '<span></span>') +
+        (next ? link(next, 'sidebar-pager-next', named(next) + ' →')
+              : link(index, 'sidebar-pager-next sidebar-pager-home', esc(homeText) + ' →')) +
+        '</nav>';
+    }
+
+    // ---------- patička (jedna řádka: vlevo · střed · vpravo) ----------
+    var f = document.querySelector('footer.site-footer');
+    var F = site.footer;
+    if (f && F) {
+      var fl = (F.links || []).map(function (l) {
+        var ext = extLink(l.href);
+        return '<a href="' + (ext ? esc(l.href) : href(l.href)) + '"' + ext + '>' + esc(l.text) + '</a>';
+      }).join(' · ');
+      f.innerHTML =
+        '<span class="footer-left">© ' + esc(F.year) + ' · verze ' + esc(F.version) + ' · vytvořeno ' + esc(F.created) + '</span>' +
+        '<span class="footer-center">' + esc(F.text || site.title || '') + (fl ? ' · ' + fl : '') + '</span>' +
+        '<span class="footer-right">aktualizováno ' + esc(F.updated) + '</span>';
+    }
   }
 
-  function copyBlock(btn) {
-    const block = btn.closest('.cmd-block');
-    const text = block.querySelector('pre').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      const old = btn.textContent;
-      btn.textContent = 'zkopírováno!';
-      setTimeout(() => btn.textContent = old, 1800);
-    });
-  }
-
-  // Mobilní hamburger menu
-  const menuToggle = document.getElementById('menuToggle');
-  const sidebarEl = document.getElementById('sidebar');
-  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-
-  function closeMobileMenu() {
-    sidebarEl.classList.remove('open');
-    sidebarBackdrop.classList.remove('open');
-  }
-
-  menuToggle.addEventListener('click', () => {
-    sidebarEl.classList.toggle('open');
-    sidebarBackdrop.classList.toggle('open');
-  });
-  sidebarBackdrop.addEventListener('click', closeMobileMenu);
-  document.querySelectorAll('.nav-item').forEach(link => {
-    link.addEventListener('click', closeMobileMenu);
-  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+// ===== SIDEBAR-INIT - konec =====
 </script>
+<script>
+/* toolkit.js · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk bf89811b1e1e) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
+/* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
+   značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
+   Stránka musí jít číst i bez tohoto skriptu.
+   Každá funkce = samostatný oddíl se značkou; stejné značky má oddíl TOOLKIT ve style.css.
+   Vypnutí u prvku: data-toolkit-off (vše) nebo data-toolkit-off="copy zoom" (vybrané),
+   důvod: data-toolkit-off-reason="…". */
 
+/* ===== TOOLKIT: NASTAVENI ===== */
+var TOOLKIT_SETTINGS = {
+  site: 'winget',              // zkratka webu malými písmeny, stejná jako shortName v sidebar-config.js (klíče paměti <site>-toolkit-…)
+  fontRange: [-5, 5],           // rozsah A− / A+ v px
+  topPosition: 'right',         // tlačítko Nahoru: 'left' | 'right' | 'center'
+  printPage: false,             // tlačítko „Tisk / PDF celé stránky“ nahoře na stránce
+  texts: {
+    copy: 'Kopírovat',
+    copied: 'Zkopírováno ✓',
+    copyName: 'Kopírovat název',
+    imageSearch: 'Hledat obrázek',
+    imageMissing: 'Obrázek zatím chybí – ulož ho pod tímto názvem:',
+    clearAll: 'Vymazat vše',
+    reset: '⟲ Vymazat uložená nastavení',
+    font: 'Písmo',
+    theme: 'Noc / den',
+    settings: 'Nastavení',
+    wrap: '↩',
+    expandAll: 'Rozbalit vše',
+    collapseAll: 'Sbalit vše',
+    printPart: 'Tisk této části',
+    printPage: 'Tisk / PDF celé stránky',
+    save: '💾 Uložit kopii',
+    printSheet: 'Tisk listu',
+    understood: 'Rozumím',
+    yes: 'ANO',
+    no: 'NE',
+    confirmTitle: 'Pokračovat?',
+    top: '↑',
+    link: '🔗',
+    linkCopied: '✓'
+  }
+};
+
+(function () {
+  'use strict';
+  var S = TOOLKIT_SETTINGS, T = S.texts;
+  var PREFIX = String(S.site || 'web').toLowerCase() + '-toolkit-';
+  var root = document.documentElement;
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(PREFIX + key);
+      if (value === null) localStorage.removeItem(PREFIX + key); else localStorage.setItem(PREFIX + key, value);
+    } catch (e) { return null; }
+    return null;
+  }
+  function off(el, name) {
+    var n = el.closest('[data-toolkit-off]');
+    if (!n) return false;
+    var v = n.getAttribute('data-toolkit-off');
+    return !v || v.split(/\s+/).indexOf(name) !== -1;
+  }
+  function button(text, cls, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toolkit-button' + (cls ? ' ' + cls : '');
+    b.textContent = text;
+    if (label) { b.setAttribute('aria-label', label); b.title = label; }
+    return b;
+  }
+  function copyText(text, btn, doneText) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = doneText || T.copied;
+      btn.classList.add('is-done');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('is-done'); }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* nic */ }
+      ta.remove();
+    }
+  }
+  function each(sel, fn, scope) { Array.prototype.forEach.call((scope || document).querySelectorAll(sel), fn); }
+  function onEsc(fn) { document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fn(); }); }
+
+  /* ===== TOOLKIT: THEME ===== */
+  // Noc / den a A− / A+ (pamatuje volbu); ☾ / ☀ + ⚙ (menu: písmo, vymazat uložená nastavení).
+  // Místo: #sidebar-tools (vykreslí Sidebar); bez něj roh stránky vpravo nahoře.
+  var defaultTheme = getComputedStyle(root).getPropertyValue('--web-theme-default').trim() || 'night';
+  function applyTheme(t) {
+    if (t && t !== defaultTheme) root.setAttribute('data-toolkit-theme', t); else root.removeAttribute('data-toolkit-theme');
+  }
+  function currentTheme() { return root.getAttribute('data-toolkit-theme') || defaultTheme; }
+  applyTheme(store('theme'));
+  var shift = parseInt(store('font'), 10) || 0;
+  function applyFont() {
+    shift = Math.max(S.fontRange[0], Math.min(S.fontRange[1], shift));
+    if (shift) root.style.setProperty('--toolkit-font-shift', shift + 'px'); else root.style.removeProperty('--toolkit-font-shift');
+  }
+  applyFont();
+
+  function buildTools() {
+    var place = document.getElementById('sidebar-tools');
+    var box = document.createElement('div');
+    box.className = 'toolkit-tools' + (place ? '' : ' toolkit-tools-corner');
+    var themeBtn = button(currentTheme() === 'day' ? '☀' : '☾', 'toolkit-button-theme', T.theme);
+    var gear = button('⚙', 'toolkit-button-settings', T.settings);
+    gear.setAttribute('aria-expanded', 'false');
+    var menu = document.createElement('div');
+    menu.className = 'toolkit-menu';
+    menu.hidden = true;
+    menu.innerHTML = '<div class="toolkit-menu-row"><span>' + T.font + '</span><span>' +
+      '<button type="button" class="toolkit-button toolkit-button-font-down" aria-label="Menší písmo">A−</button> ' +
+      '<span class="toolkit-font-size"></span> ' +
+      '<button type="button" class="toolkit-button toolkit-button-font-up" aria-label="Větší písmo">A+</button></span></div>' +
+      '<div class="toolkit-menu-row"><button type="button" class="toolkit-button toolkit-button-reset">' + T.reset + '</button></div>';
+    box.appendChild(themeBtn); box.appendChild(gear); box.appendChild(menu);
+    (place || document.body).appendChild(box);
+    var sizeEl = menu.querySelector('.toolkit-font-size');
+    function showSize() { sizeEl.textContent = Math.round(parseFloat(getComputedStyle(root).fontSize)) + ' px'; }
+    function close() { menu.hidden = true; gear.setAttribute('aria-expanded', 'false'); }
+    themeBtn.addEventListener('click', function () {
+      var t = currentTheme() === 'day' ? 'night' : 'day';
+      applyTheme(t); store('theme', t === defaultTheme ? null : t);
+      themeBtn.textContent = t === 'day' ? '☀' : '☾';
+    });
+    gear.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.hidden = !menu.hidden; gear.setAttribute('aria-expanded', String(!menu.hidden)); showSize();
+    });
+    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    menu.querySelector('.toolkit-button-font-down').addEventListener('click', function () { shift--; applyFont(); store('font', shift ? String(shift) : null); showSize(); });
+    menu.querySelector('.toolkit-button-font-up').addEventListener('click', function () { shift++; applyFont(); store('font', shift ? String(shift) : null); showSize(); });
+    // Vymazat uložená nastavení: smaže hned všechny uložené volby tohoto webu (bez dotazu)
+    menu.querySelector('.toolkit-button-reset').addEventListener('click', function () {
+      try {
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); });
+      } catch (e) { /* bez úložiště */ }
+      shift = 0; applyFont(); applyTheme(null); themeBtn.textContent = currentTheme() === 'day' ? '☀' : '☾';
+      each('.checklist > li.is-checked', function (li) { li.classList.remove('is-checked'); });
+      document.dispatchEvent(new CustomEvent('toolkit-reset'));
+      close();
+    });
+    document.addEventListener('click', close);
+    onEsc(close);
+  }
+
+  /* ===== TOOLKIT: COPY ===== */
+  // Kopírovat blok: samo u .code-block, .command (bez výzvy) a .ai-prompt; u .output ne.
+  // Úsek ve větě: .toolkit-copy (klik zkopíruje); s data-toolkit-copy-number="1" dostane číslo
+  // a pod odstavcem vznikne číslované tlačítko.
+  function setupCopy() {
+    each('.code-block, .command, .ai-prompt', function (box) {
+      if (off(box, 'copy')) return;
+      var pre = box.querySelector('pre');
+      if (!pre) return;
+      var b = button(T.copy, 'toolkit-button-copy');
+      b.addEventListener('click', function () {
+        var clone = pre.cloneNode(true);
+        each('.command-prompt', function (p) { p.remove(); }, clone);
+        copyText(clone.textContent.replace(/\n$/, ''), b);
+      });
+      box.appendChild(b);
+    });
+    each('.toolkit-copy', function (span) {
+      if (off(span, 'copy')) return;
+      span.setAttribute('role', 'button');
+      span.tabIndex = 0;
+      span.title = T.copy;
+      var go = function () { copyText(span.textContent.trim(), null); span.classList.add('is-done'); setTimeout(function () { span.classList.remove('is-done'); }, 1200); };
+      span.addEventListener('click', go);
+      span.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      var n = span.getAttribute('data-toolkit-copy-number');
+      if (!n) return;
+      var mark = document.createElement('span');
+      mark.className = 'toolkit-copy-number';
+      mark.textContent = n;
+      span.insertAdjacentElement('afterend', mark);
+      var para = span.closest('p, li, td') || span.parentNode;
+      var bar = para.nextElementSibling && para.nextElementSibling.classList.contains('toolkit-copy-buttons') ? para.nextElementSibling : null;
+      if (!bar) { bar = document.createElement('div'); bar.className = 'toolkit-copy-buttons'; para.insertAdjacentElement('afterend', bar); }
+      var b = button(n + ' · ' + T.copy, 'toolkit-button-copy-part');
+      b.addEventListener('click', function () { copyText(span.textContent.trim(), b); });
+      bar.appendChild(b);
+    });
+  }
+
+  /* ===== TOOLKIT: WRAP ===== */
+  // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
+  // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
+  // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  function keepWords(code) {
+    var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
+    texts.forEach(function (node) {
+      var part = document.createDocumentFragment();
+      node.data.split(/(\s+)/).forEach(function (word) {
+        /* VÝJIMKA WEBU: bez hranice délky a i s tečkou – důvod: přepínače wingetu mají i 27 znaků, soubor seznam-aplikaci.json se nemá rozdělit */
+        if (/^[\w.-]*-[\w.-]*\w[=:]?$/.test(word)) {
+          var s = document.createElement('span');
+          s.className = 'toolkit-keep-word';
+          s.textContent = word;
+          part.appendChild(s);
+        } else part.appendChild(document.createTextNode(word));
+      });
+      node.parentNode.replaceChild(part, node);
+    });
+  }
+  function setupWrap() {
+    each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
+    /* VÝJIMKA WEBU: přepínač se nerozdělí ani v běžném textu – důvod: vysvětlivky jsou plné názvů jako --ignore-versions */
+    each('.main-content b, .main-content strong, .main-content :not(pre) > code', function (el) { if (!off(el, 'wrap')) keepWords(el); });
+    function check() {
+      each('.code-block pre, .command pre, .output pre', function (pre) {
+        var box = pre.parentNode;
+        if (off(box, 'wrap') || box.classList.contains('code-block-text')) return;
+        var b = box.querySelector('.toolkit-button-wrap');
+        var over = pre.scrollWidth > pre.clientWidth + 2 || pre.classList.contains('is-wrapped');
+        if (over && !b) {
+          b = button(T.wrap, 'toolkit-button-wrap', 'Zalomit dlouhé řádky');
+          b.addEventListener('click', function () { var w = pre.classList.toggle('is-wrapped'); b.classList.toggle('is-active', w); });
+          box.appendChild(b);
+        } else if (b) b.hidden = !over;
+      });
+      each('.table-scroll', function (wrap) {
+        if (off(wrap, 'wrap')) return;
+        var next = wrap.nextElementSibling;
+        var has = next && next.classList.contains('toolkit-table-toggle');
+        var over = wrap.scrollWidth > wrap.clientWidth + 2 || wrap.classList.contains('is-wrapped');
+        if (over && !has) {
+          var bar = document.createElement('div');
+          bar.className = 'toolkit-table-toggle';
+          var b = button('×', 'toolkit-button-table', 'Zalomit tabulku na šířku');
+          b.addEventListener('click', function () { var w = wrap.classList.toggle('is-wrapped'); b.classList.toggle('is-active', w); });
+          bar.appendChild(b);
+          wrap.insertAdjacentElement('afterend', bar);
+        } else if (has) next.hidden = !over;
+      });
+    }
+    check();
+    window.addEventListener('resize', check);
+    window.addEventListener('load', check);
+  }
+
+  /* ===== TOOLKIT: ALIGN ===== */
+  // data-toolkit-align="right-indent center center left" u tabulky = zarovnání sloupců.
+  function setupAlign() {
+    each('table[data-toolkit-align]', function (t) {
+      var cols = t.getAttribute('data-toolkit-align').split(/\s+/);
+      each('tr', function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, i) { if (cols[i]) cell.classList.add('align-' + cols[i]); });
+      }, t);
+    });
+  }
+
+  /* ===== TOOLKIT: IMAGES ===== */
+  // Chybí obrázek → zástupce s názvem souboru a „Kopírovat název“ (+ hledání obrázku).
+  // Je obrázek → zvětšení po kliknutí (zavře klik nebo Esc); hledání jen s .toolkit-image-search.
+  // Obrázek v kartě (.card-image) má jen zástupce, zvětšení ne: karta bývá celá odkaz.
+  function setupImages() {
+    var zoom = null;
+    function closeZoom() { if (zoom) { zoom.remove(); zoom = null; } }
+    onEsc(closeZoom);
+    function searchButton(name, alt) {
+      var b = button(T.imageSearch, 'toolkit-button-image-search');
+      b.addEventListener('click', function () {
+        window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(alt || name.replace(/[_-]+/g, ' ').replace(/\.[a-z]+$/i, '')), '_blank', 'noopener');
+      });
+      return b;
+    }
+    each('.image img, .card-image img', function (img) {
+      var fig = img.closest('.image, .card-image');
+      if (off(fig, 'image')) return;
+      var name = (img.getAttribute('src') || '').split('/').pop();
+      function missing() {
+        if (fig.querySelector('.image-placeholder')) return;
+        var ph = document.createElement('div');
+        ph.className = 'image-placeholder';
+        ph.innerHTML = '<span>' + T.imageMissing + '</span><span class="image-placeholder-name"></span>';
+        ph.querySelector('.image-placeholder-name').textContent = img.getAttribute('src') || '';
+        var bar = document.createElement('span');
+        var b = button(T.copyName, 'toolkit-button-copy-name');
+        b.addEventListener('click', function () { copyText(name, b); });
+        bar.appendChild(b); bar.appendChild(document.createTextNode(' '));
+        bar.appendChild(searchButton(name, img.getAttribute('alt')));
+        bar.addEventListener('click', function (e) { e.preventDefault(); });   // tlačítko v kartě-odkazu neotevře odkaz
+        ph.appendChild(bar);
+        img.replaceWith(ph);
+      }
+      if (img.complete && img.naturalWidth === 0) missing(); else img.addEventListener('error', missing);
+      if (!fig.matches('.image')) return;
+      img.addEventListener('click', function () {
+        if (off(fig, 'zoom')) return;
+        zoom = document.createElement('div');
+        zoom.className = 'toolkit-zoom';
+        zoom.setAttribute('role', 'dialog');
+        var big = document.createElement('img');
+        big.src = img.currentSrc || img.src; big.alt = img.alt;
+        zoom.appendChild(big);
+        zoom.addEventListener('click', closeZoom);
+        document.body.appendChild(zoom);
+      });
+      if (fig.classList.contains('toolkit-image-search')) {
+        var cap = fig.querySelector('.image-caption') || fig;
+        cap.appendChild(document.createTextNode(' '));
+        cap.appendChild(searchButton(name, img.getAttribute('alt')));
+      }
+    });
+    each('.image-placeholder[data-toolkit-image]', function (ph) {
+      var name = ph.getAttribute('data-toolkit-image');
+      var b = button(T.copyName, 'toolkit-button-copy-name');
+      b.addEventListener('click', function () { copyText(name, b); });
+      ph.appendChild(b);
+    });
+  }
+
+  /* ===== TOOLKIT: CHECKLIST ===== */
+  // Samo u každého .checklist s id: zaškrtávání klikem, počítadlo, průběh, Vymazat vše, paměť.
+  function setupChecklist() {
+    each('.checklist', function (list) {
+      if (off(list, 'checklist')) return;
+      var id = list.id || ('checklist-' + Array.prototype.indexOf.call(document.querySelectorAll('.checklist'), list));
+      var items = list.querySelectorAll(':scope > li');
+      var saved = (store('checklist-' + id) || '').split(',');
+      var bar = document.createElement('div');
+      bar.className = 'toolkit-checklist-bar';
+      bar.innerHTML = '<span class="toolkit-checklist-count"></span><span class="toolkit-checklist-progress"><span></span></span>';
+      var clear = button(T.clearAll, 'toolkit-button-clear');
+      bar.appendChild(clear);
+      list.insertAdjacentElement('afterend', bar);
+      function update(save) {
+        var on = [], done = 0;
+        Array.prototype.forEach.call(items, function (li, i) { if (li.classList.contains('is-checked')) { done++; on.push(i); } });
+        var pct = items.length ? Math.round(done * 100 / items.length) : 0;
+        bar.querySelector('.toolkit-checklist-count').textContent = done + ' / ' + items.length + ' · ' + pct + ' %';
+        bar.querySelector('.toolkit-checklist-progress').style.setProperty('--toolkit-progress', pct + '%');
+        if (save) store('checklist-' + id, on.length ? on.join(',') : null);
+      }
+      Array.prototype.forEach.call(items, function (li, i) {
+        if (saved.indexOf(String(i)) !== -1) li.classList.add('is-checked');
+        li.tabIndex = 0;
+        li.setAttribute('role', 'checkbox');
+        li.setAttribute('aria-checked', String(li.classList.contains('is-checked')));
+        var toggle = function () { li.classList.toggle('is-checked'); li.setAttribute('aria-checked', String(li.classList.contains('is-checked'))); update(true); };
+        li.addEventListener('click', function (e) { if (!e.target.closest('a, button, input')) toggle(); });
+        li.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+      });
+      clear.addEventListener('click', function () { Array.prototype.forEach.call(items, function (li) { li.classList.remove('is-checked'); li.setAttribute('aria-checked', 'false'); }); update(true); });
+      document.addEventListener('toolkit-reset', function () { update(false); });
+      update(false);
+    });
+  }
+
+  /* ===== TOOLKIT: PULSE ===== */
+  // data-toolkit-pulse="3" (3× a přestane, spustí se na obrazovce) · "always" (pořád pomalu).
+  function setupPulse() {
+    each('.alert[data-toolkit-pulse]', function (a) {
+      if (a.getAttribute('data-toolkit-pulse') === 'always') { a.classList.add('is-pulsing-always'); return; }
+      if (!('IntersectionObserver' in window)) { a.classList.add('is-pulsing'); return; }
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { a.classList.add('is-pulsing'); io.disconnect(); }
+      }, { threshold: .6 });
+      io.observe(a);
+    });
+  }
+
+  /* ===== TOOLKIT: POPUP ===== */
+  // .alert s data-toolkit-popup="id" vyskočí, když čtenář dojde na místo; po „Rozumím“ podruhé ne.
+  function setupPopup() {
+    each('.alert[data-toolkit-popup]', function (a) {
+      var key = 'popup-' + a.getAttribute('data-toolkit-popup');
+      if (store(key) || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        var wrap = document.createElement('div');
+        wrap.className = 'toolkit-popup';
+        wrap.setAttribute('role', 'alertdialog');
+        var copy = a.cloneNode(true);
+        copy.removeAttribute('data-toolkit-popup');
+        var ok = button(T.understood, 'toolkit-button-understood');
+        var close = function () { store(key, '1'); wrap.remove(); };
+        ok.addEventListener('click', close);
+        copy.appendChild(ok);
+        wrap.appendChild(copy);
+        document.body.appendChild(wrap);
+        ok.focus();
+        onEsc(close);
+      }, { threshold: .5 });
+      io.observe(a);
+    });
+  }
+
+  /* ===== TOOLKIT: BAR-CHART ===== */
+  // .bar-chart-row s data-toolkit-value="42": délka pruhu v poměru k největší hodnotě v grafu.
+  function setupBarChart() {
+    each('.bar-chart', function (chart) {
+      var rows = chart.querySelectorAll('[data-toolkit-value]');
+      var max = 0;
+      Array.prototype.forEach.call(rows, function (r) { max = Math.max(max, parseFloat(r.getAttribute('data-toolkit-value')) || 0); });
+      Array.prototype.forEach.call(rows, function (r) {
+        var bar = r.querySelector('.bar-chart-bar');
+        if (bar && max) bar.style.setProperty('--bar-width', (parseFloat(r.getAttribute('data-toolkit-value')) / max * 100) + '%');
+      });
+    });
+  }
+
+  /* ===== TOOLKIT: COMPARE ===== */
+  // .compare s data-toolkit-compare: čtenář zaškrtne položky → pod nimi tabulka porovnání.
+  // Řádky tabulky = data-toolkit-compare-key u <li> v položkách (klíč: hodnota).
+  function setupCompare() {
+    each('.compare[data-toolkit-compare]', function (box) {
+      var items = box.querySelectorAll('.compare-item');
+      var out = document.createElement('div');
+      out.className = 'table-scroll';
+      box.insertAdjacentElement('afterend', out);
+      function render() {
+        var sel = Array.prototype.filter.call(items, function (it) { var c = it.querySelector('.toolkit-compare-pick'); return c && c.checked; });
+        if (sel.length < 2) { out.innerHTML = ''; return; }
+        var keys = [];
+        sel.forEach(function (it) { each('[data-toolkit-compare-key]', function (li) { var k = li.getAttribute('data-toolkit-compare-key'); if (keys.indexOf(k) === -1) keys.push(k); }, it); });
+        var h = '<table class="table-striped"><thead><tr><th></th>' + sel.map(function (it) { return '<th>' + it.querySelector('.compare-title').textContent + '</th>'; }).join('') + '</tr></thead><tbody>';
+        keys.forEach(function (k) {
+          h += '<tr><th>' + k + '</th>' + sel.map(function (it) {
+            var li = it.querySelector('[data-toolkit-compare-key="' + k + '"]');
+            return '<td>' + (li ? li.innerHTML.replace(/^[^:]*:\s*/, '') : '–') + '</td>';
+          }).join('') + '</tr>';
+        });
+        out.innerHTML = h + '</tbody></table>';
+      }
+      Array.prototype.forEach.call(items, function (it) {
+        var title = it.querySelector('.compare-title');
+        var c = document.createElement('input');
+        c.type = 'checkbox'; c.className = 'toolkit-compare-pick'; c.setAttribute('aria-label', 'Porovnat');
+        c.addEventListener('change', render);
+        if (title) title.insertBefore(c, title.firstChild);
+      });
+    });
+  }
+
+  /* ===== TOOLKIT: TABS ===== */
+  // Obal data-toolkit-tabs="<skupina>", panely .tab-panel s data-toolkit-tab="<nazev_zalozky>" a .tab-panel-title.
+  // Volba platí pro všechny skupiny se stejným jménem na webu a pamatuje se. Bez Toolkitu panely pod sebou.
+  function setupTabs() {
+    var groups = {};
+    each('[data-toolkit-tabs]', function (box) {
+      var g = box.getAttribute('data-toolkit-tabs');
+      var panels = box.querySelectorAll(':scope > .tab-panel[data-toolkit-tab]');
+      if (!panels.length) return;
+      var list = document.createElement('div');
+      list.className = 'toolkit-tab-list';
+      list.setAttribute('role', 'tablist');
+      Array.prototype.forEach.call(panels, function (p) {
+        var name = p.getAttribute('data-toolkit-tab');
+        var t = p.querySelector('.tab-panel-title');
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'toolkit-tab'; b.setAttribute('role', 'tab');
+        b.textContent = t ? t.textContent : name;
+        b.addEventListener('click', function () { pick(g, name, true); });
+        list.appendChild(b);
+      });
+      box.insertBefore(list, box.firstChild);
+      box.classList.add('toolkit-tabs-ready');
+      (groups[g] = groups[g] || []).push(box);
+    });
+    function pick(g, name, save) {
+      (groups[g] || []).forEach(function (box) {
+        var panels = box.querySelectorAll(':scope > .tab-panel[data-toolkit-tab]');
+        var has = Array.prototype.some.call(panels, function (p) { return p.getAttribute('data-toolkit-tab') === name; });
+        var use = has ? name : panels[0].getAttribute('data-toolkit-tab');
+        Array.prototype.forEach.call(panels, function (p, i) {
+          var on = p.getAttribute('data-toolkit-tab') === use;
+          p.classList.toggle('is-active', on);
+          var b = box.querySelectorAll('.toolkit-tab')[i];
+          if (b) { b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); }
+        });
+      });
+      if (save) store('tab-' + g, name);
+    }
+    Object.keys(groups).forEach(function (g) { pick(g, store('tab-' + g) || '', false); });
+    document.addEventListener('toolkit-reset', function () { Object.keys(groups).forEach(function (g) { pick(g, '', false); }); });
+  }
+
+  /* ===== TOOLKIT: LINK ===== */
+  // 🔗 u nadpisů kapitol (h2 s id) – zkopíruje adresu přímo na kapitolu.
+  function setupLink() {
+    each('.main-content h2[id]', function (h) {
+      if (off(h, 'link')) return;
+      var b = button(T.link, 'toolkit-button-link', 'Kopírovat odkaz na kapitolu');
+      b.addEventListener('click', function () { copyText(location.href.split('#')[0] + '#' + h.id, b, T.linkCopied); });
+      h.appendChild(b);
+    });
+  }
+
+  /* ===== TOOLKIT: TIMER ===== */
+  // data-toolkit-timer="m:ss": start / pauza / znovu; po skončení zezelená a pípne.
+  function setupTimer() {
+    each('[data-toolkit-timer]', function (el) {
+      var p = el.getAttribute('data-toolkit-timer').split(':');
+      var total = (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+      var left = total, id = null;
+      var box = document.createElement('span');
+      box.className = 'toolkit-timer';
+      var time = document.createElement('span');
+      time.className = 'toolkit-timer-time';
+      var start = button('▶', 'toolkit-button-timer-start', 'Start / pauza');
+      var again = button('⟲', 'toolkit-button-timer-reset', 'Znovu');
+      box.appendChild(time); box.appendChild(start); box.appendChild(again);
+      el.appendChild(box);
+      function show() { time.textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); }
+      function beep() {
+        try { var c = new (window.AudioContext || window.webkitAudioContext)(); var o = c.createOscillator(); o.connect(c.destination); o.frequency.value = 880; o.start(); o.stop(c.currentTime + .4); } catch (e) { /* nic */ }
+      }
+      start.addEventListener('click', function () {
+        if (id) { clearInterval(id); id = null; start.textContent = '▶'; return; }
+        if (!left) return;
+        start.textContent = '⏸';
+        id = setInterval(function () {
+          left--; show();
+          if (!left) { clearInterval(id); id = null; start.textContent = '▶'; box.classList.add('is-done'); beep(); }
+        }, 1000);
+      });
+      again.addEventListener('click', function () { clearInterval(id); id = null; left = total; start.textContent = '▶'; box.classList.remove('is-done'); show(); });
+      show();
+    });
+  }
+
+  /* ===== TOOLKIT: CONFIRM ===== */
+  // Odkaz s data-toolkit-confirm="otázka": okno ANO / NE; nejvýš 2× (pak si to prohlížeč pamatuje).
+  // Ikona tématu: data-toolkit-confirm-icon="…"; podoba B (tři dlaždice): data-toolkit-confirm-style="tiles".
+  function setupConfirm() {
+    each('a[data-toolkit-confirm]', function (a) {
+      a.addEventListener('click', function (e) {
+        var key = 'confirm-' + (a.getAttribute('href') || '').split('/').pop();
+        var count = parseInt(store(key), 10) || 0;
+        if (count >= 2) return;
+        e.preventDefault();
+        var icon = a.getAttribute('data-toolkit-confirm-icon') || '⚠️';
+        var tiles = a.getAttribute('data-toolkit-confirm-style') === 'tiles';
+        var wrap = document.createElement('div');
+        wrap.className = 'toolkit-confirm';
+        wrap.setAttribute('role', 'alertdialog');
+        wrap.innerHTML = '<div class="toolkit-confirm-box">' +
+          (tiles ? '<div class="toolkit-confirm-tiles"><span>⚠️<br>Varování</span><span>🔞<br>Jen 18+</span><span>' + icon + '<br>Téma</span></div>'
+                 : '<div class="toolkit-confirm-icons"><span class="toolkit-confirm-icon">' + icon + '<span class="toolkit-confirm-age">18+</span></span></div>') +
+          '<div class="toolkit-confirm-title">' + (tiles ? '' : '⚠️ ') + T.confirmTitle + '</div>' +
+          '<div class="toolkit-confirm-text"></div><div class="toolkit-confirm-buttons"></div></div>';
+        wrap.querySelector('.toolkit-confirm-text').textContent = a.getAttribute('data-toolkit-confirm');
+        var yes = button(T.yes, 'toolkit-button-yes'), no = button(T.no, 'toolkit-button-no');
+        var close = function () { wrap.remove(); };
+        yes.addEventListener('click', function () { store(key, String(count + 1)); close(); location.href = a.href; });
+        no.addEventListener('click', close);
+        wrap.querySelector('.toolkit-confirm-buttons').appendChild(yes);
+        wrap.querySelector('.toolkit-confirm-buttons').appendChild(no);
+        document.body.appendChild(wrap);
+        no.focus();
+        onEsc(close);
+      });
+    });
+  }
+
+  /* ===== TOOLKIT: PRINT ===== */
+  // data-toolkit-print u části = tlačítko „Tisk této části“; TOOLKIT_SETTINGS.printPage = tlačítko celé stránky.
+  function setupPrint() {
+    each('[data-toolkit-print]', function (part) {
+      var bar = document.createElement('div');
+      bar.className = 'toolkit-print-bar';
+      var b = button(T.printPart, 'toolkit-button-print');
+      b.addEventListener('click', function () {
+        part.classList.add('toolkit-print-target');
+        document.body.classList.add('toolkit-printing-part');
+        window.print();
+        part.classList.remove('toolkit-print-target');
+        document.body.classList.remove('toolkit-printing-part');
+      });
+      bar.appendChild(b);
+      part.insertAdjacentElement('beforebegin', bar);
+    });
+    if (S.printPage) {
+      var main = document.querySelector('.main-content');
+      if (main) {
+        var bar = document.createElement('div');
+        bar.className = 'toolkit-print-bar';
+        var b = button(T.printPage, 'toolkit-button-print-page');
+        b.addEventListener('click', function () { window.print(); });
+        bar.appendChild(b);
+        main.insertBefore(bar, main.firstChild);
+      }
+    }
+  }
+
+  /* ===== TOOLKIT: FILLABLE ===== */
+  // Obal data-toolkit-fillable="id": pole input.toolkit-fill se pamatují; [data-toolkit-sum] = součet polí
+  // s data-toolkit-sum-part stejného jména; „Vymazat vše“ a tisk kopie.
+  function setupFillable() {
+    each('[data-toolkit-fillable]', function (box) {
+      var id = 'fill-' + box.getAttribute('data-toolkit-fillable');
+      var data = {};
+      try { data = JSON.parse(store(id) || '{}'); } catch (e) { data = {}; }
+      var inputs = box.querySelectorAll('input.toolkit-fill');
+      function calc() {
+        each('[data-toolkit-sum]', function (out) {
+          var name = out.getAttribute('data-toolkit-sum'), sum = 0;
+          each('input[data-toolkit-sum-part="' + name + '"]', function (i) { sum += parseFloat(String(i.value).replace(',', '.')) || 0; }, box);
+          out.textContent = String(Math.round(sum * 100) / 100).replace('.', ',');
+        }, box);
+      }
+      Array.prototype.forEach.call(inputs, function (inp, i) {
+        var k = inp.name || String(i);
+        if (data[k] != null) inp.value = data[k];
+        inp.addEventListener('input', function () { data[k] = inp.value; store(id, JSON.stringify(data)); calc(); });
+      });
+      var bar = document.createElement('div');
+      bar.className = 'toolkit-fill-bar';
+      var clear = button(T.clearAll, 'toolkit-button-clear');
+      clear.addEventListener('click', function () { Array.prototype.forEach.call(inputs, function (i) { i.value = ''; }); data = {}; store(id, null); calc(); });
+      bar.appendChild(clear);
+      box.appendChild(bar);
+      document.addEventListener('toolkit-reset', function () { Array.prototype.forEach.call(inputs, function (i) { i.value = ''; }); data = {}; calc(); });
+      calc();
+    });
+  }
+
+  /* ===== TOOLKIT: TOP ===== */
+  // Tlačítko Nahoru: objeví se po posunu o víc než výšku okna.
+  function setupTop() {
+    var b = button(T.top, 'toolkit-button-top' + (S.topPosition === 'left' ? ' toolkit-button-top-left' : S.topPosition === 'center' ? ' toolkit-button-top-center' : ''), 'Nahoru');
+    b.classList.remove('toolkit-button');
+    b.hidden = true;
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    document.body.appendChild(b);
+    var check = function () { b.hidden = window.scrollY < window.innerHeight; };
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  }
+
+  /* ===== TOOLKIT: START ===== */
+  function start() {
+    [buildTools, setupCopy, setupWrap, setupAlign, setupImages, setupChecklist, setupPulse, setupPopup,
+     setupBarChart, setupCompare, setupTabs, setupLink, setupTimer, setupConfirm,
+     setupPrint, setupFillable, setupTop].forEach(function (fn) {
+      try { fn(); } catch (e) { if (window.console) console.error('toolkit: ' + fn.name + ' – ' + e.message); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script>
+// ===== UKAZATEL-CTENI - začátek =====
+/* reading-progress.js · r2026-12-24 */
+// NEUPRAVOVAT RUČNĚ. Měnit jen výměnou celého bloku za originál ze segmentu Ukazatel čtení (_NASTROJE/).
+// Proužek průběhu čtení: zapisuje do prvku #reading-progress, kolik stránky je přečteno
+// (proměnná --reading-progress, 0 až 1); délku z ní počítá styl.
+// Samostatný blok: nesahá na nic jiného; bez prvku #reading-progress ve stránce nic nedělá.
+(function () {
+  'use strict';
+  function readingProgress() {
+    var bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    function update() {
+      var d = document.documentElement;
+      var h = d.scrollHeight - d.clientHeight;          // jak daleko jde stránka posunout
+      bar.style.setProperty('--reading-progress', h > 0 ? Math.min(1, d.scrollTop / h) : 0);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', readingProgress);
+  else readingProgress();
+})();
+// ===== UKAZATEL-CTENI - konec =====
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* toolkit.js · r2026-12-24b · STAV: FINAL */
+/* toolkit.js · r2026-12-24c · STAV: FINAL */
 /* Vlastní soubor webu cldeco */
 /* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
    značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
@@ -194,7 +194,25 @@ var TOOLKIT_SETTINGS = {
   /* ===== TOOLKIT: WRAP ===== */
   // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
   // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
+  // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  function keepWords(code) {
+    var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
+    texts.forEach(function (node) {
+      var part = document.createDocumentFragment();
+      node.data.split(/(\s+)/).forEach(function (word) {
+        if (/^[\w-]*-[\w-]*\w[=:]?$/.test(word) && word.length < 25) {
+          var s = document.createElement('span');
+          s.className = 'toolkit-keep-word';
+          s.textContent = word;
+          part.appendChild(s);
+        } else part.appendChild(document.createTextNode(word));
+      });
+      node.parentNode.replaceChild(part, node);
+    });
+  }
   function setupWrap() {
+    each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
     function check() {
       each('.code-block pre, .command pre, .output pre', function (pre) {
         var box = pre.parentNode;

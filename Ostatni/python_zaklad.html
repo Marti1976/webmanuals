@@ -4,7 +4,7 @@ Název: Základ Python projektů
 Zkratka: python-zaklad
 O čem: Návod pro začátečníky, jak ve Windows nainstalovat Python, ověřit ho a doinstalovat potřebné knihovny přes pip.
 GitHub: Marti1976/webmanuals, Ostatni/python_zaklad.html
-Verze: 01.00
+Verze: 01.01
 Možnosti: Style c, Sidebar c2-1, bez hledání, ukazatel čtení b, terminologie en_cz
 Výjimky:
 - Výchozí vzhled noc, barvy převzaté z původní stránky (tyrkysová, fialová). Kvůli čitelnosti jsou zesvětlené šedofialový text a fialová.
@@ -13,6 +13,7 @@ Výjimky:
 - Výjimky webu ve stylu: žádné.
 Historie:
 - 01.00 | 2026-12-24 | převod do jednotného stylu; doplněný druhý způsob instalace (Python install manager)
+- 01.01 | 2026-12-24 | nová verze vzhledu: nadpis po skoku na kapitolu je na mobilu pod tlačítkem menu, tlačítko Nahoru nezakrývá patičku
 -->
 <html lang="cs">
 <head>
@@ -20,8 +21,8 @@ Historie:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Základ Python projektů</title>
 <style>
-/* style.css · r2026-12-24b · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk b42137ead0c5) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
+/* style.css · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 4b861c8a8296) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
 /* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
    Barva smí být jen v definici proměnné; jinde jen var(--…). */
 
@@ -552,6 +553,7 @@ body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
 .toolkit-button-wrap { position: absolute; top: .35em; right: 6.6em; z-index: 2; font-size: .72rem; height: 1.5rem; background: color-mix(in srgb, var(--state-danger) 20%, var(--web-card)); }
 .toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
 pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
+.toolkit-keep-word { white-space: nowrap; }
 .table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
 .toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
 .toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
@@ -628,6 +630,12 @@ h2:hover .toolkit-button-link, .toolkit-button-link:focus-visible { opacity: .8;
 .toolkit-button-top[hidden] { display: none; }
 .toolkit-button-top-left { right: auto; left: 1.2rem; }
 .toolkit-button-top-center { right: auto; left: 50%; transform: translateX(-50%); }
+/* patička nechává tlačítku místo, aby nezakrylo její text */
+@media screen {
+  body:has(> .toolkit-button-top) .site-footer { padding-right: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-left) .site-footer { padding-right: calc(var(--space) * 1.25); padding-left: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-center) .site-footer { padding-right: calc(var(--space) * 1.25); padding-bottom: calc(var(--toolkit-top-size) + 2.4rem); }
+}
 
 /* ===== SIDEBAR ===== */
 /* Hodnoty vzhledu sidebaru píše Style (sada čísel A výchozí). */
@@ -742,6 +750,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
   .sidebar-hamburger { display: block; }
   .sidebar-resizer { display: none; }
   body:has(#sidebar) .main-content { padding-top: 3.6rem; }
+  body:has(#sidebar) h2, body:has(#sidebar) h3, body:has(#sidebar) h4 { scroll-margin-top: 3.4rem; } /* po skoku na kapitolu nadpis pod tlačítkem menu */
   .sidebar-brand { padding-left: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
@@ -862,7 +871,7 @@ const site = {
   breakpoint: 900,
   width: { default: 280, min: 220, max: 520 },
   texts: { portal: '← Zpět na rozcestník' },
-  footer: { text: '🐍 Python Základ · Základ tvorby Python projektů', links: [], year: '2026', version: '01.00', created: '05/2026', updated: '24. 12. 2026' }
+  footer: { text: '🐍 Python Základ · Základ tvorby Python projektů', links: [], year: '2026', version: '01.01', created: '05/2026', updated: '24. 12. 2026' }
 };
 const chapters = [
   { num: '00', name: 'Základ tvorby Python projektů', file: 'python_zaklad.html' }
@@ -1315,8 +1324,8 @@ const chapters = [
 // ===== SIDEBAR-INIT - konec =====
 </script>
 <script>
-/* toolkit.js · r2026-12-24b · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk 8b04392b17c5) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
+/* toolkit.js · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk f25ebcc9fd5a) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
 /* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
    značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
    Stránka musí jít číst i bez tohoto skriptu.
@@ -1511,7 +1520,25 @@ var TOOLKIT_SETTINGS = {
   /* ===== TOOLKIT: WRAP ===== */
   // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
   // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
+  // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  function keepWords(code) {
+    var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
+    texts.forEach(function (node) {
+      var part = document.createDocumentFragment();
+      node.data.split(/(\s+)/).forEach(function (word) {
+        if (/^[\w-]*-[\w-]*\w[=:]?$/.test(word) && word.length < 25) {
+          var s = document.createElement('span');
+          s.className = 'toolkit-keep-word';
+          s.textContent = word;
+          part.appendChild(s);
+        } else part.appendChild(document.createTextNode(word));
+      });
+      node.parentNode.replaceChild(part, node);
+    });
+  }
   function setupWrap() {
+    each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
     function check() {
       each('.code-block pre, .command pre, .output pre', function (pre) {
         var box = pre.parentNode;

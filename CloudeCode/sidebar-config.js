@@ -28,7 +28,7 @@ const site = {
       { text: 'oficiální dokumentace', href: 'https://docs.anthropic.com/en/docs/claude-code/overview' },
       { text: 'aktuální ceník', href: 'https://claude.ai/pricing' }
     ],
-    year: '2026', version: '01.01', created: '09/2026', updated: '24. 12. 2026'
+    year: '2026', version: '01.02', created: '09/2026', updated: '24. 12. 2026'
   }
 };
 

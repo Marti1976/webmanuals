@@ -1,4 +1,4 @@
-/* style.css · r2026-12-24 · STAV: FINAL */
+/* style.css · r2026-12-24c · STAV: FINAL */
 /* Vlastní soubor webu cldeco */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap");
 /* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
@@ -380,6 +380,8 @@ a.card:hover { border-color: var(--web-accent); }
 .step + .step > .step-text { grid-row: 3; }
 .step-number { grid-column: 1; align-self: start; }
 .step-title { grid-column: 2; font-weight: 700; color: var(--web-heading); }
+/* název kroku nebo karty jako nadpis s kotvou: bez horního okraje běžného h4 */
+h4.step-title, h4.card-title, h4.link-card-title { margin: 0 0 .2em; }
 .step-text { grid-column: 2; }
 .step-text > :last-child { margin-bottom: 0; }
 
@@ -432,9 +434,6 @@ a.button { text-decoration: none; }
 .step > .step-number { color: var(--step-color, var(--number-color)); border-color: var(--step-color, var(--number-border)); background: var(--number-background); }
 .step[style*="--step-color"] > .step-number, .step[class*=" step-"] > .step-number { background: color-mix(in srgb, var(--step-color) 16%, transparent); }
 .step[class*=" step-"] > .step-title, .step[style*="--step-color"] > .step-title { color: var(--step-color); }
-
-/* VÝJIMKA WEBU: nadpis h4 uvnitř kroku a karty bez okrajů – důvod: nadpisy mají kotvy z původního webu, musí zůstat h4 */
-h4.step-title, h4.card-title, h4.link-card-title { margin: 0 0 .2em; }
 
 /* ===== STYLE: KOMPONENTY - OSTATNI ===== */
 /* čísla stránky, kapitoly a kroku – společný tvar ze sady čísel */
@@ -562,6 +561,7 @@ body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
 .toolkit-button-wrap { position: absolute; top: .35em; right: 6.6em; z-index: 2; font-size: .72rem; height: 1.5rem; background: color-mix(in srgb, var(--state-danger) 20%, var(--web-card)); }
 .toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
 pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
+.toolkit-keep-word { white-space: nowrap; }
 .table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
 .toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
 .toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
@@ -577,6 +577,12 @@ h2:hover .toolkit-button-link, .toolkit-button-link:focus-visible { opacity: .8;
 .toolkit-button-top[hidden] { display: none; }
 .toolkit-button-top-left { right: auto; left: 1.2rem; }
 .toolkit-button-top-center { right: auto; left: 50%; transform: translateX(-50%); }
+/* patička nechává tlačítku místo, aby nezakrylo její text */
+@media screen {
+  body:has(> .toolkit-button-top) .site-footer { padding-right: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-left) .site-footer { padding-right: calc(var(--space) * 1.25); padding-left: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-center) .site-footer { padding-right: calc(var(--space) * 1.25); padding-bottom: calc(var(--toolkit-top-size) + 2.4rem); }
+}
 
 /* ===== SIDEBAR ===== */
 /* Hodnoty vzhledu sidebaru píše Style (sada čísel A výchozí). */
@@ -691,6 +697,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
   .sidebar-hamburger { display: block; }
   .sidebar-resizer { display: none; }
   body:has(#sidebar) .main-content { padding-top: 3.6rem; }
+  body:has(#sidebar) h2, body:has(#sidebar) h3, body:has(#sidebar) h4 { scroll-margin-top: 3.4rem; } /* po skoku na kapitolu nadpis pod tlačítkem menu */
   .sidebar-brand { padding-left: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
