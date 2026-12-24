@@ -4,7 +4,7 @@ Název: Práce s PowerShell ve Win11 (CZ)
 Zkratka: powershell
 O čem: kompletní návod na PowerShell ve Windows 11 od úplného začátku, včetně skriptů, sítě, plánovaných úloh a UPS. Pro čtenáře, kteří s PowerShellem nikdy nepracovali.
 GitHub: Ostatni/powershell.html
-Verze: 01.00
+Verze: 01.01
 Možnosti: Style c, Sidebar c1-1, ukazatel čtení b, terminologie en_cz
 Výjimky:
 - Výchozí vzhled je den (jako původní stránka); noc je ze Style & Toolkit s modrou z původních oken příkazů.
@@ -12,8 +12,10 @@ Výjimky:
 - Písma z původní stránky: Rajdhani (nadpisy), Inter (text), JetBrains Mono (kód). Sada čísel A.
 - Okna příkazů jsou ve dne světlá (původně tmavá), jako u ostatních webů.
 - Výjimky ve stylu: legenda syntaxe pod sebou a větším písmem; názvy příkazů v 1. sloupci tabulek se na PC nezalamují.
+- Terminologie, ponecháno česky vpředu: vysvětlivky operátorů („not equal“, „greater than“, „less than“) a „Vzhled (Appearance)“, protože české Windows ukazují český název.
 Historie:
 - 01.00 | 2026-12-24 | převod do jednotného stylu; opravená čísla kapitol a překlepy, doplněné popisy příkazů v kapitole 04
+- 01.01 | 2026-12-24 | sjednocené názvosloví: integer, load, performance counters
 -->
 <html lang="cs">
 <head>
@@ -1287,7 +1289,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 </div></div>
 <div class="example"><div class="example-body">
 <div class="command"><pre><code><span class="command-prompt">PS C:\&gt;</span>$vek.GetType()</code></pre></div>
-<p>U proměnné s číslem 30 ukáže <code>Int32</code> — celé číslo (integer).</p>
+<p>U proměnné s číslem 30 ukáže <code>Int32</code> — integer (celé číslo).</p>
 <p><b>Co z toho vyčtete:</b> podle typu poznáte, jestli s hodnotou můžete počítat (čísla), nebo ji jen zobrazovat a spojovat (text).</p>
 </div></div>
 <h3 id="vlozeni-hodnoty-promenne-do-textu-interpolace">Vložení hodnoty proměnné do textu (interpolace)</h3>
@@ -2410,7 +2412,7 @@ try {
 <p>Vrátí stav nabití baterie v procentech (<code>soc</code> = state of charge) — rychlá odpověď na „kolik vydrží, kdyby teď vypadl proud".</p>
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>detstatus -all</code></pre></div>
 <p>Podrobný výpis — na rozdíl od <code>ups -st</code> ukáže najednou všechno dostupné: napětí na vstupu i výstupu, zátěž v procentech, teplotu, zbývající čas běhu na baterii, výsledek posledního samotestu.</p>
-<p><b>Co z toho vyčtete:</b> pokud ve výstupu vidíte zátěž (load) trvale nad 80–90 %, UPS je poddimenzovaná pro připojené zařízení — stojí za zvážení přidat další UPS nebo odlehčit zátěž.</p>
+<p><b>Co z toho vyčtete:</b> pokud ve výstupu vidíte load (zátěž) trvale nad 80–90 %, UPS je poddimenzovaná pro připojené zařízení — stojí za zvážení přidat další UPS nebo odlehčit zátěž.</p>
 <h4 id="krok-3-informace-o-hardwaru">Krok 3 — informace o hardwaru</h4>
 <div class="command"><pre><code><span class="command-prompt">UPS&gt;</span>about</code></pre></div>
 <p>Vypíše model UPS, sériové číslo a verzi firmwaru síťové karty — užitečné při hlášení problému výrobci nebo kontrole, jestli je k dispozici aktualizace firmwaru.</p>
@@ -2507,7 +2509,7 @@ $spojeni.Close()</code></pre></div>
 
 <section class="section">
 <h2 id="vykon">Sledování výkonu</h2>
-<p>Stejně jako UPS hlásí stav baterie, umí Windows samo o sobě hlásit stovky čísel o vlastním výkonu — vytížení procesoru, paměti, disku — přes tzv. <b>čítače výkonu</b> (performance counters), ty samé, které vidíte v grafu Správce úloh.</p>
+<p>Stejně jako UPS hlásí stav baterie, umí Windows samo o sobě hlásit stovky čísel o vlastním výkonu — vytížení procesoru, paměti, disku — přes tzv. <b>performance counters</b> (čítače výkonu), ty samé, které vidíte v grafu Správce úloh.</p>
 <h3 id="get-counter-jednorazove-nebo-opakovane-mereni">Get-Counter — jednorázové nebo opakované měření</h3>
 <p><strong>Obecný zápis</strong></p>
 <div class="syntax">Get-Counter -Counter "<span class="placeholder">název_čítače</span>" -SampleInterval <span class="placeholder">sekundy</span> -MaxSamples <span class="placeholder">počet</span>
@@ -2681,7 +2683,7 @@ const site = {
   breakpoint: 900,
   width: { default: 280, min: 220, max: 520 },
   texts: { portal: '← Zpět na rozcestník' },
-  footer: { text: 'PowerShell · Kompletní návod od základů', links: [], year: '2026', version: '01.00', created: '10/2026', updated: '24. 12. 2026' }
+  footer: { text: 'PowerShell · Kompletní návod od základů', links: [], year: '2026', version: '01.01', created: '10/2026', updated: '24. 12. 2026' }
 };
 const chapters = [
   { num: '00', name: 'Práce s PowerShellem ve Windows 11', file: 'powershell.html' }
