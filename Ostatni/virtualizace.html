@@ -4,7 +4,7 @@ Název: Virtualizace – podrobný praktický manuál
 Zkratka: virtualizace
 O čem: Praktický manuál pro virtuální počítače ve Windows 11 (Sandbox, Hyper-V, VirtualBox, VMware, Linux, Android) a opatrné testování souborů. Pro začátečníky.
 GitHub: Ostatni/virtualizace.html
-Verze: 01.00
+Verze: 01.01
 Možnosti: Style c, Sidebar c2-1, bez hledání, ukazatel čtení b, terminologie cz_en
 Výjimky:
 - Výchozí vzhled je den (jako původní stránka); noc je ze Style & Toolkit s modrou, stejná jako u webu powershell.
@@ -15,6 +15,7 @@ Výjimky:
 - Výjimky webu ve stylu: žádné.
 Historie:
 - 01.00 | 2026-12-24 | převod do jednotného stylu; obecné znění místo popisu jednoho počítače, sjednocené názvosloví, vysvětlené zkratky
+- 01.01 | 2026-12-24 | odkazy na kapitoly názvem místo čísel, další názvy česky s angličtinou, oprava překlepu
 -->
 <html lang="cs">
 <head>
@@ -764,7 +765,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <h1>Druhý počítač. Uvnitř toho vašeho.</h1>
 <p class="lead">Od prvního Sandboxu přes plné Windows a Linux až po opatrné offline testování. Podrobné kroky, rozdíly mezi nástroji a kontrola hranic izolace.</p>
 </header>
-<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">Začněte kapitolami <a href="#kap-1">01</a>–<a href="#kap-6">06</a>. Pro Linux pokračujte <a href="#kap-7">07</a>–<a href="#kap-8">08</a>; pro podezřelý soubor nejprve <a href="#kap-11">11</a>–<a href="#kap-15">15</a>. Skutečný malware patří do samostatné laboratoře, viz <a href="#kap-16">16</a>.</div></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">Začněte od kapitoly <a href="#kap-1">Úvod a hranice bezpečnosti</a> až po <a href="#kap-6">Sandbox s omezeným propojením</a>. Pro Linux pokračujte kapitolami <a href="#kap-7">Plná VM</a> a <a href="#kap-8">Instalace Linuxu</a>; pro podezřelý soubor nejprve od kapitoly <a href="#kap-11">Síť</a> až po <a href="#kap-15">Kontrolu izolace</a>. Skutečný malware patří do samostatné laboratoře, viz <a href="#kap-16">Kdy použít samostatné laboratorní PC</a>.</div></div>
 
 <section class="section">
 <h2 id="kap-1">Úvod a hranice bezpečnosti</h2>
@@ -864,9 +865,9 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
 <h3 id="virtualbox">VirtualBox</h3>
 <ol>
 <li>Stáhněte Windows hosts z oficiálních stránek Oracle. Instalátor mění hostitele a může dočasně přerušit síť.</li>
-<li>Nový (new) → název a ISO. Pro přehledný ruční postup přeskočte unattended installation, je-li nabízena.</li>
+<li>Nový (new) → název a ISO. Pro přehledný ruční postup přeskočte bezobslužnou instalaci (unattended installation), je-li nabízena.</li>
 <li>Nastavte RAM, procesory a nový VDI. Před spuštěním zkontrolujte Síť (network), Sdílené složky (shared folders), Obecné → Pokročilé (general → advanced) a USB.</li>
-<li>Pro izolovaný test zakažte všechny síťové adaptéry, schránku a drag-and-drop. Extension Pack není pro základní offline VM nutný; má vlastní licenci.</li>
+<li>Pro izolovaný test zakažte všechny síťové adaptéry, schránku a přetahování (drag and drop). Extension Pack není pro základní offline VM nutný; má vlastní licenci.</li>
 </ol>
 <h3 id="vmware-workstation-pro">VMware Workstation Pro</h3>
 <ol>
@@ -930,16 +931,16 @@ sudo apt upgrade</code></pre></div>
 <tbody>
 <tr><td>Adaptér vypnutý / odpojený</td><td>Žádná běžná komunikace přes tento adaptér</td><td>Výchozí pro podezřelý soubor</td></tr>
 <tr><td>NAT / Hyper-V Default Switch (výchozí přepínač)</td><td>Pohodlné odchozí spojení; neznamená blokování LAN</td><td>Důvěryhodné instalace a aktualizace</td></tr>
-<tr><td>Bridged / External</td><td>VM je zařízení v běžné síti</td><td>Ne pro podezřelý obsah</td></tr>
-<tr><td>Host-only / Hyper-V Internal</td><td>VM může komunikovat s hostitelem</td><td>Není oddělení od hostitele</td></tr>
-<tr><td>VirtualBox Internal / Hyper-V Private / VMware LAN Segment</td><td>Skupina VM bez běžného síťového rozhraní hostitele</td><td>Laboratorní síť, pokud nic nepřidá směrování</td></tr>
+<tr><td>Síťový most (bridged) / Externí (external)</td><td>VM je zařízení v běžné síti</td><td>Ne pro podezřelý obsah</td></tr>
+<tr><td>Síť pouze s hostem (host-only) / Interní (internal) v Hyper-V</td><td>VM může komunikovat s hostitelem</td><td>Není oddělení od hostitele</td></tr>
+<tr><td>Vnitřní síť (internal network) ve VirtualBoxu / Privátní (private) v Hyper-V / LAN Segment ve VMware</td><td>Skupina VM bez běžného síťového rozhraní hostitele</td><td>Laboratorní síť, pokud nic nepřidá směrování</td></tr>
 </tbody>
 </table></div>
 <ol>
 <li>Vypněte VM. U každého adaptéru prověřte režim; skryté druhé rozhraní může izolaci zrušit.</li>
 <li>Pro offline test vypněte/odstraňte adaptéry v nastavení hypervizoru, ne pouze ikonou uvnitř hosta.</li>
 <li>Pro internet na důvěryhodné VM zapněte běžné NAT připojení. Není to režim pro malware.</li>
-<li>Pro více laboratorních VM vytvořte Private/Internal síť podle nástroje. Nepřipojujte další adaptér k internetu ani nepovolujte Internet Connection Sharing.</li>
+<li>Pro více laboratorních VM vytvořte privátní nebo vnitřní síť (private / internal) podle nástroje. Nepřipojujte další adaptér k internetu ani nepovolujte Internet Connection Sharing.</li>
 </ol>
 <p>VM-router se dvěma adaptéry může z izolované sítě udělat propojenou. VPN v hostiteli ani neúspěšný ping nejsou důkaz izolace.</p>
 <p><a class="link-external" href="https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html" rel="noopener noreferrer" target="_blank">Oracle: síťové režimy</a></p>
@@ -947,12 +948,12 @@ sudo apt upgrade</code></pre></div>
 
 <section class="section">
 <h2 id="kap-12">Sdílení souborů a zařízení</h2>
-<p>Nejčastější otevřené cesty jsou sdílené složky (shared folders), sdílená schránka, drag-and-drop, přesměrované disky, USB, mikrofon a kamera.</p>
+<p>Nejčastější otevřené cesty jsou sdílené složky (shared folders), sdílená schránka, přetahování (drag and drop), přesměrované disky, USB, mikrofon a kamera.</p>
 <ol>
 <li>Na vypnuté VM vyprázdněte seznam sdílených složek. Vypněte obousměrnou schránku a přetahování.</li>
 <li>V Hyper-V pro rizikový test nepoužívejte Režim rozšířené relace (enhanced session mode) s přesměrováním disků a zařízení. Zkontrolujte také nastavení RDP, pokud jej používáte.</li>
 <li>Vypněte automatické připojování USB a nepřipojujte zálohovací disky. Nepovolujte přístup k fyzickým diskům.</li>
-<li>Pro neškodné instalace použijte úzkou složku jen pro čtení. Pro přísnější test připravte read-only vstupní ISO a po přenosu jej odpojte.</li>
+<li>Pro neškodné instalace použijte úzkou složku jen pro čtení. Pro přísnější test připravte vstupní ISO jen pro čtení (read-only) a po přenosu jej odpojte.</li>
 <li>Nic nevynášejte automaticky ven. Reporty a dokumenty mohou obsahovat aktivní obsah; export je nové rozhodnutí o riziku.</li>
 </ol>
 <p>Read-only nechrání důvěrnost. Také soubor připravený na hostiteli může zpracovat jeho antivir, náhled či indexer; zacházení s podezřelými vstupy má riziko ještě před spuštěním VM.</p>
@@ -967,7 +968,7 @@ sudo apt upgrade</code></pre></div>
 <li>Zachovejte samostatnou kopii/Export vypnuté čisté VM mimo pracovní řetězec snímků.</li>
 <li>Po testu VM vypněte, vraťte čistý snímek a před dalším spuštěním zkontrolujte i nastavení hypervizoru.</li>
 </ol>
-<p>Standardní kontrolní bod Hyper-V (standard checkpoint) zahrnuje stav paměti; produkční kontrolní bod (production checkpoint) používá mechanismy konzistence hosta. Snímek není nezávislá záloha. Smazání snímku obvykle slučuje disky, nikoli vrací VM. Klon může mít závislost na původním disku, pokud je linked clone.</p>
+<p>Standardní kontrolní bod Hyper-V (standard checkpoint) zahrnuje stav paměti; produkční kontrolní bod (production checkpoint) používá mechanismy konzistence hosta. Snímek není nezávislá záloha. Smazání snímku obvykle slučuje disky, nikoli vrací VM. Klon může mít závislost na původním disku, pokud je to propojený klon (linked clone).</p>
 <div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body">Návrat neobnoví sdílené soubory, odcizené heslo ani změny v cloudu. Neodstraňuje případné napadení hostitele.</div></div>
 </section>
 
@@ -1018,7 +1019,7 @@ sudo apt upgrade</code></pre></div>
 <h3 id="cerna-obrazovka-nebo-instalator-stale-znovu">Černá obrazovka nebo instalátor stále znovu</h3>
 <p>Zkontrolujte ISO, pořadí bootování a generaci BIOS/UEFI. Po instalaci odpojte ISO. Změna generace již vytvořené VM může vyžadovat novou VM.</p>
 <h3 id="secure-boot-odmita-linux">Secure Boot odmítá Linux</h3>
-<p>Prověřte oficiální obraz a podporu distribuce; v Hyper-V ověřte Linuxovou šablonu certifikátu. Změnu dělejte pouze v testovací VM.</p>
+<p>Prověřte oficiální obraz a podporu distribuce; v Hyper-V ověřte linuxovou šablonu certifikátu. Změnu dělejte pouze v testovací VM.</p>
 <h3 id="malo-vykonu-nebo-mista">Málo výkonu nebo místa</h3>
 <p>Sledujte RAM hostitele a volné místo. Nedávejte hostu všechna vlákna procesoru. Snímky spravujte přes hypervizor; soubory rozdílových disků nemažte ručně.</p>
 <h3 id="internet-nefunguje">Internet nefunguje</h3>
@@ -1139,7 +1140,7 @@ const site = {
   breakpoint: 900,
   width: { default: 280, min: 220, max: 520 },
   texts: { portal: '← Zpět na rozcestník' },
-  footer: { text: 'Virtualizace · první kompletní verze · odkazy a rozhraní se mohou měnit', links: [], year: '2026', version: '01.00', created: '10/2026', updated: '24. 12. 2026' }
+  footer: { text: 'Virtualizace · první kompletní verze · odkazy a rozhraní se mohou měnit', links: [], year: '2026', version: '01.01', created: '10/2026', updated: '24. 12. 2026' }
 };
 const chapters = [
   { num: '00', name: 'Druhý počítač. Uvnitř toho vašeho.', file: 'virtualizace.html' }

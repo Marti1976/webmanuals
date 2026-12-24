@@ -10,6 +10,7 @@ Výjimky:
 - výchozí vzhled den, barvy z původní stránky (hlavní modrá #1d4ed8); noc ze Style s modrou #60a5fa
 - písma Rajdhani, Inter a JetBrains Mono, sada čísel A
 - slovníček pojmů (třída glossary): katalog Style seznam pojmů nemá
+- obrázky: 3 snímky z dokumentace Janu (Apache 2.0), zdroj a licence zapsané v popisku ručně, nástroj to u této licence neumí; 2 vlastní nákresy
 - terminologie: Hub má vysvětlivku jen u prvního popisu v kapitole První model a první chat; štítky v Hubu vysvětluje tabulka
 Historie:
 - 01.00 | 2026-10-16 | původní web (datum souboru)
@@ -21,8 +22,8 @@ Historie:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jan AI – lokální umělá inteligence (CZ)</title>
 <style>
-/* style.css · r2026-12-24b · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk b9b0b3d16ebe) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
+/* style.css · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru style.css (otisk 71ddf1633cfc) – zde neupravuj; uprav style.css webu a spusť sestav_stranu.py znovu. */
 /* Oddíly se značkami – otevři jen oddíl, který potřebuješ.
    Barva smí být jen v definici proměnné; jinde jen var(--…). */
 
@@ -317,8 +318,8 @@ img { max-width: 100%; height: auto; }
 }
 .command code { background: none; padding: 0; color: inherit; font-size: inherit; }
 .code-block-text pre { white-space: pre-wrap; }
-/* příkaz s výzvou (výzva se nekopíruje) */
-.command pre { padding-left: 1em; padding-right: 6.5em; }
+/* příkaz s výzvou (výzva se nekopíruje); dlouhý se zalomí, vpravo je místo pro tlačítko Kopírovat */
+.command pre { padding-left: 1em; padding-right: 8.5em; white-space: pre-wrap; overflow-wrap: anywhere; }
 .command-prompt { color: var(--web-accent); user-select: none; margin-right: .6em; }
 /* výstup */
 
@@ -533,6 +534,7 @@ body:has(> .toolkit-tools-corner) .page-header { padding-right: 5.5rem; }
 .toolkit-button-wrap { position: absolute; top: .35em; right: 6.6em; z-index: 2; font-size: .72rem; height: 1.5rem; background: color-mix(in srgb, var(--state-danger) 20%, var(--web-card)); }
 .toolkit-button-wrap.is-active { background: color-mix(in srgb, var(--state-success) 22%, var(--web-card)); }
 pre.is-wrapped { white-space: pre-wrap; word-break: break-word; }
+.toolkit-keep-word { white-space: nowrap; }
 .table-scroll.is-wrapped table { width: 100%; font-size: .85rem; }
 .toolkit-table-toggle { display: flex; justify-content: flex-end; margin-top: .3em; }
 .toolkit-button-table { width: 1.1rem; height: 1.1rem; min-width: 0; padding: 0; font-size: .7rem; background: var(--state-danger); color: var(--web-on-state); border: 0; }
@@ -609,6 +611,12 @@ h2:hover .toolkit-button-link, .toolkit-button-link:focus-visible { opacity: .8;
 .toolkit-button-top[hidden] { display: none; }
 .toolkit-button-top-left { right: auto; left: 1.2rem; }
 .toolkit-button-top-center { right: auto; left: 50%; transform: translateX(-50%); }
+/* patička nechává tlačítku místo, aby nezakrylo její text */
+@media screen {
+  body:has(> .toolkit-button-top) .site-footer { padding-right: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-left) .site-footer { padding-right: calc(var(--space) * 1.25); padding-left: calc(var(--toolkit-top-size) + 2.4rem); }
+  body:has(> .toolkit-button-top-center) .site-footer { padding-right: calc(var(--space) * 1.25); padding-bottom: calc(var(--toolkit-top-size) + 2.4rem); }
+}
 
 /* ===== SIDEBAR ===== */
 /* Hodnoty vzhledu sidebaru píše Style (sada čísel A výchozí). */
@@ -723,6 +731,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
   .sidebar-hamburger { display: block; }
   .sidebar-resizer { display: none; }
   body:has(#sidebar) .main-content { padding-top: 3.6rem; }
+  body:has(#sidebar) h2, body:has(#sidebar) h3, body:has(#sidebar) h4 { scroll-margin-top: 3.4rem; } /* po skoku na kapitolu nadpis pod tlačítkem menu */
   .sidebar-brand { padding-left: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
@@ -807,7 +816,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
       <li><b>Grafická karta a VRAM:</b> stiskněte <b>Ctrl+Shift+Esc</b> (Správce úloh) → záložka <b>Výkon</b> → <b>GPU</b>. Hodnota <b>Vyhrazená paměť GPU</b> je VRAM. Pokud GPU v seznamu není, počítač ji nemá a Jan poběží na procesoru.</li>
       <li><b>Volné místo na disku:</b> otevřete Průzkumník → Tento počítač. Pod diskem C: je napsáno, kolik GB je volných.</li>
     </ul>
-    <figure class="image"><img src="pic/windows-task-manager-gpu.png" alt="Správce úloh, záložka Výkon, GPU"><figcaption class="image-caption"><b>OBRÁZEK: Správce úloh, záložka Výkon, GPU</b> Zvýrazněte řádek „Vyhrazená paměť GPU“ a v nastavení „Informace“ řádky Procesor a RAM.</figcaption></figure>
+    <figure class="image"><img src="pic/windows-task-manager-gpu.svg" alt="Správce úloh, záložka Výkon, GPU"><figcaption class="image-caption">Velikost VRAM ukazuje řádek Vyhrazená paměť GPU. Zjednodušený nákres.</figcaption></figure>
     <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Názvy v českých Windows se mohou mírně lišit podle verze. Zda má procesor AVX2, Windows neukáže. Procesory z roku 2015 a novějších ho obvykle mají, jistotu dá bezplatný program CPU-Z (karta Instructions). <span class="tag tag-info">OBECNÁ RADA</span></div></div>
 
     <h3 id="jak-velky-model-zvolit">Jak velký model zvolit</h3>
@@ -837,7 +846,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
       <li><b>Řízení uživatelských účtů (UAC):</b> otázka, zda aplikaci povolit provádět změny v zařízení. Potvrďte <b>Ano</b>.</li>
       <li><b>Průvodce instalací:</b> proběhne sám. Po dokončení se Jan spustí.</li>
     </ul>
-    <figure class="image"><img src="pic/windows-smartscreen.png" alt="Okno SmartScreen s tlačítkem „Přesto spustit“"><figcaption class="image-caption"><b>OBRÁZEK: Okno SmartScreen s tlačítkem „Přesto spustit“</b> Označte odkaz „Další informace“ a tlačítko „Přesto spustit“.</figcaption></figure>
+    <figure class="image"><img src="pic/windows-smartscreen.svg" alt="Okno SmartScreen s tlačítkem „Přesto spustit“"><figcaption class="image-caption">Nejdřív klikněte na Další informace (1), potom na Přesto spustit (2). Zjednodušený nákres.</figcaption></figure>
     <div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body">Spouštějte jen soubor stažený z <b>jan.ai</b>. U jiných zdrojů potvrzení nepřijímejte.</div></div>
 
     <h3 id="kde-jan-uklada-data">Kde Jan ukládá data</h3>
@@ -890,10 +899,10 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
     <ul>
       <li><b>Levý panel:</b> Hub (katalog modelů), Settings (nastavení) a tlačítko New Projects (nové projekty).</li>
       <li><b>Spodní část chatu:</b> pole pro zprávu, vedle něj <b>+</b> (přílohy a asistent), ikona zeměkoule (web) a nabídka modelů.</li>
-      <li><b>Patička:</b> System Monitor (monitorování systému) s logy.</li>
+      <li><b>System Monitor</b> (monitorování systému): najdete ho v <b>Settings → Hardware</b> (nastavení → hardware).</li>
     </ul>
     <div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ</span><div class="callout-body">Jazyk programu jde v nastavení přepnout na češtinu, část textů ale zůstane anglicky.</div></div>
-    <figure class="image"><img src="pic/jan-main-window.png" alt="Hlavní okno Janu s popisky"><figcaption class="image-caption"><b>OBRÁZEK: Hlavní okno Janu s popisky</b> Šipkami označte levý panel, pole pro zprávu, ikonu +, zeměkouli, nabídku modelů a System Monitor (monitorování systému).</figcaption></figure>
+    <figure class="image"><img src="pic/jan-main-window.png" alt="Hlavní okno Janu s popisky"><figcaption class="image-caption">Hlavní okno Janu. V novějších verzích může být nabídka modelů dole u pole pro zprávu.<br>Zdroj: dokumentace Janu, Menlo Research (<a href="https://github.com/janhq/jan/blob/main/docs/src/pages/docs/desktop/_assets/start-chatting.png" class="link-external" target="_blank" rel="noopener">snímek 1</a>, <a href="https://github.com/janhq/jan/blob/main/docs/src/pages/docs/desktop/_assets/web-search-toggle.png" class="link-external" target="_blank" rel="noopener">snímek 2</a>), <a href="https://github.com/janhq/jan/blob/main/LICENSE" class="link-external" target="_blank" rel="noopener">Apache 2.0</a>, upraveno.</figcaption></figure>
 
     <h3 id="co-cekat-od-malych-modelu" data-sidebar-label="Co čekat od malých modelů">Co čekat od malých modelů <span class="tag tag-info">OBECNÁ RADA</span></h3>
     <ul>
@@ -921,7 +930,7 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
     </table></div>
 
     <div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠</span><div class="callout-body">Příliš velký model se nemusí načíst, nebo skončí chybou kvůli nedostatku paměti. Řiďte se štítkem v Hubu.</div></div>
-    <figure class="image"><img src="pic/jan-hub-labels.png" alt="Hub se štítky Fits / May be slow / Won't fit"><figcaption class="image-caption"><b>OBRÁZEK: Hub se štítky Fits / May be slow / Won't fit</b> Zvýrazněte štítek u modelu a tlačítko Download (stáhnout).</figcaption></figure>
+    <figure class="image"><img src="pic/jan-hub-labels.png" alt="Hub se štítky Fits / May be slow / Won't fit"><figcaption class="image-caption">Štítky Fits, May be slow a Won't fit u modelů v Hubu.<br>Zdroj: dokumentace Janu, Menlo Research (<a href="https://github.com/janhq/jan/blob/main/docs/src/pages/docs/desktop/_assets/hub.png" class="link-external" target="_blank" rel="noopener">snímek 1</a>, <a href="https://github.com/janhq/jan/blob/main/docs/src/pages/docs/desktop/_assets/hub-downloading.png" class="link-external" target="_blank" rel="noopener">snímek 2</a>), <a href="https://github.com/janhq/jan/blob/main/LICENSE" class="link-external" target="_blank" rel="noopener">Apache 2.0</a>, upraveno.</figcaption></figure>
 
     <h3 id="vlastni-modely-od-tymu-jan">Vlastní modely od týmu Jan</h3>
     <div class="table-scroll"><table class="table-full">
@@ -1098,8 +1107,8 @@ body.sidebar-resizing { cursor: col-resize; user-select: none; }
     </table></div>
 
     <h3 id="kde-najit-logy">Kde najít logy</h3>
-    <p>Logy jsou záznam toho, co Jan dělal, a pomáhají najít příčinu chyby. V Janu otevřete <b>System Monitor</b> (monitorování systému) v patičce a zvolte <b>App Log</b> (záznam aplikace). Soubor je také v <code>%APPDATA%\Jan\data\logs\app.log</code>. Při chybě modelu hledejte řádky s předponou <code>[llamacpp-router]</code>.</p>
-    <figure class="image"><img src="pic/jan-system-monitor.png" alt="System Monitor a App Log"><figcaption class="image-caption"><b>OBRÁZEK: System Monitor a App Log</b> Označte System Monitor (monitorování systému) v patičce a řádek App Log (záznam aplikace).</figcaption></figure>
+    <p>Logy jsou záznam toho, co Jan dělal, a pomáhají najít příčinu chyby. V Janu otevřete <b>Settings → General</b> (nastavení → obecné) a v řádku <b>App Logs</b> (záznamy aplikace) klikněte na <b>Open Logs</b> (otevřít záznamy). Soubor je také v <code>%APPDATA%\Jan\data\logs\app.log</code>. Při chybě modelu hledejte řádky s předponou <code>[llamacpp-router]</code>.</p>
+    <figure class="image"><img src="pic/jan-system-monitor.png" alt="Settings → General, řádek App Logs s tlačítkem Open Logs"><figcaption class="image-caption">Řádek App Logs (záznamy aplikace) v Settings → General (nastavení → obecné).<br>Zdroj: dokumentace Janu, Menlo Research (<a href="https://github.com/janhq/jan/blob/main/docs/src/pages/docs/desktop/_assets/server-troubleshooting.png" class="link-external" target="_blank" rel="noopener">snímek</a>), <a href="https://github.com/janhq/jan/blob/main/LICENSE" class="link-external" target="_blank" rel="noopener">Apache 2.0</a>, upraveno.</figcaption></figure>
 
     <h3 id="limity-co-od-janu-necekat">Limity: co od Janu nečekat</h3>
     <ul>
@@ -1672,8 +1681,8 @@ const chapters = [
 // ===== SIDEBAR-INIT - konec =====
 </script>
 <script>
-/* toolkit.js · r2026-12-24b · STAV: FINAL */
-/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk d87eb1b47d16) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
+/* toolkit.js · r2026-12-24c · STAV: FINAL */
+/* Vloženo nástrojem sestav_stranu.py ze souboru toolkit.js (otisk 405fb70a26de) – zde neupravuj; uprav toolkit.js webu a spusť sestav_stranu.py znovu. */
 /* toolkit.js – pomocné funkce stránky. Funguje samo: prvky si najde sám,
    značka (data-toolkit-…) jen pro funkce, které se zapínají u prvku.
    Stránka musí jít číst i bez tohoto skriptu.
@@ -1868,7 +1877,25 @@ var TOOLKIT_SETTINGS = {
   /* ===== TOOLKIT: WRAP ===== */
   // Dlouhé řádky kódu: když se nevejdou, přepínač zalomení. Tabulka v .table-scroll:
   // když se nevejde, pod ní čtvereček – zalomí ji na celou šířku a zpět.
+  // Příkaz (.command) se zalamuje sám; přepínače a názvy s pomlčkou (--name, Get-Process) se přitom nerozdělí.
+  function keepWords(code) {
+    var texts = [], n, walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    while ((n = walker.nextNode())) if (n.data.indexOf('-') > -1 && !n.parentNode.closest('.command-prompt')) texts.push(n);
+    texts.forEach(function (node) {
+      var part = document.createDocumentFragment();
+      node.data.split(/(\s+)/).forEach(function (word) {
+        if (/^[\w-]*-[\w-]*\w[=:]?$/.test(word) && word.length < 25) {
+          var s = document.createElement('span');
+          s.className = 'toolkit-keep-word';
+          s.textContent = word;
+          part.appendChild(s);
+        } else part.appendChild(document.createTextNode(word));
+      });
+      node.parentNode.replaceChild(part, node);
+    });
+  }
   function setupWrap() {
+    each('.command pre', function (pre) { if (!off(pre.parentNode, 'wrap')) keepWords(pre); });
     function check() {
       each('.code-block pre, .command pre, .output pre', function (pre) {
         var box = pre.parentNode;
