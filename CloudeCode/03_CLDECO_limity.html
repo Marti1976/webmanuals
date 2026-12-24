@@ -1,75 +1,51 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>03 · Limity & Efektivita — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="03">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "spalovani-tokenu", "num": "3.1", "name": "Jak se spalují tokeny?" },
-    { "id": "ctiri-opravy", "num": "3.2", "name": "Čtyři klíčové opravy" },
-    { "id": "master-prompt", "num": "3.3", "name": "Master Prompt" },
-    { "id": "pet-navyku", "num": "3.4", "name": "Pět návyků" },
-    { "id": "model-strategie", "num": "3.5", "name": "Strategie modelů" },
-    { "id": "cache-zalezitost", "num": "3.6", "name": "Co ruší cache" },
-    { "id": "mýty", "num": "3.7", "name": "Mýty a jejich pravdy" },
-    { "id": "ruční-nastavení", "num": "3.8", "name": "Ruční nastavení — 60 vteřin" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Limity &amp; Efektivita</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 03</div>
-      <h1>Limity &amp; Efektivita</h1>
-    </div>
-
-    <div class="content">
 
 <h2 id="spalovani-tokenu">Jak se spalují tokeny?</h2>
 
 <p>Tokeny nejsou rovnoměrně drahé. Každá operace — čtení, psaní, paměť, cache, model — má svou cenu. Zde je matice:</p>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Operace</th><th>Cena</th><th>Kdy se stane?</th></tr></thead>
 <tbody>
-<tr><td><strong>Vstup (input token)</strong></td><td>Základní sazba</td><td>Každá vaše zpráva, soubory, kontext, paměť, instrukce</td></tr>
-<tr><td><strong>Výstup (output token)</strong></td><td>2–5× vstup</td><td>Odpověď Claudea, jakákoli generovaná délka</td></tr>
+<tr><td><strong>Input token (vstup)</strong></td><td>Základní sazba</td><td>Každá vaše zpráva, soubory, kontext, paměť, instrukce</td></tr>
+<tr><td><strong>Output token (výstup)</strong></td><td>2–5× vstup</td><td>Odpověď Claudea, jakákoli generovaná délka</td></tr>
 <tr><td><strong>Cache reads</strong></td><td>0,1× vstup</td><td>Když přečte znovu stejný obsah ze cache</td></tr>
 <tr><td><strong>Cache writes</strong></td><td>1,25× vstup</td><td>Když poprvé vloží soubor do cache (jednou)</td></tr>
-<tr><td><strong>Paměť (Memory)</strong></td><td>0,5× vstup</td><td>Automatické shrnutí cross-session (jednou za session)</td></tr>
+<tr><td><strong>Memory (paměť)</strong></td><td>0,5× vstup</td><td>Automatické shrnutí cross-session (jednou za session)</td></tr>
 <tr><td><strong>Batching</strong></td><td>0,5× vstup</td><td>Pouze v Batch API s povoleným discountem</td></tr>
 </tbody>
 </table></div>
 
-<div class="callout">
-  <div class="callout-title">Prakticky</div>
-  <p>Pokud pošleš stejný 100KB soubor 10×: Poprvé = 125 tokenů (cache write), pak 9× po 10 tokenech (cache read) = 125 + 90 = <strong>215 tokenů za vše</strong>. Bez cache = každé přečtení za plnou cenu.</p>
-</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Prakticky</span><p>Pokud pošleš stejný 100KB soubor 10×: Poprvé = 125 tokenů (cache write), pak 9× po 10 tokenech (cache read) = 125 + 90 = <strong>215 tokenů za vše</strong>. Bez cache = každé přečtení za plnou cenu.</p></div></div>
 
 <h2 id="ctiri-opravy">Čtyři klíčové opravy pro tokeny</h2>
 
 <h3 id="pamet-memory-neni-pani-vsehochut">1. Paměť (Memory) není "paní všehochuť"</h3>
 <p>Memory neuchovává konverzaci — uchovává <strong>shrnutí klíčových faktů</strong> a předává je dalším session. <strong>Cena:</strong> poprvé 1 soubor sumarizace, pak 0,5× vstup (automaticky).</p>
-<ul class="tl">
+<ul>
   <li><strong>Co ukládat:</strong> Styl psaní, preferované nástroje, kontakt na lidi, pravidelné projekty, osobní pravidla.</li>
   <li><strong>Co NEUKLÁDAT:</strong> Fakta, která se mění (ceny, aktuální novinky), šetří to jen čas, ne tokeny.</li>
   <li><strong>Doba: </strong> Memory se aktualizuje jednou za session, ne každou zprávu.</li>
 </ul>
 
 <h3 id="cache-nejlevnejsi-opakovani">2. Cache — nejlevnější opakování</h3>
-<p>Vložíš-li stejné PDF 5× do jedné session, <strong>cache se aktivuje po druhém používání.</strong> Cena opakovaně čteného vstupu klesne na 10 %.</p>
-<ul class="tl">
+<p>Vložíš-li stejné PDF 5× do jedné session, <strong>cache se aktivuje po druhém použití.</strong> Cena opakovaně čteného vstupu klesne na 10 %.</p>
+<ul>
   <li><strong>Paměť cache: </strong> 5 minut až 1 hodina (v závislosti na účtu, předplatném).</li>
   <li><strong>Co ji ruší:</strong> Výměna modelů, změna úsilí, příkaz /compact, přepnutí Fast, připojení MCP.</li>
   <li><strong>Bez cache:</strong> Dlouhé pauzy (nad 1 hodinu) = studený start, vše se znovu čte za plnou cenu.</li>
@@ -78,17 +54,14 @@
 <h3 id="batching-az-50-uspora-na-masivnim-provozu">3. Batching — až 50% úspora na masivním provozu</h3>
 <p>Máš-li stovky zpráv, které je možné spustit bez čekání, Batch API je o 50 % levnější než live. Vyplatí se jen pro automatizaci nocí.</p>
 
-<div class="callout bl">
-  <div class="callout-title">Příklad: Refaktoring 1000 souborů</div>
-  <p><strong>Live API:</strong> 1000 × plná cena = 500 USD<br>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Příklad: Refaktoring 1000 souborů</span><p><strong>Live API:</strong> 1000 × plná cena = 500 USD<br>
   <strong>Batch API:</strong> 1000 × 50% cena = 250 USD (asynchronní, do rána)<br>
-  <strong>Úspora:</strong> 250 USD a žádné limity live session</p>
-</div>
+  <strong>Úspora:</strong> 250 USD a žádné limity live session</p></div></div>
 
 <h3 id="volba-modelu-nejdulezitejsi-rozhodnuti">4. Volba modelu — nejdůležitější rozhodnutí</h3>
 <p>Ne všechno potřebuje Opus. Výběr správného modelu = <strong>až 80% úspora</strong>.</p>
 
-<ul class="tl">
+<ul>
   <li><strong>Haiku:</strong> Rutina, extracty, formátování — 80% levnější než Opus.</li>
   <li><strong>Sonnet:</strong> Vyvažuje cenu a kvalitu — 50% levnější než Opus, kvalita na 95%.</li>
   <li><strong>Opus:</strong> Složitá architektura, debugging, design. Jen pro klíčové session.</li>
@@ -98,9 +71,7 @@
 
 <p>Master Prompt = jediný text, který se načte v každé session. Šetří to <strong>opakované psaní instrukcí</strong> a <strong>zabrání chybám</strong>.</p>
 
-<div class="cb">
-  <div class="cb-label">Příklad master promptu</div>
-  <pre>Vy jste expert na Python, s <strong>15 lety zkušeností</strong> v backend development.
+<div class="code-block code-block-text"><div class="code-block-head"><span>Příklad master promptu</span></div><pre><code>Vy jste expert na Python, s <strong>15 lety zkušeností</strong> v backend development.
 
 Vaše role:
 - Psát čitelný, dokumentovaný kód
@@ -112,8 +83,7 @@ Výstupní formát:
 2. KÓD — Implementace + komentáře
 3. VERIFIKACE — Jak si ověřit, že funguje
 
-Nikdy neměň tato pravidla.</pre>
-</div>
+Nikdy neměň tato pravidla.</code></pre></div>
 
 <p>Jakmile Master Prompt nastavíš, do druhé session se už nemusíš opakovat — Claude si jej pamatuje.</p>
 
@@ -133,11 +103,11 @@ Nikdy neměň tato pravidla.</pre>
 <p>Dobrý prompt = 50% úspora. Uprav prompt jednou, pak jej kousek po kousku vylepšuj v další session, ne chaoticky.</p>
 
 <h3 id="navyk-5-archivuj-session-bez-obsahu">Návyk 5: Archivuj session bez obsahu</h3>
-<p>Session která bude stále otevřená = neurčitá cache doba. Archivuj ji — nová session = čistý start, bez legacy kontextu.</p>
+<p>Session, která bude stále otevřená = neurčitá cache doba. Archivuj ji — nová session = čistý start, bez legacy kontextu.</p>
 
 <h2 id="model-strategie">Strategie výběru modelů — tabulka rozhodnutí</h2>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Úkol</th><th>Model</th><th>Cena</th><th>Poznámka</th></tr></thead>
 <tbody>
 <tr><td><strong>Parsing JSON, extracty, formátování</strong></td><td>Haiku</td><td>0,80–2,40 USD/MTok</td><td>Haiku dělá jednoduché transformace chytře.</td></tr>
@@ -149,7 +119,7 @@ Nikdy neměň tato pravidla.</pre>
 </table></div>
 
 <h3 id="zebricek-krok-za-krokem">Žebříček krok za krokem</h3>
-<ul class="tl">
+<ul>
   <li><strong>Zůstáváte v Claude:</strong> Hlavní session Opus. Haiku ve skills/pod-agentech. Sonnet pro rutinu. Fable pro design. <strong>Nula přepnutí uprostřed session.</strong></li>
   <li><strong>Kdy odejít na Codex:</strong> Exekuce náročná na tokeny, kde je plán hotový. Claude = ověřování, Codex = rychlý výstup. Až 4× méně tokenů. Dvě předplatná = dva rozpočty.</li>
   <li><strong>Kdy odejít na DeepSeek/GLM:</strong> Objemná práce s nízkým rizikem — masivní refaktoring, batch, noční běhy. Kapacita na token > kvalita.</li>
@@ -157,7 +127,7 @@ Nikdy neměň tato pravidla.</pre>
 
 <h2 id="cache-zalezitost">Co ruší cache — a co je bezpečné</h2>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Akce</th><th>Cache?</th><th>Dopad</th></tr></thead>
 <tbody>
 <tr><td><strong>Přepnutí modelů</strong></td><td>❌</td><td>Kompletní re-process za plnou cenu</td></tr>
@@ -170,66 +140,39 @@ Nikdy neměň tato pravidla.</pre>
 <tr><td><strong>Dlouhá pauza (&gt;1h)</strong></td><td>❌</td><td>Cache vyprší. Je to časovač!</td></tr>
 <tr><td><strong>Přepnutí účtu/organizace</strong></td><td>❌</td><td>Jiná cache. Studený start.</td></tr>
 <tr><td><strong>Úloha běží méně často než cache lifetime</strong></td><td>❌</td><td>Každé spuštění = studený start</td></tr>
-<tr><td><span style="color:var(--gn)"><strong>Úprava souborů</strong></span></td><td>✅</td><td>Cache zůstane</td></tr>
-<tr><td><span style="color:var(--gn)"><strong>Úprava paměti</strong></span></td><td>✅</td><td>Cache zůstane</td></tr>
-<tr><td><span style="color:var(--gn)"><strong>Změna stylu výstupu</strong></span></td><td>✅</td><td>Cache zůstane</td></tr>
-<tr><td><span style="color:var(--gn)"><strong>Změna oprávnění</strong></span></td><td>✅</td><td>Cache zůstane</td></tr>
-<tr><td><span style="color:var(--gn)"><strong>Spuštění skills</strong></span></td><td>✅</td><td>Cache zůstane</td></tr>
-<tr><td><span style="color:var(--gn)"><strong>Spuštění pod-agentů</strong></span></td><td>✅</td><td>Pod-agent má svou cache</td></tr>
+<tr><td><strong><span class="tag tag-text tag-success">Úprava souborů</span></strong></td><td>✅</td><td>Cache zůstane</td></tr>
+<tr><td><strong><span class="tag tag-text tag-success">Úprava paměti</span></strong></td><td>✅</td><td>Cache zůstane</td></tr>
+<tr><td><strong><span class="tag tag-text tag-success">Změna stylu výstupu</span></strong></td><td>✅</td><td>Cache zůstane</td></tr>
+<tr><td><strong><span class="tag tag-text tag-success">Změna oprávnění</span></strong></td><td>✅</td><td>Cache zůstane</td></tr>
+<tr><td><strong><span class="tag tag-text tag-success">Spuštění skills</span></strong></td><td>✅</td><td>Cache zůstane</td></tr>
+<tr><td><strong><span class="tag tag-text tag-success">Spuštění pod-agentů</span></strong></td><td>✅</td><td>Pod-agent má svou cache</td></tr>
 </tbody>
 </table></div>
 
-<div class="callout rd">
-  <div class="callout-title">Dlouhé pauzy a cache — kritické!</div>
-  <p>Pokud si dáte delší pauzu u session s 200k kontextem, <strong>cache vyprší dříve než se vrátíte.</strong> Cache je <em>časovač</em>, ne uložený soubor — cca 1 hodina u předplatného. Když si berete delší pauzu, <code>/clear</code> před odchodem — cache kterou se snažíte chránit stejně vyprší dříve, než se vrátíte.</p>
-</div>
+<div class="callout callout-danger"><span class="callout-icon" aria-hidden="true">⛔</span><div class="callout-body"><span class="callout-title">Dlouhé pauzy a cache — kritické!</span><p>Pokud si dáte delší pauzu u session s 200k kontextem, <strong>cache vyprší dříve, než se vrátíte.</strong> Cache je <em>časovač</em>, ne uložený soubor — cca 1 hodina u předplatného. Když si berete delší pauzu, <code>/clear</code> před odchodem — cache, kterou se snažíte chránit, stejně vyprší dříve, než se vrátíte.</p></div></div>
 
 <h2 id="mýty">Mýty a jejich pravdy</h2>
 
-<div class="col2">
+<div class="columns columns-2">
   <div>
-    <div class="callout rd">
-      <div class="callout-title">❌ Mýtus</div>
-      <p><code>/compact</code> šetří tokeny</p>
-    </div>
-    <div class="callout gn">
-      <div class="callout-title">✓ Pravda</div>
-      <p><code>/compact</code> znovu odešle celou konverzaci aby ji sumarizoval (nejrozsáhlejší zpráva) a pak smaže cache. Kontinuita bez úspory.</p>
-    </div>
+    <div class="callout callout-danger"><div class="callout-body"><span class="callout-title">❌ Mýtus</span><p><code>/compact</code> šetří tokeny</p></div></div>
+    <div class="callout callout-success"><div class="callout-body"><span class="callout-title">✓ Pravda</span><p><code>/compact</code> znovu odešle celou konverzaci, aby ji sumarizoval (nejrozsáhlejší zpráva) a pak smaže cache. Kontinuita bez úspory.</p></div></div>
   </div>
   <div>
-    <div class="callout rd">
-      <div class="callout-title">❌ Mýtus</div>
-      <p>Pište kratší prompty</p>
-    </div>
-    <div class="callout gn">
-      <div class="callout-title">✓ Pravda</div>
-      <p>Vaše psaní = ~0,01 % účtu. Vágní prompty stojí kvůli předělávání, ne délce.</p>
-    </div>
+    <div class="callout callout-danger"><div class="callout-body"><span class="callout-title">❌ Mýtus</span><p>Pište kratší prompty</p></div></div>
+    <div class="callout callout-success"><div class="callout-body"><span class="callout-title">✓ Pravda</span><p>Vaše psaní = ~0,01 % účtu. Vágní prompty stojí kvůli předělávání, ne délce.</p></div></div>
   </div>
   <div>
-    <div class="callout rd">
-      <div class="callout-title">❌ Mýtus</div>
-      <p>Pod-agenti šetří tokeny</p>
-    </div>
-    <div class="callout gn">
-      <div class="callout-title">✓ Pravda</div>
-      <p>Tokeny se přesouvají. Každý pod-agent má svůj systém prompt, paměť, nástroje. Vyplatí se jen u dlouhých session.</p>
-    </div>
+    <div class="callout callout-danger"><div class="callout-body"><span class="callout-title">❌ Mýtus</span><p>Pod-agenti šetří tokeny</p></div></div>
+    <div class="callout callout-success"><div class="callout-body"><span class="callout-title">✓ Pravda</span><p>Tokeny se přesouvají. Každý pod-agent má svůj systém prompt, paměť, nástroje. Vyplatí se jen u dlouhých session.</p></div></div>
   </div>
   <div>
-    <div class="callout rd">
-      <div class="callout-title">❌ Mýtus</div>
-      <p>Obrázek s textem šetří tokeny</p>
-    </div>
-    <div class="callout gn">
-      <div class="callout-title">✓ Pravda</div>
-      <p>Obrázek <strong>není levnější.</strong> A model v obrázku <em>nemůže</em> editovat. Vždy text.</p>
-    </div>
+    <div class="callout callout-danger"><div class="callout-body"><span class="callout-title">❌ Mýtus</span><p>Obrázek s textem šetří tokeny</p></div></div>
+    <div class="callout callout-success"><div class="callout-body"><span class="callout-title">✓ Pravda</span><p>Obrázek <strong>není levnější.</strong> A model v obrázku <em>nemůže</em> editovat. Vždy text.</p></div></div>
   </div>
 </div>
 
-<ul class="tl">
+<ul>
   <li><strong>Soubory v cache navždy?</strong> Ne — cache trvá 5 minut až 1 hodina. Dlouhé pauzy = opakované zpracování za plnou cenu.</li>
   <li><strong>Claude Code v pozadí čerpá limity?</strong> Ne — nečinný běh stojí &lt;4 centy. Skutečný únik je v úlohách a týmech agentů.</li>
 </ul>
@@ -237,31 +180,29 @@ Nikdy neměň tato pravidla.</pre>
 <h2 id="ruční-nastavení">Ruční nastavení — 60 vteřin práce</h2>
 <p>Tři věci, které se dělají jednou a pak fungují automaticky:</p>
 
-<ul class="tl">
+<ul>
   <li><strong>Odpojte nepoužívané konektory:</strong> V aplikaci: Nastavení → Konektory. Nebo CLI: <code>claude mcp remove &lt;název&gt;</code></li>
   <li><strong>Nastavte úsilí na začátku:</strong> Platí stejné pravidlo cache. Zvolte jednou, neměňte.</li>
   <li><strong>Zapněte statusline:</strong> Master Prompt ji nastaví. Živý ukazatel nákladů změní vaše chování více než jakékoli pravidlo.</li>
 </ul>
 
-<h2 id="bonusova-sekce-designerska-prace-kde-tokeny-mizi-nejrychleji">Bonusová sekce: Designérská práce — kde tokeny mizí nejrychleji</h2>
+<h2 id="bonusova-sekce-designerska-prace-kde-tokeny-mizi-nejrychleji" data-sidebar-label="Designérská práce">Bonusová sekce: Designérská práce — kde tokeny mizí nejrychleji</h2>
 <p>Designové session jsou nejdražší — zpětná vazba funguje na snímcích a přepisování souborů. Jeden snímek = ~2 700 tokenů. 4K = ~5 000. 30 iterací se snímky = 100k+ tokenů jen v pixelech.</p>
 
-<ul class="tl">
+<ul>
   <li><strong>Kodifikujte vkus jednorázově:</strong> Design style guide jednou — paleta, typografie, mezery, ~2 KB. Každá další session jej načte.</li>
   <li><strong>Reference → specifikace:</strong> Máte web? Extrahujte do souboru. Dále předávejte specifikaci, ne referenci.</li>
   <li><strong>Kritici s čistým kontextem:</strong> Pod-agenti posoudí vzhled ve svém kontextu, vrátí verdikty jako text (levné).</li>
   <li><strong>Text před pixely:</strong> Nejdříve DOM a CSS. Snímek až když text nestačí.</li>
 </ul>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

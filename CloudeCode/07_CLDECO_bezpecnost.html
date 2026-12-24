@@ -1,38 +1,19 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>07 · Bezpečnost — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="07">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "rizika", "num": "7.1", "name": "Rizika a hrozby" },
-    { "id": "opravneni", "num": "7.2", "name": "Oprávnění nástrojů" },
-    { "id": "secrets", "num": "7.3", "name": "Ochrana citlivých dat" },
-    { "id": "gitignore", "num": "7.4", "name": ".gitignore minimum" },
-    { "id": "audit", "num": "7.5", "name": "Audit a logování" },
-    { "id": "tymy", "num": "7.6", "name": "Doporučení pro týmy" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Bezpečnost</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 07</div>
-      <h1>Bezpečnost</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>Claude Code má přímý přístup k vašemu filesystému, Gitu a příkazové řádce. To je jeho síla — ale také zdroj rizik, pokud se bezpečnost podcení.</strong></p>
 
@@ -52,20 +33,16 @@
 <h3 id="eskalace-opravneni-pres-shellove-prikazy">4. Eskalace oprávnění přes shellové příkazy</h3>
 <p>Pokud povolíte volné spouštění bash příkazů, může Claude (v teorii, zejména při prompt injection útocích přes načtená data) provést operace, které jste nezamýšleli. Toto riziko je nízké při normálním použití, ale při práci s nedůvěryhodným kódem nebo daty roste.</p>
 
-<div class="callout rd">
-  <div class="callout-title">Zdokumentovaný incident z praxe</div>
-  <p>V roce 2025 vývojář spustil Claude Code s <code>--dangerously-skip-permissions</code> na projektu s připojenou produkční databází. Claude v rámci "cleanup" úkolu smazal tabulky, které považoval za dočasné. Záloha nebyla. Ztracena data za 2 dny práce.</p>
-</div>
+<div class="callout callout-danger"><span class="callout-icon" aria-hidden="true">⛔</span><div class="callout-body"><span class="callout-title">Zdokumentovaný incident z praxe</span><p>V roce 2025 vývojář spustil Claude Code s <code>--dangerously-skip-permissions</code> na projektu s připojenou produkční databází. Claude v rámci "cleanup" úkolu smazal tabulky, které považoval za dočasné. Záloha nebyla. Ztracena data za 2 dny práce.</p></div></div>
 
 <h2 id="opravneni">Oprávnění nástrojů — klíčové nastavení</h2>
 
 <p>Systém oprávnění v Claude Code funguje na principu <strong>allowlist a denylist</strong>. Vše, co není explicitně povoleno, Claude Code před provedením potvrdí s uživatelem. Denylist blokuje příkazy úplně — Claude nemůže ani navrhnout jejich použití.</p>
 
 <h3 id="doporucena-zakladni-konfigurace">Doporučená základní konfigurace</h3>
-<div class="cb"><div class="cb-label">.claude/settings.json — bezpečná konfigurace</div><pre>
-{
+<div class="code-block code-block-json"><div class="code-block-head"><span>.claude/settings.json — bezpečná konfigurace</span></div><pre><code>{
   "permissions": {
-    <span class="c">// Co Claude smí dělat BEZ potvrzení</span>
+    <span class="code-token-comment">// Co Claude smí dělat BEZ potvrzení</span>
     "allow": [
       "Bash(npm run test)",
       "Bash(npm run test:unit)",
@@ -75,9 +52,9 @@
       "Bash(git diff)",
       "Bash(git log --oneline -20)",
       "Bash(git add -p)",
-      "Read(**)"   <span class="c">// čtení libovolného souboru</span>
+      "Read(**)"   <span class="code-token-comment">// čtení libovolného souboru</span>
     ],
-    <span class="c">// Co Claude NESMÍ nikdy provést</span>
+    <span class="code-token-comment">// Co Claude NESMÍ nikdy provést</span>
     "deny": [
       "Bash(git push origin main)",
       "Bash(git push --force*)",
@@ -90,23 +67,19 @@
       "Bash(npm publish*)"
     ]
   }
-}
-</pre></div>
+}</code></pre></div>
 
 <h3 id="jak-funguji-wildcards-v-deny-pravidlech">Jak fungují wildcards v deny pravidlech</h3>
 <p>Hvězdička <code>*</code> na konci pravidla matchuje cokoli za ní. <code>Bash(git push --force*)</code> zablokuje jak <code>git push --force</code> tak <code>git push --force-with-lease origin main</code>. Pravidla jsou porovnávána s celým příkazem, ne jen začátkem.</p>
 
-<div class="callout">
-  <div class="callout-title">Zlaté pravidlo</div>
-  <p>Deny list je vaše pojistka. Do allowlistu patří jen příkazy, které jsou <strong>bezpečně reverzibilní</strong> nebo <strong>pouze čtou data</strong>. Vše, co mění produkční data nebo repo bez možnosti vrácení, patří do denylistu.</p>
-</div>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body"><span class="callout-title">Zlaté pravidlo</span><p>Deny list je vaše pojistka. Do allowlistu patří jen příkazy, které jsou <strong>bezpečně reverzibilní</strong> nebo <strong>pouze čtou data</strong>. Vše, co mění produkční data nebo repo bez možnosti vrácení, patří do denylistu.</p></div></div>
 
 <h2 id="secrets">Ochrana citlivých dat a API klíčů</h2>
 
 <p>Claude Code čte soubory v pracovním adresáři. Pokud váš projekt obsahuje <code>.env</code> soubory, konfigurační soubory s hesly nebo certifikáty, jsou tyto hodnoty součástí kontextu posílaného do API.</p>
 
 <h3 id="co-nikdy-nema-byt-v-kontextu-clauda">Co nikdy nemá být v kontextu Clauda</h3>
-<ul class="tl">
+<ul>
   <li><strong>.env soubory s produkčními hodnotami</strong> — databázová hesla, API klíče třetích stran, JWT secret</li>
   <li><strong>AWS / GCP / Azure credentials</strong> — soubory <code>~/.aws/credentials</code> nebo service account JSON</li>
   <li><strong>SSL certifikáty a privátní klíče</strong> — soubory <code>.pem</code>, <code>.key</code>, <code>.p12</code></li>
@@ -115,77 +88,68 @@
 </ul>
 
 <h3 id="prakticke-opatreni-claudeignore">Praktické opatření — .claudeignore</h3>
-<p>Stejně jako <code>.gitignore</code> říká Gitu co ignorovat, soubor <code>.claudeignore</code> říká Claude Code co nečíst. Vytvořte ho v kořeni projektu:</p>
-<div class="cb"><div class="cb-label">.claudeignore</div><pre>
-<span class="c"># Citlivé konfigurace</span>
-<span class="v">.env</span>
-<span class="v">.env.local</span>
-<span class="v">.env.production</span>
-<span class="v">.env.*.local</span>
+<p>Stejně jako <code>.gitignore</code> říká Gitu, co ignorovat, soubor <code>.claudeignore</code> říká Claude Code, co nečíst. Vytvořte ho v kořeni projektu:</p>
+<div class="code-block code-block-text"><div class="code-block-head"><span>.claudeignore</span></div><pre><code><span class="code-token-comment"># Citlivé konfigurace</span>
+<span class="code-token-value">.env</span>
+<span class="code-token-value">.env.local</span>
+<span class="code-token-value">.env.production</span>
+<span class="code-token-value">.env.*.local</span>
 
-<span class="c"># Credentials a klíče</span>
-<span class="v">*.pem</span>
-<span class="v">*.key</span>
-<span class="v">*.p12</span>
-<span class="v">secrets/</span>
-<span class="v">.secrets/</span>
+<span class="code-token-comment"># Credentials a klíče</span>
+<span class="code-token-value">*.pem</span>
+<span class="code-token-value">*.key</span>
+<span class="code-token-value">*.p12</span>
+<span class="code-token-value">secrets/</span>
+<span class="code-token-value">.secrets/</span>
 
-<span class="c"># Databázové dumps</span>
-<span class="v">*.sql</span>
-<span class="v">dumps/</span>
-<span class="v">backups/</span>
+<span class="code-token-comment"># Databázové dumps</span>
+<span class="code-token-value">*.sql</span>
+<span class="code-token-value">dumps/</span>
+<span class="code-token-value">backups/</span>
 
-<span class="c"># Logy s potenciálně citlivými daty</span>
-<span class="v">logs/</span>
-<span class="v">*.log</span>
-</pre></div>
+<span class="code-token-comment"># Logy s potenciálně citlivými daty</span>
+<span class="code-token-value">logs/</span>
+<span class="code-token-value">*.log</span></code></pre></div>
 
 <h2 id="gitignore">Co musí být v .gitignore (bezpečnostní minimum)</h2>
 
 <p>Toto je základní bezpečnostní minimum pro každý projekt. Claude Code může navrhnout commitnutí souborů — pokud nejsou v <code>.gitignore</code>, je riziko odhalení reálné:</p>
-<div class="cb"><div class="cb-label">.gitignore — bezpečnostní minimum</div><pre>
-<span class="c"># Nikdy do Gitu</span>
-<span class="v">.env</span>
-<span class="v">.env.*</span>
-<span class="v">!.env.example</span>   <span class="c">// výjimka: vzorový soubor BEZ hodnot je OK</span>
+<div class="code-block code-block-text"><div class="code-block-head"><span>.gitignore — bezpečnostní minimum</span></div><pre><code><span class="code-token-comment"># Nikdy do Gitu</span>
+<span class="code-token-value">.env</span>
+<span class="code-token-value">.env.*</span>
+<span class="code-token-value">!.env.example</span>   <span class="code-token-comment">// výjimka: vzorový soubor BEZ hodnot je OK</span>
 
-<span class="v">*.pem</span>
-<span class="v">*.key</span>
-<span class="v">*.p12</span>
-<span class="v">*.pfx</span>
+<span class="code-token-value">*.pem</span>
+<span class="code-token-value">*.key</span>
+<span class="code-token-value">*.p12</span>
+<span class="code-token-value">*.pfx</span>
 
-<span class="c"># AWS a cloud credentials</span>
-<span class="v">.aws/</span>
-<span class="v">credentials.json</span>
-<span class="v">service-account*.json</span>
+<span class="code-token-comment"># AWS a cloud credentials</span>
+<span class="code-token-value">.aws/</span>
+<span class="code-token-value">credentials.json</span>
+<span class="code-token-value">service-account*.json</span>
 
-<span class="c"># IDE a lokální konfigurace</span>
-<span class="v">.claude/settings.local.json</span>
-</pre></div>
+<span class="code-token-comment"># IDE a lokální konfigurace</span>
+<span class="code-token-value">.claude/settings.local.json</span></code></pre></div>
 
-<div class="callout gn">
-  <div class="callout-title">Bezpečný vzor pro .env</div>
-  <p>Commitujte <strong>.env.example</strong> s ukázkovými (falešnými) hodnotami a komentáři — tým tak ví, jaké proměnné nastavit. Reálné hodnoty sdílejte přes password manager (1Password, Bitwarden) nebo secrets manager (AWS Secrets Manager, Vault).</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Bezpečný vzor pro .env</span><p>Commitujte <strong>.env.example</strong> s ukázkovými (falešnými) hodnotami a komentáři — tým tak ví, jaké proměnné nastavit. Reálné hodnoty sdílejte přes password manager (1Password, Bitwarden) nebo secrets manager (AWS Secrets Manager, Vault).</p></div></div>
 
 <h2 id="audit">Audit a logování</h2>
 
 <p>Claude Code loguje všechny provedené akce do adresáře <code>~/.claude/logs/</code>. Logy obsahují timestamp, typ operace, soubory a příkazy. Pro týmy je auditování klíčové.</p>
 
-<div class="cb"><div class="cb-label">Čtení logů — příklady</div><pre>
-<span class="c"># Zobrazit log dnešní session</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Čtení logů — příklady</span></div><pre><code><span class="code-token-comment"># Zobrazit log dnešní session</span>
 cat ~/.claude/logs/session-$(date +%Y%m%d).json | python3 -m json.tool
 
-<span class="c"># Hledat všechny bash příkazy v logu</span>
+<span class="code-token-comment"># Hledat všechny bash příkazy v logu</span>
 cat ~/.claude/logs/*.json | grep '"type":"bash"' | jq '.command'
 
-<span class="c"># Hledat zápisy souborů</span>
-cat ~/.claude/logs/*.json | grep '"type":"write"' | jq '.path'
-</pre></div>
+<span class="code-token-comment"># Hledat zápisy souborů</span>
+cat ~/.claude/logs/*.json | grep '"type":"write"' | jq '.path'</code></pre></div>
 
 <h2 id="tymy">Bezpečnostní doporučení pro týmy</h2>
 
-<ul class="tl">
+<ul>
   <li><strong>Commitujte .claude/settings.json do repozitáře</strong> — celý tým sdílí stejná deny pravidla. Nikdo nemůže říct "já o tom pravidle nevěděl."</li>
   <li><strong>Nikdy <code>--dangerously-skip-permissions</code> na produkci</strong> — Tento přepínač deaktivuje veškerá bezpečnostní potvrzení. Použitelný jen v izolovaném testovacím prostředí.</li>
   <li><strong>Separátní API klíče pro Claude Code</strong> — Pokud platíte přes API, vytvořte dedikovaný klíč s monthly budget limitem v Anthropic Console. Nekompromituje ostatní systémy.</li>
@@ -194,15 +158,13 @@ cat ~/.claude/logs/*.json | grep '"type":"write"' | jq '.path'
   <li><strong>Rotace API klíčů po incidentu</strong> — Pokud byl API klíč potenciálně odhalený (commit do public repo), okamžitě ho deaktivujte v Anthropic Console a vytvořte nový.</li>
 </ul>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

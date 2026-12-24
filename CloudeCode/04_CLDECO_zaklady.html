@@ -1,77 +1,53 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>04 · Základy — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="04">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "prvni-session", "num": "4.1", "name": "Spuštění první session" },
-    { "id": "co-claude-dela", "num": "4.2", "name": "Co se děje pod kapotou" },
-    { "id": "slash-prikazy", "num": "4.3", "name": "Přehled slash příkazů" },
-    { "id": "one-shot", "num": "4.4", "name": "One-shot příkazy" },
-    { "id": "plan-mode", "num": "4.5", "name": "Plan mode vs Auto mode" },
-    { "id": "workflow", "num": "4.6", "name": "Kompletní workflow" },
-    { "id": "git", "num": "4.7", "name": "Git operace přirozeným jazykem" },
-    { "id": "tipy-prompty", "num": "4.8", "name": "Tipy pro psaní promptů" },
-    { "id": "caste-chyby", "num": "4.9", "name": "Časté začátečnické chyby" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Základy</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
 
-    <div class="page-header">
-      <div class="page-num">DÍL 04</div>
-      <h1>Základy</h1>
-    </div>
-
-    <div class="content">
-
-<p><strong>Od prvního spuštění přes slash příkazy až po kompletní workflow — commit, PR, testy. Vše přirozeným jazykem, plus tipy jak psát prompty aby Claude pracoval přesně jak chcete.</strong></p>
+<p><strong>Od prvního spuštění přes slash příkazy až po kompletní workflow — commit, PR, testy. Vše přirozeným jazykem, plus tipy jak psát prompty, aby Claude pracoval přesně, jak chcete.</strong></p>
 
 <h2 id="prvni-session">Spuštění první session</h2>
 
-<div class="cb"><div class="cb-label">Terminal — první spuštění</div><pre>
-<span class="c"># Přejděte do projektu</span>
-<span class="a">cd</span> ~/projekty/muj-web
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Terminal — první spuštění</span></div><pre><code><span class="code-token-comment"># Přejděte do projektu</span>
+<span class="code-token-command">cd</span> ~/projekty/muj-web
 
-<span class="c"># Spusťte Claude Code</span>
-<span class="a">claude</span>
+<span class="code-token-comment"># Spusťte Claude Code</span>
+<span class="code-token-command">claude</span>
 
-<span class="c"># Claude přečte strukturu projektu a CLAUDE.md</span>
-<span class="v">✓ Načteno 47 souborů · Git větev: main · Sonnet 4.6</span>
-<span class="v">✓ Přečteno CLAUDE.md (320 tokenů)</span>
+<span class="code-token-comment"># Claude přečte strukturu projektu a CLAUDE.md</span>
+<span class="code-token-value">✓ Načteno 47 souborů · Git větev: main · Sonnet 4.6</span>
+<span class="code-token-value">✓ Přečteno CLAUDE.md (320 tokenů)</span>
 
-<span class="c"># Prompt — zadejte úkol přirozenou češtinou</span>
-<span class="a">></span> Přidej validaci emailového formuláře v ContactForm.tsx
-</pre></div>
+<span class="code-token-comment"># Prompt — zadejte úkol přirozenou češtinou</span>
+<span class="code-token-command">></span> Přidej validaci emailového formuláře v ContactForm.tsx</code></pre></div>
 
 <h2 id="co-claude-dela">Co se děje pod kapotou — jak Claude pracuje</h2>
 
 <p>Než zadáte první prompt, je dobré vědět, jak Claude Code funguje. Není to chatbot, který píše kód do odpovědi — je to agent, který skutečně čte soubory, spouští příkazy a zapisuje změny na disk.</p>
 <p>Při každém promptu Claude projde tímto cyklem:</p>
 <div class="steps">
-  <div class="step"><div class="step-n">1</div><div><h4 id="cteni-kontextu">Čtení kontextu</h4><p>Claude si přečte CLAUDE.md, prozkoumá strukturu projektu a načte relevantní soubory. Vidíte řádky jako "Reading src/auth/login.ts..." — to je Claude, jak se orientuje v kódu.</p></div></div>
-  <div class="step"><div class="step-n">2</div><div><h4 id="analyza-a-planovani">Analýza a plánování</h4><p>Claude pochopí zadání, identifikuje které soubory musí změnit a jakým způsobem. Pokud si není jistý přístupem, může se zeptat nebo navrhnout plán (v Plan mode).</p></div></div>
-  <div class="step"><div class="step-n">3</div><div><h4 id="navrhuje-zmeny-zobrazi-diff">Navrhuje změny — zobrazí diff</h4><p>Před zápisem Claude ukáže přesný diff každého souboru, který chce změnit. Máte možnost schválit celou sadu, nebo zamítnout konkrétní soubor a vysvětlit proč.</p></div></div>
-  <div class="step"><div class="step-n">4</div><div><h4 id="zapise-soubory">Zapíše soubory</h4><p>Po vašem schválení Claude zapíše změny na disk. Toto je nevratné (bez Gitu) — proto je dobré mít commitnutý stav před každou velkou session.</p></div></div>
-  <div class="step"><div class="step-n">5</div><div><h4 id="overeni-testy-lint">Ověření (testy, lint)</h4><p>Claude automaticky nabídne spuštění testů a lintu. Pokud testy selžou, Claude analyzuje chybu a navrhne opravu — a může celý cyklus opakovat.</p></div></div>
+  <div class="step"><span class="step-number"><span>1</span></span><h4 class="step-title" id="cteni-kontextu">Čtení kontextu</h4><div class="step-text"><p>Claude si přečte CLAUDE.md, prozkoumá strukturu projektu a načte relevantní soubory. Vidíte řádky jako "Reading src/auth/login.ts..." — to je Claude, jak se orientuje v kódu.</p></div></div>
+  <div class="step"><span class="step-number"><span>2</span></span><h4 class="step-title" id="analyza-a-planovani">Analýza a plánování</h4><div class="step-text"><p>Claude pochopí zadání, identifikuje, které soubory musí změnit a jakým způsobem. Pokud si není jistý přístupem, může se zeptat nebo navrhnout plán (v Plan mode).</p></div></div>
+  <div class="step"><span class="step-number"><span>3</span></span><h4 class="step-title" id="navrhuje-zmeny-zobrazi-diff">Navrhuje změny — zobrazí diff</h4><div class="step-text"><p>Před zápisem Claude ukáže přesný diff každého souboru, který chce změnit. Máte možnost schválit celou sadu, nebo zamítnout konkrétní soubor a vysvětlit proč.</p></div></div>
+  <div class="step"><span class="step-number"><span>4</span></span><h4 class="step-title" id="zapise-soubory">Zapíše soubory</h4><div class="step-text"><p>Po vašem schválení Claude zapíše změny na disk. Toto je nevratné (bez Gitu) — proto je dobré mít commitnutý stav před každou velkou session.</p></div></div>
+  <div class="step"><span class="step-number"><span>5</span></span><h4 class="step-title" id="overeni-testy-lint">Ověření (testy, lint)</h4><div class="step-text"><p>Claude automaticky nabídne spuštění testů a lintu. Pokud testy selžou, Claude analyzuje chybu a navrhne opravu — a může celý cyklus opakovat.</p></div></div>
 </div>
 
 <h2 id="slash-prikazy">Přehled slash příkazů</h2>
 
 <p>Slash příkazy jsou speciální instrukce začínající lomítkem, které ovládají chování Claude Code. Napište je přímo do promptu místo textu.</p>
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Příkaz</th><th>Popis</th><th>Kdy použít</th></tr></thead>
 <tbody>
 <tr><td><code>/help</code></td><td>Zobrazí přehled všech příkazů</td><td>Kdykoli nevíte co dál</td></tr>
@@ -92,100 +68,92 @@
 <h2 id="one-shot">One-shot příkazy — bez interaktivního REPL</h2>
 
 <p>Příznak <code>-p</code> ("print") spustí Claude, provede jeden úkol a vrátí výstup do stdout. Claude se ukončí — nečeká na další vstup. Skvělé pro scripting, CI/CD a rychlé jednorázové dotazy z terminálu.</p>
-<div class="cb"><div class="cb-label">One-shot příklady</div><pre>
-<span class="c"># Vysvětlení funkce</span>
-<span class="a">claude</span> -p "Vysvětli mi funkci parseConfig v src/config.ts"
+<div class="code-block code-block-bash"><div class="code-block-head"><span>One-shot příklady</span></div><pre><code><span class="code-token-comment"># Vysvětlení funkce</span>
+<span class="code-token-command">claude</span> -p "Vysvětli mi funkci parseConfig v src/config.ts"
 
-<span class="c"># Generování testů pro soubor</span>
-<span class="a">claude</span> -p "Napiš unit testy pro src/utils/validators.ts"
+<span class="code-token-comment"># Generování testů pro soubor</span>
+<span class="code-token-command">claude</span> -p "Napiš unit testy pro src/utils/validators.ts"
 
-<span class="c"># Pipe — Claude čte stdin</span>
-cat error.log | <span class="a">claude</span> -p "Co způsobuje tuto chybu a jak ji opravit?"
+<span class="code-token-comment"># Pipe — Claude čte stdin</span>
+cat error.log | <span class="code-token-command">claude</span> -p "Co způsobuje tuto chybu a jak ji opravit?"
 
-<span class="c"># Commit message z git diff</span>
-git diff --staged | <span class="a">claude</span> -p "Napiš commit message v češtině, imperativ, max 72 znaků"
+<span class="code-token-comment"># Commit message z git diff</span>
+git diff --staged | <span class="code-token-command">claude</span> -p "Napiš commit message v češtině, imperativ, max 72 znaků"
 
-<span class="c"># Výstup jako JSON (pro scripting)</span>
-<span class="a">claude</span> -p "Popiš API endpointy v src/api/ jako JSON pole" --output-format json
+<span class="code-token-comment"># Výstup jako JSON (pro scripting)</span>
+<span class="code-token-command">claude</span> -p "Popiš API endpointy v src/api/ jako JSON pole" --output-format json
 
-<span class="c"># Tichý režim — jen výsledek, žádné UI</span>
-<span class="a">claude</span> -p "Počet TODO komentářů v src/" --silent
-</pre></div>
+<span class="code-token-comment"># Tichý režim — jen výsledek, žádné UI</span>
+<span class="code-token-command">claude</span> -p "Počet TODO komentářů v src/" --silent</code></pre></div>
 
 <h2 id="plan-mode">Plan mode vs Auto mode</h2>
 
 <h3 id="plan-mode-nejdriv-plan-pak-kod">Plan mode — nejdřív plán, pak kód</h3>
-<p>Plan mode aktivujete příkazem <code>/plan</code> nebo příznakem <code>--plan</code>. Claude přečte relevantní soubory, navrhne <em>strukturovaný plán</em> co přesně udělá (které soubory změní, jak) — a čeká na vaše schválení. Teprve po odsouhlasení začne psát kód.</p>
+<p>Plan mode aktivujete příkazem <code>/plan</code> nebo příznakem <code>--plan</code>. Claude přečte relevantní soubory, navrhne <em>strukturovaný plán</em>, co přesně udělá (které soubory změní, jak) — a čeká na vaše schválení. Teprve po odsouhlasení začne psát kód.</p>
 <p><strong>Proč to dělat?</strong> Pokud Claude začne špatnou cestou, opravit plán stojí zlomek tokenů oproti zahozenému kódu z celé implementace. Plan mode je obzvlášť cenný pro úkoly, kde si nejste jistí přístupem nebo kde existuje víc způsobů řešení.</p>
-<div class="cb"><div class="cb-label">Aktivace Plan mode</div><pre>
-<span class="c"># Slash příkaz v session</span>
-<span class="a">/plan</span> Refaktoruj AuthService na stateless JWT autentizaci
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Aktivace Plan mode</span></div><pre><code><span class="code-token-comment"># Slash příkaz v session</span>
+<span class="code-token-command">/plan</span> Refaktoruj AuthService na stateless JWT autentizaci
 
-<span class="c"># Příznak při spuštění</span>
-<span class="a">claude</span> --plan "Přemigruj databázi z MySQL na PostgreSQL"
+<span class="code-token-comment"># Příznak při spuštění</span>
+<span class="code-token-command">claude</span> --plan "Přemigruj databázi z MySQL na PostgreSQL"
 
-<span class="c"># Claude odpoví plánem jako:</span>
-<span class="v">Plán změn:</span>
-<span class="v">1. Aktualizuji src/auth/auth.service.ts — přidám JWT signování</span>
-<span class="v">2. Upravím src/auth/auth.middleware.ts — ověřování tokenu</span>
-<span class="v">3. Odstraním session tabulku z databázového schématu</span>
-<span class="v">4. Aktualizuji testy v src/auth/__tests__/</span>
-<span class="v">Pokračovat? [y/n]</span>
-</pre></div>
+<span class="code-token-comment"># Claude odpoví plánem jako:</span>
+<span class="code-token-value">Plán změn:</span>
+<span class="code-token-value">1. Aktualizuji src/auth/auth.service.ts — přidám JWT signování</span>
+<span class="code-token-value">2. Upravím src/auth/auth.middleware.ts — ověřování tokenu</span>
+<span class="code-token-value">3. Odstraním session tabulku z databázového schématu</span>
+<span class="code-token-value">4. Aktualizuji testy v src/auth/__tests__/</span>
+<span class="code-token-value">Pokračovat? [y/n]</span></code></pre></div>
 
 <h3 id="auto-mode-autonomni-prace-s-guardrails">Auto mode — autonomní práce s guardrails</h3>
 <p>Auto mode (<code>--auto-approve</code>) povolí Claudovi provádět operace ze schváleného allowlistu bez potvrzení u každého kroku. <strong>Není</strong> to totéž jako <code>--dangerously-skip-permissions</code> — guardrails stále platí, jen schvalování bezpečných operací probíhá automaticky. Vhodné pro opakující se, dobře definované úkoly.</p>
 
 <h2 id="workflow">Kompletní workflow od zadání po PR</h2>
 
-<div class="cb"><div class="cb-label">Reálná session — přidání nové funkce</div><pre>
-<span class="c">## Krok 1: Příprava (vždy)</span>
-<span class="a">git</span> checkout -b feature/email-validation
-<span class="a">claude</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Reálná session — přidání nové funkce</span></div><pre><code><span class="code-token-comment">## Krok 1: Příprava (vždy)</span>
+<span class="code-token-command">git</span> checkout -b feature/email-validation
+<span class="code-token-command">claude</span>
 
-<span class="c">## Krok 2: Zadání s kontextem</span>
-<span class="a">></span> V ContactForm.tsx přidej validaci emailu pomocí zod.
+<span class="code-token-comment">## Krok 2: Zadání s kontextem</span>
+<span class="code-token-command">></span> V ContactForm.tsx přidej validaci emailu pomocí zod.
   Použij pattern jako u PhoneForm.tsx — inspiruj se tím,
   ale nepřidávej závislosti navíc. Komentáře česky.
 
-<span class="c">## Krok 3: Claude navrhne diff — prohlédněte si ho</span>
-<span class="c"># Pokud souhlasíte: y (Enter)</span>
-<span class="c"># Pokud chcete změnu: napište co jinak, Claude upraví</span>
+<span class="code-token-comment">## Krok 3: Claude navrhne diff — prohlédněte si ho</span>
+<span class="code-token-comment"># Pokud souhlasíte: y (Enter)</span>
+<span class="code-token-comment"># Pokud chcete změnu: napište co jinak, Claude upraví</span>
 
-<span class="c">## Krok 4: Ověření</span>
-<span class="a">></span> Spusť testy a oprav případné selhání
+<span class="code-token-comment">## Krok 4: Ověření</span>
+<span class="code-token-command">></span> Spusť testy a oprav případné selhání
 
-<span class="c">## Krok 5: Commit a PR</span>
-<span class="a">></span> Commitni změny se stručnou českou zprávou
-  a vytvoř PR do main s anglickým popisem pro kolegy
-</pre></div>
+<span class="code-token-comment">## Krok 5: Commit a PR</span>
+<span class="code-token-command">></span> Commitni změny se stručnou českou zprávou
+  a vytvoř PR do main s anglickým popisem pro kolegy</code></pre></div>
 
 <h2 id="git">Git operace přirozeným jazykem</h2>
 
-<p>Claude Code ovládá kompletní Git workflow — nemusíte znát přesnou syntax příkazů. Stačí popsat co chcete.</p>
-<div class="cb"><div class="cb-label">Příklady Git operací</div><pre>
-<span class="c">## Základní operace</span>
-<span class="a">></span> Jaké jsou uncommitted změny a proč jsou tam?
-<span class="a">></span> Commitni všechno s popisem "Přidej validaci emailu"
-<span class="a">></span> Squashni poslední 3 commity do jednoho
+<p>Claude Code ovládá kompletní Git workflow — nemusíte znát přesnou syntax příkazů. Stačí popsat, co chcete.</p>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Příklady Git operací</span></div><pre><code><span class="code-token-comment">## Základní operace</span>
+<span class="code-token-command">></span> Jaké jsou uncommitted změny a proč jsou tam?
+<span class="code-token-command">></span> Commitni všechno s popisem "Přidej validaci emailu"
+<span class="code-token-command">></span> Squashni poslední 3 commity do jednoho
 
-<span class="c">## Větve</span>
-<span class="a">></span> Vytvoř větev feature/dark-mode a přesuň mě na ni
-<span class="a">></span> Mergni větev hotfix/login-bug do main
-<span class="a">></span> Smaž všechny větve co jsou už mergnuté
+<span class="code-token-comment">## Větve</span>
+<span class="code-token-command">></span> Vytvoř větev feature/dark-mode a přesuň mě na ni
+<span class="code-token-command">></span> Mergni větev hotfix/login-bug do main
+<span class="code-token-command">></span> Smaž všechny větve co jsou už mergnuté
 
-<span class="c">## PR a review</span>
-<span class="a">></span> Vytvoř PR do main — titulkem v angličtině, popis česky
-<span class="a">></span> Shrň změny v tomto PR pro code review
+<span class="code-token-comment">## PR a review</span>
+<span class="code-token-command">></span> Vytvoř PR do main — titulkem v angličtině, popis česky
+<span class="code-token-command">></span> Shrň změny v tomto PR pro code review
 
-<span class="c">## Záchrana</span>
-<span class="a">></span> Vrať soubor src/auth.ts do stavu před posledním commitem
-<span class="a">></span> Ukaž mi co se změnilo v posledním týdnu v src/
-</pre></div>
+<span class="code-token-comment">## Záchrana</span>
+<span class="code-token-command">></span> Vrať soubor src/auth.ts do stavu před posledním commitem
+<span class="code-token-command">></span> Ukaž mi co se změnilo v posledním týdnu v src/</code></pre></div>
 
 <h2 id="tipy-prompty">Tipy pro psaní efektivních promptů</h2>
 
-<ul class="tl">
+<ul>
   <li><strong>Specifikujte soubory explicitně.</strong> "Oprav validaci v <code>src/forms/ContactForm.tsx</code>" je lepší než "Oprav formulář." Claude nenačítá zbytečné soubory a váš záměr je jasný.</li>
   <li><strong>Dejte negativní instrukce.</strong> "Neupravuj existující testy, jen přidej nové" nebo "Nepoužívej lodash, máme vlastní util funkce." Bez nich Claude odhaduje.</li>
   <li><strong>Uveďte příklad nebo vzor.</strong> "Podobně jako je to uděláno v <code>UserProfile.tsx</code>" — Claude pochopí konvence z existujícího kódu lépe než z abstraktního popisu.</li>
@@ -196,7 +164,7 @@ git diff --staged | <span class="a">claude</span> -p "Napiš commit message v č
 
 <h2 id="caste-chyby">Časté začátečnické chyby</h2>
 
-<ul class="tl">
+<ul>
   <li><strong>Spuštění ve špatném adresáři.</strong> Claude pracuje v aktuálním adresáři. Pokud spustíte <code>claude</code> v domovském adresáři místo v projektu, přečte jiné soubory a bude zmaten.</li>
   <li><strong>Příliš vágní prompt.</strong> "Oprav to" nebo "Udělej lepší" — bez kontextu se Claude buď zeptá (= zbytečný round-trip) nebo odhadne špatně.</li>
   <li><strong>Nezálohovat před agentic session.</strong> Viz díl 08 — <code>git commit</code> před každou session je pojistka.</li>
@@ -204,15 +172,13 @@ git diff --staged | <span class="a">claude</span> -p "Napiš commit message v č
   <li><strong>Nechávat session běžet příliš dlouho.</strong> Kontext narůstá, každý prompt je dražší. <code>/clear</code> je váš přítel.</li>
 </ul>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

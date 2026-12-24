@@ -1,45 +1,26 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>01 · Ceny &amp; Plány — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="01">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "platebni-modely", "num": "1.1", "name": "Platební modely" },
-    { "id": "prehled-planu", "num": "1.2", "name": "Přehled plánů" },
-    { "id": "api-sazby", "num": "1.3", "name": "API sazby za tokeny" },
-    { "id": "jak-usetrit", "num": "1.4", "name": "Jak ušetřit náklady" },
-    { "id": "realne-naklady", "num": "1.5", "name": "Reálné měsíční náklady" },
-    { "id": "open-source", "num": "1.6", "name": "Open Source program" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Ceny &amp; Plány</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 01</div>
-      <h1>Ceny &amp; Plány</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>Claude stojí peníze. Ale ne všechno stojí stejně.</strong></p>
 <p>Existují tři způsoby, jak zaplatit za Claude — subscription (Pro/Max), API pay-as-you-go a Batch API. Každý má jinou cenu, limity a použití. Tady se orientujete správně.</p>
 
 <h2 id="platebni-modely">Platební modely</h2>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Model</th><th>Cena</th><th>Kdy jej používat</th><th>Limity</th></tr></thead>
 <tbody>
 <tr><td><strong>Claude.ai Pro</strong></td><td>$20/měs</td><td>Jednotlivec, osobní projekty, alespoň 1–2 h/den</td><td>~80–120 promptů/den; limity na request</td></tr>
@@ -54,7 +35,7 @@
 <h2 id="prehled-planu">Přehled plánů</h2>
 
 <h3 id="claude-ai-pro-20-mes">Claude.ai Pro — $20/měs</h3>
-<p><strong>Co dostanete:</strong> Přístup k aktuálnímu Claudovi (Sonnet 4.6 výchozí, Opus 4.7 dostupný), web UI, rate limits cca 80–120 promptů/den, paměť (memory) zachovávající kontext přes sessions.</p>
+<p><strong>Co dostanete:</strong> Přístup k aktuálnímu Claudovi (Sonnet 4.6 výchozí, Opus 4.7 dostupný), web UI, rate limits cca 80–120 promptů/den, memory (paměť) zachovávající kontext přes sessions.</p>
 <p><strong>Kdy se vyplatí:</strong> Začátečníci, osobní projekty, psaní, brainstorming. Pokud pracujete s Claudem méně než 3 hodiny denně, Pro je dostatečné.</p>
 <p><strong>Omezení:</strong> Rate limits jsou těsné pro development sessiony — pokud necháte session běžet delší dobu a posíláte mnoho promptů, můžete narazit na throttling.</p>
 
@@ -67,7 +48,7 @@
 <h3 id="api-pay-as-you-go-od-0-80-usd-mtok-input">API (pay-as-you-go) — od $0.80 USD/MTok input</h3>
 <p><strong>Co dostanete:</strong> Přímý přístup k modelům přes REST API (bez web UI), Batch API s 50% slevou, neomezené prompty (platíte jen za tokeny).</p>
 <p><strong>Cena za model:</strong></p>
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Cache read</th><th>Cache write</th></tr></thead>
 <tbody>
 <tr><td>Haiku 4.5</td><td>$0.80/MTok</td><td>$2.40/MTok</td><td>$0.08/MTok</td><td>$1.00/MTok</td></tr>
@@ -76,7 +57,7 @@
 </tbody>
 </table></div>
 
-<p><strong>Kdy se vyplatí:</strong> Automation, CI/CD, backend procesy, Batch API pro noci. Bez web UI — pro vývojáře kteří nevyžadují interaktivní session.</p>
+<p><strong>Kdy se vyplatí:</strong> Automation, CI/CD, backend procesy, Batch API pro noci. Bez web UI — pro vývojáře, kteří nevyžadují interaktivní session.</p>
 <p><strong>Praktika:</strong> Pokud v noci poběží 1000 promptů přes Batch API s Haiku = $0.80–3 = cca $3. Na Max 20× bych za to zaplatil $200 měsíčně bez ohledu na využití. API se vyplatí pro infrastrukturu, nikoliv pro interactive dev.</p>
 
 <h3 id="team-premium-100-seat-mes-rocni-1200">Team Premium — $100/seat/měs (roční $1200)</h3>
@@ -87,33 +68,29 @@
 
 <p><strong>Tokeny nejsou rovnoměrně drahé.</strong> Každá operace — čtení, psaní, cache, paměť — má svou cenu. Zde je podrobný přehled:</p>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Operace</th><th>Cena</th><th>Kdy se stane?</th></tr></thead>
 <tbody>
-<tr><td><strong>Vstup (input token)</strong></td><td>Základní sazba</td><td>Vaše zpráva, soubory, kontext, systém prompt</td></tr>
-<tr><td><strong>Výstup (output token)</strong></td><td>2–5× vstup</td><td>Odpověď Claudea, jakákoli délka</td></tr>
+<tr><td><strong>Input token (vstup)</strong></td><td>Základní sazba</td><td>Vaše zpráva, soubory, kontext, systém prompt</td></tr>
+<tr><td><strong>Output token (výstup)</strong></td><td>2–5× vstup</td><td>Odpověď Claudea, jakákoli délka</td></tr>
 <tr><td><strong>Cache reads</strong></td><td>0,1× vstup</td><td>Když přečte znovu stejný obsah ze cache (prakticky free)</td></tr>
 <tr><td><strong>Cache writes</strong></td><td>1,25× vstup</td><td>Když poprvé vloží soubor do cache (jednou)</td></tr>
-<tr><td><strong>Paměť (Memory)</strong></td><td>0,5× vstup</td><td>Automatické shrnutí cross-session (jednou za session)</td></tr>
+<tr><td><strong>Memory (paměť)</strong></td><td>0,5× vstup</td><td>Automatické shrnutí cross-session (jednou za session)</td></tr>
 <tr><td><strong>Batch API discount</strong></td><td>50 % z input/output</td><td>Pouze v Batch API, asynchronní zpracování</td></tr>
 </tbody>
 </table></div>
 
-<div class="callout bl">
-  <div class="callout-title">Praktický příklad: Cache ekonomika</div>
-  <p>Pošleš stejný 100KB PDF 10×: Poprvé = 125 tokenů (cache write), pak 9× po 10 tokenech (cache read) = 125 + 90 = <strong>215 tokenů za vše</strong>. Bez cache = ~1250 tokenů. <strong>Úspora: 83 %.</strong></p>
-</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Praktický příklad: Cache ekonomika</span><p>Pošleš stejný 100KB PDF 10×: Poprvé = 125 tokenů (cache write), pak 9× po 10 tokenech (cache read) = 125 + 90 = <strong>215 tokenů za vše</strong>. Bez cache = ~1250 tokenů. <strong>Úspora: 83 %.</strong></p></div></div>
 
-<h2 id="jak-usetrit">Jak ušetřit náklady — čtyři konkrétní taktiky</h2>
+<h2 id="jak-usetrit">Jak ušetřit náklady — sedm konkrétních taktik</h2>
 
 <h3 id="prompt-caching-nejlevnejsi-trik">1. Prompt caching — nejlevnější trik</h3>
 <p>Pokud máte dlouhý soubor (dokumentace, codebase, specifikace) a ptáte se ho 5+× na věci, cache je brutálně levné. Soubor se "přilepí" — každý další prompt jen přečte z cache za 10 % ceny.</p>
 
-<div class="cb"><div class="cb-label">Aktivace prompt cache v API</div><pre>
-<span class="c"># Soubor se vloží do cache na 5 minut</span>
-<span class="a">curl</span> https://api.anthropic.com/v1/messages \
-  -H <span class="v">"anthropic-beta: prompt-cache-2024-07-31"</span> \
-  -d <span class="v">'{
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Aktivace prompt cache v API</span></div><pre><code><span class="code-token-comment"># Soubor se vloží do cache na 5 minut</span>
+<span class="code-token-command">curl</span> https://api.anthropic.com/v1/messages \
+  -H <span class="code-token-value">"anthropic-beta: prompt-cache-2024-07-31"</span> \
+  -d <span class="code-token-value">'{
   "model": "claude-opus-4-7",
   "messages": [{
     "role": "user",
@@ -127,91 +104,86 @@
   }]
 }'</span>
 
-<span class="c"># Druhý prompt — stejný soubor, cache hit</span>
-<span class="c"># Cena input tokenu klesne na 10 %</span>
-</pre></div>
+<span class="code-token-comment"># Druhý prompt — stejný soubor, cache hit</span>
+<span class="code-token-comment"># Cena input tokenu klesne na 10 %</span></code></pre></div>
 
 <h3 id="batch-api-az-50-uspora">2. Batch API — až 50 % úspora</h3>
 <p>Máte noční běh s 1000 prompty? Nepoužívejte live API. Batch API je asynchronní, zpracuje se do 24 h a je o 50 % levnější. Vyplatí se naopak jen pro velké objemy nebo rutinní automatizaci.</p>
 
-<div class="cb"><div class="cb-label">Batch API setup — jednoduše</div><pre>
-<span class="c"># Připravte soubor se všemi requesty (JSONL formát)</span>
-<span class="a">cat</span> > batch.jsonl &lt;&lt; <span class="v">EOF</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Batch API setup — jednoduše</span></div><pre><code><span class="code-token-comment"># Připravte soubor se všemi requesty (JSONL formát)</span>
+<span class="code-token-command">cat</span> > batch.jsonl &lt;&lt; <span class="code-token-value">EOF</span>
 {"custom_id": "request-1", "params": {"model": "claude-sonnet-4-6", "max_tokens": 100, "messages": [{"role": "user", "content": "Přejmenuj tuto funkci"}]}}
 {"custom_id": "request-2", "params": {"model": "claude-sonnet-4-6", "max_tokens": 100, "messages": [{"role": "user", "content": "Přidej komentáře"}]}}
-<span class="v">EOF</span>
+<span class="code-token-value">EOF</span>
 
-<span class="c"># Odešlete batch</span>
-<span class="a">curl</span> https://api.anthropic.com/v1/messages/batches \
+<span class="code-token-comment"># Odešlete batch</span>
+<span class="code-token-command">curl</span> https://api.anthropic.com/v1/messages/batches \
   -X POST \
-  -H <span class="v">"x-api-key: $ANTHROPIC_API_KEY"</span> \
-  -F <span class="v">"requests=@batch.jsonl"</span>
+  -H <span class="code-token-value">"x-api-key: $ANTHROPIC_API_KEY"</span> \
+  -F <span class="code-token-value">"requests=@batch.jsonl"</span>
 
-<span class="c"># Výsledky dostanete přes GET /v1/messages/batches/{id}</span>
-<span class="c"># Typická doba zpracování: 15 minut až 24 hodin</span>
-</pre></div>
+<span class="code-token-comment"># Výsledky dostanete přes GET /v1/messages/batches/{id}</span>
+<span class="code-token-comment"># Typická doba zpracování: 15 minut až 24 hodin</span></code></pre></div>
 
 <h3 id="chytry-vyber-modelu-usetrete-35">3. Chytrý výběr modelu — ušetřete 3–5×</h3>
 <p>Největší chyba, které se vývojáři dopouštějí: používají Opus na vše. Opus je výjimečný model — ale pro 80 % každodenní práce je Sonnet stejně dobrý a třikrát levnější. A pro jednoduché opakující se operace je Haiku pětkrát levnější než Sonnet.</p>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Úkol</th><th>Doporučený model</th><th>Proč</th></tr></thead>
 <tbody>
-<tr><td>Kompletní refaktoring architektury</td><td class="ac">Opus 4.7</td><td>Potřebuje hluboké porozumění systému</td></tr>
-<tr><td>Oprava konkrétního bugu</td><td class="gn">Sonnet 4.6</td><td>Jasný kontext, Sonnet stačí</td></tr>
-<tr><td>Generování unit testů</td><td class="gn">Sonnet 4.6</td><td>Opakující se vzory, Sonnet zvládá výborně</td></tr>
-<tr><td>Přejmenování proměnných</td><td class="gn">Haiku 4.5</td><td>Jednoduchý find&replace, Haiku je 15× levnější než Opus</td></tr>
-<tr><td>Generování dokumentace</td><td class="gn">Haiku 4.5</td><td>Strukturovaný výstup, Haiku spolehlivě</td></tr>
-<tr><td>Code review bezpečnosti</td><td class="ac">Opus 4.7</td><td>Hledá subtilní vzory — Opus vidí více</td></tr>
-<tr><td>Subagenti v pipeline</td><td class="gn">Haiku 4.5</td><td>Levné opakování, 100 callů = $0.50</td></tr>
+<tr><td>Kompletní refaktoring architektury</td><td><strong class="text-accent">Opus 4.7</strong></td><td>Potřebuje hluboké porozumění systému</td></tr>
+<tr><td>Oprava konkrétního bugu</td><td><span class="tag tag-text tag-success">Sonnet 4.6</span></td><td>Jasný kontext, Sonnet stačí</td></tr>
+<tr><td>Generování unit testů</td><td><span class="tag tag-text tag-success">Sonnet 4.6</span></td><td>Opakující se vzory, Sonnet zvládá výborně</td></tr>
+<tr><td>Přejmenování proměnných</td><td><span class="tag tag-text tag-success">Haiku 4.5</span></td><td>Jednoduchý find&replace, Haiku je 15× levnější než Opus</td></tr>
+<tr><td>Generování dokumentace</td><td><span class="tag tag-text tag-success">Haiku 4.5</span></td><td>Strukturovaný výstup, Haiku spolehlivě</td></tr>
+<tr><td>Code review bezpečnosti</td><td><strong class="text-accent">Opus 4.7</strong></td><td>Hledá subtilní vzory — Opus vidí více</td></tr>
+<tr><td>Subagenti v pipeline</td><td><span class="tag tag-text tag-success">Haiku 4.5</span></td><td>Levné opakování, 100 callů = $0.50</td></tr>
 </tbody>
 </table></div>
 
-<div class="cb"><div class="cb-label">Přepínání modelu v session</div><pre>
-<span class="c"># Spuštění s konkrétním modelem</span>
-<span class="a">claude</span> --model claude-haiku-4-5 "Přejmenuj všechny proměnné z camelCase na snake_case"
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Přepínání modelu v session</span></div><pre><code><span class="code-token-comment"># Spuštění s konkrétním modelem</span>
+<span class="code-token-command">claude</span> --model claude-haiku-4-5 "Přejmenuj všechny proměnné z camelCase na snake_case"
 
-<span class="c"># V průběhu session</span>
-<span class="a">/model</span> claude-opus-4-7
-<span class="c"># → Claude přepne model pro další prompty v této session</span>
+<span class="code-token-comment"># V průběhu session</span>
+<span class="code-token-command">/model</span> claude-opus-4-7
+<span class="code-token-comment"># → Claude přepne model pro další prompty v této session</span>
 
-<span class="c"># Výchozí model v settings.json</span>
-{ "model": "claude-sonnet-4-6" }
-</pre></div>
+<span class="code-token-comment"># Výchozí model v settings.json</span>
+{ "model": "claude-sonnet-4-6" }</code></pre></div>
 
 <h3 id="extended-thinking-kdy-vypnout">4. Extended Thinking — kdy vypnout</h3>
 <p>Extended thinking dává Claudovi prostor k hlubší úvaze před odpovědí. Je ve výchozím stavu zapnuto a "thinking tokeny" se účtují jako <strong>output tokeny</strong> — tedy $25/MTok na Opus 4.7. To je největší skrytý náklad, o kterém spousta vývojářů neví.</p>
 <p>Na jednoduchých úkolech (přejmenování, formátování, přidání komentářů) thinking nepřidává žádnou hodnotu — ale stojí vás desítky procent extra. Nastavte strop nebo ho selektivně vypněte:</p>
-<div class="cb"><div class="cb-label">Ovládání thinking tokenů</div><pre>
-<span class="c"># Globální strop v ENV — doporučeno pro každodenní práci</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Ovládání thinking tokenů</span></div><pre><code><span class="code-token-comment"># Globální strop v ENV — doporučeno pro každodenní práci</span>
 export MAX_THINKING_TOKENS=8000
 
-<span class="c"># V session — přepínání úrovně přemýšlení</span>
-<span class="a">/effort</span> low     <span class="c">-- minimum thinking, rychlé odpovědi</span>
-<span class="a">/effort</span> medium  <span class="c">-- výchozí vyvážení</span>
-<span class="a">/effort</span> high    <span class="c">-- maximum — jen pro skutečně složité úkoly</span>
+<span class="code-token-comment"># V session — přepínání úrovně přemýšlení</span>
+<span class="code-token-command">/effort</span> low     <span class="code-token-comment">-- minimum thinking, rychlé odpovědi</span>
+<span class="code-token-command">/effort</span> medium  <span class="code-token-comment">-- výchozí vyvážení</span>
+<span class="code-token-command">/effort</span> high    <span class="code-token-comment">-- maximum — jen pro skutečně složité úkoly</span>
 
-<span class="c"># Vypnutí pro celou session</span>
-<span class="a">/config</span> thinking: false
-</pre></div>
+<span class="code-token-comment"># Vypnutí pro celou session</span>
+<span class="code-token-command">/config</span> thinking: false</code></pre></div>
 
 <h3 id="session-hygiena-kontext-a-tokeny">5. Session hygiena — kontext a tokeny</h3>
 <p>Každá zpráva v session, každý přečtený soubor a každý výsledek spuštěného příkazu se přidá do "okna kontextu" — a celé toto okno se posílá s každým dalším requestem. Čím déle session trvá a čím více souborů Claude načte, tím dražší každý další prompt je.</p>
 
 <p><strong>Praktická pravidla pro kontextovou hygienu:</strong></p>
-<ul class="tl">
+<ul>
   <li><strong>Používejte <code>/clear</code> mezi nesouvisejícími úkoly.</strong> Přechod z opravy bugu k psaní testů pro jiný modul? <code>/clear</code> uvolní kontext a ušetří tokeny na každém dalším promptu.</li>
   <li><strong>Nezačínejte den pokračováním včerejší session.</strong> Stará session má akumulovaný kontext — raději otevřete novou a přidejte jen to, co je relevantní.</li>
   <li><strong>Buďte specifičtí o souborech.</strong> Místo "podívej se na projekt" napište "přečti src/auth/login.ts". Claude nenačte zbytečné soubory.</li>
   <li><strong>Vymazávejte velké output bloky.</strong> Výsledky spuštěných testů (tisíce řádků) zbytečně zvětšují kontext — pokud jste je přečetli, <code>/clear</code> a pokračujte.</li>
 </ul>
 
-<div class="saving-box">
-  <div class="saving-head">Vliv session hygieny na náklady — praktický příklad</div>
-  <div class="saving-row"><span>Session s 50 prompty, bez <code>/clear</code>, kontext roste na 300 000 tok</span><span class="saving-val" style="color:var(--rd)">~$0.90 na input</span></div>
-  <div class="saving-row"><span>Stejná práce, 5 čistých sessions × 10 promptů, kontext ~60 000 tok</span><span class="saving-val">~$0.18 na input</span></div>
-  <div class="saving-row"><span><strong>Úspora 80 % — jen lepší organizací sessions</strong></span><span class="saving-val">bez ztráty výsledku</span></div>
-</div>
+<p><strong>Vliv session hygieny na náklady — praktický příklad</strong></p>
+<div class="table-scroll"><table>
+  <tbody>
+    <tr><td>Session s 50 prompty, bez <code>/clear</code>, kontext roste na 300 000 tok</td><td><span class="tag tag-text tag-danger">~$0.90 na input</span></td></tr>
+    <tr><td>Stejná práce, 5 čistých sessions × 10 promptů, kontext ~60 000 tok</td><td><span class="tag tag-text tag-success">~$0.18 na input</span></td></tr>
+    <tr><td><strong>Úspora 80 % — jen lepší organizací sessions</strong></td><td><span class="tag tag-text tag-success">bez ztráty výsledku</span></td></tr>
+  </tbody>
+</table></div>
 
 <h3 id="kvalitni-claude-md-snizuje-pocet-potrebnych-promptu">6. Kvalitní CLAUDE.md snižuje počet potřebných promptů</h3>
 <p>Dobré CLAUDE.md znamená, že Claude hned ví co dělat — nemusí se ptát na konvence, architekturu nebo příkazy. Každý "ujasňovací" prompt navíc stojí tokeny. Investice do dobrého CLAUDE.md se vrátí desetinásobně.</p>
@@ -221,34 +193,29 @@ export MAX_THINKING_TOKENS=8000
 <p>Plan mode (<code>/plan</code>) nechá Clauda přečíst soubory a navrhnout přístup, aniž by psal kód. Teprve po vašem schválení začne implementovat. Toto zachrání situace, kdy Claude by šel špatnou cestou a vy byste platili za velký refaktoring, který pak zahodíte.</p>
 
 <h2 id="realne-naklady">Reálné měsíční náklady — přehledy typů uživatelů</h2>
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Profil</th><th>Doporučení</th><th>Cena/měs</th><th>Proč</th></tr></thead>
 <tbody>
-<tr><td>Začátečník, hobby projekt</td><td>Pro $20 nebo API</td><td class="gn">$0–20</td><td>Limity Pro stačí, API při malém využití vychází levněji</td></tr>
+<tr><td>Začátečník, hobby projekt</td><td>Pro $20 nebo API</td><td><span class="tag tag-text tag-success">$0–20</span></td><td>Limity Pro stačí, API při malém využití vychází levněji</td></tr>
 <tr><td>Dev, Sonnet, 4–6 h/den</td><td>Max 5× nebo Pro + Extra Usage</td><td>$20–100</td><td>Pro naráží na limity, Max 5× má komfort</td></tr>
-<tr><td>Dev, Opus, agentic workloady</td><td>Max 20× ($200)</td><td class="ac">$200</td><td>Vs. API by stálo $800–2000/měs — úspora 75–90 %</td></tr>
+<tr><td>Dev, Opus, agentic workloady</td><td>Max 20× ($200)</td><td><strong class="text-accent">$200</strong></td><td>Vs. API by stálo $800–2000/měs — úspora 75–90 %</td></tr>
 <tr><td>Tým 5 vývojářů</td><td>Team Premium roční</td><td>$500/měs</td><td>$100/seat, SSO, centrální billing</td></tr>
-<tr><td>CI/CD pipeline (neinteraktivní)</td><td>API s Batch API</td><td class="gn">Variabilní</td><td>50% sleva Batch API, platíte jen co spustíte</td></tr>
+<tr><td>CI/CD pipeline (neinteraktivní)</td><td>API s Batch API</td><td><span class="tag tag-text tag-success">Variabilní</span></td><td>50% sleva Batch API, platíte jen co spustíte</td></tr>
 </tbody>
 </table></div>
 
-<div class="callout gn">
-  <div class="callout-title">Reálný příběh — 90 % úspora</div>
-  <p>Vývojář, který dokumentoval spotřebu v roce 2025: 10 miliard tokenů za 8 měsíců, z toho převážně Opus. Ekvivalentní náklady na API by přesáhly $15 000. Na Max 20× předplatném zaplatil zhruba $1 600 celkem. Úspora 90 %.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Reálný příběh — 90 % úspora</span><p>Vývojář, který dokumentoval spotřebu v roce 2025: 10 miliard tokenů za 8 měsíců, z toho převážně Opus. Ekvivalentní náklady na API by přesáhly $15 000. Na Max 20× předplatném zaplatil zhruba $1 600 celkem. Úspora 90 %.</p></div></div>
 
 <h2 id="open-source">Open Source program</h2>
 <p>Anthropic spustil začátkem roku 2026 program <strong>Claude for Open Source</strong>. Kvalifikovaní správci open-source projektů dostávají 6 měsíců Max 20× zdarma (hodnota $1 200). Kritéria: projekt musí být aktivní, veřejný, s licencí uznávanou OSI, a mít alespoň 100 hvězdiček na GitHubu. Žádost přes Anthropic website.</p>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

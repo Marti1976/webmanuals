@@ -1,144 +1,52 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>10 · Troubleshooting — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="10">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "instalace-err", "num": "10.1", "name": "Instalační chyby" },
-    { "id": "auth-err", "num": "10.2", "name": "Autentizační chyby" },
-    { "id": "limity", "num": "10.3", "name": "Limity a rate limiting" },
-    { "id": "claude-bloudí", "num": "10.4", "name": "Claude bloudí" },
-    { "id": "debug", "num": "10.5", "name": "Debugging session" },
-    { "id": "windows", "num": "10.6", "name": "Windows problémy" },
-    { "id": "pomoc", "num": "10.7", "name": "Kde hledat pomoc" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Troubleshooting</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 10</div>
-      <h1>Troubleshooting</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>Přehled nejčastějších chyb a jejich řešení — od instalace přes autentizaci až po situace, kdy Claude bloudí nebo spotřebovává příliš mnoho tokenů.</strong></p>
 
 <h2 id="instalace-err">Instalační chyby</h2>
 
-<div class="err-block">
-  <div class="err-head">command not found: claude</div>
-  <div class="err-body">
-    <p>Po instalaci příkaz <code>claude</code> systém nenachází. PATH není nastavena správně nebo instalace se nezapsala do shellu.</p>
-  </div>
-  <div class="err-fix">
-    Spusťte <code>source ~/.zshrc</code> nebo <code>source ~/.bashrc</code> (podle vašeho shellu) a zkuste znovu. Pokud nepomůže, restartujte terminál. Na macOS zkontrolujte <code>echo $PATH</code> — musí obsahovat <code>~/.local/bin</code> nebo adresář z výstupu instalátoru.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">command not found: claude</span><div class="issue-cause">Po instalaci příkaz <code>claude</code> systém nenachází. PATH není nastavena správně nebo instalace se nezapsala do shellu.</div><div class="issue-fix">Spusťte <code>source ~/.zshrc</code> nebo <code>source ~/.bashrc</code> (podle vašeho shellu) a zkuste znovu. Pokud nepomůže, restartujte terminál. Na macOS zkontrolujte <code>echo $PATH</code> — musí obsahovat <code>~/.local/bin</code> nebo adresář z výstupu instalátoru.</div></div>
 
-<div class="err-block">
-  <div class="err-head">EACCES: permission denied při npm instalaci</div>
-  <div class="err-body">
-    <p>Npm se pokouší zapisovat do systémového adresáře, ke kterému nemáte oprávnění. Typické na macOS bez správně nastaveného npm prefix.</p>
-  </div>
-  <div class="err-fix">
-    Přejděte na nativní instalátor: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Nevyžaduje sudo ani změny npm prefixu.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">EACCES: permission denied při npm instalaci</span><div class="issue-cause">Npm se pokouší zapisovat do systémového adresáře, ke kterému nemáte oprávnění. Typické na macOS bez správně nastaveného npm prefix.</div><div class="issue-fix">Přejděte na nativní instalátor: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Nevyžaduje sudo ani změny npm prefixu.</div></div>
 
-<div class="err-block">
-  <div class="err-head">Error: Node.js version X.X is not supported</div>
-  <div class="err-body">
-    <p>Pokud stále používáte npm instalaci, Claude Code vyžaduje Node.js 18 nebo novější.</p>
-  </div>
-  <div class="err-fix">
-    Nainstalujte Node.js přes nvm: <code>nvm install 20 &amp;&amp; nvm use 20</code>. Nebo přejděte na nativní instalátor, který Node.js nevyžaduje.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Error: Node.js version X.X is not supported</span><div class="issue-cause">Pokud stále používáte npm instalaci, Claude Code vyžaduje Node.js 18 nebo novější.</div><div class="issue-fix">Nainstalujte Node.js přes nvm: <code>nvm install 20 &amp;&amp; nvm use 20</code>. Nebo přejděte na nativní instalátor, který Node.js nevyžaduje.</div></div>
 
-<div class="err-block">
-  <div class="err-head">winget : No package found matching input criteria</div>
-  <div class="err-body">
-    <p>WinGet nenachází balíček Anthropic.ClaudeCode. Obvykle jde o zastaralou verzi WinGet nebo zpoždění v aktualizaci katalogu.</p>
-  </div>
-  <div class="err-fix">
-    Aktualizujte WinGet: <code>winget upgrade winget</code>. Alternativně stáhněte instalátor přímo z <code>claude.com/download</code>.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">winget : No package found matching input criteria</span><div class="issue-cause">WinGet nenachází balíček Anthropic.ClaudeCode. Obvykle jde o zastaralou verzi WinGet nebo zpoždění v aktualizaci katalogu.</div><div class="issue-fix">Aktualizujte WinGet: <code>winget upgrade winget</code>. Alternativně stáhněte instalátor přímo z <code>claude.com/download</code>.</div></div>
 
 <h2 id="auth-err">Autentizační chyby</h2>
 
-<div class="err-block">
-  <div class="err-head">Authentication failed: invalid API key</div>
-  <div class="err-body">
-    <p>API klíč v ENV proměnné je neplatný, vypršel nebo byl zrušen.</p>
-  </div>
-  <div class="err-fix">
-    Přihlaste se na <strong>console.anthropic.com</strong> → API Keys → zkontrolujte aktivní klíče. Vygenerujte nový klíč a aktualizujte <code>~/.zshrc</code>: <code>export ANTHROPIC_API_KEY="sk-ant-nový-klíč"</code>, pak <code>source ~/.zshrc</code>.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Authentication failed: invalid API key</span><div class="issue-cause">API klíč v ENV proměnné je neplatný, vypršel nebo byl zrušen.</div><div class="issue-fix">Přihlaste se na <strong>console.anthropic.com</strong> → API Keys → zkontrolujte aktivní klíče. Vygenerujte nový klíč a aktualizujte <code>~/.zshrc</code>: <code>export ANTHROPIC_API_KEY="sk-ant-nový-klíč"</code>, pak <code>source ~/.zshrc</code>.</div></div>
 
-<div class="err-block">
-  <div class="err-head">Login loop — browser otevře ale nevrátí token</div>
-  <div class="err-body">
-    <p>Autentizace přes předplatné (<code>claude auth login</code>) spustí prohlížeč, ale po přihlášení se token nepřenese do CLI. Obvyklé na Linuxu nebo při nestandardním nastavení prohlížeče.</p>
-  </div>
-  <div class="err-fix">
-    Zkuste <code>claude auth login --print-redirect-url</code> — zobrazí URL s tokenem, který zkopírujete ručně. Nebo použijte API klíč jako alternativu: <code>export ANTHROPIC_API_KEY="sk-ant-..."</code>.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Login loop — browser otevře, ale nevrátí token</span><div class="issue-cause">Autentizace přes předplatné (<code>claude auth login</code>) spustí prohlížeč, ale po přihlášení se token nepřenese do CLI. Obvyklé na Linuxu nebo při nestandardním nastavení prohlížeče.</div><div class="issue-fix">Zkuste <code>claude auth login --print-redirect-url</code> — zobrazí URL s tokenem, který zkopírujete ručně. Nebo použijte API klíč jako alternativu: <code>export ANTHROPIC_API_KEY="sk-ant-..."</code>.</div></div>
 
-<div class="err-block">
-  <div class="err-head">Error: You are not subscribed to Claude Code</div>
-  <div class="err-body">
-    <p>Váš plán nezahrnuje Claude Code. Týká se to zejména Free plánu.</p>
-  </div>
-  <div class="err-fix">
-    Claude Code je dostupný od Pro ($20/měs) nebo Team Premium ($100/seat). Přejděte na <strong>claude.com/upgrade</strong> a upgradujte plán.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Error: You are not subscribed to Claude Code</span><div class="issue-cause">Váš plán nezahrnuje Claude Code. Týká se to zejména Free plánu.</div><div class="issue-fix">Claude Code je dostupný od Pro ($20/měs) nebo Team Premium ($100/seat). Přejděte na <strong>claude.com/upgrade</strong> a upgradujte plán.</div></div>
 
 <h2 id="limity">Limity a rate limiting</h2>
 
-<div class="err-block">
-  <div class="err-head">Claude Code limit reached — please wait</div>
-  <div class="err-body">
-    <p>Dosáhli jste limitu token budgetu pro aktuální 5hodinové okno (Pro plán ~44 000 tokenů, Max plán závisí na tieru). Claude Code přestane odpovídat nebo zobrazí varovnou hlášku.</p>
-  </div>
-  <div class="err-fix">
-    Počkejte na reset okna (zobrazí se zbývající čas v <code>/status</code>). Nebo zapněte <strong>Extra Usage</strong> v nastavení předplatného — Claude Code bude pokračovat za API sazbu s vaším nastaveným měsíčním stropem.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Claude Code limit reached — please wait</span><div class="issue-cause">Dosáhli jste limitu token budgetu pro aktuální 5hodinové okno (Pro plán ~44 000 tokenů, Max plán závisí na tieru). Claude Code přestane odpovídat nebo zobrazí varovnou hlášku.</div><div class="issue-fix">Počkejte na reset okna (zobrazí se zbývající čas v <code>/status</code>). Nebo zapněte <strong>Extra Usage</strong> v nastavení předplatného — Claude Code bude pokračovat za API sazbu s vaším nastaveným měsíčním stropem.</div></div>
 
-<div class="err-block">
-  <div class="err-head">429 Too Many Requests (API users)</div>
-  <div class="err-body">
-    <p>Překročili jste rate limit API. Každý tier (Free, Build, Scale) má jiné limity — počet požadavků za minutu a tokeny za minutu (TPM).</p>
-  </div>
-  <div class="err-fix">
-    Claude Code má automatický retry s exponential backoff — počkejte chvíli, zkusí to sám. Pokud na limit narážíte pravidelně, upgradujte API tier v Anthropic Console nebo optimalizujte prompty (viz díl 01, sekce Jak ušetřit).
-  </div>
-</div>
+<div class="issue"><span class="issue-title">429 Too Many Requests (API users)</span><div class="issue-cause">Překročili jste rate limit API. Každý tier (Free, Build, Scale) má jiné limity — počet požadavků za minutu a tokeny za minutu (TPM).</div><div class="issue-fix">Claude Code má automatický retry s exponential backoff — počkejte chvíli, zkusí to sám. Pokud na limit narážíte pravidelně, upgradujte API tier v Anthropic Console nebo optimalizujte prompty (viz díl 01, sekce Jak ušetřit).</div></div>
 
 <h2 id="claude-bloudí">Claude bloudí — co dělat</h2>
 
 <p>Jedním z nejčastějších problémů není technická chyba, ale <em>behaviorální</em>: Claude začne dělat věci, které jste nezamýšleli, nebo se opakovaně vrací ke stejné nesprávné implementaci.</p>
 
 <h3 id="priznaky-bloudeni">Příznaky bloudění</h3>
-<ul class="tl">
+<ul>
   <li>Claude opravuje bug → vytvoří nový bug → opravuje nový bug → smyčka</li>
   <li>Claude ignoruje váš požadavek a dělá "lepší" řešení po svém</li>
   <li>Claude tvrdí, že soubor upravil, ale změny nejsou vidět</li>
@@ -146,27 +54,25 @@
 </ul>
 
 <h3 id="jak-z-toho-ven">Jak z toho ven</h3>
-<div class="cb"><div class="cb-label">Postup při bloudění</div><pre>
-<span class="c"># Krok 1: Zastavte agenta</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Postup při bloudění</span></div><pre><code><span class="code-token-comment"># Krok 1: Zastavte agenta</span>
 Ctrl+C
 
-<span class="c"># Krok 2: Vyčistěte kontext</span>
-<span class="a">/clear</span>
+<span class="code-token-comment"># Krok 2: Vyčistěte kontext</span>
+<span class="code-token-command">/clear</span>
 
-<span class="c"># Krok 3: Zkontrolujte stav projektu</span>
-<span class="a">git</span> diff   <span class="c">-- co Claude skutečně změnil</span>
-<span class="a">git</span> status
+<span class="code-token-comment"># Krok 3: Zkontrolujte stav projektu</span>
+<span class="code-token-command">git</span> diff   <span class="code-token-comment">-- co Claude skutečně změnil</span>
+<span class="code-token-command">git</span> status
 
-<span class="c"># Krok 4: Vraťte nežádoucí změny</span>
-<span class="a">git</span> checkout -- .   <span class="c">-- zahodí všechny uncommitted změny</span>
+<span class="code-token-comment"># Krok 4: Vraťte nežádoucí změny</span>
+<span class="code-token-command">git</span> checkout -- .   <span class="code-token-comment">-- zahodí všechny uncommitted změny</span>
 
-<span class="c"># Krok 5: Restartujte s přesnějším zadáním</span>
-<span class="a">claude</span>
-<span class="c">-- napište konkrétnější prompt, viz tipy níže</span>
-</pre></div>
+<span class="code-token-comment"># Krok 5: Restartujte s přesnějším zadáním</span>
+<span class="code-token-command">claude</span>
+<span class="code-token-comment">-- napište konkrétnější prompt, viz tipy níže</span></code></pre></div>
 
-<h3 id="jak-napsat-lepsi-prompt-aby-claude-nebloudil">Jak napsat lepší prompt aby Claude nebloudil</h3>
-<ul class="tl">
+<h3 id="jak-napsat-lepsi-prompt-aby-claude-nebloudil">Jak napsat lepší prompt, aby Claude nebloudil</h3>
+<ul>
   <li><strong>Specifikujte soubory explicitně:</strong> "Uprav POUZE soubor src/auth/login.ts, jiné soubory neměň."</li>
   <li><strong>Definujte co NECHCETE:</strong> "Nerefaktoruj existující kód, jen přidej validaci emailu."</li>
   <li><strong>Použijte Plan mode:</strong> <code>/plan</code> nejdřív — Claude vysvětlí záměr, vy schválíte nebo opravíte před psaním kódu.</li>
@@ -175,51 +81,33 @@ Ctrl+C
 </ul>
 
 <h2 id="debug">Debugging session — diagnostické příkazy</h2>
-<div class="cb"><div class="cb-label">Diagnostika při problémech</div><pre>
-<span class="c"># Verze a aktuální stav</span>
-<span class="a">claude</span> --version
-<span class="a">claude</span> --help
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Diagnostika při problémech</span></div><pre><code><span class="code-token-comment"># Verze a aktuální stav</span>
+<span class="code-token-command">claude</span> --version
+<span class="code-token-command">claude</span> --help
 
-<span class="c"># V session — přehled kontextu a tokenů</span>
-<span class="a">/context</span>    <span class="c">-- jaké soubory jsou načteny, kolik tokenů</span>
-<span class="a">/status</span>     <span class="c">-- zbývající budget (Pro/Max uživatelé)</span>
-<span class="a">/cost</span>       <span class="c">-- aktuální náklady session (API uživatelé)</span>
+<span class="code-token-comment"># V session — přehled kontextu a tokenů</span>
+<span class="code-token-command">/context</span>    <span class="code-token-comment">-- jaké soubory jsou načteny, kolik tokenů</span>
+<span class="code-token-command">/status</span>     <span class="code-token-comment">-- zbývající budget (Pro/Max uživatelé)</span>
+<span class="code-token-command">/cost</span>       <span class="code-token-comment">-- aktuální náklady session (API uživatelé)</span>
 
-<span class="c"># Verbose logging — detailní výpis co Claude dělá</span>
-<span class="a">claude</span> --verbose
+<span class="code-token-comment"># Verbose logging — detailní výpis co Claude dělá</span>
+<span class="code-token-command">claude</span> --verbose
 
-<span class="c"># Resetovat konfiguraci na výchozí</span>
-<span class="a">claude</span> config reset
+<span class="code-token-comment"># Resetovat konfiguraci na výchozí</span>
+<span class="code-token-command">claude</span> config reset
 
-<span class="c"># Zkontrolovat logy</span>
+<span class="code-token-comment"># Zkontrolovat logy</span>
 ls ~/.claude/logs/
-cat ~/.claude/logs/session-$(date +%Y%m%d).json | python3 -m json.tool
-</pre></div>
+cat ~/.claude/logs/session-$(date +%Y%m%d).json | python3 -m json.tool</code></pre></div>
 
 <h2 id="windows">Windows specifické problémy</h2>
 
-<div class="err-block">
-  <div class="err-head">Bash příkazy selhávají na Windows</div>
-  <div class="err-body">
-    <p>Claude Code interně používá Git Bash pro spouštění příkazů. Pokud Git Bash není nainstalovaný nebo není v PATH, bash příkazy selžou.</p>
-  </div>
-  <div class="err-fix">
-    Nainstalujte Git for Windows z <strong>git-scm.com</strong>. V instalaci vyberte "Git Bash" a "Add to PATH". Pak nastavte: <code>CLAUDE_CODE_GIT_BASH_PATH="C:\Program Files\Git\bin\bash.exe"</code> v systémových proměnných.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Bash příkazy selhávají na Windows</span><div class="issue-cause">Claude Code interně používá Git Bash pro spouštění příkazů. Pokud Git Bash není nainstalovaný nebo není v PATH, bash příkazy selžou.</div><div class="issue-fix">Nainstalujte Git for Windows z <strong>git-scm.com</strong>. V instalaci vyberte "Git Bash" a "Add to PATH". Pak nastavte: <code>CLAUDE_CODE_GIT_BASH_PATH="C:\Program Files\Git\bin\bash.exe"</code> v systémových proměnných.</div></div>
 
-<div class="err-block">
-  <div class="err-head">Znaky se zobrazují špatně — lomená čeština</div>
-  <div class="err-body">
-    <p>Windows cmd a starší PowerShell používají kódování CP1250 místo UTF-8, což způsobuje rozsypaný text.</p>
-  </div>
-  <div class="err-fix">
-    Spusťte: <code>chcp 65001</code> v cmd/PowerShell pro přepnutí na UTF-8. Nebo používejte Windows Terminal (moderní terminál) — ten UTF-8 zvládá správně z výroby.
-  </div>
-</div>
+<div class="issue"><span class="issue-title">Znaky se zobrazují špatně — lomená čeština</span><div class="issue-cause">Windows cmd a starší PowerShell používají kódování CP1250 místo UTF-8, což způsobuje rozsypaný text.</div><div class="issue-fix">Spusťte: <code>chcp 65001</code> v cmd/PowerShell pro přepnutí na UTF-8. Nebo používejte Windows Terminal (moderní terminál) — ten UTF-8 zvládá správně z výroby.</div></div>
 
 <h2 id="pomoc">Kde hledat pomoc a hlásit bugy</h2>
-<ul class="tl">
+<ul>
   <li><strong>Oficiální dokumentace:</strong> <code>docs.anthropic.com/en/docs/claude-code</code> — první zastávka, často obsahuje řešení</li>
   <li><strong>GitHub Issues:</strong> <code>github.com/anthropics/claude-code</code> — hlášení bugů, sledování known issues</li>
   <li><strong>Anthropic Discord:</strong> Server #claude-code kanál — komunita vývojářů, rychlé odpovědi</li>
@@ -228,20 +116,15 @@ cat ~/.claude/logs/session-$(date +%Y%m%d).json | python3 -m json.tool
   <li><strong>Reddit:</strong> r/ClaudeAI — neoficiální, ale aktivní komunita s praktickými tipy</li>
 </ul>
 
-<div class="callout gn">
-  <div class="callout-title">Tip při hlášení bugu</div>
-  <p>Přiložte výstup <code>claude --version</code>, operační systém, a pokud možno výstup <code>claude --verbose</code> ze session, kde chyba nastala. To drasticky urychlí diagnostiku ze strany Anthropic.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Tip při hlášení bugu</span><p>Přiložte výstup <code>claude --version</code>, operační systém, a pokud možno výstup <code>claude --verbose</code> ze session, kde chyba nastala. To drasticky urychlí diagnostiku ze strany Anthropic.</p></div></div>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

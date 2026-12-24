@@ -1,40 +1,19 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>02 · Instalace &amp; Nastavení — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="02">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "prehled", "num": "2.1", "name": "Přehled rozhraní" },
-    { "id": "cli", "num": "2.2", "name": "CLI instalace" },
-    { "id": "desktop", "num": "2.3", "name": "Desktop aplikace" },
-    { "id": "claude-md", "num": "2.4", "name": "CLAUDE.md" },
-    { "id": "settings", "num": "2.5", "name": "settings.json" },
-    { "id": "opravneni", "num": "2.6", "name": "Oprávnění" },
-    { "id": "env", "num": "2.7", "name": "ENV proměnné" },
-    { "id": "hierarchie", "num": "2.8", "name": "Hierarchie priorit" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Instalace &amp; Nastavení</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 02</div>
-      <h1>Instalace &amp; Nastavení</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>Claude Code má tři způsoby, jak ho spustit — a k tomu vám chybí pár souborů, aby koukal na váš projekt správně.</strong></p>
 <p>Tady se dozvíte, jak nainstalovat Claude Code do vašeho terminálu, jak ho nakonfigurovat přes CLAUDE.md a settings.json, a jak nastavit oprávnění tak, aby Claude věděl, co smí a nesmí dělat.</p>
@@ -43,7 +22,7 @@
 
 <p>Claude Code běží ve třech prostředích, každé má jiný use-case:</p>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Rozhraní</th><th>Příkaz</th><th>Vhodné pro</th><th>Poznámka</th></tr></thead>
 <tbody>
 <tr><td><strong>CLI (terminál)</strong></td><td><code>claude ...</code></td><td>Dev, scripty, automatizace, CI/CD</td><td>Nejjednodušší start. Je to shell session s Claudem.</td></tr>
@@ -59,26 +38,22 @@
 
 <p>Claude Code v terminálu se instaluje přes npm (globálně) nebo přes Homebrew (macOS, Linux).</p>
 
-<div class="cb"><div class="cb-label">Instalace přes npm (všechny OS)</div><pre>
-<span class="c"># Globální instalace</span>
-<span class="a">npm</span> install -g @anthropic-ai/claude-code
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Instalace přes npm (všechny OS)</span></div><pre><code><span class="code-token-comment"># Globální instalace</span>
+<span class="code-token-command">npm</span> install -g @anthropic-ai/claude-code
 
-<span class="c"># Ověření instalace</span>
-<span class="a">claude</span> --version
+<span class="code-token-comment"># Ověření instalace</span>
+<span class="code-token-command">claude</span> --version
 
-<span class="c"># Přihlášení (otevře OAuth browser)</span>
-<span class="a">claude</span> auth login
+<span class="code-token-comment"># Přihlášení (otevře OAuth browser)</span>
+<span class="code-token-command">claude</span> auth login
 
-<span class="c"># Začátek — první session v terminálu</span>
-<span class="a">claude</span> "Přepiš tenhle Python soubor do moderního Pythonu"
-</pre></div>
+<span class="code-token-comment"># Začátek — první session v terminálu</span>
+<span class="code-token-command">claude</span> "Přepiš tenhle Python soubor do moderního Pythonu"</code></pre></div>
 
-<div class="cb"><div class="cb-label">Instalace přes Homebrew (macOS, Linux)</div><pre>
-<span class="a">brew</span> install anthropic/claude-code/claude
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Instalace přes Homebrew (macOS, Linux)</span></div><pre><code><span class="code-token-command">brew</span> install anthropic/claude-code/claude
 
-<span class="c"># Ověření a přihlášení (stejně jako npm)</span>
-<span class="a">claude</span> auth login
-</pre></div>
+<span class="code-token-comment"># Ověření a přihlášení (stejně jako npm)</span>
+<span class="code-token-command">claude</span> auth login</code></pre></div>
 
 <p><strong>Poznámka k Node.js:</strong> Potřebujete Node.js 18+ (ověřte <code>node --version</code>). Není třeba nic jiného.</p>
 
@@ -86,15 +61,12 @@
 
 <p>Na macOS a Windows je k dispozici <strong>Claude Code Desktop app</strong> — nativní aplikace s terminálním oknem a sidebarem. Instalace je jednoduchá:</p>
 
-<div class="callout gn">
-  <div class="callout-title">Kde stáhnout</div>
-  <p>Jděte na <strong>claude.ai/desktop</strong> (nebo <strong>code.anthropic.com</strong>) a stáhněte si instalátor pro macOS (.dmg) nebo Windows (.exe).</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Kde stáhnout</span><p>Jděte na <strong>claude.ai/desktop</strong> (nebo <strong>code.anthropic.com</strong>) a stáhněte si instalátor pro macOS (.dmg) nebo Windows (.exe).</p></div></div>
 
-<p>Desktop app běží přesně stejně jako CLI — používá stejný `settings.json` a `CLAUDE.md`. Jediný rozdíl je UI — v desktopové aplikaci vidíte soubory a historii v sidebaru.</p>
+<p>Desktop app běží přesně stejně jako CLI — používá stejný <code>settings.json</code> a <code>CLAUDE.md</code>. Jediný rozdíl je UI — v desktopové aplikaci vidíte soubory a historii v sidebaru.</p>
 
 <p><strong>Konfigurační soubory desktop app jsou na stejném místě jako CLI:</strong></p>
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Soubor</th><th>Cesta</th><th>Účel</th></tr></thead>
 <tbody>
 <tr><td><strong>CLAUDE.md</strong></td><td><code>CLAUDE.md</code> v kořeni projektu (nebo globální <code>~/.claude/CLAUDE.md</code>)</td><td>Instrukce pro Claude — styl, konvence, preference</td></tr>
@@ -109,35 +81,33 @@
 
 <p>Bez CLAUDE.md si Claude hádá — s dobrým CLAUDE.md ví přesně, co má dělat.</p>
 
-<div class="cb"><div class="cb-label">Příklad CLAUDE.md — minimální verze</div><pre>
-<span class="c"># Instrukce pro Claude Code v projektu MyApp</span>
+<div class="code-block code-block-text"><div class="code-block-head"><span>Příklad CLAUDE.md — minimální verze</span></div><pre><code><span class="code-token-comment"># Instrukce pro Claude Code v projektu MyApp</span>
 
-<span class="k">## Konvence projektu</span>
+<span class="code-token-key">## Konvence projektu</span>
 - Používáme TypeScript, všechny funkce musí mít type hints
 - Testy píšeme do `tests/` složky, formát: `*.test.ts`
 - Git commit zprávy: Imperative mood, max 50 znaků ("Fix bug in auth", ne "Fixed")
 
-<span class="k">## Co musím vědět</span>
+<span class="code-token-key">## Co musím vědět</span>
 - Projekt je monorepo s `apps/` a `packages/` složkami
 - Databáze je PostgreSQL, schema v `db/migrations/`
 - API běží na portu 3000, frontend na 3001
 
-<span class="k">## Omezení</span>
+<span class="code-token-key">## Omezení</span>
 - Nikdy neměň `db/seed.ts` — obsahuje testovací data
 - Nespouštěj `eslint` ani `prettier` — ty jsou spuštěny v CI
 - Nepoužívej ES5, vždy minimálně ES2020 syntax
 
-<span class="k">## Užitečné příkazy</span>
+<span class="code-token-key">## Užitečné příkazy</span>
 ```
 npm run dev       — vývojový build + watch
 npm run test      — spustí testovací suite
 npm run typecheck — kontrola TypeScript
 git status        — stav repo
-```
-</pre></div>
+```</code></pre></div>
 
 <p><strong>Doporučená struktura CLAUDE.md:</strong></p>
-<ul class="tl">
+<ul>
   <li><strong>Konvence kódu</strong> — jaký jazyk, formát, pojmenování</li>
   <li><strong>Architektura projektu</strong> — kde je co, jak je to zorganizované</li>
   <li><strong>Příkazy pro běžné úkoly</strong> — co spustit na test, build, lint</li>
@@ -145,103 +115,93 @@ git status        — stav repo
   <li><strong>Důležité soubory</strong> — které soubory jsou kritické (neměnit)</li>
 </ul>
 
-<div class="callout gn">
-  <div class="callout-title">Pro týmy</div>
-  <p>CLAUDE.md commitujte do repozitáře. Každý vývojář si jej přečte a všichni mají stejné instrukce pro Claude. Nemusíte je psát v každé session.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Pro týmy</span><p>CLAUDE.md commitujte do repozitáře. Každý vývojář si jej přečte a všichni mají stejné instrukce pro Claude. Nemusíte je psát v každé session.</p></div></div>
 
 <h2 id="settings">settings.json — konfigurace session</h2>
 
 <p>Soubor <code>.claude/settings.json</code> (v projektu) nebo <code>~/.claude/settings.json</code> (globální) určuje technické nastavení: model, rate limity, oprávnění, ENV proměnné.</p>
 
-<div class="cb"><div class="cb-label">Kompletní settings.json — s vysvětlením</div><pre>
-{
-  <span class="c">// Výchozí model pro session</span>
-  <span class="k">"model"</span>: <span class="v">"claude-sonnet-4-6"</span>,
+<div class="code-block code-block-json"><div class="code-block-head"><span>Kompletní settings.json — s vysvětlením</span></div><pre><code>{
+  <span class="code-token-comment">// Výchozí model pro session</span>
+  <span class="code-token-key">"model"</span>: <span class="code-token-value">"claude-sonnet-4-6"</span>,
 
-  <span class="c">// ENV proměnné dostupné v session</span>
-  <span class="k">"env"</span>: {
-    <span class="k">"MAX_THINKING_TOKENS"</span>: <span class="v">"8000"</span>,
-    <span class="k">"NODE_ENV"</span>: <span class="v">"development"</span>,
-    <span class="k">"DATABASE_URL"</span>: <span class="v">"postgresql://localhost/myapp_dev"</span>
+  <span class="code-token-comment">// ENV proměnné dostupné v session</span>
+  <span class="code-token-key">"env"</span>: {
+    <span class="code-token-key">"MAX_THINKING_TOKENS"</span>: <span class="code-token-value">"8000"</span>,
+    <span class="code-token-key">"NODE_ENV"</span>: <span class="code-token-value">"development"</span>,
+    <span class="code-token-key">"DATABASE_URL"</span>: <span class="code-token-value">"postgresql://localhost/myapp_dev"</span>
   },
 
-  <span class="c">// Oprávnění příkazů</span>
-  <span class="k">"permissions"</span>: {
-    <span class="k">"allow"</span>: [
-      <span class="v">"Bash(npm run test)"</span>,
-      <span class="v">"Bash(npm run test:*)"</span>,
-      <span class="v">"Bash(npm run lint)"</span>,
-      <span class="v">"Bash(npm run build)"</span>,
-      <span class="v">"Bash(git status)"</span>,
-      <span class="v">"Bash(git diff)"</span>,
-      <span class="v">"Bash(git log --oneline -20)"</span>,
-      <span class="v">"Bash(git add -p)"</span>
+  <span class="code-token-comment">// Oprávnění příkazů</span>
+  <span class="code-token-key">"permissions"</span>: {
+    <span class="code-token-key">"allow"</span>: [
+      <span class="code-token-value">"Bash(npm run test)"</span>,
+      <span class="code-token-value">"Bash(npm run test:*)"</span>,
+      <span class="code-token-value">"Bash(npm run lint)"</span>,
+      <span class="code-token-value">"Bash(npm run build)"</span>,
+      <span class="code-token-value">"Bash(git status)"</span>,
+      <span class="code-token-value">"Bash(git diff)"</span>,
+      <span class="code-token-value">"Bash(git log --oneline -20)"</span>,
+      <span class="code-token-value">"Bash(git add -p)"</span>
     ],
-    <span class="k">"deny"</span>: [
-      <span class="v">"Bash(git push origin main)"</span>,
-      <span class="v">"Bash(git push --force*)"</span>,
-      <span class="v">"Bash(rm -rf*)"</span>,
-      <span class="v">"Bash(sudo*)"</span>,
-      <span class="v">"Bash(npm publish*)"</span>,
-      <span class="v">"Bash(DROP TABLE*)"</span>
+    <span class="code-token-key">"deny"</span>: [
+      <span class="code-token-value">"Bash(git push origin main)"</span>,
+      <span class="code-token-value">"Bash(git push --force*)"</span>,
+      <span class="code-token-value">"Bash(rm -rf*)"</span>,
+      <span class="code-token-value">"Bash(sudo*)"</span>,
+      <span class="code-token-value">"Bash(npm publish*)"</span>,
+      <span class="code-token-value">"Bash(DROP TABLE*)"</span>
     ]
   },
 
-  <span class="c">// MCP servery (viz díl 05)</span>
-  <span class="k">"mcpServers"</span>: {
-    <span class="k">"github"</span>: {
-      <span class="k">"command"</span>: <span class="v">"npx"</span>,
-      <span class="k">"args"</span>: [<span class="v">"-y"</span>, <span class="v">"@modelcontextprotocol/server-github"</span>],
-      <span class="k">"env"</span>: { <span class="k">"GITHUB_TOKEN"</span>: <span class="v">"ghp_..."</span> }
+  <span class="code-token-comment">// MCP servery (viz díl 05)</span>
+  <span class="code-token-key">"mcpServers"</span>: {
+    <span class="code-token-key">"github"</span>: {
+      <span class="code-token-key">"command"</span>: <span class="code-token-value">"npx"</span>,
+      <span class="code-token-key">"args"</span>: [<span class="code-token-value">"-y"</span>, <span class="code-token-value">"@modelcontextprotocol/server-github"</span>],
+      <span class="code-token-key">"env"</span>: { <span class="code-token-key">"GITHUB_TOKEN"</span>: <span class="code-token-value">"ghp_..."</span> }
     }
   }
-}
-</pre></div>
+}</code></pre></div>
 
 <h2 id="opravneni">Allow vs Deny — jak fungují oprávnění</h2>
 
 <p>Systém oprávnění pracuje na principu: vše, co Claude navrhne spustit, se buď automaticky schválí (allow), automaticky zablokuje (deny), nebo vyžaduje vaše ruční potvrzení (výchozí).</p>
-<ul class="tl">
+<ul>
   <li><strong>allow</strong> — příkazy bezpečné pro automatické schválení. Sem patří testování, linting, čtení stavu Gitu. Claude je spustí bez potvrzení, což urychluje práci.</li>
   <li><strong>deny</strong> — příkazy, které Claude nesmí ani navrhnout. Destruktivní operace, push do main, sudo. Tvrdá pojistka, která platí vždy.</li>
   <li><strong>Wildcards</strong> — hvězdička matchuje cokoli za ní. <code>Bash(npm run test:*)</code> povolí všechny varianty test příkazů.</li>
   <li><strong>Výchozí</strong> — vše ostatní vyžaduje ruční potvrzení ve formě [y/n] v terminálu.</li>
 </ul>
 
-<div class="callout rd">
-  <div class="callout-title">Nikdy do allow</div>
-  <p>Do allow nepatří: <code>git push</code>, <code>rm</code>, <code>sudo</code>, příkazy měnící produkční data, <code>npm publish</code>. Tato pravidla neexistují pro pohodlí, ale jako záchranná síť před chybou agenta.</p>
-</div>
+<div class="callout callout-danger"><span class="callout-icon" aria-hidden="true">⛔</span><div class="callout-body"><span class="callout-title">Nikdy do allow</span><p>Do allow nepatří: <code>git push</code>, <code>rm</code>, <code>sudo</code>, příkazy měnící produkční data, <code>npm publish</code>. Tato pravidla neexistují pro pohodlí, ale jako záchranná síť před chybou agenta.</p></div></div>
 
 <h2 id="env">Proměnné prostředí</h2>
 
 <p>ENV proměnné lze nastavit třemi způsoby — v shellu (pro přihlašování), v settings.json (pro session kontext) nebo přes export v shellu před spuštěním Claude.</p>
 
-<div class="cb"><div class="cb-label">Klíčové ENV proměnné · ~/.zshrc nebo ~/.bashrc</div><pre>
-<span class="c">## Autentizace (alternativa k claude auth login)</span>
-export <span class="k">ANTHROPIC_API_KEY</span>=<span class="v">"sk-ant-api03-..."</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Klíčové ENV proměnné · ~/.zshrc nebo ~/.bashrc</span></div><pre><code><span class="code-token-comment">## Autentizace (alternativa k claude auth login)</span>
+export <span class="code-token-key">ANTHROPIC_API_KEY</span>=<span class="code-token-value">"sk-ant-api03-..."</span>
 
-<span class="c">## Omezení thinking tokenů — výchozí je neomezeno!</span>
-export <span class="k">MAX_THINKING_TOKENS</span>=<span class="v">8000</span>
+<span class="code-token-comment">## Omezení thinking tokenů — výchozí je neomezeno!</span>
+export <span class="code-token-key">MAX_THINKING_TOKENS</span>=<span class="code-token-value">8000</span>
 
-<span class="c">## Výchozí model (přepíše settings.json)</span>
-export <span class="k">ANTHROPIC_MODEL</span>=<span class="v">"claude-sonnet-4-6"</span>
+<span class="code-token-comment">## Výchozí model (přepíše settings.json)</span>
+export <span class="code-token-key">ANTHROPIC_MODEL</span>=<span class="code-token-value">"claude-sonnet-4-6"</span>
 
-<span class="c">## Windows — cesta ke Git Bash (pokud není v PATH)</span>
-export <span class="k">CLAUDE_CODE_GIT_BASH_PATH</span>=<span class="v">"/c/Program Files/Git/bin/bash.exe"</span>
+<span class="code-token-comment">## Windows — cesta ke Git Bash (pokud není v PATH)</span>
+export <span class="code-token-key">CLAUDE_CODE_GIT_BASH_PATH</span>=<span class="code-token-value">"/c/Program Files/Git/bin/bash.exe"</span>
 
-<span class="c">## Disable auto-update (pokud používáte verzi pin v CI)</span>
-export <span class="k">CLAUDE_CODE_DISABLE_AUTO_UPDATE</span>=<span class="v">1</span>
+<span class="code-token-comment">## Disable auto-update (pokud používáte verzi pin v CI)</span>
+export <span class="code-token-key">CLAUDE_CODE_DISABLE_AUTO_UPDATE</span>=<span class="code-token-value">1</span>
 
-<span class="c">## Logování na verbose úroveň (pro debugging)</span>
-export <span class="k">CLAUDE_CODE_LOG_LEVEL</span>=<span class="v">"debug"</span>
-</pre></div>
+<span class="code-token-comment">## Logování na verbose úroveň (pro debugging)</span>
+export <span class="code-token-key">CLAUDE_CODE_LOG_LEVEL</span>=<span class="code-token-value">"debug"</span></code></pre></div>
 
 <h2 id="hierarchie">Hierarchie priorit — přehled</h2>
 
 <p>Když Claude Code načítá konfiguraci, aplikuje ji v tomto pořadí (vyšší číslo = vyšší priorita, přepíše nižší):</p>
-<ul class="tl">
+<ul>
   <li><strong>1. Globální settings</strong> <code>~/.claude/settings.json</code> — vaše osobní výchozí nastavení</li>
   <li><strong>2. Globální CLAUDE.md</strong> <code>~/.claude/CLAUDE.md</code> — vaše osobní instrukce (styl, preference)</li>
   <li><strong>3. Projektové settings</strong> <code>.claude/settings.json</code> — nastavení konkrétního projektu</li>
@@ -250,20 +210,15 @@ export <span class="k">CLAUDE_CODE_LOG_LEVEL</span>=<span class="v">"debug"</spa
   <li><strong>6. CLI přepínače</strong> — <code>--model</code>, <code>--auto-approve</code> atd. — přepíší vše ostatní</li>
 </ul>
 
-<div class="callout gn">
-  <div class="callout-title">Doporučení pro týmy</div>
-  <p>Commitujte do repozitáře: <code>CLAUDE.md</code> a <code>.claude/settings.json</code>. Do <code>.gitignore</code> přidejte: <code>.claude/settings.local.json</code>. Tím každý vývojář sdílí projektová pravidla, ale může si lokálně přepsat třeba výchozí model nebo výchozí oprávnění.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Doporučení pro týmy</span><p>Commitujte do repozitáře: <code>CLAUDE.md</code> a <code>.claude/settings.json</code>. Do <code>.gitignore</code> přidejte: <code>.claude/settings.local.json</code>. Tím každý vývojář sdílí projektová pravidla, ale může si lokálně přepsat třeba výchozí model nebo výchozí oprávnění.</p></div></div>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

@@ -1,39 +1,19 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>06 · Agenti — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="06">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "co-jsou-agenti", "num": "6.1", "name": "Co jsou agenti a jak fungují" },
-    { "id": "subagenti", "num": "6.2", "name": "Subagenti" },
-    { "id": "paralelni", "num": "6.3", "name": "Paralelní zpracování" },
-    { "id": "agent-teams", "num": "6.4", "name": "Agent Teams" },
-    { "id": "cloud-routines", "num": "6.5", "name": "Cloud Routines" },
-    { "id": "monitoring", "num": "6.6", "name": "Monitoring nákladů" },
-    { "id": "kdy-pouzit", "num": "6.7", "name": "Kdy agenty použít" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Agenti</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 06</div>
-      <h1>Agenti</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>Co jsou agenti, jak je konfigurovat a kdy je použít. Subagenti, paralelní zpracování, Agent Teams pro orchestraci a Cloud Routines pro automatizaci.</strong></p>
 
@@ -45,52 +25,42 @@
 
 <p>V praxi to znamená, že můžete agentu dát rozsáhlý úkol (refaktoring, generování testů, hromadná oprava) a on práci dokončí bez vašeho zásahu — pokud operace spadají do kategorie "schválených" (allow list ze settings.json).</p>
 
-<div class="callout bl">
-  <div class="callout-title">Terminologie v dokumentaci</div>
-  <p>Anthropic používá termíny <strong>agentic loop</strong> (smyčka), <strong>tool use</strong> (volání nástrojů), <strong>orchestrator</strong> (hlavní agent koordinující ostatní) a <strong>subagent</strong> (agent provádějící konkrétní podúkol). V Claude Code se s tím setkáte v logování a při debugování.</p>
-</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Terminologie v dokumentaci</span><p>Anthropic používá termíny <strong>agentic loop</strong> (smyčka), <strong>tool use</strong> (volání nástrojů), <strong>orchestrator</strong> (hlavní agent koordinující ostatní) a <strong>subagent</strong> (agent provádějící konkrétní podúkol). V Claude Code se s tím setkáte v logování a při debugování.</p></div></div>
 
 <h3 id="kdy-se-agent-aktivuje-automaticky">Kdy se agent aktivuje automaticky</h3>
 <p>Claude Code přechází do agentic mode automaticky, pokud mu dáte úkol, který vyžaduje více kroků — například "přidej autentizaci do aplikace" nebo "oprav všechny failing testy." Indikací je, že Claude začne sám spouštět příkazy bez toho, aby se vás ptal na každý krok.</p>
 <p>Pokud chcete explicitně spustit agenta na delší autonomní úkol, použijte přepínač <code>--auto-approve</code> nebo povolte auto mode v nastavení:</p>
 
-<div class="cb"><div class="cb-label">Spuštění agenta</div><pre>
-<span class="c"># Autonomní režim — Claude sám schvaluje bezpečné operace</span>
-<span class="a">claude</span> --auto-approve "Přemigruj všechny testy z Jest na Vitest"
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Spuštění agenta</span></div><pre><code><span class="code-token-comment"># Autonomní režim — Claude sám schvaluje bezpečné operace</span>
+<span class="code-token-command">claude</span> --auto-approve "Přemigruj všechny testy z Jest na Vitest"
 
-<span class="c"># Plan mode nejdřív — Claude navrhne celý plán, pak teprve pusťte agenta</span>
-<span class="a">claude</span> --plan "Refaktoruj databázovou vrstvu na Repository pattern"
-<span class="c"># → po schválení plánu spusťte agenta na implementaci</span>
-</pre></div>
+<span class="code-token-comment"># Plan mode nejdřív — Claude navrhne celý plán, pak teprve pusťte agenta</span>
+<span class="code-token-command">claude</span> --plan "Refaktoruj databázovou vrstvu na Repository pattern"
+<span class="code-token-comment"># → po schválení plánu spusťte agenta na implementaci</span></code></pre></div>
 
 <h2 id="subagenti">Subagenti — delegování podúkolů</h2>
 
-<p>Subagent je samostatná instance Clauda spuštěná hlavním agentem (orchestrátorem) pro konkrétní podúkol. Orchestrátor definuje co se má udělat, subagent dostane vlastní kontext a provede práci.</p>
+<p>Subagent je samostatná instance Clauda spuštěná hlavním agentem (orchestrátorem) pro konkrétní podúkol. Orchestrátor definuje, co se má udělat, subagent dostane vlastní kontext a provede práci.</p>
 <p>Výhoda je izolace: každý subagent pracuje ve vlastním kontextovém okně, takže hlavní agent nemusí nést v paměti všechny detaily každého podúkolu. To je klíčové pro velké projekty, kde by kontext jinak přetekl.</p>
 
 <h3 id="priklad-orchestrator-3-subagenti">Příklad: orchestrátor + 3 subagenti</h3>
-<div class="cb"><div class="cb-label">Hlavní prompt pro orchestrátora</div><pre>
-Potřebuji připravit novou verzi produktu. Deleguj tyto úkoly:
+<div class="code-block code-block-text"><div class="code-block-head"><span>Hlavní prompt pro orchestrátora</span></div><pre><code>Potřebuji připravit novou verzi produktu. Deleguj tyto úkoly:
 
 1. Subagent A: Projdi všechny TODO komentáře v kódu a vyřeš je nebo 
    vytvoř GitHub issues pro ty, které jsou nad rámec tohoto PR
 2. Subagent B: Napiš unit testy pro všechny funkce bez test coverage
 3. Subagent C: Aktualizuj dokumentaci podle posledních změn v API
 
-Po dokončení mi dej souhrnný report, co každý udělal.
-</pre></div>
+Po dokončení mi dej souhrnný report, co každý udělal.</code></pre></div>
 
-<div class="callout rd">
-  <div class="callout-title">Upozornění k nákladům</div>
-  <p>Každý subagent spotřebovává tokeny samostatně. Tři paralelní subagenti = trojnásobná spotřeba oproti jednomu agentovi. Na <strong>Pro plánu ($20)</strong> limity se rychle vyčerpají. Subagenti jsou praktičtí na <strong>Max 20× ($200)</strong> nebo přes API s rozmyšleným nastavením.</p>
-</div>
+<div class="callout callout-danger"><span class="callout-icon" aria-hidden="true">⛔</span><div class="callout-body"><span class="callout-title">Upozornění k nákladům</span><p>Každý subagent spotřebovává tokeny samostatně. Tři paralelní subagenti = trojnásobná spotřeba oproti jednomu agentovi. Na <strong>Pro plánu ($20)</strong> se limity rychle vyčerpají. Subagenti jsou praktičtí na <strong>Max 20× ($200)</strong> nebo přes API s rozmyšleným nastavením.</p></div></div>
 
 <h2 id="paralelni">Paralelní zpracování</h2>
 
 <p>Největší silou agentů je paralelizace — spouštět více nezávislých úkolů současně, ne sekvenčně. Místo 3 hodin práce za sebou to může trvat 1 hodinu, pokud úkoly na sobě nezávisí.</p>
 
 <h3 id="kdy-paralelizace-dava-smysl">Kdy paralelizace dává smysl</h3>
-<ul class="tl">
+<ul>
   <li><strong>Nezávislé moduly</strong> — Refaktoring frontendu a backendu zároveň (pokud nesdílí rozhraní).</li>
   <li><strong>Generování testů</strong> — Každý subagent píše testy pro jinou část kódu.</li>
   <li><strong>Hromadná analýza</strong> — Review bezpečnosti v různých vrstvách aplikace současně.</li>
@@ -98,26 +68,24 @@ Po dokončení mi dej souhrnný report, co každý udělal.
 </ul>
 
 <h3 id="kdy-paralelizace-nedava-smysl">Kdy paralelizace nedává smysl</h3>
-<ul class="tl">
+<ul>
   <li><strong>Závislé kroky</strong> — Napsání kódu musí být před psaním testů.</li>
   <li><strong>Sdílené soubory</strong> — Dva agenti upravující stejný soubor způsobí konflikty.</li>
   <li><strong>Sekvenční migrace</strong> — Databázové migrace musí jít v pořadí.</li>
 </ul>
 
-<div class="cb"><div class="cb-label">Paralelní spuštění přes Git worktrees</div><pre>
-<span class="c"># Vytvoř izolované kopie projektu pro každého agenta</span>
-<span class="a">git</span> worktree add ../projekt-agent-a feature/agent-a
-<span class="a">git</span> worktree add ../projekt-agent-b feature/agent-b
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Paralelní spuštění přes Git worktrees</span></div><pre><code><span class="code-token-comment"># Vytvoř izolované kopie projektu pro každého agenta</span>
+<span class="code-token-command">git</span> worktree add ../projekt-agent-a feature/agent-a
+<span class="code-token-command">git</span> worktree add ../projekt-agent-b feature/agent-b
 
-<span class="c"># Spusť každého agenta v jeho worktree (v separátních terminálech)</span>
-<span class="c"># Terminál 1:</span>
-<span class="a">cd</span> ../projekt-agent-a && claude "Refaktoruj AuthService na JWT"
+<span class="code-token-comment"># Spusť každého agenta v jeho worktree (v separátních terminálech)</span>
+<span class="code-token-comment"># Terminál 1:</span>
+<span class="code-token-command">cd</span> ../projekt-agent-a && claude "Refaktoruj AuthService na JWT"
 
-<span class="c"># Terminál 2:</span>
-<span class="a">cd</span> ../projekt-agent-b && claude "Napiš E2E testy pro checkout flow"
+<span class="code-token-comment"># Terminál 2:</span>
+<span class="code-token-command">cd</span> ../projekt-agent-b && claude "Napiš E2E testy pro checkout flow"
 
-<span class="c"># Po dokončení merge přes standardní PR review</span>
-</pre></div>
+<span class="code-token-comment"># Po dokončení merge přes standardní PR review</span></code></pre></div>
 
 <h2 id="agent-teams">Agent Teams</h2>
 
@@ -125,7 +93,7 @@ Po dokončení mi dej souhrnný report, co každý udělal.
 <p>V rozhraní vidíte všechny aktivní agenty jako "karty" — každá ukazuje aktuální krok, spotřebu tokenů a stav. Můžete agenta pozastavit, upravit instrukce za běhu nebo ho úplně zastavit bez nutnosti přepínat terminály.</p>
 
 <h3 id="jak-nakonfigurovat-agent-team">Jak nakonfigurovat Agent Team</h3>
-<ul class="tl">
+<ul>
   <li>Otevřete Desktop App → New Team Session.</li>
   <li>Definujte <strong>orchestrátora</strong> — popište celkový cíl a přiložte context soubory.</li>
   <li>Přidejte <strong>agenty</strong> — každý dostane název, instrukce a přiřazený worktree nebo adresář.</li>
@@ -140,23 +108,21 @@ Po dokončení mi dej souhrnný report, co každý udělal.
 <h3 id="jak-routines-funguji">Jak Routines fungují</h3>
 <p>Routine je definovaná v Anthropic Console nebo přes API. Obsahuje: trigger (kdy spustit), instrukce pro agenta (co udělat), oprávnění (k jakým nástrojům a repozitářům má přístup) a notifikace (kam poslat výsledek).</p>
 
-<div class="cb"><div class="cb-label">Příklad Routine via API — každý den v 6:00</div><pre>
-<span class="k">POST</span> https://api.anthropic.com/v1/routines
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Příklad Routine via API — každý den v 6:00</span></div><pre><code><span class="code-token-key">POST</span> https://api.anthropic.com/v1/routines
 
 {
-  <span class="k">"name"</span>: <span class="v">"daily-security-scan"</span>,
-  <span class="k">"schedule"</span>: <span class="v">"0 6 * * *"</span>,
-  <span class="c">// spustí se každý den v 6:00</span>
-  <span class="k">"instructions"</span>: <span class="v">"Prohledej kód pro nové bezpečnostní zranitelnosti. Zkontroluj závislosti (npm audit). Vytvoř GitHub issue pro každý nalezený problém s prioritou High nebo Critical."</span>,
-  <span class="k">"repository"</span>: <span class="v">"github.com/moje-org/muj-projekt"</span>,
-  <span class="k">"notify"</span>: {
-    <span class="k">"slack_channel"</span>: <span class="v">"#security-alerts"</span>
+  <span class="code-token-key">"name"</span>: <span class="code-token-value">"daily-security-scan"</span>,
+  <span class="code-token-key">"schedule"</span>: <span class="code-token-value">"0 6 * * *"</span>,
+  <span class="code-token-comment">// spustí se každý den v 6:00</span>
+  <span class="code-token-key">"instructions"</span>: <span class="code-token-value">"Prohledej kód pro nové bezpečnostní zranitelnosti. Zkontroluj závislosti (npm audit). Vytvoř GitHub issue pro každý nalezený problém s prioritou High nebo Critical."</span>,
+  <span class="code-token-key">"repository"</span>: <span class="code-token-value">"github.com/moje-org/muj-projekt"</span>,
+  <span class="code-token-key">"notify"</span>: {
+    <span class="code-token-key">"slack_channel"</span>: <span class="code-token-value">"#security-alerts"</span>
   }
-}
-</pre></div>
+}</code></pre></div>
 
 <h3 id="prakticke-use-cases-pro-routines">Praktické use cases pro Routines</h3>
-<ul class="tl">
+<ul>
   <li><strong>Denní security scan</strong> — Kontrola závislostí a kódu pro zranitelnosti každé ráno.</li>
   <li><strong>Aktualizace dokumentace</strong> — Po každém mergi do main automaticky aktualizuj README a API docs.</li>
   <li><strong>Monitoring dead code</strong> — Každý týden najdi nepoužívané funkce a vytvoř cleanup issues.</li>
@@ -164,67 +130,58 @@ Po dokončení mi dej souhrnný report, co každý udělal.
   <li><strong>Dependency updates</strong> — Každé pondělí vytvoř PR s aktualizacemi závislostí (a rovnou otestuj, jestli build prochází).</li>
 </ul>
 
-<div class="callout gn">
-  <div class="callout-title">Praktický tip</div>
-  <p>Začněte s Routines na <strong>bezpečných, read-only úkolech</strong> — jako jsou analýzy nebo příprava reportů. Teprve až budete důvěřovat chování agenta, přidejte oprávnění pro zápis a vytváření PR. Vždy nastavte notifikaci o výsledku.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Praktický tip</span><p>Začněte s Routines na <strong>bezpečných, read-only úkolech</strong> — jako jsou analýzy nebo příprava reportů. Teprve až budete důvěřovat chování agenta, přidejte oprávnění pro zápis a vytváření PR. Vždy nastavte notifikaci o výsledku.</p></div></div>
 
 <h2 id="monitoring">Monitoring a řízení nákladů agentů</h2>
 
 <p>Agentní úlohy mohou spotřebovat překvapivě mnoho tokenů, protože každý krok v agentic smyčce znovu posílá celý kontext. Jedna refaktorizace tisíce souborů může stát desítky dolarů v API tokenech.</p>
 
 <h3 id="jak-sledovat-spotrebu">Jak sledovat spotřebu</h3>
-<div class="cb"><div class="cb-label">Sledování nákladů v session</div><pre>
-<span class="c"># V průběhu session</span>
-<span class="a">/stats</span>       <span class="c">-- Pro/Max: zobrazí využití vůči limitu</span>
-<span class="a">/cost</span>        <span class="c">-- API uživatelé: přesná cena v USD za session</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Sledování nákladů v session</span></div><pre><code><span class="code-token-comment"># V průběhu session</span>
+<span class="code-token-command">/stats</span>       <span class="code-token-comment">-- Pro/Max: zobrazí využití vůči limitu</span>
+<span class="code-token-command">/cost</span>        <span class="code-token-comment">-- API uživatelé: přesná cena v USD za session</span>
 
-<span class="c"># Po skončení session — záznam v logu</span>
-<span class="c"># macOS/Linux:</span>
+<span class="code-token-comment"># Po skončení session — záznam v logu</span>
+<span class="code-token-comment"># macOS/Linux:</span>
 cat ~/.claude/logs/session-$(date +%Y%m%d).json | grep total_tokens
 
-<span class="c"># Nástroj cc-usage pro historický přehled</span>
-npx cc-usage
-</pre></div>
+<span class="code-token-comment"># Nástroj cc-usage pro historický přehled</span>
+npx cc-usage</code></pre></div>
 
 <h3 id="limity-pro-agenty-jak-nastavit-strop">Limity pro agenty — jak nastavit strop</h3>
-<div class="cb"><div class="cb-label">.claude/settings.json — limity pro agentic runs</div><pre>
-{
-  <span class="k">"agentLimits"</span>: {
-    <span class="c">// Maximální počet kroků v jedné agentic smyčce</span>
-    <span class="k">"maxSteps"</span>: 50,
-    <span class="c">// Strop tokenů na jednu agentic session (API billing)</span>
-    <span class="k">"maxTokensPerSession"</span>: 500000,
-    <span class="c">// Zastavit a zeptat se uživatele při nejistotě</span>
-    <span class="k">"confirmOnUncertain"</span>: true
+<div class="code-block code-block-json"><div class="code-block-head"><span>.claude/settings.json — limity pro agentic runs</span></div><pre><code>{
+  <span class="code-token-key">"agentLimits"</span>: {
+    <span class="code-token-comment">// Maximální počet kroků v jedné agentic smyčce</span>
+    <span class="code-token-key">"maxSteps"</span>: 50,
+    <span class="code-token-comment">// Strop tokenů na jednu agentic session (API billing)</span>
+    <span class="code-token-key">"maxTokensPerSession"</span>: 500000,
+    <span class="code-token-comment">// Zastavit a zeptat se uživatele při nejistotě</span>
+    <span class="code-token-key">"confirmOnUncertain"</span>: true
   }
-}
-</pre></div>
+}</code></pre></div>
 
 <h2 id="kdy-pouzit">Kdy agenty použít — a kdy ne</h2>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Situace</th><th>Agenti vhodní?</th><th>Proč</th></tr></thead>
 <tbody>
-<tr><td>Refaktoring celého modulu</td><td style="color:var(--gn)">✓ Ano</td><td>Mnoho souborů, opakující se vzory</td></tr>
-<tr><td>Generování testů pro existující kód</td><td style="color:var(--gn)">✓ Ano</td><td>Jasný cíl, paralelizovatelné</td></tr>
-<tr><td>Hledání a oprava bezpečnostních chyb</td><td style="color:var(--gn)">✓ Ano</td><td>Systematické prohledávání kódu</td></tr>
-<tr><td>Migrace databázového schématu</td><td style="color:var(--ac)">⚠ Opatrně</td><td>Nevratné operace — vždy záloha první</td></tr>
-<tr><td>Ladění jednoho konkrétního bugu</td><td style="color:var(--rd)">✗ Ne</td><td>Interaktivní práce je efektivnější</td></tr>
-<tr><td>Návrh architektury</td><td style="color:var(--rd)">✗ Ne</td><td>Vyžaduje váš úsudek a iteraci</td></tr>
-<tr><td>Práce s produkcí bez zálohy</td><td style="color:var(--rd)">✗ Nikdy</td><td>Příliš vysoké riziko</td></tr>
+<tr><td>Refaktoring celého modulu</td><td><span class="tag tag-text tag-success">✓ Ano</span></td><td>Mnoho souborů, opakující se vzory</td></tr>
+<tr><td>Generování testů pro existující kód</td><td><span class="tag tag-text tag-success">✓ Ano</span></td><td>Jasný cíl, paralelizovatelné</td></tr>
+<tr><td>Hledání a oprava bezpečnostních chyb</td><td><span class="tag tag-text tag-success">✓ Ano</span></td><td>Systematické prohledávání kódu</td></tr>
+<tr><td>Migrace databázového schématu</td><td><span class="tag tag-text tag-warning">⚠ Opatrně</span></td><td>Nevratné operace — vždy záloha první</td></tr>
+<tr><td>Ladění jednoho konkrétního bugu</td><td><span class="tag tag-text tag-danger">✗ Ne</span></td><td>Interaktivní práce je efektivnější</td></tr>
+<tr><td>Návrh architektury</td><td><span class="tag tag-text tag-danger">✗ Ne</span></td><td>Vyžaduje váš úsudek a iteraci</td></tr>
+<tr><td>Práce s produkcí bez zálohy</td><td><span class="tag tag-text tag-danger">✗ Nikdy</span></td><td>Příliš vysoké riziko</td></tr>
 </tbody>
 </table></div>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

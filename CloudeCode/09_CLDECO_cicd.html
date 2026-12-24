@@ -1,39 +1,19 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>09 · CI/CD & Automatizace — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="09">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "uvod", "num": "9.1", "name": "Co je CI/CD a proč s Claude Code" },
-    { "id": "github-actions", "num": "9.2", "name": "Claude Code v GitHub Actions" },
-    { "id": "code-review", "num": "9.3", "name": "Automatické code review" },
-    { "id": "testy", "num": "9.4", "name": "Automatické generování testů" },
-    { "id": "dokumentace", "num": "9.5", "name": "Automatická aktualizace dokumentace" },
-    { "id": "routines", "num": "9.6", "name": "Cloud Routines v CI" },
-    { "id": "naklady", "num": "9.7", "name": "Náklady Claude v pipeline" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>CI/CD & Automatizace</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 09</div>
-      <h1>CI/CD & Automatizace</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>Claude Code není jen nástroj pro interaktivní práci — lze ho zapojit do celého pipeline jako automatizovaného účastníka, který code reviewuje, píše testy nebo generuje dokumentaci.</strong></p>
 
@@ -47,38 +27,34 @@
 
 <p>GitHub Actions je nejrozšířenější platforma pro CI/CD u GitHub projektů. Anthropic poskytuje oficiální GitHub Action pro Claude Code integraci.</p>
 
-<div class="callout bl">
-  <div class="callout-title">Předpoklad</div>
-  <p>Potřebujete Anthropic API klíč (ne předplatné). V GitHub repozitáři ho uložte jako secret: Settings → Secrets → New repository secret → <code>ANTHROPIC_API_KEY</code>.</p>
-</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Předpoklad</span><p>Potřebujete Anthropic API klíč (ne předplatné). V GitHub repozitáři ho uložte jako secret: Settings → Secrets → New repository secret → <code>ANTHROPIC_API_KEY</code>.</p></div></div>
 
 <h3 id="zakladni-workflow-soubor">Základní workflow soubor</h3>
-<div class="cb"><div class="cb-label">.github/workflows/claude-review.yml</div><pre>
-<span class="k">name:</span> <span class="v">Claude Code Review</span>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>.github/workflows/claude-review.yml</span></div><pre><code><span class="code-token-key">name:</span> <span class="code-token-value">Claude Code Review</span>
 
-<span class="k">on:</span>
-  <span class="k">pull_request:</span>
-    <span class="k">types:</span> <span class="v">[opened, synchronize]</span>
+<span class="code-token-key">on:</span>
+  <span class="code-token-key">pull_request:</span>
+    <span class="code-token-key">types:</span> <span class="code-token-value">[opened, synchronize]</span>
 
-<span class="k">jobs:</span>
-  <span class="k">claude-review:</span>
-    <span class="k">runs-on:</span> <span class="v">ubuntu-latest</span>
-    <span class="k">permissions:</span>
-      <span class="k">contents:</span> <span class="v">read</span>
-      <span class="k">pull-requests:</span> <span class="v">write</span>  <span class="c">// potřeba pro komentáře k PR</span>
+<span class="code-token-key">jobs:</span>
+  <span class="code-token-key">claude-review:</span>
+    <span class="code-token-key">runs-on:</span> <span class="code-token-value">ubuntu-latest</span>
+    <span class="code-token-key">permissions:</span>
+      <span class="code-token-key">contents:</span> <span class="code-token-value">read</span>
+      <span class="code-token-key">pull-requests:</span> <span class="code-token-value">write</span>  <span class="code-token-comment"># potřeba pro komentáře k PR</span>
 
-    <span class="k">steps:</span>
-      - <span class="k">uses:</span> <span class="v">actions/checkout@v4</span>
-        <span class="k">with:</span>
-          <span class="k">fetch-depth:</span> <span class="v">0</span>  <span class="c">// celá Git historie</span>
+    <span class="code-token-key">steps:</span>
+      - <span class="code-token-key">uses:</span> <span class="code-token-value">actions/checkout@v4</span>
+        <span class="code-token-key">with:</span>
+          <span class="code-token-key">fetch-depth:</span> <span class="code-token-value">0</span>  <span class="code-token-comment"># celá Git historie</span>
 
-      - <span class="k">name:</span> <span class="v">Claude Code Review</span>
-        <span class="k">uses:</span> <span class="v">anthropics/claude-code-action@v1</span>
-        <span class="k">with:</span>
-          <span class="k">anthropic_api_key:</span> <span class="v">${{ secrets.ANTHROPIC_API_KEY }}</span>
-          <span class="k">model:</span> <span class="v">claude-sonnet-4-6</span>
-          <span class="c">// Co má Claude udělat pro každý PR</span>
-          <span class="k">prompt:</span> |
+      - <span class="code-token-key">name:</span> <span class="code-token-value">Claude Code Review</span>
+        <span class="code-token-key">uses:</span> <span class="code-token-value">anthropics/claude-code-action@v1</span>
+        <span class="code-token-key">with:</span>
+          <span class="code-token-key">anthropic_api_key:</span> <span class="code-token-value">${{ secrets.ANTHROPIC_API_KEY }}</span>
+          <span class="code-token-key">model:</span> <span class="code-token-value">claude-sonnet-4-6</span>
+          <span class="code-token-comment"># Co má Claude udělat pro každý PR</span>
+          <span class="code-token-key">prompt:</span> |
             Zreviewuj změny v tomto PR. Zaměř se na:
             1. Potenciální bugy nebo logické chyby
             2. Bezpečnostní problémy (SQL injection, XSS, odhalení dat)
@@ -86,16 +62,14 @@
             4. Srozumitelnost a udržovatelnost kódu
             
             Přidej komentáře přímo k relevantním řádkům.
-            Pokud je PR v pořádku, napiš stručné schválení.
-</pre></div>
+            Pokud je PR v pořádku, napiš stručné schválení.</code></pre></div>
 
 <h2 id="code-review">Automatické code review — pokročilé nastavení</h2>
 
 <p>Základní review je jen začátek. Můžete Clauda nastavit jako specializovaného reviewera pro různé aspekty — bezpečnost, výkon, test coverage nebo dodržování konvencí týmu.</p>
 
 <h3 id="review-zamerene-na-bezpecnost">Review zaměřené na bezpečnost</h3>
-<div class="cb"><div class="cb-label">Prompt pro security review</div><pre>
-<span class="k">prompt:</span> |
+<div class="code-block code-block-text"><div class="code-block-head"><span>Prompt pro security review</span></div><pre><code><span class="code-token-key">prompt:</span> |
   Jsi bezpečnostní reviewer. Prohledej tento PR pro:
   
   **Kritické** (blokuje merge):
@@ -110,47 +84,43 @@
   - Logování citlivých dat
   
   Pro každý nález uveď: závažnost, řádek kódu, vysvětlení rizika, 
-  konkrétní oprava.
-</pre></div>
+  konkrétní oprava.</code></pre></div>
 
 <h3 id="claude-trigger-review-na-vyzadani">@claude trigger — review na vyžádání</h3>
 <p>Místo automatického review na každý PR můžete Clauda zavolat manuálně tagem v komentáři:</p>
-<div class="cb"><div class="cb-label">Volání Clauda v PR komentáři</div><pre>
-<span class="c">// Napište do komentáře PR:</span>
+<div class="code-block code-block-text"><div class="code-block-head"><span>Volání Clauda v PR komentáři</span></div><pre><code><span class="code-token-comment">// Napište do komentáře PR:</span>
 @claude zreviewuj bezpečnost změn v auth modulu
 
-<span class="c">// Nebo:</span>
+<span class="code-token-comment">// Nebo:</span>
 @claude napiš unit testy pro nové funkce v tomto PR
 
-<span class="c">// Nebo:</span>
-@claude vysvětli proč testy selhávají a jak to opravit
-</pre></div>
+<span class="code-token-comment">// Nebo:</span>
+@claude vysvětli proč testy selhávají a jak to opravit</code></pre></div>
 
 <h2 id="testy">Automatické generování testů</h2>
 
 <p>Claude Code dokáže generovat testy pro nový kód v každém PR — bez toho, aby to vývojář musel dělat ručně. To dramaticky zvyšuje test coverage bez přidané zátěže.</p>
 
-<div class="cb"><div class="cb-label">.github/workflows/generate-tests.yml</div><pre>
-<span class="k">name:</span> <span class="v">Generate Tests for New Code</span>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>.github/workflows/generate-tests.yml</span></div><pre><code><span class="code-token-key">name:</span> <span class="code-token-value">Generate Tests for New Code</span>
 
-<span class="k">on:</span>
-  <span class="k">pull_request:</span>
-    <span class="k">types:</span> <span class="v">[opened]</span>
+<span class="code-token-key">on:</span>
+  <span class="code-token-key">pull_request:</span>
+    <span class="code-token-key">types:</span> <span class="code-token-value">[opened]</span>
 
-<span class="k">jobs:</span>
-  <span class="k">generate-tests:</span>
-    <span class="k">runs-on:</span> <span class="v">ubuntu-latest</span>
-    <span class="k">steps:</span>
-      - <span class="k">uses:</span> <span class="v">actions/checkout@v4</span>
+<span class="code-token-key">jobs:</span>
+  <span class="code-token-key">generate-tests:</span>
+    <span class="code-token-key">runs-on:</span> <span class="code-token-value">ubuntu-latest</span>
+    <span class="code-token-key">steps:</span>
+      - <span class="code-token-key">uses:</span> <span class="code-token-value">actions/checkout@v4</span>
 
-      - <span class="k">name:</span> <span class="v">Nainstaluj závislosti</span>
-        <span class="k">run:</span> <span class="v">npm ci</span>
+      - <span class="code-token-key">name:</span> <span class="code-token-value">Nainstaluj závislosti</span>
+        <span class="code-token-key">run:</span> <span class="code-token-value">npm ci</span>
 
-      - <span class="k">name:</span> <span class="v">Generuj testy přes Claude</span>
-        <span class="k">uses:</span> <span class="v">anthropics/claude-code-action@v1</span>
-        <span class="k">with:</span>
-          <span class="k">anthropic_api_key:</span> <span class="v">${{ secrets.ANTHROPIC_API_KEY }}</span>
-          <span class="k">prompt:</span> |
+      - <span class="code-token-key">name:</span> <span class="code-token-value">Generuj testy přes Claude</span>
+        <span class="code-token-key">uses:</span> <span class="code-token-value">anthropics/claude-code-action@v1</span>
+        <span class="code-token-key">with:</span>
+          <span class="code-token-key">anthropic_api_key:</span> <span class="code-token-value">${{ secrets.ANTHROPIC_API_KEY }}</span>
+          <span class="code-token-key">prompt:</span> |
             Podívej se na změněné soubory v tomto PR.
             Pro každou novou funkci nebo metodu bez testu:
             1. Napiš unit testy (Jest/Vitest syntax)
@@ -159,43 +129,42 @@
             4. Ověř že testy procházejí (npm test)
             
             Pokud testy selhávají, oprav kód nebo testy
-            dokud vše neprochází.
-</pre></div>
+            dokud vše neprochází.</code></pre></div>
 
 <h2 id="dokumentace">Automatická aktualizace dokumentace</h2>
 
 <p>Zastarávání dokumentace je klasický problém. Claude Code ho může řešit automaticky — při každém mergi do main zkontroluje, jestli se změnilo API nebo chování funkcí, a aktualizuje dokumentaci.</p>
 
-<div class="cb"><div class="cb-label">.github/workflows/update-docs.yml</div><pre>
-<span class="k">on:</span>
-  <span class="k">push:</span>
-    <span class="k">branches:</span> <span class="v">[main]</span>
-    <span class="k">paths:</span>
-      - <span class="v">'src/**'</span>           <span class="c">// spustí se jen při změně kódu</span>
-      - <span class="v">'!src/**/*.test.*'</span>  <span class="c">// ale ne při změně testů</span>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>.github/workflows/update-docs.yml</span></div><pre><code><span class="code-token-key">on:</span>
+  <span class="code-token-key">push:</span>
+    <span class="code-token-key">branches:</span> <span class="code-token-value">[main]</span>
+    <span class="code-token-key">paths:</span>
+      - <span class="code-token-value">'src/**'</span>           <span class="code-token-comment"># spustí se jen při změně kódu</span>
+      - <span class="code-token-value">'!src/**/*.test.*'</span>  <span class="code-token-comment"># ale ne při změně testů</span>
 
-<span class="k">jobs:</span>
-  <span class="k">update-docs:</span>
-    <span class="k">steps:</span>
-      - <span class="k">name:</span> <span class="v">Aktualizuj dokumentaci</span>
-        <span class="k">uses:</span> <span class="v">anthropics/claude-code-action@v1</span>
-        <span class="k">with:</span>
-          <span class="k">anthropic_api_key:</span> <span class="v">${{ secrets.ANTHROPIC_API_KEY }}</span>
-          <span class="k">prompt:</span> |
+<span class="code-token-key">jobs:</span>
+  <span class="code-token-key">update-docs:</span>
+    <span class="code-token-key">runs-on:</span> <span class="code-token-value">ubuntu-latest</span>
+    <span class="code-token-key">steps:</span>
+      - <span class="code-token-key">uses:</span> <span class="code-token-value">actions/checkout@v4</span>
+      - <span class="code-token-key">name:</span> <span class="code-token-value">Aktualizuj dokumentaci</span>
+        <span class="code-token-key">uses:</span> <span class="code-token-value">anthropics/claude-code-action@v1</span>
+        <span class="code-token-key">with:</span>
+          <span class="code-token-key">anthropic_api_key:</span> <span class="code-token-value">${{ secrets.ANTHROPIC_API_KEY }}</span>
+          <span class="code-token-key">prompt:</span> |
             Porovnej změny od posledního commitu se soubory v docs/.
             Aktualizuj dokumentaci kde:
             - Přibyla nová funkce nebo parametr
             - Změnilo se chování nebo návratová hodnota
             - Byl opravený popsaný bug
             
-            Commitni změny v docs/ se zprávou "docs: auto-update"
-</pre></div>
+            Commitni změny v docs/ se zprávou "docs: auto-update"</code></pre></div>
 
 <h2 id="routines">Cloud Routines v CI kontextu</h2>
 
 <p>Cloud Routines (viz díl 06) lze kombinovat s GitHub Actions — Routine spustí agenta, který vytvoří PR s návrhem změn, a GitHub Actions PR automaticky otestuje.</p>
 
-<ul class="tl">
+<ul>
   <li><strong>Dependency updates Routine</strong> — každé pondělí Claude vytvoří PR s aktualizovanými závislostmi → GitHub Actions otestuje build → pokud testy prochází, PR jde automaticky do review.</li>
   <li><strong>Security scan Routine</strong> — každou noc prohledá závislosti → při nálezu High/Critical vytvoří GitHub Issue nebo PR s opravou.</li>
   <li><strong>Code quality Routine</strong> — každý pátek projde kód a navrhne refaktoring → vytvoří PR s komentářem "Tech debt — nízká priorita".</li>
@@ -205,20 +174,15 @@
 
 <p>Každý spuštěný workflow spotřebovává API tokeny. Pro tým s 10 vývojáři a 20 PR týdně se náklady rychle sčítají.</p>
 
-<div class="callout">
-  <div class="callout-title">Kalkulace příkladu</div>
-  <p>Review jednoho PR (průměr 500 řádků kódu) spotřebuje zhruba 50 000–100 000 tokenů na Sonnet 4.6 ($3/MTok input). To je $0.15–0.30 na review. Při 20 PR týdně = $3–6 týdně = $12–24 měsíčně. Rozumné — ale nastavte monthly cap v Anthropic Console pro jistotu.</p>
-</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Kalkulace příkladu</span><p>Review jednoho PR (průměr 500 řádků kódu) spotřebuje zhruba 50 000–100 000 tokenů na Sonnet 4.6 ($3/MTok input). To je $0.15–0.30 na review. Při 20 PR týdně = $3–6 týdně = $12–24 měsíčně. Rozumné — ale nastavte monthly cap v Anthropic Console pro jistotu.</p></div></div>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

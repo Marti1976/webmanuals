@@ -1,39 +1,19 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>05 · Pokročilé — CLDECO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLDECO · Průvodce Claude Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="05">
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "mcp", "num": "5.1", "name": "MCP servery" },
-    { "id": "hooks", "num": "5.2", "name": "Hooks" },
-    { "id": "vlastni-prikazy", "num": "5.3", "name": "Vlastní příkazy" },
-    { "id": "skills", "num": "5.4", "name": "Skills" },
-    { "id": "worktrees", "num": "5.5", "name": "Git worktrees" },
-    { "id": "thinking", "num": "5.6", "name": "Extended Thinking" },
-    { "id": "claudeignore", "num": "5.7", "name": ".claudeignore" }
-  ]
-}
-</script>
-
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
+  <h1>Pokročilé</h1>
+</header>
 
-<div class="container">
-  <div class="main-content">
-
-    <div class="page-header">
-      <div class="page-num">DÍL 05</div>
-      <h1>Pokročilé</h1>
-    </div>
-
-    <div class="content">
 
 <p><strong>MCP servery pro napojení na externí systémy, hooks pro automatizaci, vlastní příkazy a Skills pro opakované workflow, Git worktrees a ovládání Extended thinking.</strong></p>
 
@@ -43,116 +23,105 @@
 <p>MCP server je malý program (lokální nebo vzdálený), který Claudovi zpřístupňuje sadu nástrojů. Anthropic a komunita poskytují servery pro desítky populárních služeb — a nové přibývají každý týden.</p>
 
 <h3 id="popularni-mcp-servery">Populární MCP servery</h3>
-<div class="mcp-grid">
-  <div class="mcp-card"><div class="mcp-card-name">filesystem</div><div class="mcp-card-desc">Rozšířený přístup k souborům mimo projekt, rekurzivní vyhledávání</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">github</div><div class="mcp-card-desc">Issues, PRs, releases, komentáře — vše přes GitHub API</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">postgres</div><div class="mcp-card-desc">Přímé SQL dotazy na PostgreSQL databázi</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">sqlite</div><div class="mcp-card-desc">Lokální SQLite databáze — bez nutnosti serveru</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">brave-search</div><div class="mcp-card-desc">Webové vyhledávání přímo ze session</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">puppeteer</div><div class="mcp-card-desc">Ovládání prohlížeče, screenshoty, web scraping</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">slack</div><div class="mcp-card-desc">Čtení a posílání zpráv na Slacku</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">memory</div><div class="mcp-card-desc">Persistentní paměť mezi sessions (key-value store)</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">linear</div><div class="mcp-card-desc">Správa issues, projects a workflows v Linear</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">jira</div><div class="mcp-card-desc">Tickety a workflows v Atlassian Jira</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">notion</div><div class="mcp-card-desc">Čtení a zápis do Notion dokumentů a databází</div></div>
-  <div class="mcp-card"><div class="mcp-card-name">docker</div><div class="mcp-card-desc">Správa kontejnerů, images a volumes</div></div>
+<div class="card-grid">
+  <div class="card card-simple"><span class="card-title">filesystem</span><span class="card-text">Rozšířený přístup k souborům mimo projekt, rekurzivní vyhledávání</span></div>
+  <div class="card card-simple"><span class="card-title">github</span><span class="card-text">Issues, PRs, releases, komentáře — vše přes GitHub API</span></div>
+  <div class="card card-simple"><span class="card-title">postgres</span><span class="card-text">Přímé SQL dotazy na PostgreSQL databázi</span></div>
+  <div class="card card-simple"><span class="card-title">sqlite</span><span class="card-text">Lokální SQLite databáze — bez nutnosti serveru</span></div>
+  <div class="card card-simple"><span class="card-title">brave-search</span><span class="card-text">Webové vyhledávání přímo ze session</span></div>
+  <div class="card card-simple"><span class="card-title">puppeteer</span><span class="card-text">Ovládání prohlížeče, screenshoty, web scraping</span></div>
+  <div class="card card-simple"><span class="card-title">slack</span><span class="card-text">Čtení a posílání zpráv na Slacku</span></div>
+  <div class="card card-simple"><span class="card-title">memory</span><span class="card-text">Persistentní paměť mezi sessions (key-value store)</span></div>
+  <div class="card card-simple"><span class="card-title">linear</span><span class="card-text">Správa issues, projects a workflows v Linear</span></div>
+  <div class="card card-simple"><span class="card-title">jira</span><span class="card-text">Tickety a workflows v Atlassian Jira</span></div>
+  <div class="card card-simple"><span class="card-title">notion</span><span class="card-text">Čtení a zápis do Notion dokumentů a databází</span></div>
+  <div class="card card-simple"><span class="card-title">docker</span><span class="card-text">Správa kontejnerů, images a volumes</span></div>
 </div>
 
 <h3 id="mcp-konfig">Jak nakonfigurovat MCP server</h3>
-<div class="cb"><div class="cb-label">.claude/settings.json — přidání MCP serverů</div><pre>
-{
-  <span class="k">"mcpServers"</span>: {
+<div class="code-block code-block-json"><div class="code-block-head"><span>.claude/settings.json — přidání MCP serverů</span></div><pre><code>{
+  <span class="code-token-key">"mcpServers"</span>: {
 
-    <span class="c">// GitHub — vyžaduje Personal Access Token</span>
-    <span class="k">"github"</span>: {
-      <span class="k">"command"</span>: <span class="v">"npx"</span>,
-      <span class="k">"args"</span>: [<span class="v">"-y"</span>, <span class="v">"@modelcontextprotocol/server-github"</span>],
-      <span class="k">"env"</span>: {
-        <span class="k">"GITHUB_TOKEN"</span>: <span class="v">"ghp_váš_token"</span>
+    <span class="code-token-comment">// GitHub — vyžaduje Personal Access Token</span>
+    <span class="code-token-key">"github"</span>: {
+      <span class="code-token-key">"command"</span>: <span class="code-token-value">"npx"</span>,
+      <span class="code-token-key">"args"</span>: [<span class="code-token-value">"-y"</span>, <span class="code-token-value">"@modelcontextprotocol/server-github"</span>],
+      <span class="code-token-key">"env"</span>: {
+        <span class="code-token-key">"GITHUB_TOKEN"</span>: <span class="code-token-value">"ghp_váš_token"</span>
       }
     },
 
-    <span class="c">// PostgreSQL — lokální nebo vzdálená DB</span>
-    <span class="k">"postgres"</span>: {
-      <span class="k">"command"</span>: <span class="v">"npx"</span>,
-      <span class="k">"args"</span>: [<span class="v">"-y"</span>, <span class="v">"@modelcontextprotocol/server-postgres"</span>,
-               <span class="v">"postgresql://localhost/myapp_dev"</span>]
+    <span class="code-token-comment">// PostgreSQL — lokální nebo vzdálená DB</span>
+    <span class="code-token-key">"postgres"</span>: {
+      <span class="code-token-key">"command"</span>: <span class="code-token-value">"npx"</span>,
+      <span class="code-token-key">"args"</span>: [<span class="code-token-value">"-y"</span>, <span class="code-token-value">"@modelcontextprotocol/server-postgres"</span>,
+               <span class="code-token-value">"postgresql://localhost/myapp_dev"</span>]
     },
 
-    <span class="c">// Brave Search — API klíč z brave.com/search/api</span>
-    <span class="k">"brave-search"</span>: {
-      <span class="k">"command"</span>: <span class="v">"npx"</span>,
-      <span class="k">"args"</span>: [<span class="v">"-y"</span>, <span class="v">"@modelcontextprotocol/server-brave-search"</span>],
-      <span class="k">"env"</span>: {
-        <span class="k">"BRAVE_API_KEY"</span>: <span class="v">"váš_api_klíč"</span>
+    <span class="code-token-comment">// Brave Search — API klíč z brave.com/search/api</span>
+    <span class="code-token-key">"brave-search"</span>: {
+      <span class="code-token-key">"command"</span>: <span class="code-token-value">"npx"</span>,
+      <span class="code-token-key">"args"</span>: [<span class="code-token-value">"-y"</span>, <span class="code-token-value">"@modelcontextprotocol/server-brave-search"</span>],
+      <span class="code-token-key">"env"</span>: {
+        <span class="code-token-key">"BRAVE_API_KEY"</span>: <span class="code-token-value">"váš_api_klíč"</span>
       }
     }
   }
-}
-</pre></div>
+}</code></pre></div>
 
 <p>Po přidání do settings.json restartujte Claude Code. Server se spustí automaticky a Claude bude mít přístup k jeho nástrojům. Ověřte funkčnost příkazem jako: <em>"Jaké jsou otevřené issues v mém GitHub repozitáři?"</em></p>
 
-<div class="callout bl">
-  <div class="callout-title">Kde najít MCP servery</div>
-  <p>Oficiální seznam: <strong>modelcontextprotocol.io/servers</strong>. Komunitní servery: GitHub hledání "mcp-server". Claude.ai má připravené vizuální konektory pro Gmail, Google Calendar, Google Drive a Slack — stačí kliknout "Connect" v nastavení.</p>
-</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body"><span class="callout-title">Kde najít MCP servery</span><p>Oficiální seznam: <strong>modelcontextprotocol.io/servers</strong>. Komunitní servery: GitHub hledání "mcp-server". Claude.ai má připravené vizuální konektory pro Gmail, Google Calendar, Google Drive a Slack — stačí kliknout "Connect" v nastavení.</p></div></div>
 
 <h2 id="hooks">Hooks — automatizace kolem akcí Clauda</h2>
 
 <p>Hooks jsou shell příkazy nebo skripty, které se automaticky spustí před nebo po tom, co Claude provede určitou akci. Umožňují validaci, notifikace, formátování a integraci s externími systémy — bez nutnosti psát to do každého promptu.</p>
 
 <h3 id="hooks-typy">Typy hooks a jejich použití</h3>
-<div class="cb"><div class="cb-label">.claude/settings.json — hooks konfigurace</div><pre>
-{
-  <span class="k">"hooks"</span>: {
+<div class="code-block code-block-json"><div class="code-block-head"><span>.claude/settings.json — hooks konfigurace</span></div><pre><code>{
+  <span class="code-token-key">"hooks"</span>: {
 
-    <span class="c">// Před zápisem souboru — automatický lint</span>
-    <span class="k">"PreToolUse"</span>: [
+    <span class="code-token-comment">// Před zápisem souboru — automatický lint</span>
+    <span class="code-token-key">"PreToolUse"</span>: [
       {
-        <span class="k">"matcher"</span>: <span class="v">"Write"</span>,
-        <span class="k">"hooks"</span>: [{
-          <span class="k">"type"</span>: <span class="v">"command"</span>,
-          <span class="k">"command"</span>: <span class="v">"npm run lint --fix"</span>
+        <span class="code-token-key">"matcher"</span>: <span class="code-token-value">"Write"</span>,
+        <span class="code-token-key">"hooks"</span>: [{
+          <span class="code-token-key">"type"</span>: <span class="code-token-value">"command"</span>,
+          <span class="code-token-key">"command"</span>: <span class="code-token-value">"npm run lint --fix"</span>
         }]
       }
     ],
 
-    <span class="c">// Po bash příkazu — notifikace po dlouhém buildu</span>
-    <span class="k">"PostToolUse"</span>: [
+    <span class="code-token-comment">// Po bash příkazu — notifikace po dlouhém buildu</span>
+    <span class="code-token-key">"PostToolUse"</span>: [
       {
-        <span class="k">"matcher"</span>: <span class="v">"Bash(npm run build)"</span>,
-        <span class="k">"hooks"</span>: [{
-          <span class="k">"type"</span>: <span class="v">"command"</span>,
-          <span class="k">"command"</span>: <span class="v">"osascript -e 'display notification \"Build hotov\" with title \"Claude Code\"'"</span>
+        <span class="code-token-key">"matcher"</span>: <span class="code-token-value">"Bash(npm run build)"</span>,
+        <span class="code-token-key">"hooks"</span>: [{
+          <span class="code-token-key">"type"</span>: <span class="code-token-value">"command"</span>,
+          <span class="code-token-key">"command"</span>: <span class="code-token-value">"osascript -e 'display notification \"Build hotov\" with title \"Claude Code\"'"</span>
         }]
       }
     ],
 
-    <span class="c">// Při ukončení session — reminder na commit</span>
-    <span class="k">"Stop"</span>: [
+    <span class="code-token-comment">// Při ukončení session — reminder na commit</span>
+    <span class="code-token-key">"Stop"</span>: [
       {
-        <span class="k">"hooks"</span>: [{
-          <span class="k">"type"</span>: <span class="v">"command"</span>,
-          <span class="k">"command"</span>: <span class="v">"git status --short && echo 'Nezapomeňte commitnout!'"</span>
+        <span class="code-token-key">"hooks"</span>: [{
+          <span class="code-token-key">"type"</span>: <span class="code-token-value">"command"</span>,
+          <span class="code-token-key">"command"</span>: <span class="code-token-value">"git status --short && echo 'Nezapomeňte commitnout!'"</span>
         }]
       }
     ]
   }
-}
-</pre></div>
+}</code></pre></div>
 
-<div class="callout gn">
-  <div class="callout-title">Praktické use cases pro hooks</div>
-  <p>Automatický <code>prettier</code> po každém zápisu souboru · Slack notifikace po dokončení agentic tasku · Zápis do logu, které soubory Claude změnil · Automatické spuštění testů po každém <code>Write</code> · Upozornění na mobilu když dlouhý build skončí.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Praktické use cases pro hooks</span><p>Automatický <code>prettier</code> po každém zápisu souboru · Slack notifikace po dokončení agentic tasku · Zápis do logu, které soubory Claude změnil · Automatické spuštění testů po každém <code>Write</code> · Upozornění na mobilu, když dlouhý build skončí.</p></div></div>
 
 <h2 id="vlastni-prikazy">Vlastní slash příkazy</h2>
 
 <p>Vlastní příkazy jsou Markdown soubory v adresáři <code>.claude/commands/</code>. Jejich název (bez <code>.md</code>) se stane příkazem. Jsou skvělé pro opakující se workflow specifické pro váš projekt — code review podle vašich standardů, release checklist, onboarding skript.</p>
 
-<div class="cb"><div class="cb-label">.claude/commands/review.md — příkaz /review</div><pre>
-<span class="c"># /review — Code review podle týmových standardů</span>
+<div class="code-block code-block-text"><div class="code-block-head"><span>.claude/commands/review.md — příkaz /review</span></div><pre><code><span class="code-token-comment"># /review — Code review podle týmových standardů</span>
 
 Proveď code review aktuálních změn oproti main větvi.
 
@@ -170,28 +139,24 @@ Zkontroluj tyto oblasti a pro každý nález uveď:
 5. Konvence — dodržení standardů z CLAUDE.md
 
 Pokud je $ARGUMENTS zadán, reviewuj pouze daný soubor.
-Výstup: stručný souhrn + seznam konkrétních problémů.
-</pre></div>
+Výstup: stručný souhrn + seznam konkrétních problémů.</code></pre></div>
 
-<div class="cb"><div class="cb-label">Použití vlastních příkazů</div><pre>
-<span class="c"># Review všech změn</span>
-<span class="a">/review</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Použití vlastních příkazů</span></div><pre><code><span class="code-token-comment"># Review všech změn</span>
+<span class="code-token-command">/review</span>
 
-<span class="c"># Review konkrétního souboru ($ARGUMENTS v příkazu)</span>
-<span class="a">/review</span> src/auth/login.ts
+<span class="code-token-comment"># Review konkrétního souboru ($ARGUMENTS v příkazu)</span>
+<span class="code-token-command">/review</span> src/auth/login.ts
 
-<span class="c"># Další příklady příkazů k vytvoření:</span>
-<span class="c"># /release  — release checklist (build, testy, tag, changelog)</span>
-<span class="c"># /onboard  — úvod projektu pro nového vývojáře</span>
-<span class="c"># /perf     — analýza výkonu aktuální stránky</span>
-<span class="c"># /docs     — aktualizace dokumentace pro změněné funkce</span>
-</pre></div>
+<span class="code-token-comment"># Další příklady příkazů k vytvoření:</span>
+<span class="code-token-comment"># /release  — release checklist (build, testy, tag, changelog)</span>
+<span class="code-token-comment"># /onboard  — úvod projektu pro nového vývojáře</span>
+<span class="code-token-comment"># /perf     — analýza výkonu aktuální stránky</span>
+<span class="code-token-comment"># /docs     — aktualizace dokumentace pro změněné funkce</span></code></pre></div>
 
 <h2 id="skills">Skills — znalostní moduly pro opakované postupy</h2>
 
 <p>Skills jsou strukturované Markdown soubory, které předávají Claudovi specifické technické znalosti nebo step-by-step postupy. Na rozdíl od CLAUDE.md jsou modulární — načtete je jen když je potřebujete, ne při každé session.</p>
-<div class="cb"><div class="cb-label">.claude/skills/deploy.md — skill pro nasazení</div><pre>
-<span class="c"># Deploy Skill — postup nasazení na produkci</span>
+<div class="code-block code-block-text"><div class="code-block-head"><span>.claude/skills/deploy.md — skill pro nasazení</span></div><pre><code><span class="code-token-comment"># Deploy Skill — postup nasazení na produkci</span>
 
 ## Předpoklady
 Zkontroluj před začátkem:
@@ -208,101 +173,89 @@ Zkontroluj před začátkem:
 
 ## Rollback
 Pokud deploy selže nebo Sentry ukáže spike errorů:
-`vercel rollback` nebo ve Vercel Dashboard → Deployments → Revert
-</pre></div>
+`vercel rollback` nebo ve Vercel Dashboard → Deployments → Revert</code></pre></div>
 
 <h2 id="worktrees">Git worktrees — paralelní práce</h2>
 
 <p>Git worktrees umožňují mít více větví projektu naklonovaných současně, každou ve vlastním adresáři. Claude Code to využívá pro izolované paralelní sessions — změny v jedné větvi neovlivní ostatní.</p>
-<div class="cb"><div class="cb-label">Worktrees — základní použití</div><pre>
-<span class="c"># Vytvoření worktree pro novou feature</span>
-<span class="a">git</span> worktree add ../projekt-feature feature/dark-mode
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Worktrees — základní použití</span></div><pre><code><span class="code-token-comment"># Vytvoření worktree pro novou feature</span>
+<span class="code-token-command">git</span> worktree add ../projekt-feature feature/dark-mode
 
-<span class="c"># Spuštění Claude Code v tomto worktree</span>
-<span class="a">cd</span> ../projekt-feature && <span class="a">claude</span>
+<span class="code-token-comment"># Spuštění Claude Code v tomto worktree</span>
+<span class="code-token-command">cd</span> ../projekt-feature && <span class="code-token-command">claude</span>
 
-<span class="c"># Paralelně v dalším terminálu — jiný úkol, jiná větev</span>
-<span class="a">git</span> worktree add ../projekt-bugfix hotfix/login-bug
-<span class="a">cd</span> ../projekt-bugfix && <span class="a">claude</span>
+<span class="code-token-comment"># Paralelně v dalším terminálu — jiný úkol, jiná větev</span>
+<span class="code-token-command">git</span> worktree add ../projekt-bugfix hotfix/login-bug
+<span class="code-token-command">cd</span> ../projekt-bugfix && <span class="code-token-command">claude</span>
 
-<span class="c"># Výpis všech aktivních worktrees</span>
-<span class="a">git</span> worktree list
+<span class="code-token-comment"># Výpis všech aktivních worktrees</span>
+<span class="code-token-command">git</span> worktree list
 
-<span class="c"># Úklid po mergi</span>
-<span class="a">git</span> worktree remove ../projekt-feature
-</pre></div>
+<span class="code-token-comment"># Úklid po mergi</span>
+<span class="code-token-command">git</span> worktree remove ../projekt-feature</code></pre></div>
 
-<div class="callout gn">
-  <div class="callout-title">Desktop App + Worktrees = magie</div>
-  <p>Desktop App (od dubna 2026) vytváří worktrees automaticky pro každou paralelní session. Nemusíte nic ručně konfigurovat — klikněte "New Parallel Session", zadejte úkol a Desktop App zajistí izolaci. Výsledky pak slučujete přes standardní PR review.</p>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body"><span class="callout-title">Desktop App + Worktrees = magie</span><p>Desktop App (od dubna 2026) vytváří worktrees automaticky pro každou paralelní session. Nemusíte nic ručně konfigurovat — klikněte "New Parallel Session", zadejte úkol a Desktop App zajistí izolaci. Výsledky pak slučujete přes standardní PR review.</p></div></div>
 
 <h2 id="thinking">Extended Thinking — kdy pomáhá a kdy jen stojí</h2>
 
 <p>Extended thinking dává Claudovi prostor "přemýšlet" před odpovědí — interně prochází kroky řešení, zvažuje alternativy a kontroluje svou logiku. Výsledkem je kvalitnější odpověď na složité problémy.</p>
 <p>Háček: thinking tokeny se účtují jako <strong>output tokeny</strong> ($25/MTok na Opus 4.7). Na jednoduchých úkolech to nepřidá žádnou hodnotu — ale stojí vás to 20–50 % extra.</p>
 
-<div class="tw"><table>
+<div class="table-scroll"><table>
 <thead><tr><th>Úkol</th><th>Thinking potřeba?</th><th>Doporučení</th></tr></thead>
 <tbody>
-<tr><td>Návrh systémové architektury</td><td style="color:var(--gn)">✓ Ano</td><td><code>/effort high</code></td></tr>
-<tr><td>Debugging záhadného bugu</td><td style="color:var(--gn)">✓ Ano</td><td><code>/effort medium</code></td></tr>
-<tr><td>Psaní unit testů</td><td style="color:var(--rd)">✗ Ne</td><td><code>/effort low</code></td></tr>
-<tr><td>Přejmenování proměnných</td><td style="color:var(--rd)">✗ Ne</td><td><code>/effort low</code></td></tr>
-<tr><td>Code review</td><td style="color:var(--ac)">⚡ Záleží</td><td><code>/effort medium</code></td></tr>
-<tr><td>Generování dokumentace</td><td style="color:var(--rd)">✗ Ne</td><td><code>/effort low</code></td></tr>
+<tr><td>Návrh systémové architektury</td><td><span class="tag tag-text tag-success">✓ Ano</span></td><td><code>/effort high</code></td></tr>
+<tr><td>Debugging záhadného bugu</td><td><span class="tag tag-text tag-success">✓ Ano</span></td><td><code>/effort medium</code></td></tr>
+<tr><td>Psaní unit testů</td><td><span class="tag tag-text tag-danger">✗ Ne</span></td><td><code>/effort low</code></td></tr>
+<tr><td>Přejmenování proměnných</td><td><span class="tag tag-text tag-danger">✗ Ne</span></td><td><code>/effort low</code></td></tr>
+<tr><td>Code review</td><td><span class="tag tag-text tag-warning">⚡ Záleží</span></td><td><code>/effort medium</code></td></tr>
+<tr><td>Generování dokumentace</td><td><span class="tag tag-text tag-danger">✗ Ne</span></td><td><code>/effort low</code></td></tr>
 </tbody>
 </table></div>
 
-<div class="cb"><div class="cb-label">Ovládání thinking tokenů</div><pre>
-<span class="c">## Globální strop v ENV (doporučeno vždy nastavit)</span>
+<div class="code-block code-block-bash"><div class="code-block-head"><span>Ovládání thinking tokenů</span></div><pre><code><span class="code-token-comment">## Globální strop v ENV (doporučeno vždy nastavit)</span>
 export MAX_THINKING_TOKENS=8000
 
-<span class="c">## V session — přepínání úrovně</span>
-<span class="a">/effort</span> low     <span class="c">-- minimum, rychlé odpovědi</span>
-<span class="a">/effort</span> medium  <span class="c">-- vyvážené (výchozí)</span>
-<span class="a">/effort</span> high    <span class="c">-- maximum — jen pro opravdu těžké úkoly</span>
+<span class="code-token-comment">## V session — přepínání úrovně</span>
+<span class="code-token-command">/effort</span> low     <span class="code-token-comment">-- minimum, rychlé odpovědi</span>
+<span class="code-token-command">/effort</span> medium  <span class="code-token-comment">-- vyvážené (výchozí)</span>
+<span class="code-token-command">/effort</span> high    <span class="code-token-comment">-- maximum — jen pro opravdu těžké úkoly</span>
 
-<span class="c">## Vypnutí pro celou session</span>
-<span class="a">/config</span> thinking: false
-</pre></div>
+<span class="code-token-comment">## Vypnutí pro celou session</span>
+<span class="code-token-command">/config</span> thinking: false</code></pre></div>
 
 <h2 id="claudeignore">.claudeignore — co Claude nemá číst</h2>
 
 <p>Soubor <code>.claudeignore</code> v kořeni projektu říká Claude Code, které soubory a adresáře má ignorovat při čtení projektu. Funguje stejně jako <code>.gitignore</code>. Klíčové pro bezpečnost (ignorovat <code>.env</code>) a výkon (ignorovat build výstupy).</p>
-<div class="cb"><div class="cb-label">.claudeignore — doporučená konfigurace</div><pre>
-<span class="c"># Citlivé soubory</span>
-<span class="v">.env</span>
-<span class="v">.env.*</span>
-<span class="v">*.pem</span>
-<span class="v">*.key</span>
+<div class="code-block code-block-text"><div class="code-block-head"><span>.claudeignore — doporučená konfigurace</span></div><pre><code><span class="code-token-comment"># Citlivé soubory</span>
+<span class="code-token-value">.env</span>
+<span class="code-token-value">.env.*</span>
+<span class="code-token-value">*.pem</span>
+<span class="code-token-value">*.key</span>
 
-<span class="c"># Build výstupy — zbytečně zvětšují kontext</span>
-<span class="v">.next/</span>
-<span class="v">dist/</span>
-<span class="v">build/</span>
-<span class="v">node_modules/</span>
+<span class="code-token-comment"># Build výstupy — zbytečně zvětšují kontext</span>
+<span class="code-token-value">.next/</span>
+<span class="code-token-value">dist/</span>
+<span class="code-token-value">build/</span>
+<span class="code-token-value">node_modules/</span>
 
-<span class="c"># Logy a dumps</span>
-<span class="v">*.log</span>
-<span class="v">logs/</span>
-<span class="v">dumps/</span>
+<span class="code-token-comment"># Logy a dumps</span>
+<span class="code-token-value">*.log</span>
+<span class="code-token-value">logs/</span>
+<span class="code-token-value">dumps/</span>
 
-<span class="c"># Velké datové soubory</span>
-<span class="v">*.csv</span>
-<span class="v">*.json.bak</span>
-<span class="v">fixtures/large/</span>
-</pre></div>
+<span class="code-token-comment"># Velké datové soubory</span>
+<span class="code-token-value">*.csv</span>
+<span class="code-token-value">*.json.bak</span>
+<span class="code-token-value">fixtures/large/</span></code></pre></div>
 
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
-</div>
-
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
-
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>
