@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raspberry Pi 3 B+ &amp; Home Assistant</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="main-content">
+<p><a href="../00_raspberry_index.html#prilohy">← Zpět na úvod</a></p>
+<h1>Kontrolní seznam při instalaci Raspberry Pi 3 B+ s Home Assistantem</h1>
+<p>Použití: při instalaci podle manuálu odškrtávej a do pole „zapiš“ doplň, co skutečně vidíš. Položky jsou věci, které se z textu nedaly ověřit předem (odkaz v závorce vede na kapitolu manuálu).</p>
+<h2 id="priprava">Příprava a první start (04, 05)</h2>
+<ul class="checklist checklist-square" id="install-1">
+<li><span>V Raspberry Pi Imageru je položka Home Assistant OS pro Raspberry Pi 3 (64bit). Přesný název zapiš: ____________ (<a href="../04_raspberry_priprava_usb_msata_ssd_windows.html#haos-image">Nahrání Home Assistant OS</a>)</span></li>
+<li><span>SD karta ve slotu není, RPi naběhne z USB SSD (<a href="../04_raspberry_priprava_usb_msata_ssd_windows.html#usb-boot">Boot z USB</a>). Když ne: <a href="../14_raspberry_reseni_problemu_troubleshooting.html#ssd-problemy">Problémy s USB SSD</a></span></li>
+<li><span>Zdroj nehlásí podpětí (senzor Raspberry Pi Power Supply Checker) (<a href="../02_raspberry_hardware.html#napajeni">Napájení</a>)</span></li>
+<li><span>Adresa po startu: ☐ <code>http://192.168.0.11</code> (port 80, HA 2026.8+) ☐ <code>http://192.168.0.11:8123</code> (starší) (<a href="../05_raspberry_prvni_spusteni_a_nastaveni_home_assistant.html#ip-adresa">Nalezení IP adresy</a>)</span></li>
+<li><span>Router má DHCP rezervaci pro 192.168.0.11 (<a href="../05_raspberry_prvni_spusteni_a_nastaveni_home_assistant.html#staticka-ip">Pevná IP adresa</a>)</span></li>
+<li><span>Zapiš české názvy v menu: Nastavení → ____________ (Doplňky/Aplikace), obchod: ____________ (06)</span></li>
+</ul>
+<h2 id="zakladni-nastaveni">Základní nastavení (06)</h2>
+<ul class="checklist checklist-square" id="install-2">
+<li><span>Zálohy: Nastavit zálohy hotovo, <strong>šifrovací klíč uložen mimo HA</strong> (nouzová sada) (<a href="../06_raspberry_zakladni_nastaveni_home_assistant.html#auto-zalohy">Zálohy před aktualizací</a>)</span></li>
+<li><span>Terminal &amp; SSH: port 22 zapnutý v kartě Síť, přihlášení funguje, příkaz <code>ha help</code> odpoví (<a href="../06_raspberry_zakladni_nastaveni_home_assistant.html#ssh-terminal">Terminal & SSH</a>)</span></li>
+<li><span>Samba share: složky <code>config</code> a <code>backup</code> vidíš z Windows (<code>\\192.168.0.11\</code>) (<a href="../06_raspberry_zakladni_nastaveni_home_assistant.html#samba-share">Samba Share</a>)</span></li>
+</ul>
+<h2 id="mqtt-zigbee2mqtt">MQTT a Zigbee2MQTT (07, 08, 09)</h2>
+<ul class="checklist checklist-square" id="install-3">
+<li><span><code>mqtt_user</code> vytvořen. Názvy voleb (Správce, Může se přihlásit jen z místní sítě) sedí: ano / ne (<a href="../07_raspberry_instalace_mqtt_broker_mosquitto.html#mqtt-uzivatel">MQTT uživatel</a>)</span></li>
+<li><span>MQTT integrace se nabídla sama (varianta A): ano / ne (<a href="../07_raspberry_instalace_mqtt_broker_mosquitto.html#mqtt-integrace">MQTT integrace v HA</a>)</span></li>
+<li><span><code>ha hardware info</code> ukáže Zigbee dongle (<a href="../08_raspberry_instalace_zigbee2mqtt.html#overeni-donglu">Ověření USB donglu</a>)</span></li>
+<li><span>Onboarding Zigbee2MQTT našel adaptér (Found Devices): ano / ne. Kanál: ____ (<a href="../09_raspberry_konfigurace_zigbee2mqtt.html#yaml-konfig">První nastavení a start</a>)</span></li>
+<li><span>Zigbee2MQTT se připojilo k MQTT i <strong>bez vyplněné sekce <code>mqtt</code></strong>: ano / ne (<a href="../09_raspberry_konfigurace_zigbee2mqtt.html#yaml-konfig">První nastavení a start</a>)</span></li>
+<li><span>Nastavení <code>rtscts</code> / <code>baudrate</code> podle tabulky pro tvůj koordinátor (SLZB-07: <code>rtscts: true</code>) (<a href="../09_raspberry_konfigurace_zigbee2mqtt.html#yaml-konfig">První nastavení a start</a>)</span></li>
+<li><span>Zařízení se po spárování objeví v HA (integrace <code>homeassistant</code> zapnutá) (<a href="../09_raspberry_konfigurace_zigbee2mqtt.html#dalsi-nast">Další nastavení</a>)</span></li>
+<li><span>Webové rozhraní Z2M se otevírá přes postranní panel (port 8099 nepotřebuješ) (<a href="../09_raspberry_konfigurace_zigbee2mqtt.html#web-ui">Webové rozhraní</a>)</span></li>
+<li><span>Soubory <code>coordinator_backup.json</code>, <code>database.db</code>, <code>configuration.yaml</code> zkopírovány mimo RPi (<a href="../03_raspberry_poznamka_k_zigbee_modulu.html#fw-aktualizace">Aktualizace firmware</a>)</span></li>
+</ul>
+<h2 id="bezpecnost-zalohy">Bezpečnost a zálohy (11, 12)</h2>
+<ul class="checklist checklist-square" id="install-4">
+<li><span>2FA zapnuto, QR kód je ve dvou zařízeních (<a href="../11_raspberry_bezpecnost.html#dvfa">Dvoufaktorové ověření (2FA)</a>)</span></li>
+<li><span>Automatizace „Login attempt failed“ funguje (spouštěč: trvalé oznámení <code>http-login</code>) (<a href="../11_raspberry_bezpecnost.html#logovani">Logování přihlášení</a>)</span></li>
+<li><span>Tailscale: autorizace přes Otevřít webové rozhraní, vypršení klíče vypnuto (<a href="../11_raspberry_bezpecnost.html#vzdaleny-pristup">Vzdálený přístup</a>)</span></li>
+<li><span>Záloha na NAS (síťové úložiště) nebo do cloudu zdarma proběhla a je vidět (<a href="../12_raspberry_zalohovani.html#nas">Síťové úložiště a NAS</a>, <a href="../12_raspberry_zalohovani.html#cloud">Cloud zdarma</a>)</span></li>
+<li><span><strong>Test obnovy</strong> zálohy proběhl (<a href="../12_raspberry_zalohovani.html#obnova">Obnova ze zálohy</a>)</span></li>
+</ul>
+<h2 id="provoz">Provoz (13, 14)</h2>
+<ul class="checklist checklist-square" id="install-5">
+<li><span>System Monitor ukazuje teplotu pod 60 °C a paměť do cca 70 % (<a href="../13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">Sledování výkonu</a>)</span></li>
+<li><span><code>smartctl -a -d sat /dev/sda</code> funguje: ano / ne (<a href="../13_raspberry_tipy_a_doporuceni_pro_provoz.html#pece-ssd">Péče o SSD</a>)</span></li>
+<li><span>Bluetooth: ☐ potřebuji ☐ vypnuto přes <code>dtoverlay=pi3-disable-bt</code> (<a href="../13_raspberry_tipy_a_doporuceni_pro_provoz.html#zigbee-optimalizace">Optimalizace Zigbee sítě</a>)</span></li>
+<li><span>HACS: ☐ aplikace Get HACS (HA do 2026.10) ☐ vestavěný Marketplace (HA 2026.11+). Jak se otevírá: ____________ (<a href="../13_raspberry_tipy_a_doporuceni_pro_provoz.html#hacs">HACS – rozšíření</a>)</span></li>
+<li><span>Příkaz <code>ha apps logs a0d7b954_zigbee2mqtt</code> funguje (<a href="../14_raspberry_reseni_problemu_troubleshooting.html#prikazy-ssh">Diagnostické příkazy (SSH)</a>)</span></li>
+<li><span>Postup při ztrátě 2FA je připraven (SSH nastaveno předem) (<a href="../14_raspberry_reseni_problemu_troubleshooting.html#pristup-2fa">Ztráta přístupu (2FA)</a>)</span></li>
+</ul>
+<h2 id="odkazy-k-otestovani">Odkazy v kapitole 15 k ručnímu otestování</h2>
+<ul class="checklist checklist-square" id="install-6">
+<li><span>YouTube kanály, Smarthome.cz fórum, česká Facebook skupina, e-shopy (<a href="../15_raspberry_uzitecne_odkazy.html#youtube">YouTube kanály</a> až <a href="../15_raspberry_uzitecne_odkazy.html#cz-obchody">České obchody</a>)</span></li>
+</ul>
+</main>
+<script src="../toolkit.js"></script>
+</body>
+</html>

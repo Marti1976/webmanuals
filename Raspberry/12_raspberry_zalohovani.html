@@ -3,201 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zálohování – Raspberry Pi Průvodce</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Raspberry Pi 3 B+ &amp; Home Assistant</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="12">
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "proc-zalohovat", "num": "12.1", "name": "Proč zálohovat" },
-    { "id": "obsah-zalohy", "num": "12.2", "name": "Co záloha obsahuje" },
-    { "id": "zmensit", "num": "12.3", "name": "Zmenšení zálohy" },
-    { "id": "auto-zaloha", "num": "12.4", "name": "Automatické zálohy" },
-    { "id": "nas", "num": "12.5", "name": "Síťové úložiště a NAS" },
-    { "id": "cloud", "num": "12.6", "name": "Cloud zdarma" },
-    { "id": "strategie", "num": "12.7", "name": "Zálohovací strategie" },
-    { "id": "obnova", "num": "12.8", "name": "Obnova ze zálohy" }
-  ]
-}
-</script>
-
-<div class="progress-bar" id="progressBar"></div>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
 
-<div class="container">
-<div class="main-content">
-<div class="wrap">
-<header>
-  <div class="h-num">// kapitola 12</div>
-  <h1><em>Zálohování</em></h1>
-  <p class="h-desc">Zálohování Home Assistantu ve více variantách, všechny zdarma: lokální zálohy, síťové úložiště a Synology NAS, Google Drive, OneDrive a komunitní aplikace. Plus postup obnovy ze zálohy.</p>
+<h1>Zálohování</h1>
+<p class="lead">Zálohování Home Assistantu ve více variantách, všechny zdarma: lokální zálohy, síťové úložiště a Synology NAS, Google Drive, OneDrive a komunitní aplikace. Plus postup obnovy ze zálohy.</p>
 </header>
 
-<!-- PROČ ZÁLOHOVAT -->
-<section class="sec">
-  <h2 id="proc-zalohovat">Proč zálohovat</h2>
-  <p>SSD disky jsou spolehlivé, ale ne nesmrtelné. Výpadek napájení v nevhodnou chvíli, chybná aktualizace, omylem smazaná konfigurace – každý z těchto scénářů může zničit tvůj pečlivě nastavený systém. Záloha ti ušetří hodiny práce.</p>
-  <div class="backup-strategy">
-    <div class="backup-layer">
-      <span class="backup-layer-icon">💾</span>
-      <div class="backup-layer-title">Lokálně v HA</div>
-      <div class="backup-layer-sub">Primární · na SSD</div>
-      <p>Automatické zálohy přímo na bootovacím SSD. Rychlá obnova po chybné aktualizaci, ale nechrání před selháním samotného SSD.</p>
-    </div>
-    <div class="backup-layer">
-      <span class="backup-layer-icon">🖥️</span>
-      <div class="backup-layer-title">NAS v domácí síti</div>
-      <div class="backup-layer-sub">Sekundární · lokální síť</div>
-      <p>Kopie na Synology nebo jiný NAS přes SMB nebo NFS. Ochrana před selháním SSD, dostupné bez internetu.</p>
-    </div>
-    <div class="backup-layer">
-      <span class="backup-layer-icon">☁️</span>
-      <div class="backup-layer-title">Cloud zdarma</div>
-      <div class="backup-layer-sub">Terciární · mimo domov</div>
-      <p>Google Drive nebo OneDrive v bezplatném limitu. Ochrana před fyzickou katastrofou (krádež, požár).</p>
-    </div>
-  </div>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Pravidlo 3-2-1</div>
-    <p><strong>3</strong> kopie dat, na <strong>2</strong> různých médiích, <strong>1</strong> mimo domov. Splníš ho kombinací SSD + NAS + cloud zdarma. Nemusíš použít všechno, vyber si podle sekce 12.7.</p>
-  </div>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Jen bezplatné možnosti</div>
-    <p>Kapitola uvádí pouze služby, které lze použít zdarma. Placené cloudové služby jsou záměrně vynechány.</p>
-  </div>
+<section class="section">
+<h2 id="proc-zalohovat">Proč zálohovat</h2>
+<p>SSD disky jsou spolehlivé, ale ne nesmrtelné. Výpadek napájení v nevhodnou chvíli, chybná aktualizace, omylem smazaná konfigurace – každý z těchto scénářů může zničit tvůj pečlivě nastavený systém. Záloha ti ušetří hodiny práce.</p>
+<div class="card-grid">
+<div class="card">
+<span class="card-icon">💾</span>
+<div class="card-title">Lokálně v HA</div>
+<div class="card-text">Primární · na SSD</div>
+<p>Automatické zálohy přímo na bootovacím SSD. Rychlá obnova po chybné aktualizaci, ale nechrání před selháním samotného SSD.</p>
+</div>
+<div class="card">
+<span class="card-icon">🖥️</span>
+<div class="card-title">NAS v domácí síti</div>
+<div class="card-text">Sekundární · lokální síť</div>
+<p>Kopie na Synology nebo jiný NAS přes SMB nebo NFS. Ochrana před selháním SSD, dostupné bez internetu.</p>
+</div>
+<div class="card">
+<span class="card-icon">☁️</span>
+<div class="card-title">Cloud zdarma</div>
+<div class="card-text">Terciární · mimo domov</div>
+<p>Google Drive nebo OneDrive v bezplatném limitu. Ochrana před fyzickou katastrofou (krádež, požár).</p>
+</div>
+</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Pravidlo 3-2-1</span>
+<p><strong>3</strong> kopie dat, na <strong>2</strong> různých médiích, <strong>1</strong> mimo domov. Splníš ho kombinací SSD + NAS + cloud zdarma. Nemusíš použít všechno, vyber si podle kapitoly <a href="#strategie">Zálohovací strategie</a>.</p>
+</div></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Jen bezplatné možnosti</span>
+<p>Kapitola uvádí pouze služby, které lze použít zdarma. Placené cloudové služby jsou záměrně vynechány.</p>
+</div></div>
 </section>
 
-<!-- CO ZÁLOHA OBSAHUJE -->
-<section class="sec">
-  <h2 id="obsah-zalohy">Co záloha obsahuje</h2>
-  <p>Záloha Home Assistantu je archiv <code>.tar</code>. Ve výchozím nastavení je <strong>šifrovaná</strong> (viz sekce 12.3). Před spoléháním na zálohu je dobré vědět, co v ní skutečně je.</p>
-
-  <h3 id="co-zaloha-obsahuje">Co záloha OBSAHUJE ✅</h3>
-  <ul>
-    <li><code>configuration.yaml</code> a všechny konfigurační soubory</li>
-    <li>Databáze HA (historie, logbook, energie) – může být velká!</li>
-    <li>Konfigurace a data všech aplikací (Mosquitto, Z2M, Samba...)</li>
-    <li><strong>Zigbee2MQTT data</strong> ve složce <code>/config/zigbee2mqtt</code>: <code>coordinator_backup.json</code>, <code>database.db</code> a <code>configuration.yaml</code></li>
-    <li>Automatizace, scény, skripty, ovládací panely (dashboards)</li>
-    <li>Uživatelé a hashovaná hesla</li>
-    <li>Integrace a jejich konfigurace</li>
-  </ul>
-
-  <h3 id="co-zaloha-neobsahuje">Co záloha NEOBSAHUJE ❌</h3>
-  <ul>
-    <li>Samotný operační systém HAOS (stáhne se znovu při obnově)</li>
-    <li>Obrazy aplikací (stáhnou se znovu, proto obnova trvá déle)</li>
-    <li>Média (složka <code>media</code>) a složku <code>share</code>, pokud je do zálohy nezahrneš</li>
-  </ul>
-
-  <p><strong>Velikost zálohy:</strong> závisí na velikosti databáze a délce uchovávání historie, obvykle desítky až stovky MB.</p>
+<section class="section">
+<h2 id="obsah-zalohy">Co záloha obsahuje</h2>
+<p>Záloha Home Assistantu je archiv <code>.tar</code>. Ve výchozím nastavení je <strong>šifrovaná</strong> (viz <a href="#zmensit">Zmenšení zálohy</a>). Před spoléháním na zálohu je dobré vědět, co v ní skutečně je.</p>
+<h3 id="co-zaloha-obsahuje">Co záloha OBSAHUJE ✅</h3>
+<ul>
+<li><code>configuration.yaml</code> a všechny konfigurační soubory</li>
+<li>Databáze HA (historie, logbook, energie) – může být velká!</li>
+<li>Konfigurace a data všech aplikací (Mosquitto, Z2M, Samba...)</li>
+<li><strong>Zigbee2MQTT data</strong> ve složce <code>/config/zigbee2mqtt</code>: <code>coordinator_backup.json</code>, <code>database.db</code> a <code>configuration.yaml</code></li>
+<li>Automatizace, scény, skripty, ovládací panely (dashboards)</li>
+<li>Uživatelé a hashovaná hesla</li>
+<li>Integrace a jejich konfigurace</li>
+</ul>
+<h3 id="co-zaloha-neobsahuje">Co záloha NEOBSAHUJE ❌</h3>
+<ul>
+<li>Samotný operační systém HAOS (stáhne se znovu při obnově)</li>
+<li>Obrazy aplikací (stáhnou se znovu, proto obnova trvá déle)</li>
+<li>Média (složka <code>media</code>) a složku <code>share</code>, pokud je do zálohy nezahrneš</li>
+</ul>
+<p><strong>Velikost zálohy:</strong> závisí na velikosti databáze a délce uchovávání historie, obvykle desítky až stovky MB.</p>
 </section>
 
-<!-- ZMENŠENÍ ZÁLOHY -->
-<section class="sec">
-  <h2 id="zmensit">Zmenšení zálohy</h2>
-  <p>Velká záloha = pomalé nahrávání do cloudu a plnění disku. Tyto kroky výrazně sníží velikost:</p>
-  <ul>
-    <li><strong>Omez historii v recorderu</strong> – nastav <code>purge_keep_days: 7</code> v <code>configuration.yaml</code> (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#recorder">sekce 13.5</a>). Databáze bude menší, záloha také.</li>
-    <li><strong>Nezahrnuj média</strong> – při vytváření zálohy odškrtni <strong>Média (Media)</strong>, pokud tam nemáš důležitá data</li>
-  </ul>
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Šifrovací klíč</div>
-    <p>Zálohy šifruje Home Assistant (AES-128) <strong>šifrovacím klíčem</strong>, který vytvoří při nastavení záloh. Bez klíče zálohu nelze obnovit, ani když získáš soubor. Stáhni si <strong>nouzovou sadu (emergency kit)</strong> a ulož klíč do správce hesel i do šablony v <a href="15_raspberry_uzitecne_odkazy.html">Kapitole 15</a>. Při stažení zálohy z HA se automaticky dešifruje.</p>
-  </div>
+<section class="section">
+<h2 id="zmensit">Zmenšení zálohy</h2>
+<p>Velká záloha = pomalé nahrávání do cloudu a plnění disku. Tyto kroky výrazně sníží velikost:</p>
+<ul>
+<li><strong>Omez historii v recorderu</strong> – nastav <code>purge_keep_days: 7</code> v <code>configuration.yaml</code> (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#recorder">Databáze (Recorder)</a>). Databáze bude menší, záloha také.</li>
+<li><strong>Nezahrnuj média</strong> – při vytváření zálohy odškrtni <strong>Média (Media)</strong>, pokud tam nemáš důležitá data</li>
+</ul>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Šifrovací klíč</span>
+<p>Zálohy šifruje Home Assistant (AES-128) <strong>šifrovacím klíčem</strong>, který vytvoří při nastavení záloh. Bez klíče zálohu nelze obnovit, ani když získáš soubor. Stáhni si <strong>nouzovou sadu (emergency kit)</strong> a ulož klíč do správce hesel i do šablony v <a href="15_raspberry_uzitecne_odkazy.html">Kapitole 15</a>. Při stažení zálohy z HA se automaticky dešifruje.</p>
+</div></div>
 </section>
 
-<!-- AUTOMATICKE ZALOHY HA -->
-<section class="sec">
-  <h2 id="auto-zaloha">Automatické zálohy</h2>
-  <p>Základní nastavení je popsáno v <a href="06_raspberry_zakladni_nastaveni_home_assistant.html#auto-zalohy">sekci 6.4</a>. Tady jsou doplňky pro víc umístění.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Nastav plán záloh</div>
-        <div class="step-desc">
-          <p>Postup nastavení plánu (varianta A doporučené nastavení, varianta B ruční) je v <a href="06_raspberry_zakladni_nastaveni_home_assistant.html#auto-zalohy">sekci 6.4</a>. Doporučené hodnoty: denně, 03:00, uchovávat 5–7 záloh a záloha před aktualizací zapnutá.</p>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <div class="step-title">Vyber umístění záloh</div>
-        <div class="step-desc">
-          <p>Ve výchozím stavu se zálohuje lokálně na SSD. Další umístění (síťové úložiště, Google Drive, OneDrive) přidáš podle sekcí 12.5 a 12.6 a pak je zapneš v nastavení záloh (Umístění, Locations).</p>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <div class="step-title">Ruční záloha (vždy před velkou změnou)</div>
-        <div class="step-desc">
-          <p>Jdi do <strong>Nastavení → Systém → Zálohy → Zálohovat nyní (Backup now)</strong>. Zvol úplnou zálohu nebo vlastní výběr a umístění.</p>
-          <p>Lokální zálohy jsou uloženy v <code>/backup/</code> jako <code>.tar</code> soubory a dostupné přes Samba share (<code>\\192.168.0.11\backup</code>).</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="section">
+<h2 id="auto-zaloha">Automatické zálohy</h2>
+<p>Základní nastavení je popsáno v kapitole <a href="06_raspberry_zakladni_nastaveni_home_assistant.html#auto-zalohy">Zálohy před aktualizací</a>. Tady jsou doplňky pro víc umístění.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Nastav plán záloh</span>
+<div class="step-text">
+<p>Postup nastavení plánu (varianta A doporučené nastavení, varianta B ruční) je v kapitole <a href="06_raspberry_zakladni_nastaveni_home_assistant.html#auto-zalohy">Zálohy před aktualizací</a>. Doporučené hodnoty: denně, 03:00, uchovávat 5–7 záloh a záloha před aktualizací zapnutá.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Vyber umístění záloh</span>
+<div class="step-text">
+<p>Ve výchozím stavu se zálohuje lokálně na SSD. Další umístění (síťové úložiště, Google Drive, OneDrive) přidáš podle kapitol <a href="#nas">Síťové úložiště a NAS</a> a <a href="#cloud">Cloud zdarma</a> a pak je zapneš v nastavení záloh (Umístění, Locations).</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Ruční záloha (vždy před velkou změnou)</span>
+<div class="step-text">
+<p>Jdi do <strong>Nastavení → Systém → Zálohy → Zálohovat nyní (Backup now)</strong>. Zvol úplnou zálohu nebo vlastní výběr a umístění.</p>
+<p>Lokální zálohy jsou uloženy v <code>/backup/</code> jako <code>.tar</code> soubory a dostupné přes Samba share (<code>\\192.168.0.11\backup</code>).</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- SÍŤOVÉ ÚLOŽIŠTĚ A NAS -->
-<section class="sec">
-  <h2 id="nas">Síťové úložiště a NAS</h2>
-  <p>Zálohy můžeš ukládat na Synology, jiný NAS nebo jakékoli úložiště se sdílením SMB či NFS. Společná příprava platí pro všechny varianty níže.</p>
-
-  <h3 id="priprava-na-synology-spolecna">Příprava na Synology (společná)</h3>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Vytvoř sdílenou složku a uživatele na NAS</div>
-        <div class="step-desc">
-          <p>Přihlaš se do Synology DSM. Postupuj:</p>
-          <p><strong>Sdílená složka:</strong> Control Panel → Shared Folder → Create</p>
-          <ul>
-            <li>Název: <code>homeassistant_backup</code></li>
-            <li>Lokace: libovolný svazek (volume)</li>
-            <li>Šifrování složky: volitelné</li>
-          </ul>
-          <p><strong>Uživatel pro zálohy:</strong> Control Panel → User → Create</p>
-          <ul>
-            <li>Jméno: <code>ha_backup</code></li>
-            <li>Heslo: silné heslo (16+ znaků) – zapiš si!</li>
-            <li>Oprávnění: přístup ke složce <code>homeassistant_backup</code> (Read/Write)</li>
-            <li>Odepřít přístup do ostatních aplikací DSM</li>
-          </ul>
-          <p>Ověř, že je v DSM povolena služba SMB: Control Panel → File Services → SMB → Enable SMB service = ON. SMB verze: min. SMB2.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="varianta-a-nativni-sitove-uloziste-v-ha-doporuceno">Varianta A: nativní síťové úložiště v HA (doporučeno)</h3>
-  <p>Home Assistant umí zálohovat přímo na sdílenou složku, bez další aplikace. Šetří paměť RPi.</p>
-  <ol>
-    <li>Jdi do <strong>Nastavení → Systém → Úložiště (Settings → System → Storage)</strong> a klikni <strong>Přidat síťové úložiště (Add network storage)</strong>.</li>
-    <li>Vyplň: název (např. <code>synology_backup</code>), použití <strong>Záloha (Backup)</strong>, server (IP adresa NAS), protokol SMB (CIFS) nebo NFS, vzdálenou sdílenou složku <code>homeassistant_backup</code>, uživatele <code>ha_backup</code> a heslo.</li>
-    <li>V <strong>Nastavení → Systém → Zálohy</strong> zapni nové úložiště jako umístění záloh.</li>
-  </ol>
-
-  <h3 id="varianta-b-integrace-synology-dsm">Varianta B: integrace Synology DSM</h3>
-  <p>Od Home Assistantu 2025.2 umí integrace Synology DSM ukládat zálohy přímo na Synology NAS. Přidej ji v <strong>Nastavení → Zařízení a služby → Přidat integraci</strong>, vyplň údaje NAS a pak ji zapni jako umístění záloh. Podrobnosti viz <a href="https://www.home-assistant.io/integrations/synology_dsm/" target="_blank" rel="noopener noreferrer">dokumentaci integrace</a>. <strong>Nutné prověřit na tvém HA</strong>, jak přesně se umístění zapíná.</p>
-
-  <h3 id="varianta-c-komunitni-aplikace-samba-backup">Varianta C: komunitní aplikace Samba Backup</h3>
-  <p>Aplikace zkopíruje zálohy HA na NAS podle vlastního plánu. Zabírá ale paměť navíc, takže na RPi 3 B+ je přednější varianta A.</p>
-  <div class="callout callout-warn">
-    <div class="callout-title">⚠️ Neudržovaná aplikace</div>
-    <p>Repozitář aplikace Samba Backup byl naposledy aktualizován v dubnu 2023 (podle GitHubu). Může stále fungovat, ale doporučuji variantu A nebo B, které jsou součástí Home Assistantu.</p>
-  </div>
-  <ol>
-    <li>Přidej repozitář: <strong>Nastavení → Doplňky/Aplikace → Obchod → ⋮ → Repozitáře</strong>, vlož <code>https://github.com/thomasmauerer/hassio-addons</code> a nainstaluj <strong>„Samba Backup“</strong>.</li>
-    <li>Na záložce <strong>KONFIGURACE</strong> nastav:
-<pre><code>host: "192.168.0.X"              # IP adresa Synology NAS
+<section class="section">
+<h2 id="nas">Síťové úložiště a NAS</h2>
+<p>Zálohy můžeš ukládat na Synology, jiný NAS nebo jakékoli úložiště se sdílením SMB či NFS. Společná příprava platí pro všechny varianty níže.</p>
+<h3 id="priprava-na-synology-spolecna">Příprava na Synology (společná)</h3>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Vytvoř sdílenou složku a uživatele na NAS</span>
+<div class="step-text">
+<p>Přihlaš se do Synology DSM. Postupuj:</p>
+<p><strong>Sdílená složka:</strong> Control Panel → Shared Folder → Create</p>
+<ul>
+<li>Název: <code>homeassistant_backup</code></li>
+<li>Lokace: libovolný svazek (volume)</li>
+<li>Šifrování složky: volitelné</li>
+</ul>
+<p><strong>Uživatel pro zálohy:</strong> Control Panel → User → Create</p>
+<ul>
+<li>Jméno: <code>ha_backup</code></li>
+<li>Heslo: silné heslo (16+ znaků) – zapiš si!</li>
+<li>Oprávnění: přístup ke složce <code>homeassistant_backup</code> (Read/Write)</li>
+<li>Odepřít přístup do ostatních aplikací DSM</li>
+</ul>
+<p>Ověř, že je v DSM povolena služba SMB: Control Panel → File Services → SMB → Enable SMB service = ON. SMB verze: min. SMB2.</p>
+</div>
+</div>
+</div>
+<h3 id="varianta-a-nativni-sitove-uloziste-v-ha-doporuceno">Varianta A: nativní síťové úložiště v HA (doporučeno)</h3>
+<p>Home Assistant umí zálohovat přímo na sdílenou složku, bez další aplikace. Šetří paměť RPi.</p>
+<ol>
+<li>Jdi do <strong>Nastavení → Systém → Úložiště (Settings → System → Storage)</strong> a klikni <strong>Přidat síťové úložiště (Add network storage)</strong>.</li>
+<li>Vyplň: název (např. <code>synology_backup</code>), použití <strong>Záloha (Backup)</strong>, server (IP adresa NAS), protokol SMB (CIFS) nebo NFS, vzdálenou sdílenou složku <code>homeassistant_backup</code>, uživatele <code>ha_backup</code> a heslo.</li>
+<li>V <strong>Nastavení → Systém → Zálohy</strong> zapni nové úložiště jako umístění záloh.</li>
+</ol>
+<h3 id="varianta-b-integrace-synology-dsm">Varianta B: integrace Synology DSM</h3>
+<p>Od Home Assistantu 2025.2 umí integrace Synology DSM ukládat zálohy přímo na Synology NAS. Přidej ji v <strong>Nastavení → Zařízení a služby → Přidat integraci</strong>, vyplň údaje NAS a pak ji zapni jako umístění záloh. Podrobnosti viz <a href="https://www.home-assistant.io/integrations/synology_dsm/" target="_blank" rel="noopener noreferrer" class="link-external">dokumentaci integrace</a>. <strong>Nutné prověřit na tvém HA</strong>, jak přesně se umístění zapíná.</p>
+<h3 id="varianta-c-komunitni-aplikace-samba-backup">Varianta C: komunitní aplikace Samba Backup</h3>
+<p>Aplikace zkopíruje zálohy HA na NAS podle vlastního plánu. Zabírá ale paměť navíc, takže na RPi 3 B+ je přednější varianta A.</p>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body">
+<span class="callout-title">Neudržovaná aplikace</span>
+<p>Repozitář aplikace Samba Backup byl naposledy aktualizován v dubnu 2023 (podle GitHubu). Může stále fungovat, ale doporučuji variantu A nebo B, které jsou součástí Home Assistantu.</p>
+</div></div>
+<ol>
+<li>Přidej repozitář: <strong>Nastavení → Doplňky/Aplikace → Obchod → ⋮ → Repozitáře</strong>, vlož <code>https://github.com/thomasmauerer/hassio-addons</code> a nainstaluj <strong>„Samba Backup“</strong>.</li>
+<li>Na záložce <strong>KONFIGURACE</strong> nastav:
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>YAML</span></div><pre><code>host: "192.168.0.X"              # IP adresa Synology NAS
 share: "homeassistant_backup"    # název sdílené složky
 target_dir: ""                   # podadresář (prázdné = kořen)
 username: "ha_backup"            # uživatel z přípravy na NAS
@@ -212,119 +173,105 @@ trigger_days:
   - Thu
   - Fri
   - Sat
-  - Sun</code></pre>
-    </li>
-    <li>Ulož, na záložce Informace zapni <strong>Start on boot</strong> a <strong>Watchdog</strong> a klikni <strong>Spustit</strong>. V záložce Log sleduj výstup. Ověř na Synology (File Station → homeassistant_backup), že se objevily soubory <code>.tar</code>.</li>
-  </ol>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Hyper Backup</div>
-    <p>Synology Hyper Backup zálohuje data z NAS ven. Na stahování záloh z Home Assistantu se nehodí, protože HA zálohy na NAS posílá sám (varianty A až C).</p>
-  </div>
+  - Sun</code></pre></div>
+</li>
+<li>Ulož, na záložce Informace zapni <strong>Start on boot</strong> a <strong>Watchdog</strong> a klikni <strong>Spustit</strong>. V záložce Log sleduj výstup. Ověř na Synology (File Station → homeassistant_backup), že se objevily soubory <code>.tar</code>.</li>
+</ol>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Hyper Backup</span>
+<p>Synology Hyper Backup zálohuje data z NAS ven. Na stahování záloh z Home Assistantu se nehodí, protože HA zálohy na NAS posílá sám (varianty A až C).</p>
+</div></div>
 </section>
 
-<!-- CLOUD ZDARMA -->
-<section class="sec">
-  <h2 id="cloud">Cloud zdarma</h2>
-  <p>Záloha mimo domov chrání i při krádeži nebo požáru. Používej jen bezplatný limit služby. Záloha obvykle zabere desítky až stovky MB, takže při deseti zálohách se vejdeš do několika GB. Zálohy jsou šifrované, takže jsou v cloudu v bezpečí.</p>
-
-  <h3 id="varianta-a-google-drive-nativni-integraci-zdarma-slozitejsi">Varianta A: Google Drive nativní integrací (zdarma, složitější nastavení)</h3>
-  <p>Google Drive dává zdarma 15 GB. Integrace vyžaduje vlastní přístupové údaje (OAuth) z Google Cloud Console. Je to jednorázová práce na pár minut.</p>
-  <ol>
-    <li>V <strong>Google Cloud Console</strong> vytvoř projekt, povol <strong>Google Drive API</strong> a nastav <strong>OAuth consent screen</strong>.</li>
-    <li>V <strong>Credentials</strong> vytvoř <strong>OAuth client ID</strong> typu <strong>Web application</strong> a do <strong>Authorized redirect URIs</strong> přidej <code>https://my.home-assistant.io/redirect/oauth</code>.</li>
-    <li>V HA jdi do <strong>Nastavení → Zařízení a služby → Přidat integraci</strong>, vyber <strong>Google Drive</strong>, zadej Client ID a Client Secret a autorizuj přístup.</li>
-    <li>V Google Drive vznikne složka <strong>Home Assistant</strong> pro zálohy. V <strong>Nastavení → Systém → Zálohy</strong> zapni Google Drive jako umístění záloh.</li>
-  </ol>
-
-  <h3 id="varianta-b-komunitni-aplikace-google-drive-backup-jednodussi">Varianta B: komunitní aplikace Google Drive Backup (jednodušší přihlášení)</h3>
-  <p>Aplikace sama vytváří zálohy podle vlastního plánu a nahrává je na Google Drive. Autorizace je jednodušší, ale aplikace zabírá paměť navíc. Repozitář byl naposledy aktualizován v lednu 2025 (podle GitHubu), proto je vhodnější varianta A, pokud ti nevadí složitější nastavení.</p>
-  <ol>
-    <li>Přidej repozitář <code>https://github.com/sabeechen/hassio-google-drive-backup</code> (Obchod → ⋮ → Repozitáře) a nainstaluj <strong>„Home Assistant Google Drive Backup“</strong>. Spusť aplikaci.</li>
-    <li>Klikni <strong>Otevřít webové rozhraní (OPEN WEB UI)</strong>, vyber <strong>„Authenticate with Google Drive“</strong>, přihlaš se ke Google účtu, povol přístup a potvrď <strong>„Send Credentials“</strong>.</li>
-    <li>Nastav počet záloh v HA a na Drive (např. 3 a 10), čas zálohování (např. <code>02:30</code>, ať se nekříží s plánem HA) a ulož. Pro test klikni <strong>„Backup Now“</strong>. Zálohy najdeš na drive.google.com ve složce <code>Home Assistant Backups</code>.</li>
-  </ol>
-
-  <h3 id="varianta-c-onedrive">Varianta C: OneDrive</h3>
-  <p>Integrace OneDrive (od HA 2025.2) uloží zálohy do tvého Microsoft OneDrive. Přidej ji v <strong>Nastavení → Zařízení a služby → Přidat integraci</strong>, přihlas se účtem Microsoft a povol přístup. Bezplatný limit OneDrive je zhruba 5 GB (ověř podle svého účtu).</p>
-
+<section class="section">
+<h2 id="cloud">Cloud zdarma</h2>
+<p>Záloha mimo domov chrání i při krádeži nebo požáru. Používej jen bezplatný limit služby. Záloha obvykle zabere desítky až stovky MB, takže při deseti zálohách se vejdeš do několika GB. Zálohy jsou šifrované, takže jsou v cloudu v bezpečí.</p>
+<h3 id="varianta-a-google-drive-nativni-integraci-zdarma-slozitejsi">Varianta A: Google Drive nativní integrací (zdarma, složitější nastavení)</h3>
+<p>Google Drive dává zdarma 15 GB. Integrace vyžaduje vlastní přístupové údaje (OAuth) z Google Cloud Console. Je to jednorázová práce na pár minut.</p>
+<ol>
+<li>V <strong>Google Cloud Console</strong> vytvoř projekt, povol <strong>Google Drive API</strong> a nastav <strong>OAuth consent screen</strong>.</li>
+<li>V <strong>Credentials</strong> vytvoř <strong>OAuth client ID</strong> typu <strong>Web application</strong> a do <strong>Authorized redirect URIs</strong> přidej <code>https://my.home-assistant.io/redirect/oauth</code>.</li>
+<li>V HA jdi do <strong>Nastavení → Zařízení a služby → Přidat integraci</strong>, vyber <strong>Google Drive</strong>, zadej Client ID a Client Secret a autorizuj přístup.</li>
+<li>V Google Drive vznikne složka <strong>Home Assistant</strong> pro zálohy. V <strong>Nastavení → Systém → Zálohy</strong> zapni Google Drive jako umístění záloh.</li>
+</ol>
+<h3 id="varianta-b-komunitni-aplikace-google-drive-backup-jednodussi">Varianta B: komunitní aplikace Google Drive Backup (jednodušší přihlášení)</h3>
+<p>Aplikace sama vytváří zálohy podle vlastního plánu a nahrává je na Google Drive. Autorizace je jednodušší, ale aplikace zabírá paměť navíc. Repozitář byl naposledy aktualizován v lednu 2025 (podle GitHubu), proto je vhodnější varianta A, pokud ti nevadí složitější nastavení.</p>
+<ol>
+<li>Přidej repozitář <code>https://github.com/sabeechen/hassio-google-drive-backup</code> (Obchod → ⋮ → Repozitáře) a nainstaluj <strong>„Home Assistant Google Drive Backup“</strong>. Spusť aplikaci.</li>
+<li>Klikni <strong>Otevřít webové rozhraní (OPEN WEB UI)</strong>, vyber <strong>„Authenticate with Google Drive“</strong>, přihlaš se ke Google účtu, povol přístup a potvrď <strong>„Send Credentials“</strong>.</li>
+<li>Nastav počet záloh v HA a na Drive (např. 3 a 10), čas zálohování (např. <code>02:30</code>, ať se nekříží s plánem HA) a ulož. Pro test klikni <strong>„Backup Now“</strong>. Zálohy najdeš na drive.google.com ve složce <code>Home Assistant Backups</code>.</li>
+</ol>
+<h3 id="varianta-c-onedrive">Varianta C: OneDrive</h3>
+<p>Integrace OneDrive (od HA 2025.2) uloží zálohy do tvého Microsoft OneDrive. Přidej ji v <strong>Nastavení → Zařízení a služby → Přidat integraci</strong>, přihlas se účtem Microsoft a povol přístup. Bezplatný limit OneDrive je zhruba 5 GB (ověř podle svého účtu).</p>
 </section>
 
-<!-- STRATEGIE ZALOHOVANI -->
-<section class="sec">
-  <h2 id="strategie">Zálohovací strategie</h2>
-  <p>Vyber si úroveň podle toho, co máš k dispozici:</p>
-  <ul>
-    <li><strong>Minimální:</strong> jen lokální zálohy na SSD a ruční stažení zálohy na PC (Zobrazit všechny zálohy → ⋮ → Stáhnout zálohu) před velkými změnami</li>
-    <li><strong>Doporučená:</strong> lokálně + NAS nativním síťovým úložištěm (12.5, varianta A)</li>
-    <li><strong>Maximální (3-2-1):</strong> lokálně + NAS + cloud zdarma (12.6)</li>
-  </ul>
-  <h3 id="casovani">Časování</h3>
-  <ul>
-    <li><strong>03:00</strong> – automatická záloha HA. Nativní umístění (síťové úložiště, Google Drive, OneDrive) ji nahrají samy, žádný další čas nenastavuješ.</li>
-    <li>Komunitní aplikace mají vlastní plán: <strong>02:30</strong> Google Drive Backup, <strong>04:00</strong> Samba Backup. Vytvářejí nebo kopírují zálohy zvlášť, takže je nepoužívej souběžně s nativním umístěním stejného cíle.</li>
-  </ul>
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Poznámka k lokálnímu SSD</div>
-    <p>Tvůj mSATA USB SSD je primární bootovací disk HA. Zálohy uložené přímo na něm (<code>/backup/</code>) jsou rychle dostupné, ale neopraví výpadek samotného SSD. Proto jsou kopie na NAS a v cloudu klíčové. Nativní umístění nezatěžují paměť RPi 3 B+ tak jako další aplikace.</p>
-  </div>
+<section class="section">
+<h2 id="strategie">Zálohovací strategie</h2>
+<p>Vyber si úroveň podle toho, co máš k dispozici:</p>
+<ul>
+<li><strong>Minimální:</strong> jen lokální zálohy na SSD a ruční stažení zálohy na PC (Zobrazit všechny zálohy → ⋮ → Stáhnout zálohu) před velkými změnami</li>
+<li><strong>Doporučená:</strong> lokálně + NAS nativním síťovým úložištěm (<a href="#nas">Síťové úložiště a NAS</a>, varianta A)</li>
+<li><strong>Maximální (3-2-1):</strong> lokálně + NAS + cloud zdarma (<a href="#cloud">Cloud zdarma</a>)</li>
+</ul>
+<h3 id="casovani">Časování</h3>
+<ul>
+<li><strong>03:00</strong> – automatická záloha HA. Nativní umístění (síťové úložiště, Google Drive, OneDrive) ji nahrají samy, žádný další čas nenastavuješ.</li>
+<li>Komunitní aplikace mají vlastní plán: <strong>02:30</strong> Google Drive Backup, <strong>04:00</strong> Samba Backup. Vytvářejí nebo kopírují zálohy zvlášť, takže je nepoužívej souběžně s nativním umístěním stejného cíle.</li>
+</ul>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Poznámka k lokálnímu SSD</span>
+<p>Tvůj mSATA USB SSD je primární bootovací disk HA. Zálohy uložené přímo na něm (<code>/backup/</code>) jsou rychle dostupné, ale neopraví výpadek samotného SSD. Proto jsou kopie na NAS a v cloudu klíčové. Nativní umístění nezatěžují paměť RPi 3 B+ tak jako další aplikace.</p>
+</div></div>
 </section>
 
-<!-- OBNOVA -->
-<section class="sec">
-  <h2 id="obnova">Obnova ze zálohy</h2>
-  <p>Postup při havárii – jak obnovit HA ze zálohy. Čas obnovy je orientačně 10–20 minut.</p>
-  <div class="callout callout-warn">
-    <div class="callout-title">⚠️ Potřebuješ šifrovací klíč</div>
-    <p>Bez šifrovacího klíče zálohy (viz sekce 12.3) nelze zálohu obnovit. Měj ho uložený mimo Home Assistant.</p>
-  </div>
-
-  <div class="restore-box">
-    <div class="restore-box-title">Scénář: SSD selhal nebo je HAOS v nefunkčním stavu</div>
-    <ol>
-      <li>Nahraj nový HAOS image na SSD přes Raspberry Pi Imager (viz <a href="04_raspberry_priprava_usb_msata_ssd_windows.html">Kapitola 04</a>)</li>
-      <li>Spusť RPi a počkej na první boot, <strong>ale neprocházej průvodcem nastavením</strong></li>
-      <li>Otevři <code>http://192.168.0.11</code> (nebo <code>http://homeassistant.local</code>; u starších instalací s <code>:8123</code>) → na uvítací obrazovce klikni <strong>Obnovit ze zálohy (Restore from backup)</strong>, v novějších verzích <strong>Nahrát zálohu (Upload backup)</strong></li>
-      <li>Nahraj <code>.tar</code> zálohu z PC (stažené z NAS nebo z cloudu)</li>
-      <li>Vyber, co obnovit, zadej šifrovací klíč a klikni <strong>Obnovit zálohu (Restore backup)</strong></li>
-      <li>HA se restartuje a po několika minutách je systém ve stavu ze zálohy</li>
-      <li>Zkontroluj Zigbee2MQTT: koordinátor musí být stejný a musí odpovídat cestě k USB portu (viz <a href="03_raspberry_poznamka_k_zigbee_modulu.html#fw-aktualizace">sekce 3.5</a>)</li>
-    </ol>
-  </div>
-
-  <div class="restore-box">
-    <div class="restore-box-title">Scénář: Vadná aktualizace – chceme vrátit HA do předchozího stavu</div>
-    <ol>
-      <li>Jdi do <strong>Nastavení → Systém → Zálohy</strong></li>
-      <li>Najdi zálohu vytvořenou <strong>před aktualizací</strong> (automaticky pojmenovaná s datem)</li>
-      <li>Klikni na zálohu → <strong>Obnovit (Restore)</strong></li>
-      <li>Vyber, co obnovit (vše, nebo jen část)</li>
-      <li>Po obnově se HA restartuje</li>
-    </ol>
-  </div>
-
-  <div class="restore-box">
-    <div class="restore-box-title">Scénář: nový HAOS a zálohy leží na NAS nebo v cloudu</div>
-    <ol>
-      <li>Nejdřív stáhni zálohu z NAS nebo z cloudu na PC a postupuj podle prvního scénáře</li>
-      <li>Případně po prvním nastavení přidej stejné umístění (síťové úložiště, Google Drive) a zálohu obnov z něj. <strong>Nutné prověřit na tvém HA.</strong></li>
-    </ol>
-  </div>
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Otestuj obnovu</div>
-    <p>Záloha, kterou jsi nikdy neobnovil, je jen předpoklad. Zkus obnovu aspoň jednou, než ji budeš opravdu potřebovat.</p>
-  </div>
-</section>
-
-<div id="pn"></div>
-<footer>
-  Raspberry Pi Průvodce &nbsp;·&nbsp; Listopad 2026
-</footer>
-
+<section class="section">
+<h2 id="obnova">Obnova ze zálohy</h2>
+<p>Postup při havárii – jak obnovit HA ze zálohy. Čas obnovy je orientačně 10–20 minut.</p>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body">
+<span class="callout-title">Potřebuješ šifrovací klíč</span>
+<p>Bez šifrovacího klíče zálohy (viz <a href="#zmensit">Zmenšení zálohy</a>) nelze zálohu obnovit. Měj ho uložený mimo Home Assistant.</p>
+</div></div>
+<div class="card">
+<div class="card-title">Scénář: SSD selhal nebo je HAOS v nefunkčním stavu</div>
+<ol>
+<li>Nahraj nový HAOS image na SSD přes Raspberry Pi Imager (viz <a href="04_raspberry_priprava_usb_msata_ssd_windows.html">Kapitola 04</a>)</li>
+<li>Spusť RPi a počkej na první boot, <strong>ale neprocházej průvodcem nastavením</strong></li>
+<li>Otevři <code>http://192.168.0.11</code> (nebo <code>http://homeassistant.local</code>; u starších instalací s <code>:8123</code>) → na uvítací obrazovce klikni <strong>Obnovit ze zálohy (Restore from backup)</strong>, v novějších verzích <strong>Nahrát zálohu (Upload backup)</strong></li>
+<li>Nahraj <code>.tar</code> zálohu z PC (stažené z NAS nebo z cloudu)</li>
+<li>Vyber, co obnovit, zadej šifrovací klíč a klikni <strong>Obnovit zálohu (Restore backup)</strong></li>
+<li>HA se restartuje a po několika minutách je systém ve stavu ze zálohy</li>
+<li>Zkontroluj Zigbee2MQTT: koordinátor musí být stejný a musí odpovídat cestě k USB portu (viz <a href="03_raspberry_poznamka_k_zigbee_modulu.html#fw-aktualizace">Aktualizace firmware</a>)</li>
+</ol>
 </div>
+<div class="card">
+<div class="card-title">Scénář: Vadná aktualizace – chceme vrátit HA do předchozího stavu</div>
+<ol>
+<li>Jdi do <strong>Nastavení → Systém → Zálohy</strong></li>
+<li>Najdi zálohu vytvořenou <strong>před aktualizací</strong> (automaticky pojmenovaná s datem)</li>
+<li>Klikni na zálohu → <strong>Obnovit (Restore)</strong></li>
+<li>Vyber, co obnovit (vše, nebo jen část)</li>
+<li>Po obnově se HA restartuje</li>
+</ol>
 </div>
+<div class="card">
+<div class="card-title">Scénář: nový HAOS a zálohy leží na NAS nebo v cloudu</div>
+<ol>
+<li>Nejdřív stáhni zálohu z NAS nebo z cloudu na PC a postupuj podle prvního scénáře</li>
+<li>Případně po prvním nastavení přidej stejné umístění (síťové úložiště, Google Drive) a zálohu obnov z něj. <strong>Nutné prověřit na tvém HA.</strong></li>
+</ol>
 </div>
-
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Otestuj obnovu</span>
+<p>Záloha, kterou jsi nikdy neobnovil, je jen předpoklad. Zkus obnovu aspoň jednou, než ji budeš opravdu potřebovat.</p>
+</div></div>
+</section>
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

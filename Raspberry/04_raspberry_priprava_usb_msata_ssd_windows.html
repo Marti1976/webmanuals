@@ -3,258 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Příprava USB mSATA SSD – Raspberry Pi Průvodce</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Raspberry Pi 3 B+ &amp; Home Assistant</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="04">
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "co-potrebujes", "num": "4.1", "name": "Co potřebuješ" },
-    { "id": "usb-boot", "num": "4.2", "name": "Boot z USB" },
-    { "id": "haos-image", "num": "4.3", "name": "Nahrání Home Assistant OS" },
-    { "id": "win-situace", "num": "4.4", "name": "Časté situace ve Windows" },
-    { "id": "oddily", "num": "4.5", "name": "Velikost oddílů" },
-    { "id": "shrnuti", "num": "4.6", "name": "Shrnutí" }
-  ]
-}
-</script>
-
-<div class="progress-bar" id="progressBar"></div>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
 
-<div class="container">
-<div class="main-content">
-<div class="wrap">
-
-<header>
-  <div class="h-num">// kapitola 04</div>
-  <h1>Příprava <em>USB mSATA SSD</em></h1>
-  <p class="h-desc">Jak nahrát obraz (image) Home Assistant OS na SSD disk pod Windows a připravit vše pro první spuštění. RPi 3 B+ umí bootovat z USB bez úprav a SD kartu nepotřebuje.</p>
+<h1>Příprava USB mSATA SSD</h1>
+<p class="lead">Jak nahrát obraz (image) Home Assistant OS na SSD disk pod Windows a připravit vše pro první spuštění. RPi 3 B+ umí bootovat z USB bez úprav a SD kartu nepotřebuje.</p>
 </header>
 
-<!-- CO BUDEŠ POTŘEBOVAT -->
-<section class="sec">
-  <h2 id="co-potrebujes">Co potřebuješ</h2>
-
-  <div class="status-bar">
-    <div class="status-bar-title">Checklist před startem</div>
-    <div class="status-items">
-      <span class="status-item"><span class="status-dot ok"></span>PC s Windows 10 nebo 11</span>
-      <span class="status-item"><span class="status-dot ok"></span>mSATA SSD v USB pouzdře</span>
-      <span class="status-item"><span class="status-dot ok"></span>Raspberry Pi 3 B+</span>
-      <span class="status-item"><span class="status-dot ok"></span>Internetové připojení</span>
-      <span class="status-item"><span class="status-dot info"></span>SD karta není potřeba (RPi 3 B+ bootuje z USB)</span>
-    </div>
-  </div>
-
-  <p>Software, který stáhneš nebo nainstaluješ:</p>
-  <ul>
-    <li><strong>Raspberry Pi Imager</strong> – zdarma, z <a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener noreferrer">raspberrypi.com/software</a>. Na stránce klikni <strong>„Download for Windows“</strong>, spusť instalátor (Next → Install → Finish) a aplikaci spusť.</li>
-  </ul>
+<section class="section">
+<h2 id="co-potrebujes">Co potřebuješ</h2>
+<h3 id="checklist-pred-startem">Checklist před startem</h3>
+<ul>
+<li><span class="status-dot status-success"></span>PC s Windows 10 nebo 11</li>
+<li><span class="status-dot status-success"></span>mSATA SSD v USB pouzdře</li>
+<li><span class="status-dot status-success"></span>Raspberry Pi 3 B+</li>
+<li><span class="status-dot status-success"></span>Internetové připojení</li>
+<li><span class="status-dot"></span>SD karta není potřeba (RPi 3 B+ bootuje z USB)</li>
+</ul>
+<p>Software, který stáhneš nebo nainstaluješ:</p>
+<ul>
+<li><strong>Raspberry Pi Imager</strong> – zdarma, z <a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener noreferrer" class="link-external">raspberrypi.com/software</a>. Na stránce klikni <strong>„Download for Windows“</strong>, spusť instalátor (Next → Install → Finish) a aplikaci spusť.</li>
+</ul>
 </section>
 
-<!-- BOOT Z USB -->
-<section class="sec">
-  <h2 id="usb-boot">Boot z USB</h2>
-  <p>Raspberry Pi 3 B+ umí bootovat z USB disku (USB boot) bez jakýchkoli úprav. Nemusíš nic povolovat ani programovat. Stačí nahrát Home Assistant OS na SSD (viz <a href="#haos-image">sekce 4.3</a>) a RPi spustit bez SD karty.</p>
-
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Proč se jinde píše o povolení USB bootu?</div>
-    <p>Starší modely (Raspberry Pi 3 B, 3 A+ a 2 B v1.2) mají USB boot z výroby vypnutý a vyžadují jednorázový zápis nastavení do procesoru (OTP). U modelu 3 B+ podle dokumentace Home Assistant OS není potřeba. Pokud tedy narazíš na návody se SD kartou a Raspberry Pi OS, týkají se starších modelů.</p>
-  </div>
-
-  <h3 id="na-co-si-dat-pozor">Na co si dát pozor</h3>
-  <ul>
-    <li>Do slotu pro SD kartu <strong>nic nevkládej</strong>. Podle dokumentace Home Assistant OS musí být všechny bootovací SD karty vyjmuty.</li>
-    <li>První start z USB může trvat výrazně déle, protože RPi nejdřív zkouší SD kartu a teprve pak USB.</li>
-    <li>Některé USB disky pro boot nefungují. Pokud se RPi nespustí, zkus jiné pouzdro nebo jinou značku disku.</li>
-    <li>Některé SSD potřebují parametr „quirks“ (viz <a href="02_raspberry_hardware.html#ssd-pouzdro">sekce 2.3</a>).</li>
-  </ul>
-
-  <h3 id="novejsi-modely">Novější modely</h3>
-  <div class="callout callout-tip">
-    <div class="callout-title">🔼 Pro Raspberry Pi 4/5</div>
-    <p>U Raspberry Pi 4 aktualizuj bootloader na stabilní verzi s podporou USB bootu. Pokud nepoužíváš SD kartu, přidej do <code>config.txt</code> k <code>dtparam</code> hodnotu <code>sd_poll_once=on</code> (oddělenou čárkou). Raspberry Pi 5 je v Home Assistant OS zatím označen jako beta.</p>
-  </div>
+<section class="section">
+<h2 id="usb-boot">Boot z USB</h2>
+<p>Raspberry Pi 3 B+ umí bootovat z USB disku (USB boot) bez jakýchkoli úprav. Nemusíš nic povolovat ani programovat. Stačí nahrát Home Assistant OS na SSD (viz <a href="#haos-image">Nahrání Home Assistant OS</a>) a RPi spustit bez SD karty.</p>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Proč se jinde píše o povolení USB bootu?</span>
+<p>Starší modely (Raspberry Pi 3 B, 3 A+ a 2 B v1.2) mají USB boot z výroby vypnutý a vyžadují jednorázový zápis nastavení do procesoru (OTP). U modelu 3 B+ podle dokumentace Home Assistant OS není potřeba. Pokud tedy narazíš na návody se SD kartou a Raspberry Pi OS, týkají se starších modelů.</p>
+</div></div>
+<h3 id="na-co-si-dat-pozor">Na co si dát pozor</h3>
+<ul>
+<li>Do slotu pro SD kartu <strong>nic nevkládej</strong>. Podle dokumentace Home Assistant OS musí být všechny bootovací SD karty vyjmuty.</li>
+<li>První start z USB může trvat výrazně déle, protože RPi nejdřív zkouší SD kartu a teprve pak USB.</li>
+<li>Některé USB disky pro boot nefungují. Pokud se RPi nespustí, zkus jiné pouzdro nebo jinou značku disku.</li>
+<li>Některé SSD potřebují parametr „quirks“ (viz <a href="02_raspberry_hardware.html#ssd-pouzdro">USB pouzdro pro mSATA</a>).</li>
+</ul>
+<h3 id="novejsi-modely">Novější modely</h3>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">🔼</span><div class="callout-body">
+<span class="callout-title">Pro Raspberry Pi 4/5</span>
+<p>U Raspberry Pi 4 aktualizuj bootloader na stabilní verzi s podporou USB bootu. Pokud nepoužíváš SD kartu, přidej do <code>config.txt</code> k <code>dtparam</code> hodnotu <code>sd_poll_once=on</code> (oddělenou čárkou). Raspberry Pi 5 je v Home Assistant OS zatím označen jako beta.</p>
+</div></div>
 </section>
 
-<!-- KROK 2: HAOS NA SSD -->
-<section class="sec">
-  <h2 id="haos-image">Nahrání Home Assistant OS</h2>
-  <p>Teď nahrajeme (flash) samotný Home Assistant OS na mSATA USB SSD. Toto je bootovací disk systému.</p>
-
-  <div class="callout callout-danger">
-    <div class="callout-title">🔴 Důležité upozornění</div>
-    <p>V Raspberry Pi Imager vybereš USB SSD jako úložiště. <strong>Všechna stávající data na SSD budou nenávratně smazána.</strong> Ujisti se, že vybíráš správné zařízení – zkontroluj název a velikost. Nikdy nevyber systémový disk Windows!</p>
-  </div>
-
-  <div class="steps">
-
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Připoj mSATA USB SSD k počítači</div>
-        <div class="step-desc">
-          <p>Zasuň mSATA SSD do USB pouzdra, připoj pouzdro k PC přes USB. Windows ho detekuje jako removable disk. Pokud se otevře průzkumník – zavři ho, disk bude přeformátován.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <div class="step-title">Otevři Raspberry Pi Imager a zvol zařízení</div>
-        <div class="step-desc">
-          <p>Spusť Raspberry Pi Imager. Klikni <strong>CHOOSE DEVICE</strong> → vyber <strong>Raspberry Pi 3</strong>. Názvy tlačítek se mohou podle verze Imageru mírně lišit.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <div class="step-title">Vyber Home Assistant OS jako operační systém</div>
-        <div class="step-desc">
-          <p>Klikni <strong>CHOOSE OS</strong> a naviguj:</p>
-          <ul>
-            <li>→ <strong>Other specific-purpose OS</strong></li>
-            <li>→ <strong>Home assistants and home automation</strong></li>
-            <li>→ <strong>Home Assistant</strong></li>
-            <li>→ <strong>Home Assistant OS</strong> – vyber <em>nejnovější verzi</em> určenou pro Raspberry Pi 3</li>
-          </ul>
-          <p>Obraz (image) se automaticky stáhne z internetu (stovky MB). Nebo si ho stáhni ručně z <a href="https://github.com/home-assistant/operating-system/releases" target="_blank" rel="noopener noreferrer">github.com/home-assistant/operating-system/releases</a> (hledej <code>haos_rpi3-64-X.Y.img.xz</code>) a použij „Use custom“.</p>
-          <p><strong>Pozor na správný obraz:</strong> obraz pro Raspberry Pi 4 na RPi 3 nenabootuje.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-body">
-        <div class="step-title">Vyber USB SSD jako cílové úložiště</div>
-        <div class="step-desc">
-          <p>Klikni <strong>CHOOSE STORAGE</strong> → vyber svůj USB SSD disk.</p>
-          <p>Zkontroluj název a velikost! Typicky se bude jmenovat nějak jako "USB3.0 DISK" nebo název výrobce pouzdra. Pokud vidíš "Windows (C:)" nebo podobně – <strong>NEKLIKEJ NA TO!</strong></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">5</div>
-      <div class="step-body">
-        <div class="step-title">Zapiš image na SSD</div>
-        <div class="step-desc">
-          <p>Klikni <strong>NEXT</strong>. Imager se zeptá na OS customisation – klikni <strong>NO</strong> (HA konfigurujeme přes webové rozhraní, ne zde).</p>
-          <p>Potvrď smazání: <strong>YES</strong>. Zápis začne – ukazatel průběhu zobrazí stav. <strong>NEODPOJUJ SSD!</strong></p>
-          <ul>
-            <li>Fáze zapisování: cca 3–8 minut (dle rychlosti USB)</li>
-            <li>Fáze ověřování: cca 2–5 minut</li>
-          </ul>
-          <p>Po dokončení se zobrazí <strong>"Write Successful"</strong>. Klikni Continue → zavři Imager.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">6</div>
-      <div class="step-body">
-        <div class="step-title">Bezpečně odstraň USB SSD</div>
-        <div class="step-desc">
-          <p>Pravé tlačítko na ikoně USB v oznamovací oblasti (u hodin) → <strong>„Bezpečně odebrat hardware a vysunout médium“ (Safely Remove Hardware)</strong> → vyber SSD → Vysunout (Eject).</p>
-          <p>Počkej na potvrzení "Safe to Remove" a teprve pak fyzicky odpoj USB SSD od PC.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="callout callout-tip">
-    <div class="callout-title">🔼 Pro Raspberry Pi 4/5</div>
-    <p>V Imageru zvol zařízení Raspberry Pi 4 nebo 5 a nabídne se odpovídající obraz (<code>rpi4_64</code>, <code>rpi5_64</code>). Obraz pro jiný model nebootuje.</p>
-  </div>
-
-  <h3 id="varianta-b-rucni-stazeni-obrazu-a-zapis-v-balenaetcher">Varianta B: ruční stažení obrazu a zápis v balenaEtcher</h3>
-  <p>Pokud nechceš použít Raspberry Pi Imager, můžeš obraz stáhnout ručně a zapsat ho jiným programem:</p>
-  <ol>
-    <li>Stáhni <code>haos_rpi3-64-X.Y.img.xz</code> z <a href="https://github.com/home-assistant/operating-system/releases" target="_blank" rel="noopener noreferrer">github.com/home-assistant/operating-system/releases</a>. Rozbalovat ho nemusíš.</li>
-    <li>V programu balenaEtcher zvol <strong>Flash from file</strong> a vyber stažený soubor <code>.img.xz</code>.</li>
-    <li>Jako cíl (target) vyber USB SSD, pečlivě zkontroluj název a velikost a klikni <strong>Flash</strong>.</li>
-    <li>Po dokončení disk bezpečně odpoj stejně jako v kroku 6.</li>
-  </ol>
-</section>
-
-<!-- CO DĚLAT S WINDOWS DIALOGY -->
-<section class="sec">
-  <h2 id="win-situace">Časté situace ve Windows</h2>
-
-  <h3 id="windows-chce-naformatovat-disk-po-dokonceni">Windows chce naformátovat disk po dokončení</h3>
-  <p>Po úspěšném zápisu obrazu HAOS Windows zobrazí dialog "Je nutné naformátovat disk... před použitím". <strong>Klikni na Zrušit (Cancel)!</strong> Disk obsahuje Linux oddíly, které Windows nerozezná, ale jsou správně zapsány. Neformátuj ho!</p>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Proč Windows nabízí formátování?</div>
-    <p>HAOS používá Linux souborové systémy (ext4, FAT32 pro boot oddíl). Windows umí číst pouze FAT32 a NTFS – ostatní oddíly mu připadají "poškozené". Je to normální. Disk je správně zapsán a RPi ho bez problémů přečte.</p>
-  </div>
-
-  <h3 id="imager-hlasi-chybu-pri-overovani">Imager hlásí chybu při ověřování</h3>
-  <p>Pokud se ověřování nezdaří, pravděpodobně:</p>
-  <ul>
-    <li>Problémový USB kabel nebo port – zkus jiný USB port (preferuj USB 3.0, modrý)</li>
-    <li>Vadné USB pouzdro – otestuj jiným</li>
-    <li>Vadný SSD – vzácné, ale možné</li>
-  </ul>
-  <p>Zkus znovu – Imager sám nabídne opakování.</p>
-
-  <h3 id="ssd-se-v-imageru-nezobrazuje">SSD se v Imageru nezobrazuje</h3>
-  <ul>
-    <li>Odpoj a znovu zapoj USB kabel</li>
-    <li>Zkus jiný USB port (přímo na PC, ne přes hub)</li>
-    <li>Zkontroluj ve Správci zařízení (Device Manager) jestli se disk zobrazuje</li>
-  </ul>
-</section>
-
-<!-- VELIKOST ODDÍLŮ -->
-<section class="sec">
-  <h2 id="oddily">Velikost oddílů</h2>
-  <p>HAOS při <strong>prvním bootu automaticky rozšíří datový oddíl</strong> na celou dostupnou kapacitu SSD. Nemusíš nic dělat ručně.</p>
-  <ul>
-    <li><strong>32 GB SSD:</strong> pro základní provoz stačí, po instalaci zůstává téměř celá kapacita pro data</li>
-    <li><strong>64 GB SSD:</strong> doporučeno, pokud plánuješ ukládat záznamy kamer nebo necháš databázi růst déle</li>
-    <li><strong>128 GB SSD:</strong> výrazný nadbytek pro základní HA, ale levné mSATA disky tuto kapacitu nabízejí</li>
-  </ul>
-  <p>Struktura oddílů (partitions) po instalaci podle dokumentace HAOS (číslování <code>sdaN</code> se může lišit):</p>
-  <ul>
-    <li><strong>Boot</strong> (FAT32, malý oddíl) – jediný čitelný z Windows</li>
-    <li><strong>Kernel A</strong> a <strong>System A</strong> – aktuální jádro a systém HAOS</li>
-    <li><strong>Kernel B</strong> a <strong>System B</strong> – druhá sada pro aktualizace a návrat ke starší verzi (rollback)</li>
-    <li><strong>Bootstate</strong> – stav bootování</li>
-    <li><strong>Overlay</strong> – úpravy systému</li>
-    <li><strong>Data</strong> (zbytek disku, <code>/mnt/data</code>) – zde jsou konfigurace, zálohy a databáze</li>
-  </ul>
-</section>
-
-<!-- SHRNUTÍ -->
-<section class="sec">
-  <h2 id="shrnuti">Shrnutí</h2>
-  <ul>
-    <li>✅ RPi 3 B+ připravené k bootu z USB (bez SD karty, bez nastavování OTP)</li>
-    <li>✅ mSATA USB SSD s nahraným obrazem (image) Home Assistant OS</li>
-    <li>✅ Vše připravené pro fyzické zapojení a první boot</li>
-  </ul>
-  <p>Pokračuj na <a href="05_raspberry_prvni_spusteni_a_nastaveni_home_assistant.html">Kapitolu 05 – První spuštění a nastavení Home Assistant</a>.</p>
-</section>
-
-<div id="pn"></div>
-
-<footer>
-  Raspberry Pi Průvodce &nbsp;·&nbsp; Listopad 2026
-</footer>
-
+<section class="section">
+<h2 id="haos-image">Nahrání Home Assistant OS</h2>
+<p>Teď nahrajeme (flash) samotný Home Assistant OS na mSATA USB SSD. Toto je bootovací disk systému.</p>
+<div class="callout callout-danger"><span class="callout-icon" aria-hidden="true">🔴</span><div class="callout-body">
+<span class="callout-title">Důležité upozornění</span>
+<p>V Raspberry Pi Imager vybereš USB SSD jako úložiště. <strong>Všechna stávající data na SSD budou nenávratně smazána.</strong> Ujisti se, že vybíráš správné zařízení – zkontroluj název a velikost. Nikdy nevyber systémový disk Windows!</p>
+</div></div>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Připoj mSATA USB SSD k počítači</span>
+<div class="step-text">
+<p>Zasuň mSATA SSD do USB pouzdra, připoj pouzdro k PC přes USB. Windows ho detekuje jako removable disk. Pokud se otevře průzkumník – zavři ho, disk bude přeformátován.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Otevři Raspberry Pi Imager a zvol zařízení</span>
+<div class="step-text">
+<p>Spusť Raspberry Pi Imager. Klikni <strong>CHOOSE DEVICE</strong> → vyber <strong>Raspberry Pi 3</strong>. Názvy tlačítek se mohou podle verze Imageru mírně lišit.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Vyber Home Assistant OS jako operační systém</span>
+<div class="step-text">
+<p>Klikni <strong>CHOOSE OS</strong> a naviguj:</p>
+<ul>
+<li>→ <strong>Other specific-purpose OS</strong></li>
+<li>→ <strong>Home assistants and home automation</strong></li>
+<li>→ <strong>Home Assistant</strong></li>
+<li>→ <strong>Home Assistant OS</strong> – vyber <em>nejnovější verzi</em> určenou pro Raspberry Pi 3</li>
+</ul>
+<p>Obraz (image) se automaticky stáhne z internetu (stovky MB). Nebo si ho stáhni ručně z <a href="https://github.com/home-assistant/operating-system/releases" target="_blank" rel="noopener noreferrer" class="link-external">github.com/home-assistant/operating-system/releases</a> (hledej <code>haos_rpi3-64-X.Y.img.xz</code>) a použij „Use custom“.</p>
+<p><strong>Pozor na správný obraz:</strong> obraz pro Raspberry Pi 4 na RPi 3 nenabootuje.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Vyber USB SSD jako cílové úložiště</span>
+<div class="step-text">
+<p>Klikni <strong>CHOOSE STORAGE</strong> → vyber svůj USB SSD disk.</p>
+<p>Zkontroluj název a velikost! Typicky se bude jmenovat nějak jako „USB3.0 DISK“ nebo název výrobce pouzdra. Pokud vidíš „Windows (C:)“ nebo podobně – <strong>NEKLIKEJ NA TO!</strong></p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>5</span></span>
+<span class="step-title">Zapiš image na SSD</span>
+<div class="step-text">
+<p>Klikni <strong>NEXT</strong>. Imager se zeptá na OS customisation – klikni <strong>NO</strong> (HA konfigurujeme přes webové rozhraní, ne zde).</p>
+<p>Potvrď smazání: <strong>YES</strong>. Zápis začne – ukazatel průběhu zobrazí stav. <strong>NEODPOJUJ SSD!</strong></p>
+<ul>
+<li>Fáze zapisování: cca 3–8 minut (dle rychlosti USB)</li>
+<li>Fáze ověřování: cca 2–5 minut</li>
+</ul>
+<p>Po dokončení se zobrazí <strong>„Write Successful“</strong>. Klikni Continue → zavři Imager.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>6</span></span>
+<span class="step-title">Bezpečně odstraň USB SSD</span>
+<div class="step-text">
+<p>Pravé tlačítko na ikoně USB v oznamovací oblasti (u hodin) → <strong>„Bezpečně odebrat hardware a vysunout médium“ (Safely Remove Hardware)</strong> → vyber SSD → Vysunout (Eject).</p>
+<p>Počkej na potvrzení „Safe to Remove“ a teprve pak fyzicky odpoj USB SSD od PC.</p>
 </div>
 </div>
 </div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">🔼</span><div class="callout-body">
+<span class="callout-title">Pro Raspberry Pi 4/5</span>
+<p>V Imageru zvol zařízení Raspberry Pi 4 nebo 5 a nabídne se odpovídající obraz (<code>rpi4_64</code>, <code>rpi5_64</code>). Obraz pro jiný model nebootuje.</p>
+</div></div>
+<h3 id="varianta-b-rucni-stazeni-obrazu-a-zapis-v-balenaetcher">Varianta B: ruční stažení obrazu a zápis v balenaEtcher</h3>
+<p>Pokud nechceš použít Raspberry Pi Imager, můžeš obraz stáhnout ručně a zapsat ho jiným programem:</p>
+<ol>
+<li>Stáhni <code>haos_rpi3-64-X.Y.img.xz</code> z <a href="https://github.com/home-assistant/operating-system/releases" target="_blank" rel="noopener noreferrer" class="link-external">github.com/home-assistant/operating-system/releases</a>. Rozbalovat ho nemusíš.</li>
+<li>V programu balenaEtcher zvol <strong>Flash from file</strong> a vyber stažený soubor <code>.img.xz</code>.</li>
+<li>Jako cíl (target) vyber USB SSD, pečlivě zkontroluj název a velikost a klikni <strong>Flash</strong>.</li>
+<li>Po dokončení disk bezpečně odpoj stejně jako v kroku 6.</li>
+</ol>
+</section>
 
+<section class="section">
+<h2 id="win-situace">Časté situace ve Windows</h2>
+<h3 id="windows-chce-naformatovat-disk-po-dokonceni">Windows chce naformátovat disk po dokončení</h3>
+<p>Po úspěšném zápisu obrazu HAOS Windows zobrazí dialog „Je nutné naformátovat disk... před použitím“. <strong>Klikni na Zrušit (Cancel)!</strong> Disk obsahuje Linux oddíly, které Windows nerozezná, ale jsou správně zapsány. Neformátuj ho!</p>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Proč Windows nabízí formátování?</span>
+<p>HAOS používá Linux souborové systémy (ext4, FAT32 pro boot oddíl). Windows umí číst pouze FAT32 a NTFS – ostatní oddíly mu připadají „poškozené“. Je to normální. Disk je správně zapsán a RPi ho bez problémů přečte.</p>
+</div></div>
+<h3 id="imager-hlasi-chybu-pri-overovani">Imager hlásí chybu při ověřování</h3>
+<p>Pokud se ověřování nezdaří, pravděpodobně:</p>
+<ul>
+<li>Problémový USB kabel nebo port – zkus jiný USB port (preferuj USB 3.0, modrý)</li>
+<li>Vadné USB pouzdro – otestuj jiným</li>
+<li>Vadný SSD – vzácné, ale možné</li>
+</ul>
+<p>Zkus znovu – Imager sám nabídne opakování.</p>
+<h3 id="ssd-se-v-imageru-nezobrazuje">SSD se v Imageru nezobrazuje</h3>
+<ul>
+<li>Odpoj a znovu zapoj USB kabel</li>
+<li>Zkus jiný USB port (přímo na PC, ne přes hub)</li>
+<li>Zkontroluj ve Správci zařízení (Device Manager), jestli se disk zobrazuje</li>
+</ul>
+</section>
+
+<section class="section">
+<h2 id="oddily">Velikost oddílů</h2>
+<p>HAOS při <strong>prvním bootu automaticky rozšíří datový oddíl</strong> na celou dostupnou kapacitu SSD. Nemusíš nic dělat ručně.</p>
+<ul>
+<li><strong>32 GB SSD:</strong> pro základní provoz stačí, po instalaci zůstává téměř celá kapacita pro data</li>
+<li><strong>64 GB SSD:</strong> doporučeno, pokud plánuješ ukládat záznamy kamer nebo necháš databázi růst déle</li>
+<li><strong>128 GB SSD:</strong> výrazný nadbytek pro základní HA, ale levné mSATA disky tuto kapacitu nabízejí</li>
+</ul>
+<p>Struktura oddílů (partitions) po instalaci podle dokumentace HAOS (číslování <code>sdaN</code> se může lišit):</p>
+<ul>
+<li><strong>Boot</strong> (FAT32, malý oddíl) – jediný čitelný z Windows</li>
+<li><strong>Kernel A</strong> a <strong>System A</strong> – aktuální jádro a systém HAOS</li>
+<li><strong>Kernel B</strong> a <strong>System B</strong> – druhá sada pro aktualizace a návrat ke starší verzi (rollback)</li>
+<li><strong>Bootstate</strong> – stav bootování</li>
+<li><strong>Overlay</strong> – úpravy systému</li>
+<li><strong>Data</strong> (zbytek disku, <code>/mnt/data</code>) – zde jsou konfigurace, zálohy a databáze</li>
+</ul>
+</section>
+
+<section class="section">
+<h2 id="shrnuti">Shrnutí</h2>
+<ul>
+<li>✅ RPi 3 B+ připravené k bootu z USB (bez SD karty, bez nastavování OTP)</li>
+<li>✅ mSATA USB SSD s nahraným obrazem (image) Home Assistant OS</li>
+<li>✅ Vše připravené pro fyzické zapojení a první boot</li>
+</ul>
+<p>Pokračuj na <a href="05_raspberry_prvni_spusteni_a_nastaveni_home_assistant.html">Kapitolu 05 – První spuštění a nastavení Home Assistant</a>.</p>
+</section>
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

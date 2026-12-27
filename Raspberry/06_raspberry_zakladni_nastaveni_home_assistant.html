@@ -3,353 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Základní nastavení HA – Raspberry Pi Průvodce</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Raspberry Pi 3 B+ &amp; Home Assistant</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="06">
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "advanced-mode", "num": "6.1", "name": "Pokročilý režim už není" },
-    { "id": "jazyk", "num": "6.2", "name": "Nastavení češtiny" },
-    { "id": "aktualizace", "num": "6.3", "name": "Aktualizace systému" },
-    { "id": "auto-zalohy", "num": "6.4", "name": "Zálohy před aktualizací" },
-    { "id": "file-editor", "num": "6.5", "name": "Souborový editor" },
-    { "id": "samba-share", "num": "6.6", "name": "Samba Share" },
-    { "id": "ssh-terminal", "num": "6.7", "name": "Terminal &amp; SSH" },
-    { "id": "secrets-yaml", "num": "6.8", "name": "secrets.yaml" },
-    { "id": "addon-prehled", "num": "6.9", "name": "Přehled doplňků/aplikací" },
-    { "id": "mobil-app", "num": "6.10", "name": "Mobilní aplikace" }
-  ]
-}
-</script>
-
-<div class="progress-bar" id="progressBar"></div>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
 
-<div class="container">
-<div class="main-content">
-<div class="wrap">
-<header>
-  <div class="h-num">// kapitola 06</div>
-  <h1>Základní nastavení <em>Home Assistant</em></h1>
-  <p class="h-desc">Klíčové kroky hned po přihlášení – jazyk, aktualizace, zálohy, souborový editor, Samba, SSH a přehled doplňků/aplikací (add-ons/apps), které budeme instalovat.</p>
+<h1>Základní nastavení HA</h1>
+<p class="lead">Klíčové kroky hned po přihlášení – jazyk, aktualizace, zálohy, souborový editor, Samba, SSH a přehled doplňků/aplikací (add-ons/apps), které budeme instalovat.</p>
 </header>
 
-<!-- POKROCILY REZIM -->
-<section class="sec">
-  <h2 id="advanced-mode">Pokročilý režim už není</h2>
-  <p>Starší návody říkají, že máš hned po přihlášení zapnout pokročilý režim (Advanced mode). V Home Assistantu 2026.6 a novějším tento přepínač zmizel a všechny funkce, které skrýval, jsou ve výchozím stavu dostupné správcům. <strong>Nic zapínat nemusíš.</strong> Pokud v návodu najdeš „zapni Advanced mode“, tento krok přeskoč.</p>
-  <p>V Home Assistantu 2026.8 navíc zmizel štítek „Advanced“ z desítek míst v rozhraní a Developer tools se podle poznámek k vydání jmenují jen „Tools“.</p>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Varianta B: starší verze Home Assistantu</div>
-    <p>Pokud máš verzi starší než 2026.6 a v profilu přepínač Advanced mode vidíš, zapni ho: klikni vlevo dole na své <strong>uživatelské jméno / avatar</strong> a přepni <strong>Advanced mode</strong> na ON. Bez něj nemusí být vidět některé aplikace (např. Terminal &amp; SSH) a část nastavení.</p>
-  </div>
+<section class="section">
+<h2 id="advanced-mode">Pokročilý režim už není</h2>
+<p>Starší návody říkají, že máš hned po přihlášení zapnout pokročilý režim (Advanced mode). V Home Assistantu 2026.6 a novějším tento přepínač zmizel a všechny funkce, které skrýval, jsou ve výchozím stavu dostupné správcům. <strong>Nic zapínat nemusíš.</strong> Pokud v návodu najdeš „zapni Advanced mode“, tento krok přeskoč.</p>
+<p>V Home Assistantu 2026.8 navíc zmizel štítek „Advanced“ z desítek míst v rozhraní a Developer tools se podle poznámek k vydání jmenují jen „Tools“.</p>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Varianta B: starší verze Home Assistantu</span>
+<p>Pokud máš verzi starší než 2026.6 a v profilu přepínač Advanced mode vidíš, zapni ho: klikni vlevo dole na své <strong>uživatelské jméno / avatar</strong> a přepni <strong>Advanced mode</strong> na ON. Bez něj nemusí být vidět některé aplikace (např. Terminal &amp; SSH) a část nastavení.</p>
+</div></div>
 </section>
 
-<!-- JAZYK -->
-<section class="sec">
-  <h2 id="jazyk">Nastavení češtiny</h2>
-  <p>Home Assistant má komunitní překlad do češtiny. Pokud preferuješ české rozhraní, nastav jazyk hned po přihlášení.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Změň jazyk HA na češtinu</div>
-        <div class="step-desc">
-          <p>Klikni na své <strong>uživatelské jméno / avatar</strong> vlevo dole → sekce <strong>Language</strong> → vyber <strong>Čeština</strong>.</p>
-          <p>Nebo: <strong>Nastavení → Systém → Obecné (Settings → System → General)</strong> pro výchozí nastavení systému.</p>
-          <p>Překlad je komunitní – některé odborné výrazy a nové funkce zůstávají anglicky. Pokud najdeš nepřeložené části, je to normální.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="section">
+<h2 id="jazyk">Nastavení češtiny</h2>
+<p>Home Assistant má komunitní překlad do češtiny. Pokud preferuješ české rozhraní, nastav jazyk hned po přihlášení.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Změň jazyk HA na češtinu</span>
+<div class="step-text">
+<p>Klikni na své <strong>uživatelské jméno / avatar</strong> vlevo dole → sekce <strong>Language</strong> → vyber <strong>Čeština</strong>.</p>
+<p>Nebo: <strong>Nastavení → Systém → Obecné (Settings → System → General)</strong> pro výchozí nastavení systému.</p>
+<p>Překlad je komunitní – některé odborné výrazy a nové funkce zůstávají anglicky. Pokud najdeš nepřeložené části, je to normální.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- AKTUALIZACE -->
-<section class="sec">
-  <h2 id="aktualizace">Aktualizace systému</h2>
-  <p>Před instalací čehokoli aktualizuj celý systém (updates). HAOS, Core a Supervisor mívají různé verze – vždy aktualizuj vše.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Spusť dostupné aktualizace</div>
-        <div class="step-desc">
-          <p>Jdi do <strong>Nastavení → Systém → Aktualizace (Settings → System → Updates)</strong>. Červený číselný odznak v levém menu signalizuje čekající aktualizace. Aktualizuj v tomto pořadí:</p>
-          <ul>
-            <li><strong>Home Assistant OS</strong> (operační systém)</li>
-            <li><strong>Home Assistant Supervisor</strong></li>
-            <li><strong>Home Assistant Core</strong></li>
-          </ul>
-          <p>Po každé aktualizaci Core počkej 2–3 minuty – systém se restartuje. Stránka se sama obnoví.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Strategie aktualizací do budoucna</div>
-    <p>Zásady, kdy aktualizovat (major a patch verze, poznámky k vydání), jsou v <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#aktualizace">sekci 13.2</a>. <strong>Vždy před aktualizací měj zálohu.</strong> Home Assistant ti ji při aktualizaci nabídne, nabídku přijmi (viz <a href="#auto-zalohy">sekce 6.4</a>).</p>
-  </div>
+<section class="section">
+<h2 id="aktualizace">Aktualizace systému</h2>
+<p>Před instalací čehokoli aktualizuj celý systém (updates). HAOS, Core a Supervisor mívají různé verze – vždy aktualizuj vše.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Spusť dostupné aktualizace</span>
+<div class="step-text">
+<p>Jdi do <strong>Nastavení → Systém → Aktualizace (Settings → System → Updates)</strong>. Červený číselný odznak v levém menu signalizuje čekající aktualizace. Aktualizuj v tomto pořadí:</p>
+<ul>
+<li><strong>Home Assistant OS</strong> (operační systém)</li>
+<li><strong>Home Assistant Supervisor</strong></li>
+<li><strong>Home Assistant Core</strong></li>
+</ul>
+<p>Po každé aktualizaci Core počkej 2–3 minuty – systém se restartuje. Stránka se sama obnoví.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Strategie aktualizací do budoucna</span>
+<p>Zásady, kdy aktualizovat (major a patch verze, poznámky k vydání), jsou v kapitole <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#aktualizace">Strategie aktualizací</a>. <strong>Vždy před aktualizací měj zálohu.</strong> Home Assistant ti ji při aktualizaci nabídne, nabídku přijmi (viz <a href="#auto-zalohy">Zálohy před aktualizací</a>).</p>
+</div></div>
 </section>
 
-<!-- AUTOMATICKE ZALOHY -->
-<section class="sec">
-  <h2 id="auto-zalohy">Zálohy před aktualizací</h2>
-  <p>Od Home Assistantu 2025.1 má HA vlastní zálohování s plánem, uchováváním a <strong>šifrováním</strong>. Zálohu umí vytvořit i <strong>vždy před každou aktualizací</strong>. Ideální pojistka – pokud update něco rozbije, vrátíš se jedním klikem. Podrobnosti o umístěních záloh (NAS, Google Drive a další) jsou v <a href="12_raspberry_zalohovani.html">kapitole 12</a>.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Zapni automatické zálohy</div>
-        <div class="step-desc">
-          <p>Jdi do <strong>Nastavení → Systém → Zálohy (Settings → System → Backups)</strong>. Máš dvě varianty:</p>
-          <p><strong>Varianta A – doporučené nastavení:</strong> klikni <strong>Nastavit zálohy (Set up backups)</strong>. Home Assistant vytvoří šifrovací klíč (encryption key), vyber <strong>doporučené nastavení (Recommended settings)</strong> a první záloha se vytvoří automaticky.</p>
-          <p><strong>Varianta B – ruční nastavení:</strong> v části nastavení záloh otevři <strong>Nastavit automatické zálohování (Set up automatic backups)</strong> a nastav:</p>
-          <ul>
-            <li>Frekvence: <strong>denně</strong></li>
-            <li>Čas: v noci, kdy systém málo pracuje (např. <strong>03:00</strong>). Výchozí čas bývá mezi 4:45 a 5:45.</li>
-            <li>Záloha před aktualizací (Back up before updates) = <strong>ON</strong></li>
-            <li>Počet uchovávaných záloh: např. <strong>5–7</strong>, starší se mažou</li>
-            <li>Co zálohovat: nastavení, historie a aplikace (add-ons/apps) výchozí. Média a složku Share přidej, jen pokud je potřebuješ.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <div class="step-title">Ulož šifrovací klíč</div>
-        <div class="step-desc">
-          <p>Zálohy jsou šifrované. <strong>Bez šifrovacího klíče zálohu nelze obnovit.</strong> Stáhni si „nouzovou sadu“ (emergency kit) a ulož klíč do správce hesel. Najdeš ho v Nastavení → Systém → Zálohy v nastavení záloh.</p>
-          <p>Šifrovací klíč není heslo k Home Assistantu. Je to samostatná hodnota.</p>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <div class="step-title">Proveď první ruční zálohu</div>
-        <div class="step-desc">
-          <p>Jdi do <strong>Nastavení → Systém → Zálohy</strong> a klikni <strong>Zálohovat nyní (Backup now)</strong>. Trvá 1–3 minuty. Záloha je uložena lokálně na SSD.</p>
-          <p>Stáhnout ji na PC můžeš přes <strong>Zobrazit všechny zálohy (Show all backups)</strong> → ikona ⋮ u zálohy → <strong>Stáhnout zálohu (Download backup)</strong>. Při stažení se záloha dešifruje.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="section">
+<h2 id="auto-zalohy">Zálohy před aktualizací</h2>
+<p>Od Home Assistantu 2025.1 má HA vlastní zálohování s plánem, uchováváním a <strong>šifrováním</strong>. Zálohu umí vytvořit i <strong>vždy před každou aktualizací</strong>. Ideální pojistka – pokud update něco rozbije, vrátíš se jedním klikem. Podrobnosti o umístěních záloh (NAS, Google Drive a další) jsou v <a href="12_raspberry_zalohovani.html">kapitole 12</a>.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Zapni automatické zálohy</span>
+<div class="step-text">
+<p>Jdi do <strong>Nastavení → Systém → Zálohy (Settings → System → Backups)</strong>. Máš dvě varianty:</p>
+<p><strong>Varianta A – doporučené nastavení:</strong> klikni <strong>Nastavit zálohy (Set up backups)</strong>. Home Assistant vytvoří šifrovací klíč (encryption key), vyber <strong>doporučené nastavení (Recommended settings)</strong> a první záloha se vytvoří automaticky.</p>
+<p><strong>Varianta B – ruční nastavení:</strong> v části nastavení záloh otevři <strong>Nastavit automatické zálohování (Set up automatic backups)</strong> a nastav:</p>
+<ul>
+<li>Frekvence: <strong>denně</strong></li>
+<li>Čas: v noci, kdy systém málo pracuje (např. <strong>03:00</strong>). Výchozí čas bývá mezi 4:45 a 5:45.</li>
+<li>Záloha před aktualizací (Back up before updates) = <strong>ON</strong></li>
+<li>Počet uchovávaných záloh: např. <strong>5–7</strong>, starší se mažou</li>
+<li>Co zálohovat: nastavení, historie a aplikace (add-ons/apps) výchozí. Média a složku Share přidej, jen pokud je potřebuješ.</li>
+</ul>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Ulož šifrovací klíč</span>
+<div class="step-text">
+<p>Zálohy jsou šifrované. <strong>Bez šifrovacího klíče zálohu nelze obnovit.</strong> Stáhni si „nouzovou sadu“ (emergency kit) a ulož klíč do správce hesel. Najdeš ho v Nastavení → Systém → Zálohy v nastavení záloh.</p>
+<p>Šifrovací klíč není heslo k Home Assistantu. Je to samostatná hodnota.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Proveď první ruční zálohu</span>
+<div class="step-text">
+<p>Jdi do <strong>Nastavení → Systém → Zálohy</strong> a klikni <strong>Zálohovat nyní (Backup now)</strong>. Trvá 1–3 minuty. Záloha je uložena lokálně na SSD.</p>
+<p>Stáhnout ji na PC můžeš přes <strong>Zobrazit všechny zálohy (Show all backups)</strong> → ikona ⋮ u zálohy → <strong>Stáhnout zálohu (Download backup)</strong>. Při stažení se záloha dešifruje.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- FILE EDITOR -->
-<section class="sec">
-  <h2 id="file-editor">Souborový editor</h2>
-  <p>File Editor (souborový editor) umožňuje editovat konfigurační soubory HA přímo v prohlížeči – bez SSH. Budeme ho potřebovat pro úpravy <code>configuration.yaml</code>.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Nainstaluj File Editor</div>
-        <div class="step-desc">
-          <p>Jdi do <strong>Nastavení → Doplňky/Aplikace → Obchod (Settings → Add-ons/Apps → Add-on store)</strong>. Napiš <strong>"File editor"</strong> do hledání a klikni na <strong>"File editor"</strong> (oficiální, official).</p>
-          <p>Klikni <strong>NAINSTALOVAT</strong>. Po instalaci:</p>
-          <ul>
-            <li>Záložka Informace → <strong>Show in sidebar = ON</strong></li>
-            <li><strong>Start on boot = ON</strong></li>
-            <li>Klikni <strong>SPUSTIT</strong></li>
-          </ul>
-          <p>V levém menu HA se zobrazí ikona složky. Kliknutím otevřeš editor souborů.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Alternativa: Studio Code Server</div>
-    <p>Pro pokročilejší práci existuje komunitní aplikace <strong>"Studio Code Server"</strong> – plnohodnotný VS Code v prohlížeči se zvýrazňováním syntaxe YAML a detekcí chyb. Je pohodlnější, ale zabere znatelně více paměti, což je na RPi 3 s 1 GB RAM citelné. Instaluj ho jen tehdy, když ti paměť zbývá (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">sekce 13.4</a>).</p>
-  </div>
+<section class="section">
+<h2 id="file-editor">Souborový editor</h2>
+<p>Souborový editor (File editor) umožňuje editovat konfigurační soubory HA přímo v prohlížeči – bez SSH. Budeme ho potřebovat pro úpravy <code>configuration.yaml</code>.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Nainstaluj File Editor</span>
+<div class="step-text">
+<p>Jdi do <strong>Nastavení → Doplňky/Aplikace → Obchod (Settings → Add-ons/Apps → Add-on store)</strong>. Napiš <strong>„File editor“</strong> do hledání a klikni na <strong>„File editor“</strong> (oficiální, official).</p>
+<p>Klikni <strong>NAINSTALOVAT</strong>. Po instalaci:</p>
+<ul>
+<li>Záložka Informace → <strong>Show in sidebar = ON</strong></li>
+<li><strong>Start on boot = ON</strong></li>
+<li>Klikni <strong>SPUSTIT</strong></li>
+</ul>
+<p>V levém menu HA se zobrazí ikona složky. Kliknutím otevřeš editor souborů.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Alternativa: Studio Code Server</span>
+<p>Pro pokročilejší práci existuje komunitní aplikace <strong>„Studio Code Server“</strong> – plnohodnotný VS Code v prohlížeči se zvýrazňováním syntaxe YAML a detekcí chyb. Je pohodlnější, ale zabere znatelně více paměti, což je na RPi 3 s 1 GB RAM citelné. Instaluj ho jen tehdy, když ti paměť zbývá (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">Sledování výkonu</a>).</p>
+</div></div>
 </section>
 
-<!-- SAMBA -->
-<section class="sec">
-  <h2 id="samba-share">Samba Share</h2>
-  <p>Samba Share zpřístupní konfigurační složku HA jako síťový disk (network drive) na Windows. Umožňuje procházet soubory přímo z Průzkumníku – velmi užitečné pro přístup k zálohám a konfiguraci.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Nainstaluj a nastav Samba Share</div>
-        <div class="step-desc">
-          <p>V obchodě s aplikacemi hledej <strong>"Samba share"</strong> (oficiální). Nainstaluj. Přejdi na záložku <strong>KONFIGURACE</strong> a vyplň přihlašovací údaje:</p>
-          <pre>username: "samba_user"
-password: "tvoje_silne_heslo"</pre>
-          <p>Klikni <strong>Uložit</strong> → záložka Informace → <strong>Start on boot = ON</strong>, <strong>Watchdog = ON</strong> → klikni <strong>SPUSTIT</strong>.</p>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <div class="step-title">Připoj síťový disk na Windows</div>
-        <div class="step-desc">
-          <p>Otevři Průzkumník souborů. Do adresního řádku (nahoře) napiš:</p>
-          <pre>\\homeassistant.local</pre>
-          <p>nebo pokud hostname nefunguje:</p>
-          <pre>\\192.168.0.11</pre>
-          <p>Přihlaš se jménem a heslem z kroku výše. Uvidíš sdílené složky: <code>backup</code>, <code>config</code>, <code>media</code>, <code>share</code>, <code>ssl</code> a další. Složky aplikací se jmenují <code>local_apps</code> a <code>app_configs</code> (dříve <code>addons</code> a <code>addon_configs</code>).</p>
-          <p>Pro trvalý přístup: pravé tlačítko na <strong>Tento počítač</strong> → <strong>Připojit síťový disk</strong> → zadej cestu <code>\\homeassistant.local\config</code>.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="section">
+<h2 id="samba-share">Samba Share</h2>
+<p>Samba Share zpřístupní konfigurační složku HA jako síťový disk (network drive) na Windows. Umožňuje procházet soubory přímo z Průzkumníku – velmi užitečné pro přístup k zálohám a konfiguraci.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Nainstaluj a nastav Samba Share</span>
+<div class="step-text">
+<p>V obchodě s aplikacemi hledej <strong>„Samba share“</strong> (oficiální). Nainstaluj. Přejdi na záložku <strong>KONFIGURACE</strong> a vyplň přihlašovací údaje:</p>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>YAML</span></div><pre><code>username: "samba_user"
+password: "tvoje_silne_heslo"</code></pre></div>
+<p>Klikni <strong>Uložit</strong> → záložka Informace → <strong>Start on boot = ON</strong>, <strong>Watchdog = ON</strong> → klikni <strong>SPUSTIT</strong>.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Připoj síťový disk na Windows</span>
+<div class="step-text">
+<p>Otevři Průzkumník souborů. Do adresního řádku (nahoře) napiš:</p>
+<div class="code-block code-block-text"><div class="code-block-head"><span>Text</span></div><pre><code>\\homeassistant.local</code></pre></div>
+<p>nebo pokud hostname nefunguje:</p>
+<div class="code-block code-block-text"><div class="code-block-head"><span>Text</span></div><pre><code>\\192.168.0.11</code></pre></div>
+<p>Přihlaš se jménem a heslem z kroku výše. Uvidíš sdílené složky: <code>backup</code>, <code>config</code>, <code>media</code>, <code>share</code>, <code>ssl</code> a další. Složky aplikací se jmenují <code>local_apps</code> a <code>app_configs</code> (dříve <code>addons</code> a <code>addon_configs</code>).</p>
+<p>Pro trvalý přístup: pravé tlačítko na <strong>Tento počítač</strong> → <strong>Připojit síťový disk</strong> → zadej cestu <code>\\homeassistant.local\config</code>.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- SSH TERMINAL -->
-<section class="sec">
-  <h2 id="ssh-terminal">Terminal &amp; SSH</h2>
-  <p>SSH přístup (Secure Shell) je nezbytný pro pokročilou diagnostiku – zobrazení logů, opravu problémů a ruční úpravy souborů. Doporučuji nainstalovat hned ze začátku. Aplikace obsahuje SSH server i webový terminál v prohlížeči.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Nainstaluj Terminal &amp; SSH</div>
-        <div class="step-desc">
-          <p>V obchodě s aplikacemi hledej <strong>"Terminal &amp; SSH"</strong> (oficiální, první výsledek). Nainstaluj. Komunitní varianta se jmenuje „Advanced SSH &amp; Web Terminal“, pro začátek ji nepotřebuješ.</p>
-          <p>Zvol způsob přihlášení na záložce <strong>KONFIGURACE</strong>:</p>
-          <p><strong>Varianta A – heslo (jednodušší):</strong></p>
-          <pre><code>authorized_keys: []
-password: "tvoje_silne_ssh_heslo"</code></pre>
-          <p><strong>Varianta B – klíč (bezpečnější, doporučeno):</strong> na Windows v PowerShellu vytvoř klíč <code>ssh-keygen -t ecdsa -b 521 -C "homeassistant"</code> (podle dokumentace aplikace zvol typ ECDSA, RSA už není podporované) a obsah veřejného klíče (soubor <code>.pub</code>) vlož do <code>authorized_keys</code>:</p>
-          <pre><code>authorized_keys:
+<section class="section">
+<h2 id="ssh-terminal">Terminal &amp; SSH</h2>
+<p>SSH přístup (Secure Shell) je nezbytný pro pokročilou diagnostiku – zobrazení logů, opravu problémů a ruční úpravy souborů. Doporučuji nainstalovat hned ze začátku. Aplikace obsahuje SSH server i webový terminál v prohlížeči.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Nainstaluj Terminal &amp; SSH</span>
+<div class="step-text">
+<p>V obchodě s aplikacemi hledej <strong>„Terminal &amp; SSH“</strong> (oficiální, první výsledek). Nainstaluj. Komunitní varianta se jmenuje „Advanced SSH &amp; Web Terminal“, pro začátek ji nepotřebuješ.</p>
+<p>Zvol způsob přihlášení na záložce <strong>KONFIGURACE</strong>:</p>
+<p><strong>Varianta A – heslo (jednodušší):</strong></p>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>YAML</span></div><pre><code>authorized_keys: []
+password: "tvoje_silne_ssh_heslo"</code></pre></div>
+<p><strong>Varianta B – klíč (bezpečnější, doporučeno):</strong> na Windows v PowerShellu vytvoř klíč <code>ssh-keygen -t ecdsa -b 521 -C "homeassistant"</code> (podle dokumentace aplikace zvol typ ECDSA, RSA už není podporované) a obsah veřejného klíče (soubor <code>.pub</code>) vlož do <code>authorized_keys</code>:</p>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>YAML</span></div><pre><code>authorized_keys:
   - "ecdsa-sha2-nistp521 AAAA... homeassistant"
-password: ""</code></pre>
-          <p>Přihlášení heslem a klíčem nejde používat současně: zapnutím hesla se přihlášení klíčem vypne.</p>
-          <p>Klikni <strong>Uložit</strong> → záložka Informace → <strong>Show in sidebar = ON</strong>, <strong>Start on boot = ON</strong>. Pro přístup z Windows zadej v části <strong>Síť (Network)</strong> port <code>22</code> a klikni <strong>SPUSTIT</strong>.</p>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <div class="step-title">Přihlášení přes SSH z Windows</div>
-        <div class="step-desc">
-          <p>Na Windows použij:</p>
-          <ul>
-            <li><strong>Windows Terminal</strong> (vestavěný od Win 10/11): příkaz <code>ssh root@192.168.0.11</code></li>
-            <li><strong>PuTTY</strong> (zdarma, oficiální stránka <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/" target="_blank" rel="noopener noreferrer">chiark.greenend.org.uk/~sgtatham/putty</a>): zadej IP a port 22</li>
-          </ul>
-          <p>Heslo: to, které jsi zadal v konfiguraci výše (u varianty B se přihlásíš klíčem).<br>
+password: ""</code></pre></div>
+<p>Přihlášení heslem a klíčem nejde používat současně: zapnutím hesla se přihlášení klíčem vypne.</p>
+<p>Klikni <strong>Uložit</strong> → záložka Informace → <strong>Show in sidebar = ON</strong>, <strong>Start on boot = ON</strong>. Pro přístup z Windows zadej v části <strong>Síť (Network)</strong> port <code>22</code> a klikni <strong>SPUSTIT</strong>.</p>
+</div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Přihlášení přes SSH z Windows</span>
+<div class="step-text">
+<p>Na Windows použij:</p>
+<ul>
+<li><strong>Windows Terminal</strong> (vestavěný od Win 10/11): příkaz <code>ssh root@192.168.0.11</code></li>
+<li><strong>PuTTY</strong> (zdarma, oficiální stránka <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/" target="_blank" rel="noopener noreferrer" class="link-external">chiark.greenend.org.uk/~sgtatham/putty</a>): zadej IP a port 22</li>
+</ul>
+<p>Heslo: to, které jsi zadal v konfiguraci výše (u varianty B se přihlásíš klíčem).<br>
           Alternativně: v levém menu HA klikni na ikonu <strong>Terminal</strong> pro webový přístup přímo v prohlížeči.</p>
-          <p><strong>Port 22 a port 22222:</strong> SSH přes tuto aplikaci (port 22) má omezená práva. Samostatný přístup k hostiteli Home Assistant OS (port 22222, plná práva) se zapíná klíčem na USB disku. Potřebuješ ho jen výjimečně, postup je v <a href="https://developers.home-assistant.io/docs/operating-system/debugging/" target="_blank" rel="noopener noreferrer">dokumentaci HAOS</a>.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SECRETS YAML -->
-<section class="sec">
-  <h2 id="secrets-yaml">secrets.yaml</h2>
-  <p>Home Assistant podporuje soubor <code>/config/secrets.yaml</code> pro bezpečné uchovávání hesel mimo hlavní konfiguraci. Je to dobrý zvyk – zvlášť pokud sdílíš konfiguraci s někým nebo na GitHubu.</p>
-  <p>Vytvoř soubor <code>/config/secrets.yaml</code> (přes File Editor) a přidej:</p>
-  <pre><code>mqtt_password: "tvoje_mqtt_heslo"
-smtp_password: "tvoje_heslo_k_emailu"</code></pre>
-  <p>Pak v <code>configuration.yaml</code> a dalších YAML souborech Home Assistantu místo přímého hesla použij:</p>
-  <pre><code>password: !secret mqtt_password</code></pre>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Zigbee2MQTT má vlastní tajemství</div>
-    <p>Soubor <code>secrets.yaml</code> Home Assistantu se Zigbee2MQTT netýká. Zigbee2MQTT používá vlastní soubor <code>secret.yaml</code> ve své složce <code>/config/zigbee2mqtt/</code>. U hesel v konfiguraci aplikací (apps) se řiď dokumentací dané aplikace.</p>
-  </div>
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Co nikdy nesdílet</div>
-    <p>Pokud zveřejňuješ svou konfiguraci na fóru nebo GitHubu, vždy sdílej pouze <code>configuration.yaml</code> s direktivami <code>!secret</code> – nikdy samotný <code>secrets.yaml</code>. Soubor secrets.yaml přidej do <code>.gitignore</code>, pokud používáš Git.</p>
-  </div>
-</section>
-
-<!-- PREHLED ADD-ONS -->
-<section class="sec">
-  <h2 id="addon-prehled">Přehled doplňků/aplikací</h2>
-  <p>Celkový přehled doplňků/aplikací (add-ons/apps) pro orientaci. Instalujeme je postupně v dalších kapitolách:</p>
-  <div class="addon-grid">
-    <div class="addon-card required">
-      <div class="addon-card-name">Mosquitto Broker</div>
-      <div class="addon-card-type">📦 Povinné · oficiální · <a href="07_raspberry_instalace_mqtt_broker_mosquitto.html">Kapitola 07</a></div>
-      <p>MQTT komunikační broker. Základ pro Zigbee2MQTT i další integrace.</p>
-    </div>
-    <div class="addon-card required">
-      <div class="addon-card-name">Zigbee2MQTT</div>
-      <div class="addon-card-type">📦 Povinné · komunitní · <a href="08_raspberry_instalace_zigbee2mqtt.html">Kapitola 08–09</a></div>
-      <p>Most (bridge) mezi Zigbee koordinátorem a MQTT. Srdce celé Zigbee sítě.</p>
-    </div>
-    <div class="addon-card">
-      <div class="addon-card-name">Samba Backup</div>
-      <div class="addon-card-type">💾 Zálohy · komunitní · volitelné · <a href="12_raspberry_zalohovani.html">Kapitola 12</a></div>
-      <p>Automatické kopírování záloh na Synology NAS přes SMB.</p>
-    </div>
-    <div class="addon-card">
-      <div class="addon-card-name">Google Drive Backup</div>
-      <div class="addon-card-type">☁️ Zálohy · komunitní · volitelné · <a href="12_raspberry_zalohovani.html">Kapitola 12</a></div>
-      <p>Automatické nahrávání záloh na Google Drive.</p>
-    </div>
-    <div class="addon-card">
-      <div class="addon-card-name">Tailscale</div>
-      <div class="addon-card-type">🔒 Bezpečnost · komunitní · <a href="11_raspberry_bezpecnost.html">Kapitola 11</a></div>
-      <p>VPN pro bezpečný vzdálený přístup. Zdarma, bez otevírání portů.</p>
-    </div>
-    <div class="addon-card">
-      <div class="addon-card-name">Terminal &amp; SSH</div>
-      <div class="addon-card-type">🖥️ Volitelné · oficiální · sekce 6.7</div>
-      <p>Přístup přes SSH terminál pro pokročilou diagnostiku a správu.</p>
-    </div>
-    <div class="addon-card">
-      <div class="addon-card-name">File editor</div>
-      <div class="addon-card-type">📝 Volitelné · oficiální · sekce 6.5</div>
-      <p>Úprava konfiguračních souborů přímo v prohlížeči.</p>
-    </div>
-    <div class="addon-card">
-      <div class="addon-card-name">Samba share</div>
-      <div class="addon-card-type">📁 Volitelné · oficiální · sekce 6.6</div>
-      <p>Konfigurační složka a zálohy jako síťový disk ve Windows.</p>
-    </div>
-  </div>
-  <div class="callout callout-warn">
-    <div class="callout-title">⚠️ RPi 3 má 1 GB RAM – sleduj spotřebu</div>
-    <p>Každá aplikace zabírá paměť. Oficiální dokumentace Zigbee2MQTT upozorňuje, že na Raspberry Pi 3 může být provoz kvůli omezeným zdrojům nestabilní. Drž počet aplikací nízký: základ je Mosquitto a Zigbee2MQTT, další přidávej postupně a sleduj paměť (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">sekce 13.4</a>). Orientační čísla spotřeby neuvádím, liší se podle verze a zátěže.</p>
-  </div>
-</section>
-
-<!-- MOBIL APP -->
-<section class="sec">
-  <h2 id="mobil-app">Mobilní aplikace</h2>
-  <p>Mobilní aplikace (Companion app) je klíčová pro push notifikace, sledování přítomnosti doma (geofencing) a pohodlné ovládání z telefonu.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-title">Nainstaluj a nastav mobilní aplikaci</div>
-        <div class="step-desc">
-          <p>Stáhni aplikaci <strong>"Home Assistant"</strong> z App Store (iOS) nebo Google Play (Android). Je zdarma.</p>
-          <ul>
-            <li>Otevři app → zadej adresu: <code>http://192.168.0.11</code> (u starších instalací <code>http://192.168.0.11:8123</code>)</li>
-            <li>Přihlaš se svými HA přihlašovacími údaji</li>
-            <li>Povol push notifikace a přístup k poloze</li>
-            <li>Aplikace se automaticky zaregistruje jako <strong>notifikační cíl</strong> v HA</li>
-          </ul>
-          <p>Po registraci můžeš v automatizacích posílat zprávy přímo do telefonu přes akci <strong>„Odeslat upozornění na mobilní aplikaci“ (Send a notification via mobile_app_…)</strong>.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div id="pn"></div>
-<footer>
-  Raspberry Pi Průvodce &nbsp;·&nbsp; Listopad 2026
-</footer>
-
+<p><strong>Port 22 a port 22222:</strong> SSH přes tuto aplikaci (port 22) má omezená práva. Samostatný přístup k hostiteli Home Assistant OS (port 22222, plná práva) se zapíná klíčem na USB disku. Potřebuješ ho jen výjimečně, postup je v <a href="https://developers.home-assistant.io/docs/operating-system/debugging/" target="_blank" rel="noopener noreferrer" class="link-external">dokumentaci HAOS</a>.</p>
 </div>
 </div>
 </div>
+</section>
 
+<section class="section">
+<h2 id="secrets-yaml">secrets.yaml</h2>
+<p>Home Assistant podporuje soubor <code>/config/secrets.yaml</code> pro bezpečné uchovávání hesel mimo hlavní konfiguraci. Je to dobrý zvyk – zvlášť pokud sdílíš konfiguraci s někým nebo na GitHubu.</p>
+<p>Vytvoř soubor <code>/config/secrets.yaml</code> (přes File Editor) a přidej:</p>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>YAML</span></div><pre><code>mqtt_password: "tvoje_mqtt_heslo"
+smtp_password: "tvoje_heslo_k_emailu"</code></pre></div>
+<p>Pak v <code>configuration.yaml</code> a dalších YAML souborech Home Assistantu místo přímého hesla použij:</p>
+<div class="code-block code-block-yaml"><div class="code-block-head"><span>YAML</span></div><pre><code>password: !secret mqtt_password</code></pre></div>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Zigbee2MQTT má vlastní tajemství</span>
+<p>Soubor <code>secrets.yaml</code> Home Assistantu se Zigbee2MQTT netýká. Zigbee2MQTT používá vlastní soubor <code>secret.yaml</code> ve své složce <code>/config/zigbee2mqtt/</code>. U hesel v konfiguraci aplikací (apps) se řiď dokumentací dané aplikace.</p>
+</div></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Co nikdy nesdílet</span>
+<p>Pokud zveřejňuješ svou konfiguraci na fóru nebo GitHubu, vždy sdílej pouze <code>configuration.yaml</code> s direktivami <code>!secret</code> – nikdy samotný <code>secrets.yaml</code>. Soubor secrets.yaml přidej do <code>.gitignore</code>, pokud používáš Git.</p>
+</div></div>
+</section>
+
+<section class="section">
+<h2 id="addon-prehled">Přehled doplňků/aplikací</h2>
+<p>Celkový přehled doplňků/aplikací (add-ons/apps) pro orientaci. Instalujeme je postupně v dalších kapitolách:</p>
+<div class="card-grid">
+<div class="card">
+<div class="card-title">Mosquitto Broker</div>
+<div class="card-text">📦 Povinné · oficiální · <a href="07_raspberry_instalace_mqtt_broker_mosquitto.html">Kapitola 07</a></div>
+<p>MQTT komunikační broker. Základ pro Zigbee2MQTT i další integrace.</p>
+</div>
+<div class="card">
+<div class="card-title">Zigbee2MQTT</div>
+<div class="card-text">📦 Povinné · komunitní · <a href="08_raspberry_instalace_zigbee2mqtt.html">Kapitola 08–09</a></div>
+<p>Most (bridge) mezi Zigbee koordinátorem a MQTT. Srdce celé Zigbee sítě.</p>
+</div>
+<div class="card">
+<div class="card-title">Samba Backup</div>
+<div class="card-text">💾 Zálohy · komunitní · volitelné · <a href="12_raspberry_zalohovani.html">Kapitola 12</a></div>
+<p>Automatické kopírování záloh na Synology NAS přes SMB.</p>
+</div>
+<div class="card">
+<div class="card-title">Google Drive Backup</div>
+<div class="card-text">☁️ Zálohy · komunitní · volitelné · <a href="12_raspberry_zalohovani.html">Kapitola 12</a></div>
+<p>Automatické nahrávání záloh na Google Drive.</p>
+</div>
+<div class="card">
+<div class="card-title">Tailscale</div>
+<div class="card-text">🔒 Bezpečnost · komunitní · <a href="11_raspberry_bezpecnost.html">Kapitola 11</a></div>
+<p>VPN pro bezpečný vzdálený přístup. Zdarma, bez otevírání portů.</p>
+</div>
+<div class="card">
+<div class="card-title">Terminal &amp; SSH</div>
+<div class="card-text">🖥️ Volitelné · oficiální · kapitola <a href="#ssh-terminal">Terminal &amp; SSH</a></div>
+<p>Přístup přes SSH terminál pro pokročilou diagnostiku a správu.</p>
+</div>
+<div class="card">
+<div class="card-title">File editor</div>
+<div class="card-text">📝 Volitelné · oficiální · kapitola <a href="#file-editor">Souborový editor</a></div>
+<p>Úprava konfiguračních souborů přímo v prohlížeči.</p>
+</div>
+<div class="card">
+<div class="card-title">Samba share</div>
+<div class="card-text">📁 Volitelné · oficiální · kapitola <a href="#samba-share">Samba Share</a></div>
+<p>Konfigurační složka a zálohy jako síťový disk ve Windows.</p>
+</div>
+</div>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body">
+<span class="callout-title">RPi 3 má 1 GB RAM – sleduj spotřebu</span>
+<p>Každá aplikace zabírá paměť. Oficiální dokumentace Zigbee2MQTT upozorňuje, že na Raspberry Pi 3 může být provoz kvůli omezeným zdrojům nestabilní. Drž počet aplikací nízký: základ je Mosquitto a Zigbee2MQTT, další přidávej postupně a sleduj paměť (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">Sledování výkonu</a>). Orientační čísla spotřeby neuvádím, liší se podle verze a zátěže.</p>
+</div></div>
+</section>
+
+<section class="section">
+<h2 id="mobil-app">Mobilní aplikace</h2>
+<p>Mobilní aplikace (Companion app) je klíčová pro push notifikace, sledování přítomnosti doma (geofencing) a pohodlné ovládání z telefonu.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Nainstaluj a nastav mobilní aplikaci</span>
+<div class="step-text">
+<p>Stáhni aplikaci <strong>„Home Assistant“</strong> z App Store (iOS) nebo Google Play (Android). Je zdarma.</p>
+<ul>
+<li>Otevři app → zadej adresu: <code>http://192.168.0.11</code> (u starších instalací <code>http://192.168.0.11:8123</code>)</li>
+<li>Přihlaš se svými HA přihlašovacími údaji</li>
+<li>Povol push notifikace a přístup k poloze</li>
+<li>Aplikace se automaticky zaregistruje jako <strong>notifikační cíl</strong> v HA</li>
+</ul>
+<p>Po registraci můžeš v automatizacích posílat zprávy přímo do telefonu přes akci <strong>„Odeslat upozornění na mobilní aplikaci“ (Send a notification via mobile_app_…)</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

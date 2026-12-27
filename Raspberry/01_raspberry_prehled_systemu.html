@@ -3,93 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Přehled systému – Raspberry Pi Průvodce</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Raspberry Pi 3 B+ &amp; Home Assistant</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="01">
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    { "id": "co-mas", "num": "1.1", "name": "Co budeš mít" },
-    { "id": "architektura", "num": "1.2", "name": "Architektura systému" },
-    { "id": "stack", "num": "1.3", "name": "Použitý software" },
-    { "id": "hw-prehled", "num": "1.4", "name": "Přehled hardware" },
-    { "id": "cas-narocnost", "num": "1.5", "name": "Časová náročnost" },
-    { "id": "spotreba", "num": "1.6", "name": "Spotřeba a náklady" },
-    { "id": "rozsireni", "num": "1.7", "name": "Budoucí rozšíření" }
-  ]
-}
-</script>
-
-<div class="progress-bar" id="progressBar"></div>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
+<main class="main-content">
+<header class="page-header page-header-plain">
 
-<div class="container">
-<div class="main-content">
-<div class="wrap">
-
-<header>
-  <div class="h-num">// kapitola 01</div>
-  <h1>Přehled <em>systému</em></h1>
-  <p class="h-desc">Co přesně budeš mít po dokončení tohoto průvodce – všechny vrstvy systému (software stack), jak spolu mluví a proč je tato architektura pro domácí automatizaci ideální.</p>
+<h1>Přehled systému</h1>
+<p class="lead">Co přesně budeš mít po dokončení tohoto průvodce – všechny vrstvy systému (software stack), jak spolu mluví a proč je tato architektura pro domácí automatizaci ideální.</p>
 </header>
 
-<!-- CO BUDEŠ MÍT -->
-<section class="sec">
-  <h2 id="co-mas">Co budeš mít</h2>
-  <p>Po splnění všech kapitol tohoto průvodce budeš mít plně funkční systém chytré domácnosti. Všechny komponenty běží lokálně na Raspberry Pi – žádná data neopouštějí tvoji síť, pokud ty sám nechceš.</p>
-
-  <ul class="result-list">
-    <li>
-      <span class="icon">🍓</span>
-      <div><strong>Raspberry Pi 3 B+ s Home Assistant OS</strong>
-        Bootuje z mSATA USB SSD – rychlejší a odolnější než SD karta, s nižším rizikem poškození dat. Systém je navržený pro nepřetržitý provoz; na Raspberry Pi 3 B+ ale platí upozornění pod seznamem.</div>
-    </li>
-    <li>
-      <span class="icon">🌐</span>
-      <div><strong>Webové rozhraní (web UI) dostupné z lokální sítě</strong>
-        Home Assistant na adrese <code>http://192.168.0.11</code> (případně <code>http://homeassistant.local</code>; starší instalace používají port <code>:8123</code>). Přistupuješ z jakéhokoli prohlížeče, telefonu nebo tabletu v domácí síti.</div>
-    </li>
-    <li>
-      <span class="icon">📶</span>
-      <div><strong>Zigbee2MQTT – most (bridge) pro Zigbee zařízení</strong>
-        Zprostředkovává komunikaci mezi Zigbee senzory/zásuvkami a Home Assistantem. Funguje s tisíci různých Zigbee zařízení – bez proprietárních hubů (hubs).</div>
-    </li>
-    <li>
-      <span class="icon">📨</span>
-      <div><strong>Mosquitto MQTT broker</strong>
-        Lokální komunikační sběrnice. Všechny zprávy mezi Zigbee2MQTT a Home Assistantem jdou přes Mosquitto – rychle, spolehlivě, offline.</div>
-    </li>
-    <li>
-      <span class="icon">🔒</span>
-      <div><strong>Zabezpečený přístup</strong>
-        Firewall, dvoufaktorové ověření (2FA, two-factor authentication), žádné otevřené porty do internetu. Vzdálený přístup (remote access) volitelně přes Tailscale VPN.</div>
-    </li>
-    <li>
-      <span class="icon">💾</span>
-      <div><strong>Zálohování (backup) ve více variantách</strong>
-        Automatické zálohy lokálně, na Synology DiskStation (NAS) a na Google Drive. Zvolíš si nativní zálohy Home Assistant, nebo komunitní doplňky/aplikace (Samba Backup, Google Drive Backup). Kombinací SSD + NAS + cloud splníš pravidlo 3-2-1 (3 kopie, 2 různá média, 1 mimo domov).</div>
-    </li>
-  </ul>
-
-  <div class="callout callout-warn">
-    <div class="callout-title">⚠️ Raspberry Pi 3 B+ má jen 1 GB RAM</div>
-    <p>Oficiální dokumentace Zigbee2MQTT pro Home Assistant upozorňuje, že na Raspberry Pi 3 může být provoz kvůli omezeným zdrojům nestabilní. Na vyzkoušení a menší domácnost to stačí. Drž počet aplikací nízký a sleduj paměť (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">sekce 13.4</a>). Pro trvalý provoz 24/7 počítej s Raspberry Pi 4 nebo novějším.</p>
-  </div>
-
-  <div class="callout callout-tip">
-    <div class="callout-title">🔼 Pro Raspberry Pi 4/5</div>
-    <p>Většina kroků v průvodci je stejná. Liší se hlavně napájení (USB-C), obraz systému (<code>rpi4_64</code> / <code>rpi5_64</code>), USB 3.0 pro rychlejší SSD a nastavení bootu z USB. Raspberry Pi 5 je v Home Assistant OS zatím označen jako beta. Rozdíly jsou v průvodci vždy označeny stejným rámečkem.</p>
-  </div>
+<section class="section">
+<h2 id="co-mas">Co budeš mít</h2>
+<p>Po splnění všech kapitol tohoto průvodce budeš mít plně funkční systém chytré domácnosti. Všechny komponenty běží lokálně na Raspberry Pi – žádná data neopouštějí tvoji síť, pokud ty sám nechceš.</p>
+<ul>
+<li>
+🍓 
+<strong>Raspberry Pi 3 B+ s Home Assistant OS</strong><br>
+        Bootuje z mSATA USB SSD – rychlejší a odolnější než SD karta, s nižším rizikem poškození dat. Systém je navržený pro nepřetržitý provoz; na Raspberry Pi 3 B+ ale platí upozornění pod seznamem.
+</li>
+<li>
+🌐 
+<strong>Webové rozhraní (web UI) dostupné z lokální sítě</strong><br>
+        Home Assistant na adrese <code>http://192.168.0.11</code> (případně <code>http://homeassistant.local</code>; starší instalace používají port <code>:8123</code>). Přistupuješ z jakéhokoli prohlížeče, telefonu nebo tabletu v domácí síti.
+</li>
+<li>
+📶 
+<strong>Zigbee2MQTT – most (bridge) pro Zigbee zařízení</strong><br>
+        Zprostředkovává komunikaci mezi Zigbee senzory/zásuvkami a Home Assistantem. Funguje s tisíci různých Zigbee zařízení – bez proprietárních hubů (hubs).
+</li>
+<li>
+📨 
+<strong>Mosquitto MQTT broker</strong><br>
+        Lokální komunikační sběrnice. Všechny zprávy mezi Zigbee2MQTT a Home Assistantem jdou přes Mosquitto – rychle, spolehlivě, offline.
+</li>
+<li>
+🔒 
+<strong>Zabezpečený přístup</strong><br>
+        Firewall, dvoufaktorové ověření (2FA, two-factor authentication), žádné otevřené porty do internetu. Vzdálený přístup (remote access) volitelně přes Tailscale VPN.
+</li>
+<li>
+💾 
+<strong>Zálohování (backup) ve více variantách</strong><br>
+        Automatické zálohy lokálně, na Synology DiskStation (NAS) a na Google Drive. Zvolíš si nativní zálohy Home Assistant, nebo komunitní doplňky/aplikace (Samba Backup, Google Drive Backup). Kombinací SSD + NAS + cloud splníš pravidlo 3-2-1 (3 kopie, 2 různá média, 1 mimo domov).
+</li>
+</ul>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body">
+<span class="callout-title">Raspberry Pi 3 B+ má jen 1 GB RAM</span>
+<p>Oficiální dokumentace Zigbee2MQTT pro Home Assistant upozorňuje, že na Raspberry Pi 3 může být provoz kvůli omezeným zdrojům nestabilní. Na vyzkoušení a menší domácnost to stačí. Drž počet aplikací nízký a sleduj paměť (viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#vykon">Sledování výkonu</a>). Pro trvalý provoz 24/7 počítej s Raspberry Pi 4 nebo novějším.</p>
+</div></div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">🔼</span><div class="callout-body">
+<span class="callout-title">Pro Raspberry Pi 4/5</span>
+<p>Většina kroků v průvodci je stejná. Liší se hlavně napájení (USB-C), obraz systému (<code>rpi4_64</code> / <code>rpi5_64</code>), USB 3.0 pro rychlejší SSD a nastavení bootu z USB. Raspberry Pi 5 je v Home Assistant OS zatím označen jako beta. Rozdíly jsou v průvodci vždy označeny stejným rámečkem.</p>
+</div></div>
 </section>
 
-<!-- ARCHITEKTURA -->
-<section class="sec">
-  <h2 id="architektura">Architektura systému</h2>
-  <p>Celý systém je postaven do vrstev (layers). Každá vrstva komunikuje pouze s bezprostředně sousední – to zaručuje jednoduchost, přehlednost a snadné ladění.</p>
-
-  <div class="arch">
+<section class="section">
+<h2 id="architektura">Architektura systému</h2>
+<p>Celý systém je postaven do vrstev (layers). Každá vrstva komunikuje pouze s bezprostředně sousední – to zaručuje jednoduchost, přehlednost a snadné ladění.</p>
+<div class="diagram-text">
 <pre>
   ┌─────────────────────────────────────────────────────┐
   │           ZIGBEE ZAŘÍZENÍ (senzory, spínače)        │
@@ -131,170 +106,154 @@
   │   z jakéhokoli zařízení v lokální síti              │
   └─────────────────────────────────────────────────────┘
 </pre>
-  </div>
-
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Proč lokální architektura?</div>
-    <p>Celý stack běží na RPi bez závislosti na cloudu nebo internetu. Pokud vypadne internet, chytrá domácnost funguje dál. Rychlost odezvy je v řádu milisekund – žádná latence cloudových serverů.</p>
-  </div>
-</section>
-
-<!-- SOFTWAROVÝ STACK -->
-<section class="sec">
-  <h2 id="stack">Použitý software</h2>
-  <table class="stack-table">
-    <thead>
-      <tr>
-        <th>Komponenta</th>
-        <th>Verze / Typ</th>
-        <th>Funkce</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Home Assistant OS</td>
-        <td>HAOS 64bit (nejnovější)</td>
-        <td>Operační systém + platforma pro chytrou domácnost. Spravuje doplňky/aplikace (add-ons/apps) jako kontejnery (containers).</td>
-      </tr>
-      <tr>
-        <td>Home Assistant Core</td>
-        <td>součást HAOS</td>
-        <td>Jádro systému – automatizace, entity, integrace, UI (ovládací panely, dashboardy).</td>
-      </tr>
-      <tr>
-        <td>Supervisor</td>
-        <td>součást HAOS</td>
-        <td>Správce doplňků/aplikací, aktualizací a záloh (backups).</td>
-      </tr>
-      <tr>
-        <td>Mosquitto Broker</td>
-        <td>doplněk/aplikace (oficiální)</td>
-        <td>MQTT broker – lokální zprávy mezi Z2M a HA.</td>
-      </tr>
-      <tr>
-        <td>Zigbee2MQTT</td>
-        <td>doplněk/aplikace (komunitní, community)</td>
-        <td>Zigbee koordinátor → MQTT bridge. Tisíce zařízení bez proprietárních hub.</td>
-      </tr>
-      <tr>
-        <td>Nativní zálohy HA (Backups)</td>
-        <td>součást HA</td>
-        <td>Volitelně: zálohy na síťové úložiště (SMB/NFS), Google Drive nebo Synology NAS přímo z Home Assistant. Alternativa k doplňkům/aplikacím níže.</td>
-      </tr>
-      <tr>
-        <td>Samba Backup</td>
-        <td>doplněk/aplikace (komunitní, community)</td>
-        <td>Volitelně: automatické kopírování záloh na Synology NAS.</td>
-      </tr>
-      <tr>
-        <td>Google Drive Backup</td>
-        <td>doplněk/aplikace (komunitní, community)</td>
-        <td>Volitelně: automatické nahrávání záloh na Google Drive.</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- HARDWARE PŘEHLED -->
-<section class="sec">
-  <h2 id="hw-prehled">Přehled hardware</h2>
-  <p>Detaily k nákupu jsou v <a href="02_raspberry_hardware.html">Kapitole 02 – Hardware</a>. Tady je rychlý přehled co budeš fyzicky potřebovat:</p>
-  <ul>
-    <li><strong>Raspberry Pi 3 Model B+</strong> – hlavní výpočetní jednotka</li>
-    <li><strong>mSATA SSD v USB pouzdře</strong> – bootovací disk (namísto SD karty) – rychlejší, trvanlivější</li>
-    <li><strong>USB Zigbee koordinátor (coordinator)</strong> – doporučený SMLIGHT SLZB-07 (srovnání s alternativami včetně Ebyte E72 viz <a href="03_raspberry_poznamka_k_zigbee_modulu.html">Kapitola 03</a>)</li>
-    <li><strong>Napájecí zdroj (power supply) Micro-USB</strong> – minimum 5 V / 2,5 A, ideálně kvalitní 5,1 V / 3 A (podrobnosti v <a href="02_raspberry_hardware.html#napajeni">sekci 2.2</a>)</li>
-    <li><strong>Ethernet kabel</strong> – pro stabilní připojení (WiFi lze, ale Ethernet preferován)</li>
-    <li><strong>USB prodlužovací kabel (15–30 cm)</strong> – pro Zigbee dongle (zlepší příjem)</li>
-  </ul>
-
-  <div class="callout callout-warn">
-    <div class="callout-title">⚠️ Napájení – minimum a ideál</div>
-    <p><strong>Minimum:</strong> kvalitní zdroj 5 V / 2,5 A (originální Raspberry Pi 5,1 V / 2,5 A). <strong>Ideál:</strong> kvalitní zdroj 5,1 V / 3 A a krátký silný kabel. S mSATA USB SSD a Zigbee dongle odebírá RPi více proudu než se samotnou SD kartou. Slabý zdroj způsobuje nestabilitu, náhodné restarty a poškození dat.<br><br>Varování o slabém zdroji (podpětí, undervoltage) se často objevuje i u silnějšího zdroje. Příčinou bývá pokles napětí na tenkém nebo dlouhém kabelu, nekvalitní zdroj, který nedrží 5 V pod zátěží, nebo odběr připojených USB zařízení. Postup řešení je v <a href="02_raspberry_hardware.html#napajeni">sekci 2.2</a> a v <a href="14_raspberry_reseni_problemu_troubleshooting.html">kapitole 14</a>.</p>
-  </div>
-</section>
-
-<!-- ČASOVÁ NÁROČNOST -->
-<section class="sec">
-  <h2 id="cas-narocnost">Časová náročnost</h2>
-  <p>Orientační odhad času – záleží na tvých zkušenostech a rychlosti internetu:</p>
-  <ul>
-    <li><strong>Příprava SSD a první boot:</strong> 30–60 minut</li>
-    <li><strong>Základní nastavení HA + účet:</strong> 15–20 minut</li>
-    <li><strong>Mosquitto + MQTT integrace:</strong> 10–15 minut</li>
-    <li><strong>Zigbee2MQTT instalace + konfigurace:</strong> 20–40 minut</li>
-    <li><strong>Bezpečnost + zálohy:</strong> 30–45 minut</li>
-    <li><strong>Celkem:</strong> přibližně <strong>2–3 hodiny</strong> pro kompletní setup</li>
-  </ul>
-
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Tip pro začátek</div>
-    <p>Nepospíchej. Při prvním nastavení je nejdůležitější pochopit co a proč děláš. Jednou správně nastavený systém pak běží roky bez zásahu.</p>
-  </div>
-</section>
-
-<!-- SPOTŘEBA ENERGIE -->
-<section class="sec">
-  <h2 id="spotreba">Spotřeba a náklady</h2>
-  <p>Raspberry Pi 3 B+ je velmi úsporné zařízení. Provoz 24/7 tě nebude stát téměř nic – a to je jedna z velkých výhod oproti plnohodnotnému PC serveru.</p>
-  <ul>
-    <li><strong>Spotřeba v klidu:</strong> cca 3–5 W (HA běží, žádná velká zátěž)</li>
-    <li><strong>Spotřeba při zátěži:</strong> cca 7–8 W (aktualizace, záloha, zpracování dat)</li>
-    <li><strong>Roční spotřeba při 24/7:</strong> cca 30–45 kWh → přibližně <strong>200–300 Kč/rok</strong> (při ceně 6 Kč/kWh, orientační odhad – přesnou hodnotu ukáže wattmetr)</li>
-    <li><strong>Srovnání:</strong> plnohodnotný PC server spotřebuje 50–150 W = řádově 10–30× více</li>
-  </ul>
-  <div class="callout callout-tip">
-    <div class="callout-title">💡 Přepěťová ochrana</div>
-    <p>Zapoj RPi do prodlužovacího kabelu s přepěťovou ochranou a vypínačem. Přepěťová ochrana chrání RPi i USB SSD před špičkami napětí při bouřce. Vypínač se hodí při servisním zásahu – abys nemusel tahat kabely ze zásuvky za skříní.</p>
-  </div>
-</section>
-
-<!-- BUDOUCÍ ROZŠÍŘENÍ -->
-<section class="sec">
-  <h2 id="rozsireni">Budoucí rozšíření</h2>
-  <p>Tento průvodce pokrývá Zigbee zařízení jako základ. Home Assistant ale umí mnohem více – jakmile bude základní systém stabilní, lze ho rozšířit o:</p>
-
-  <h3 id="dalsi-bezdratove-protokoly">Další bezdrátové protokoly</h3>
-  <ul>
-    <li><strong>WiFi zařízení s Tasmota firmware</strong> – obyčejné levné WiFi zásuvky a spínače přeflashované open-source firmware Tasmota. Fungují lokálně bez cloudu, plná integrace do HA.</li>
-    <li><strong>ESPHome</strong> – framework pro vlastní ESP8266/ESP32 senzory. Postav si vlastní teplotní senzor, detektor pohybu nebo ovládání garáže za stovky korun.</li>
-    <li><strong>Z-Wave</strong> – alternativní bezdrátový protokol na 868 MHz (nerušen WiFi/Zigbee). Prémiová zařízení, ale vyšší cena. Vyžaduje Z-Wave USB koordinátor.</li>
-    <li><strong>Bluetooth Low Energy (BLE)</strong> – pasivní sledování přítomnosti osob, teplotní senzory (Govee, Xiaomi MiFlora).</li>
-  </ul>
-
-  <h3 id="cloudove-a-lokalni-integrace">Cloudové a lokální integrace</h3>
-  <ul>
-    <li><strong>Spotify / Chromecast / Apple TV</strong> – ovládání médií přímo z HA dashboardu</li>
-    <li><strong>Google Calendar / Outlook</strong> – automatizace na základě událostí v kalendáři</li>
-    <li><strong>Počasí a předpovědi</strong> – OpenWeatherMap, Yr.no – pro automatizace závislé na počasí</li>
-    <li><strong>IP kamery (IP cameras)</strong> – integrace kamer přes RTSP stream. Zpracování obrazu (např. Frigate NVR) je pro Raspberry Pi 3 B+ příliš náročné.</li>
-    <li><strong>Hlasové asistenty (voice assistants)</strong> – hlasové ovládání, například lokální asistent Assist v Home Assistantu. Propojení s Google Assistant nebo Alexou vyžaduje cloudovou službu a tato příručka se jím nezabývá.</li>
-  </ul>
-
-  <h3 id="hacs-tisice-dalsich-rozsireni">HACS – tisíce dalších rozšíření</h3>
-  <p><strong>HACS (Home Assistant Community Store)</strong> je správce komunitních rozšíření. Po instalaci (postup na <a href="https://hacs.xyz" target="_blank" rel="noopener noreferrer">hacs.xyz</a>, viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#hacs">Kapitola 13</a>) získáš přístup k:</p>
-  <ul>
-    <li><strong>Integracím (integrations)</strong> – stovky zařízení a služeb, které nejsou v oficiálním storu</li>
-    <li><strong>Kartám pro dashboard (custom cards)</strong> – Mushroom Cards, ApexCharts, Mini Graph Card a další vizualizace</li>
-    <li><strong>Tématům (themes)</strong> – desítky vzhledů dashboardu</li>
-  </ul>
-  <div class="callout callout-info">
-    <div class="callout-title">ℹ️ Nejprve stabilizuj základ</div>
-    <p>HACS a pokročilé integrace instaluj až po stabilizaci základního systému z tohoto průvodce. Rozšiřování systému dříve, než je stabilní základ vede k obtížnému hledání příčin problémů.</p>
-  </div>
-</section>
-
-<div id="pn"></div>
-
-<footer>
-  Raspberry Pi Průvodce &nbsp;·&nbsp; Listopad 2026
-</footer>
-
 </div>
-</div>
-</div>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Proč lokální architektura?</span>
+<p>Celý stack běží na RPi bez závislosti na cloudu nebo internetu. Pokud vypadne internet, chytrá domácnost funguje dál. Rychlost odezvy je v řádu milisekund – žádná latence cloudových serverů.</p>
+</div></div>
+</section>
 
+<section class="section">
+<h2 id="stack">Použitý software</h2>
+<table class="table-stack">
+<thead>
+<tr>
+<th>Komponenta</th>
+<th>Verze / Typ</th>
+<th>Funkce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Komponenta:">Home Assistant OS</td>
+<td data-label="Verze / Typ:">HAOS 64bit (nejnovější)</td>
+<td data-label="Funkce:">Operační systém + platforma pro chytrou domácnost. Spravuje doplňky/aplikace (add-ons/apps) jako kontejnery (containers).</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Home Assistant Core</td>
+<td data-label="Verze / Typ:">součást HAOS</td>
+<td data-label="Funkce:">Jádro systému – automatizace, entity, integrace, UI (ovládací panely, dashboardy).</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Supervisor</td>
+<td data-label="Verze / Typ:">součást HAOS</td>
+<td data-label="Funkce:">Správce doplňků/aplikací, aktualizací a záloh (backups).</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Mosquitto Broker</td>
+<td data-label="Verze / Typ:">doplněk/aplikace (oficiální)</td>
+<td data-label="Funkce:">MQTT broker – lokální zprávy mezi Z2M a HA.</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Zigbee2MQTT</td>
+<td data-label="Verze / Typ:">doplněk/aplikace (komunitní, community)</td>
+<td data-label="Funkce:">Zigbee koordinátor → MQTT bridge. Tisíce zařízení bez proprietárních hubů.</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Nativní zálohy HA (Backups)</td>
+<td data-label="Verze / Typ:">součást HA</td>
+<td data-label="Funkce:">Volitelně: zálohy na síťové úložiště (SMB/NFS), Google Drive nebo Synology NAS přímo z Home Assistant. Alternativa k doplňkům/aplikacím níže.</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Samba Backup</td>
+<td data-label="Verze / Typ:">doplněk/aplikace (komunitní, community)</td>
+<td data-label="Funkce:">Volitelně: automatické kopírování záloh na Synology NAS.</td>
+</tr>
+<tr>
+<td data-label="Komponenta:">Google Drive Backup</td>
+<td data-label="Verze / Typ:">doplněk/aplikace (komunitní, community)</td>
+<td data-label="Funkce:">Volitelně: automatické nahrávání záloh na Google Drive.</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section class="section">
+<h2 id="hw-prehled">Přehled hardware</h2>
+<p>Detaily k nákupu jsou v <a href="02_raspberry_hardware.html">Kapitole 02 – Hardware</a>. Tady je rychlý přehled, co budeš fyzicky potřebovat:</p>
+<ul>
+<li><strong>Raspberry Pi 3 Model B+</strong> – hlavní výpočetní jednotka</li>
+<li><strong>mSATA SSD v USB pouzdře</strong> – bootovací disk (namísto SD karty) – rychlejší, trvanlivější</li>
+<li><strong>USB Zigbee koordinátor (coordinator)</strong> – doporučený SMLIGHT SLZB-07 (srovnání s alternativami včetně Ebyte E72 viz <a href="03_raspberry_poznamka_k_zigbee_modulu.html">Kapitola 03</a>)</li>
+<li><strong>Napájecí zdroj (power supply) Micro-USB</strong> – minimum 5 V / 2,5 A, ideálně kvalitní 5,1 V / 3 A (podrobnosti v kapitole <a href="02_raspberry_hardware.html#napajeni">Napájení</a>)</li>
+<li><strong>Ethernet kabel</strong> – pro stabilní připojení (WiFi lze, ale Ethernet preferován)</li>
+<li><strong>USB prodlužovací kabel (15–30 cm)</strong> – pro Zigbee dongle (zlepší příjem)</li>
+</ul>
+<div class="callout callout-warning"><span class="callout-icon" aria-hidden="true">⚠️</span><div class="callout-body">
+<span class="callout-title">Napájení – minimum a ideál</span>
+<p><strong>Minimum:</strong> kvalitní zdroj 5 V / 2,5 A (originální Raspberry Pi 5,1 V / 2,5 A). <strong>Ideál:</strong> kvalitní zdroj 5,1 V / 3 A a krátký silný kabel. S mSATA USB SSD a Zigbee dongle odebírá RPi více proudu než se samotnou SD kartou. Slabý zdroj způsobuje nestabilitu, náhodné restarty a poškození dat.<br><br>Varování o slabém zdroji (podpětí, undervoltage) se často objevuje i u silnějšího zdroje. Příčinou bývá pokles napětí na tenkém nebo dlouhém kabelu, nekvalitní zdroj, který nedrží 5 V pod zátěží, nebo odběr připojených USB zařízení. Postup řešení je v kapitole <a href="02_raspberry_hardware.html#napajeni">Napájení</a> a v <a href="14_raspberry_reseni_problemu_troubleshooting.html">kapitole 14</a>.</p>
+</div></div>
+</section>
+
+<section class="section">
+<h2 id="cas-narocnost">Časová náročnost</h2>
+<p>Orientační odhad času – záleží na tvých zkušenostech a rychlosti internetu:</p>
+<ul>
+<li><strong>Příprava SSD a první boot:</strong> 30–60 minut</li>
+<li><strong>Základní nastavení HA + účet:</strong> 15–20 minut</li>
+<li><strong>Mosquitto + MQTT integrace:</strong> 10–15 minut</li>
+<li><strong>Zigbee2MQTT instalace + konfigurace:</strong> 20–40 minut</li>
+<li><strong>Bezpečnost + zálohy:</strong> 30–45 minut</li>
+<li><strong>Celkem:</strong> přibližně <strong>2–3 hodiny</strong> pro kompletní setup</li>
+</ul>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Tip pro začátek</span>
+<p>Nepospíchej. Při prvním nastavení je nejdůležitější pochopit, co a proč děláš. Jednou správně nastavený systém pak běží roky bez zásahu.</p>
+</div></div>
+</section>
+
+<section class="section">
+<h2 id="spotreba">Spotřeba a náklady</h2>
+<p>Raspberry Pi 3 B+ je velmi úsporné zařízení. Provoz 24/7 tě nebude stát téměř nic – a to je jedna z velkých výhod oproti plnohodnotnému PC serveru.</p>
+<ul>
+<li><strong>Spotřeba v klidu:</strong> cca 3–5 W (HA běží, žádná velká zátěž)</li>
+<li><strong>Spotřeba při zátěži:</strong> cca 7–8 W (aktualizace, záloha, zpracování dat)</li>
+<li><strong>Roční spotřeba při 24/7:</strong> cca 30–45 kWh (orientační odhad – přesnou hodnotu ukáže wattmetr)</li>
+<li><strong>Srovnání:</strong> plnohodnotný PC server spotřebuje 50–150 W = řádově 10–30× více</li>
+</ul>
+<div class="callout callout-tip"><span class="callout-icon" aria-hidden="true">💡</span><div class="callout-body">
+<span class="callout-title">Přepěťová ochrana</span>
+<p>Zapoj RPi do prodlužovacího kabelu s přepěťovou ochranou a vypínačem. Přepěťová ochrana chrání RPi i USB SSD před špičkami napětí při bouřce. Vypínač se hodí při servisním zásahu – abys nemusel tahat kabely ze zásuvky za skříní.</p>
+</div></div>
+</section>
+
+<section class="section">
+<h2 id="rozsireni">Budoucí rozšíření</h2>
+<p>Tento průvodce pokrývá Zigbee zařízení jako základ. Home Assistant ale umí mnohem více – jakmile bude základní systém stabilní, lze ho rozšířit o:</p>
+<h3 id="dalsi-bezdratove-protokoly">Další bezdrátové protokoly</h3>
+<ul>
+<li><strong>WiFi zařízení s Tasmota firmware</strong> – obyčejné levné WiFi zásuvky a spínače přeflashované open-source firmware Tasmota. Fungují lokálně bez cloudu, plná integrace do HA.</li>
+<li><strong>ESPHome</strong> – framework pro vlastní ESP8266/ESP32 senzory. Postav si vlastní teplotní senzor, detektor pohybu nebo ovládání garáže za stovky korun.</li>
+<li><strong>Z-Wave</strong> – alternativní bezdrátový protokol na 868 MHz (nerušen WiFi/Zigbee). Prémiová zařízení, ale vyšší cena. Vyžaduje Z-Wave USB koordinátor.</li>
+<li><strong>Bluetooth Low Energy (BLE)</strong> – pasivní sledování přítomnosti osob, teplotní senzory (Govee, Xiaomi MiFlora).</li>
+</ul>
+<h3 id="cloudove-a-lokalni-integrace">Cloudové a lokální integrace</h3>
+<ul>
+<li><strong>Spotify / Chromecast / Apple TV</strong> – ovládání médií přímo z HA dashboardu</li>
+<li><strong>Google Calendar / Outlook</strong> – automatizace na základě událostí v kalendáři</li>
+<li><strong>Počasí a předpovědi</strong> – OpenWeatherMap, Yr.no – pro automatizace závislé na počasí</li>
+<li><strong>IP kamery (IP cameras)</strong> – integrace kamer přes RTSP stream. Zpracování obrazu (např. Frigate NVR) je pro Raspberry Pi 3 B+ příliš náročné.</li>
+<li><strong>Hlasoví asistenti (voice assistants)</strong> – hlasové ovládání, například lokální asistent Assist v Home Assistantu. Propojení s Google Assistant nebo Alexou vyžaduje cloudovou službu a tato příručka se jím nezabývá.</li>
+</ul>
+<h3 id="hacs-tisice-dalsich-rozsireni">HACS – tisíce dalších rozšíření</h3>
+<p><strong>HACS (Home Assistant Community Store)</strong> je správce komunitních rozšíření. Po instalaci (postup na <a href="https://hacs.xyz" target="_blank" rel="noopener noreferrer" class="link-external">hacs.xyz</a>, viz <a href="13_raspberry_tipy_a_doporuceni_pro_provoz.html#hacs">Kapitola 13</a>) získáš přístup k:</p>
+<ul>
+<li><strong>Integracím (integrations)</strong> – stovky zařízení a služeb, které nejsou v oficiálním storu</li>
+<li><strong>Kartám pro dashboard (custom cards)</strong> – Mushroom Cards, ApexCharts, Mini Graph Card a další vizualizace</li>
+<li><strong>Tématům (themes)</strong> – desítky vzhledů dashboardu</li>
+</ul>
+<div class="callout callout-info"><span class="callout-icon" aria-hidden="true">ℹ️</span><div class="callout-body">
+<span class="callout-title">Nejprve stabilizuj základ</span>
+<p>HACS a pokročilé integrace instaluj až po stabilizaci základního systému z tohoto průvodce. Rozšiřování systému dříve, než je stabilní základ, vede k obtížnému hledání příčin problémů.</p>
+</div></div>
+</section>
+<div id="sidebar-pager"></div>
+</main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>
