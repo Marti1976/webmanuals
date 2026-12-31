@@ -6,7 +6,7 @@
 - GitHub: `Marti1976/webmanuals`, složka `3D/zaklady/`
 
 ## 2 Verze
-- Aktuální verze: 01.01
+- Aktuální verze: 01.02
 - Fáze: FINAL
 
 ## 3 Soubory ze segmentů
@@ -33,7 +33,7 @@
 - `page-scripts.js`: vlastní skript webu, generátor Adaptive PA v dílu 08b. Hodnoty ukládá pod původní klíč `apa-test-08b`.
 - Kratší názvy v menu než na stránce: „Vše o Filamentech“ (Filamenty), „Kalibrace filamentu“ (Jak vyladit filament a poznat, co způsobuje vadu), „Filamenty rozšíření“ (Filamenty — rozšíření a pokročilá témata).
 - Kotvy z původního webu se nemění, ani `ostatni_prilohy` a `oblibene_odkazy` s podtržítkem.
-- V dílu 13 chybí 42 obrázků; stránka místo nich ukazuje zástupce s názvem souboru.
+- Obrázky v dílu 13: 42 doplněných, z toho 15 schémat (`.svg`) a 27 fotek; autor a licence jsou v popisku. Fotky pocházejí z Wikimedia Commons, Flickru, Teaching Tech, Settings Guide, Slic3r Manual, Voron a OrcaSlicer Wiki, dvě dodal uživatel. Základní poměr stran je 16 : 9, u fotek na výšku a širokých snímků jiný.
 - Přílohy v `ostatni_prilohy/`: oba checklisty jsou tiskové listy s vlastním stylem, `Udrzba_anycubic_Kobra_X.html` používá styl webu.
 - Terminologie: vysvětlivky v závorkách, vlastní jména, zkratky a hodnoty nejsou páry a neobracejí se.
 
@@ -42,3 +42,4 @@
 |---|---|---|
 | 01.00 | 2026-06 | první verze |
 | 01.01 | 2026-12-31 | převod do jednotného stylu (Style & Toolkit, Sidebar, Search, ukazatel čtení, terminologie), opravy textu a odkazů, doplněné hledání |
+| 01.02 | 2026-12-31 | doplněno 42 obrázků v dílu 13, opravy textů v dílu 13 |

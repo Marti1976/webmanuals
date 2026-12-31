@@ -32,7 +32,7 @@ const site = {
     { group: 'Ostatní přílohy', badge: 'Soubory', name: 'Výběr příloh', href: '00_3D_index.html#ostatni_prilohy' },
     { group: 'Oblíbené odkazy', badge: 'WEB', name: 'Výběr odkazů', href: '00_3D_index.html#oblibene_odkazy' }
   ],
-  footer: { text: 'Průvodce 3D tiskem – Anycubic Kobra X', links: [], year: '2026', version: '01.01', created: '06/2026', updated: '31. 12. 2026' }
+  footer: { text: 'Průvodce 3D tiskem – Anycubic Kobra X', links: [], year: '2026', version: '01.02', created: '06/2026', updated: '31. 12. 2026' }
 };
 
 // ---------- 3) STRÁNKY ----------
