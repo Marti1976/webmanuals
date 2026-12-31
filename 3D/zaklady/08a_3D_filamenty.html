@@ -1,1019 +1,746 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>08 Filamenty — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="08a">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "srovnani-materialu-prehled",
-      "num": "08a.01",
-      "name": "Srovnání materiálů — přehled"
-    },
-    {
-      "id": "materialy-detailni-prehled",
-      "num": "08a.02",
-      "name": "Materiály — detailní přehled"
-    },
-    {
-      "id": "skladovani-a-suseni-filamentu",
-      "num": "08a.03",
-      "name": "Skladování a sušení filamentu"
-    },
-    {
-      "id": "znacky-a-kde-koupit",
-      "num": "08a.04",
-      "name": "Značky a kde koupit"
-    }
-  ]
-}
-</script>
-
-<!-- ── MAIN ── -->
 <main class="main-content">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 08</span>
-        <span class="ver-badge">MATERIÁLY</span>
-      </div>
-      <h1><span>Filamenty</span></h1>
-      <p>Encyklopedie materiálů od PLA po Nylon. Vlastnosti, teploty, tipy pro tisk a přehled nejlepších značek.</p>
-    </div>
-  </div>
+<header class="page-header page-header-plain">
+<span class="page-header-label">MATERIÁLY</span>
+<h1>Filamenty</h1>
+<p class="lead">Encyklopedie materiálů od PLA po Nylon. Vlastnosti, teploty, tipy pro tisk a přehled nejlepších značek.</p>
+</header>
 
-  <div class="wrapper">
+<div class="card">
+<span aria-hidden="true" class="card-icon">📋</span>
+<h4 id="odzkousene-filamenty-a-znacky-osobni-databaze" class="card-title">Odzkoušené filamenty a značky — osobní databáze</h4>
+<p>Vlastní přehled toho, co jste už vyzkoušeli — typ materiálu, barvy, značka a jestli byste ho koupili znovu. Řádky se automaticky podbarví zeleně (ANO) nebo červeně (NE). Snadno rozšiřitelné o další záznamy.</p>
+<div class="card-actions"><a class="button button-solid">Otevřít databázi filamentů →</a></div> <span class="card-tags"><span class="tag tag-accent">VE VÝVOJI</span></span>
+</div>
 
-    <!-- ═══════════════════════════════════════
-         ODKAZ NA OSOBNÍ DATABÁZI ODZKOUŠENÝCH FILAMENTŮ
-    ════════════════════════════════════════ -->
-    <div class="card card-accent">
-      <div class="card-icon">📋</div>
-      <h4>Odzkoušené filamenty a značky — osobní databáze</h4>
-      <p>Vlastní přehled toho, co jste už vyzkoušeli — typ materiálu, barvy, značka a jestli byste ho koupili znovu. Řádky se automaticky podbarví zeleně (ANO) nebo červeně (NE). Snadno rozšiřitelné o další záznamy.</p>
-      <a class="link-pill link-pill--solid">Otevřít databázi filamentů →</a> <span class="card-num card-num--accent">VE VÝVOJI</span>
-    </div>
+<div class="section">
+<h2 id="srovnani-materialu-prehled">Srovnání materiálů — přehled</h2>
+<p>Rychlá reference pro výběr správného materiálu. Detailní popis každého materiálu najdete v sekcích níže.</p>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">
+<strong>Doporučený zdroj:</strong> Komplexní průvodce filamenty od Prusa Research — obsahuje detailní tabulku všech materiálů včetně požadavků na hardware, teploty a typy podložek.<br/>
+<a class="link-external" href="https://help.prusa3d.com/cs/filament-material-guide" rel="noopener" target="_blank">help.prusa3d.com — Průvodce filamenty (CZ)</a>
+</div></div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Materiál</th>
+<th>Obtížnost</th>
+<th>Tryska</th>
+<th>Podložka</th>
+<th>Skříň</th>
+<th>Drybox</th>
+<th>Pevnost</th>
+<th>Flexibilita</th>
+<th>Tep. odolnost</th>
+<th>Cena</th>
+<th>Kobra X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLA</td>
+<td><span aria-label="1 z 5" class="rating" role="img">★<span class="rating-empty">★★★★</span></span></td>
+<td>185–235 °C</td><td>50–60 °C</td><td>Ne</td><td>Ne</td>
+<td>Střední</td><td>Nízká</td><td>~60 °C</td><td>Nízká</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td>PLA+</td>
+<td><span aria-label="1 z 5" class="rating" role="img">★<span class="rating-empty">★★★★</span></span></td>
+<td>200–230 °C</td><td>60–70 °C</td><td>Ne</td><td>Ne</td>
+<td>Střední+</td><td>Nízká</td><td>~65 °C</td><td>Nízká</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td><strong>PLA HT</strong></td>
+<td><span aria-label="1 z 5" class="rating" role="img">★<span class="rating-empty">★★★★</span></span></td>
+<td>210–230 °C</td><td>50–60 °C</td><td>Ne</td><td>Ne</td>
+<td>Střední</td><td>Nízká</td><td>~150 °C*</td><td>Střední</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td>PETG</td>
+<td><span aria-label="2 z 5" class="rating" role="img">★★<span class="rating-empty">★★★</span></span></td>
+<td>215–270 °C</td><td>70–90 °C</td><td>Ne</td><td>Ne</td>
+<td>Vysoká</td><td>Mírná</td><td>~80 °C</td><td>Nízká</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td><strong>PCTG</strong></td>
+<td><span aria-label="2 z 5" class="rating" role="img">★★<span class="rating-empty">★★★</span></span></td>
+<td>250–270 °C</td><td>70–80 °C</td><td>Ne</td><td>Ne</td>
+<td>Velmi vysoká</td><td>Mírná</td><td>~85 °C</td><td>Střední</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td><strong>PETG PTFE</strong></td>
+<td><span aria-label="2 z 5" class="rating" role="img">★★<span class="rating-empty">★★★</span></span></td>
+<td>230–250 °C</td><td>70–80 °C</td><td>Ne</td><td>Ne</td>
+<td>Vysoká</td><td>Mírná</td><td>~80 °C</td><td>Střední</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td>ABS</td>
+<td><span aria-label="3 z 5" class="rating" role="img">★★★<span class="rating-empty">★★</span></span></td>
+<td>230–255 °C</td><td>95–110 °C</td><td>Nutný</td><td>Ne</td>
+<td>Vysoká</td><td>Nízká</td><td>~105 °C</td><td>Nízká</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>ASA</td>
+<td><span aria-label="3 z 5" class="rating" role="img">★★★<span class="rating-empty">★★</span></span></td>
+<td>220–275 °C</td><td>90–110 °C</td><td>Nutný</td><td>Ne</td>
+<td>Vysoká</td><td>Nízká</td><td>~100 °C</td><td>Nízká</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>TPU (Flex)</td>
+<td><span aria-label="2 z 5" class="rating" role="img">★★<span class="rating-empty">★★★</span></span></td>
+<td>220–260 °C</td><td>40–85 °C</td><td>Ne</td><td>Ne</td>
+<td>Nízká</td><td>Vysoká</td><td>~80 °C</td><td>Střední</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td>Nylon (PA)</td>
+<td><span aria-label="4 z 5" class="rating" role="img">★★★★<span class="rating-empty">★</span></span></td>
+<td>240–285 °C</td><td>70–115 °C</td><td>Doporučen</td><td>Nutný</td>
+<td>Velmi vysoká</td><td>Mírná</td><td>~120 °C</td><td>Střední</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>PC</td>
+<td><span aria-label="5 z 5" class="rating" role="img">★★★★★</span></td>
+<td>270–275 °C</td><td>100–115 °C</td><td>Nutný</td><td>Ne</td>
+<td>Extrémní</td><td>Nízká</td><td>~135 °C</td><td>Vysoká</td>
+<td><span class="tag tag-danger">✗</span></td>
+</tr>
+<tr>
+<td>HIPS</td>
+<td><span aria-label="3 z 5" class="rating" role="img">★★★<span class="rating-empty">★★</span></span></td>
+<td>225–255 °C</td><td>100–110 °C</td><td>Nutný</td><td>Ne</td>
+<td>Střední</td><td>Nízká</td><td>~95 °C</td><td>Nízká</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>CPE</td>
+<td><span aria-label="3 z 5" class="rating" role="img">★★★<span class="rating-empty">★★</span></span></td>
+<td>275 °C</td><td>90–110 °C</td><td>Ne</td><td>Ano</td>
+<td>Vysoká</td><td>Mírná</td><td>~110 °C</td><td>Střední</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>PP</td>
+<td><span aria-label="4 z 5" class="rating" role="img">★★★★<span class="rating-empty">★</span></span></td>
+<td>220–245 °C</td><td>70–100 °C</td><td>Ne</td><td>Ne</td>
+<td>Střední</td><td>Mírná</td><td>~100 °C</td><td>Střední</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>PVA</td>
+<td><span aria-label="3 z 5" class="rating" role="img">★★★<span class="rating-empty">★★</span></span></td>
+<td>195–215 °C</td><td>60 °C</td><td>Ne</td><td>Nutný</td>
+<td>Nízká</td><td>Nízká</td><td>~50 °C</td><td>Vysoká</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td>PVB</td>
+<td><span aria-label="2 z 5" class="rating" role="img">★★<span class="rating-empty">★★★</span></span></td>
+<td>215 °C</td><td>75 °C</td><td>Ne</td><td>Ne</td>
+<td>Střední</td><td>Nízká</td><td>~60 °C</td><td>Nízká</td>
+<td><span class="tag tag-success">✓</span></td>
+</tr>
+<tr>
+<td>PLA-CF / PETG-CF</td>
+<td><span aria-label="3 z 5" class="rating" role="img">★★★<span class="rating-empty">★★</span></span></td>
+<td>210–250 °C</td><td>60–85 °C</td><td>Ne</td><td>Ne</td>
+<td>Velmi vysoká</td><td>Nízká</td><td>~80 °C</td><td>Střední</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>Wood / Metal filled</td>
+<td><span aria-label="2 z 5" class="rating" role="img">★★<span class="rating-empty">★★★</span></span></td>
+<td>190–270 °C</td><td>60–100 °C</td><td>Ne</td><td>Ne</td>
+<td>Střední</td><td>Nízká</td><td>~65 °C</td><td>Střední</td>
+<td><span class="tag tag-warning">⚠</span></td>
+</tr>
+<tr>
+<td>PPS / PPA CF</td>
+<td><span aria-label="5 z 5" class="rating" role="img">★★★★★</span></td>
+<td>290–310 °C</td><td>100 °C</td><td>Nutný</td><td>Nutný</td>
+<td>Extrémní</td><td>Nízká</td><td>~240 °C</td><td>Velmi vysoká</td>
+<td><span class="tag tag-danger">✗</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><small>✓ = plně vhodné · ⚠ = možné s omezeními · ✗ = nedoporučeno pro Kobru X · * PLA HT: tepelná odolnost 150 °C pouze po annealingu (vyžíhání v troubě) · Zdroj teplot: <a class="link-external" href="https://help.prusa3d.com/cs/filament-material-guide" rel="noopener" target="_blank">Prusa Knowledge Base</a></small></p>
+</div>
 
-    <!-- ═══════════════════════════════════════
-         SROVNÁVACÍ TABULKA
-    ════════════════════════════════════════ -->
-    <div class="section" id="srovnani-materialu-prehled">
-      <div class="section-header"><h2>Srovnání materiálů — přehled</h2></div>
-      <p>Rychlá reference pro výběr správného materiálu. Detailní popis každého materiálu najdete v sekcích níže.</p>
+<div class="section">
+<h2 id="materialy-detailni-prehled">Materiály — detailní přehled</h2>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-group-3">PLA</span></div><h3 class="card-title" id="pla-polylactic-acid">PLA — Polylactic Acid<br/><small>Začátečnický standard · Bio-degradovatelný · Nejsnazší tisk</small></h3>
 
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>
-          <strong>Doporučený zdroj:</strong> Komplexní průvodce filamenty od Prusa Research — obsahuje detailní tabulku všech materiálů včetně požadavků na hardware, teploty a typy podložek.<br>
-          <a href="https://help.prusa3d.com/cs/filament-material-guide" target="_blank">→ help.prusa3d.com — Průvodce filamenty (CZ)</a>
-        </div>
-      </div>
+<p>PLA (kyselina polymléčná) je bio-degradovatelný termoformovatelný plast vyráběný z kukuřičného škrobu nebo cukrové třtiny. Je to nejpoužívanější materiál pro FDM tisk na světě — díky nízké teplotě tisku, minimálnímu zápachu a výborné rozměrové stabilitě.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>190–220 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>55–65 °C (nebo studená)</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>40–100 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>Plný větrák (100 %)</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>0,5–1,5 mm</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Snadný tisk</span>
+<span class="tag tag-success">✓ Nízká cena</span>
+<span class="tag tag-success">✓ Výborné detaily</span>
+<span class="tag tag-success">✓ Minimální warping</span>
+<span class="tag tag-danger">✗ Křehký při rázu</span>
+<span class="tag tag-danger">✗ Nízká tepelná odolnost (~60 °C)</span>
+</div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Materiál</th>
-              <th>Obtížnost</th>
-              <th>Tryska</th>
-              <th>Podložka</th>
-              <th>Kryt</th>
-              <th>Drybox</th>
-              <th>Pevnost</th>
-              <th>Flexibilita</th>
-              <th>Tep. odolnost</th>
-              <th>Cena</th>
-              <th>Kobra X</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>PLA</td>
-              <td><div class="diff"><span>★</span><span class="off">★★★★</span></div></td>
-              <td>185–235 °C</td><td>50–60 °C</td><td>Ne</td><td>Ne</td>
-              <td>Střední</td><td>Nízká</td><td>~60 °C</td><td>Nízká</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td>PLA+</td>
-              <td><div class="diff"><span>★</span><span class="off">★★★★</span></div></td>
-              <td>200–230 °C</td><td>60–70 °C</td><td>Ne</td><td>Ne</td>
-              <td>Střední+</td><td>Nízká</td><td>~65 °C</td><td>Nízká</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td><strong>PLA HT</strong></td>
-              <td><div class="diff"><span>★</span><span class="off">★★★★</span></div></td>
-              <td>210–230 °C</td><td>50–60 °C</td><td>Ne</td><td>Ne</td>
-              <td>Střední</td><td>Nízká</td><td>~150 °C*</td><td>Střední</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td>PETG</td>
-              <td><div class="diff"><span>★★</span><span class="off">★★★</span></div></td>
-              <td>215–270 °C</td><td>70–90 °C</td><td>Ne</td><td>Ne</td>
-              <td>Vysoká</td><td>Mírná</td><td>~80 °C</td><td>Nízká</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td><strong>PCTG</strong></td>
-              <td><div class="diff"><span>★★</span><span class="off">★★★</span></div></td>
-              <td>250–270 °C</td><td>70–80 °C</td><td>Ne</td><td>Ne</td>
-              <td>Velmi vysoká</td><td>Mírná</td><td>~85 °C</td><td>Střední</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td><strong>PETG PTFE</strong></td>
-              <td><div class="diff"><span>★★</span><span class="off">★★★</span></div></td>
-              <td>230–250 °C</td><td>70–80 °C</td><td>Ne</td><td>Ne</td>
-              <td>Vysoká</td><td>Mírná</td><td>~80 °C</td><td>Střední</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td>ABS</td>
-              <td><div class="diff"><span>★★★</span><span class="off">★★</span></div></td>
-              <td>230–255 °C</td><td>95–110 °C</td><td>Nutný</td><td>Ne</td>
-              <td>Vysoká</td><td>Nízká</td><td>~105 °C</td><td>Nízká</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>ASA</td>
-              <td><div class="diff"><span>★★★</span><span class="off">★★</span></div></td>
-              <td>220–275 °C</td><td>90–110 °C</td><td>Nutný</td><td>Ne</td>
-              <td>Vysoká</td><td>Nízká</td><td>~100 °C</td><td>Nízká</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>TPU (Flex)</td>
-              <td><div class="diff"><span>★★</span><span class="off">★★★</span></div></td>
-              <td>220–260 °C</td><td>40–85 °C</td><td>Ne</td><td>Ne</td>
-              <td>Nízká</td><td>Vysoká</td><td>~80 °C</td><td>Střední</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td>Nylon (PA)</td>
-              <td><div class="diff"><span>★★★★</span><span class="off">★</span></div></td>
-              <td>240–285 °C</td><td>70–115 °C</td><td>Doporučen</td><td>Nutný</td>
-              <td>Velmi vysoká</td><td>Mírná</td><td>~120 °C</td><td>Střední</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>PC</td>
-              <td><div class="diff"><span>★★★★★</span></div></td>
-              <td>270–275 °C</td><td>100–115 °C</td><td>Nutný</td><td>Ne</td>
-              <td>Extrémní</td><td>Nízká</td><td>~135 °C</td><td>Vysoká</td>
-              <td><span class="t-bad">✗</span></td>
-            </tr>
-            <tr>
-              <td>HIPS</td>
-              <td><div class="diff"><span>★★★</span><span class="off">★★</span></div></td>
-              <td>225–255 °C</td><td>100–110 °C</td><td>Nutný</td><td>Ne</td>
-              <td>Střední</td><td>Nízká</td><td>~95 °C</td><td>Nízká</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>CPE</td>
-              <td><div class="diff"><span>★★★</span><span class="off">★★</span></div></td>
-              <td>275 °C</td><td>90–110 °C</td><td>Ne</td><td>Ano</td>
-              <td>Vysoká</td><td>Mírná</td><td>~110 °C</td><td>Střední</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>PP</td>
-              <td><div class="diff"><span>★★★★</span><span class="off">★</span></div></td>
-              <td>220–245 °C</td><td>70–100 °C</td><td>Ne</td><td>Ne</td>
-              <td>Střední</td><td>Mírná</td><td>~100 °C</td><td>Střední</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>PVA</td>
-              <td><div class="diff"><span>★★★</span><span class="off">★★</span></div></td>
-              <td>195–215 °C</td><td>60 °C</td><td>Ne</td><td>Nutný</td>
-              <td>Nízká</td><td>Nízká</td><td>~50 °C</td><td>Vysoká</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td>PVB</td>
-              <td><div class="diff"><span>★★</span><span class="off">★★★</span></div></td>
-              <td>215 °C</td><td>75 °C</td><td>Ne</td><td>Ne</td>
-              <td>Střední</td><td>Nízká</td><td>~60 °C</td><td>Nízká</td>
-              <td><span class="t-ok">✓</span></td>
-            </tr>
-            <tr>
-              <td>PLA-CF / PETG-CF</td>
-              <td><div class="diff"><span>★★★</span><span class="off">★★</span></div></td>
-              <td>210–250 °C</td><td>60–85 °C</td><td>Ne</td><td>Ne</td>
-              <td>Velmi vysoká</td><td>Nízká</td><td>~80 °C</td><td>Střední</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>Wood / Metal filled</td>
-              <td><div class="diff"><span>★★</span><span class="off">★★★</span></div></td>
-              <td>190–270 °C</td><td>60–100 °C</td><td>Ne</td><td>Ne</td>
-              <td>Střední</td><td>Nízká</td><td>~65 °C</td><td>Střední</td>
-              <td><span class="t-warn">⚠</span></td>
-            </tr>
-            <tr>
-              <td>PPS / PPA CF</td>
-              <td><div class="diff"><span>★★★★★</span></div></td>
-              <td>290–310 °C</td><td>100 °C</td><td>Nutný</td><td>Nutný</td>
-              <td>Extrémní</td><td>Nízká</td><td>~240 °C</td><td>Velmi vysoká</td>
-              <td><span class="t-bad">✗</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="source-note">✓ = plně vhodné · ⚠ = možné s omezeními · ✗ = nedoporučeno pro Kobru X · * PLA HT: tepelná odolnost 150 °C pouze po annealingu (vyžíhání v troubě) · Zdroj teplot: <a href="https://help.prusa3d.com/cs/filament-material-guide" target="_blank">Prusa Knowledge Base</a></p>
-    </div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Výhody:</strong> Tiskne se snadno i bez vyhřívané podložky. Minimální zápach. Výborná rozměrová přesnost. Dostupný ve stovkách barev. Ideální pro figurky, dekorace, prototypy, hračky.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Nevýhody:</strong> Křehne při nárazu — ne pro mechanicky namáhané díly. Měkne při teplotách nad ~60 °C — nenechávejte v autě v létě. Pohlcuje vlhkost a UV záření časem degraduje.</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>KOBRA X:</strong> Ideální volba. PLA funguje výborně s auto-levelingem a Input Shapingem. Začněte s PLA — je to nejodpouštivější materiál pro ladění tiskárny.</div></div>
+<h3 id="tipy-pro-tisk">Tipy pro tisk</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card"><span class="card-title">Teplota</span><span class="card-text">Začněte na 210 °C a Temperature Tower testujte od 190 do 225 °C</span></div>
+<div class="card"><span class="card-title">Podložka</span><span class="card-text">PEI 60 °C, čistá IPA — první vrstva se přilepí sama</span></div>
+<div class="card"><span class="card-title">Chlazení</span><span class="card-text">Větrák 100 % od 3. vrstvy — PLA potřebuje rychlé chlazení</span></div>
+<div class="card"><span class="card-title">Rychlost</span><span class="card-text">50–80 mm/s pro vnější stěny, infill 80–120 mm/s</span></div>
+</div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=PLA+3D+print+settings+tips&amp;hl=cs" rel="noopener" target="_blank">YouTube: PLA tisk nastavení a tipy</a>
 
-    <!-- ═══════════════════════════════════════
-         PLA
-    ════════════════════════════════════════ -->
-    <div class="section" id="materialy-detailni-prehled">
-      <div class="section-header"><h2>Materiály — detailní přehled</h2></div>
+</div>
 
-      <div class="card card-long" id="pla-polylactic-acid">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--white">PLA</div>
-          <h3>PLA — Polylactic Acid<small>Začátečnický standard · Bio-degradovatelný · Nejsnazší tisk</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PLA (kyselina polymléčná) je bio-degradovatelný termoformovatelný plast vyráběný z kukuřičného škrobu nebo cukrové třtiny. Je to nejpoužívanější materiál pro FDM tisk na světě — díky nízké teplotě tisku, minimálnímu zápachu a výborné rozměrové stabilitě.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>190–220 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>55–65 °C (nebo studená)</td></tr>
-            <tr><td>Rychlost tisku</td><td>40–100 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>Plný větrák (100 %)</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>0,5–1,5 mm</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Snadný tisk</span>
-            <span class="chip"><span>✓</span>Nízká cena</span>
-            <span class="chip"><span>✓</span>Výborné detaily</span>
-            <span class="chip"><span>✓</span>Minimální warping</span>
-            <span class="chip"><span>✗</span>Křehký při rázu</span>
-            <span class="chip"><span>✗</span>Nízká tepelná odolnost (~60 °C)</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Výhody:</strong> Tiskne se snadno i bez vyhřívané podložky. Minimální zápach. Výborná rozměrová přesnost. Dostupný ve stovkách barev. Ideální pro figurky, dekorace, prototypy, hračky.</div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Nevýhody:</strong> Křehne při nárazu — ne pro mechanicky namáhané díly. Měkne při teplotách nad ~60 °C — nenechávejte v autě v létě. Pohlcuje vlhkost a UV záření časem degraduje.</div>
-          </div>
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>KOBRA X:</strong> Ideální volba. PLA funguje výborně s auto-levelingem a Input Shapingem. Začněte s PLA — je to nejodpouštivější materiál pro ladění tiskárny.</div>
-          </div>
-          <h3>Tipy pro tisk</h3>
-          <div class="card-grid cols-narrow">
-            <div class="card"><strong class="card-label">Teplota</strong>Začněte na 210 °C a Temperature Tower testujte od 190 do 225 °C</div>
-            <div class="card"><strong class="card-label">Podložka</strong>PEI 60 °C, čistá IPA — první vrstva se přilepí sama</div>
-            <div class="card"><strong class="card-label">Chlazení</strong>Větrák 100 % od 3. vrstvy — PLA potřebuje rychlé chlazení</div>
-            <div class="card"><strong class="card-label">Rychlost</strong>50–80 mm/s pro vnější stěny, infill 80–120 mm/s</div>
-          </div>
-          <a href="https://www.youtube.com/results?search_query=PLA+3D+print+settings+tips&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ YouTube: PLA tisk nastavení a tipy</a>
-        </div>
-      </div>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-group-3">PLA+</span></div><h3 class="card-title" id="pla-vylepseny-pla">PLA+ — vylepšený PLA<br/><small>Pevnější · Méně křehký · Téměř stejně snadno tisknutelný</small></h3>
 
-      <!-- PLA+ -->
-      <div class="card card-long" id="pla-vylepseny-pla">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--white">PLA+</div>
-          <h3>PLA+ — vylepšený PLA<small>Pevnější · Méně křehký · Téměř stejně snadno tisknutelný</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PLA+ je modifikovaný PLA s přidanými aditivy (nejčastěji polyuretan nebo akrylát) pro zlepšení houževnatosti a rázové odolnosti. Tiskne se velmi podobně jako standardní PLA, ale výsledný díl je méně křehký.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>200–230 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>60–70 °C</td></tr>
-            <tr><td>Rychlost tisku</td><td>40–80 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>80–100 %</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>0,5–2 mm</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Kdy zvolit PLA+ místo PLA:</strong> Pokud díl bude mírně mechanicky namáhán — spony, klipy, držáky, kryty. Cena je srovnatelná, tisk téměř identický.</div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Pozor:</strong> Každý výrobce mixuje PLA+ jinak — vlastnosti se liší značka od značky více než u standardního PLA. Vždy používejte profil dodaný výrobcem nebo Temperature Tower pro nalezení ideální teploty.</div>
-          </div>
-        </div>
-      </div>
+<p>PLA+ je modifikovaný PLA s přidanými aditivy (nejčastěji polyuretan nebo akrylát) pro zlepšení houževnatosti a rázové odolnosti. Tiskne se velmi podobně jako standardní PLA, ale výsledný díl je méně křehký.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>200–230 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>60–70 °C</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>40–80 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>80–100 %</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>0,5–2 mm</td></tr>
+</table></div>
 
-      <!-- PETG -->
-      <div class="card card-long" id="petg-polyethylene-terephthalate-glycol">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--yellow">PETG</div>
-          <h3>PETG — Polyethylene Terephthalate Glycol<small>Nejoblíbenější po PLA · Houževnatý · Chemicky odolný</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PETG je modifikace PET plastu (ze kterého jsou plastové lahve) s přidaným glykolem pro lepší tisknutelnost. Kombinuje vysokou pevnost a houževnatost PLA se zlepšenou tepelnou odolností a chemickou rezistencí. Je to materiál pro funkční díly.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>230–250 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>70–85 °C</td></tr>
-            <tr><td>Rychlost tisku</td><td>30–60 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>30–50 % (ne plný větrák!)</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>1–2 mm</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Houževnatý, odolný rázům</span>
-            <span class="chip"><span>✓</span>Tepelná odolnost ~80 °C</span>
-            <span class="chip"><span>✓</span>Chemická odolnost</span>
-            <span class="chip"><span>✓</span>Poloprůhledný / lesklý</span>
-            <span class="chip"><span>✗</span>Stringing (pavučiny)</span>
-            <span class="chip"><span>✗</span>Přilepuje se k podložce</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Výhody:</strong> Výborný pro funkční díly — svorky, konzoly, kryty mechanismů, nádoby na kapaliny, venkovní díly (UV odolnější než PLA). Poloprůhledné varianty jsou esteticky velmi zajímavé.</div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Nevýhody:</strong> Sklon ke stringing — nalaďte retrakci a teplotu. Příliš horká podložka způsobí, že se model přilepí tak silně, že se PEI poškodí — nekračujte přes 85 °C. Nebruste — PETG se maže místo brousení.</div>
-          </div>
-          <h3>Tipy pro tisk</h3>
-          <div class="card-grid cols-narrow">
-            <div class="card"><strong class="card-label">Chlazení</strong>Max 50 % větráku — příliš chlazení způsobuje špatnou přilnavost vrstev</div>
-            <div class="card"><strong class="card-label">Podložka</strong>PEI max 80 °C — vyšší teplota způsobuje přilepení modelu</div>
-            <div class="card"><strong class="card-label">Stringing</strong>Zvyšte retrakci na 1,5–2 mm, snižte teplotu o 5 °C</div>
-            <div class="card"><strong class="card-label">První vrstva</strong>Z-Offset trochu výš než u PLA — PETG přilne agresivně</div>
-          </div>
-        </div>
-      </div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Kdy zvolit PLA+ místo PLA:</strong> Pokud díl bude mírně mechanicky namáhán — spony, klipy, držáky, kryty. Cena je srovnatelná, tisk téměř identický.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Pozor:</strong> Každý výrobce mixuje PLA+ jinak — vlastnosti se liší značka od značky více než u standardního PLA. Vždy používejte profil dodaný výrobcem nebo Temperature Tower pro nalezení ideální teploty.</div></div>
 
-      <!-- ABS -->
-      <div class="card card-long" id="abs-acrylonitrile-butadiene-styrene">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--red">ABS</div>
-          <h3>ABS — Acrylonitrile Butadiene Styrene<small>Pevný · Tepelně odolný · Náročný na podmínky tisku</small></h3>
-        </div>
-        <div class="card-body">
-          <p>ABS je jeden z nejstarších plastů pro FDM tisk — z tohoto materiálu jsou například kostky LEGO. Je pevný, tepelně odolný a lze ho chemicky zpracovávat acetónem. Nevýhodou je silný zápach, tendence k warpingu a nutnost krytu.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>230–250 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>100–110 °C (ideálně 110 °C)</td></tr>
-            <tr><td>Rychlost tisku</td><td>30–60 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>0 % (větrák vypnutý!)</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>1–2 mm</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Nevýhody:</strong> Silný zápach (styrén) — tisknout jen ve větrané místnosti nebo s filtrací. Silný warping — nutný kryt a adhesivum (Kores tyčinka, hairspray). Praskání vrstev bez uzavřeného prostoru.</div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>KOBRA X — omezení:</strong> Max teplota podložky je <strong>100 °C</strong>, ABS potřebuje ideálně 110 °C. Tisk je možný, ale na hranici — vyšší riziko warpingu a delaminace. Důrazně doporučujeme enclosure (uzavřenou skříň) a adhesivum na podložku. Zvažte místo ABS použití ASA nebo PETG.</div>
-          </div>
-          <h3>Tipy pro tisk</h3>
-          <div class="card-grid cols-narrow">
-            <div class="card"><strong class="card-label">Větrák</strong>Větrák zcela vypnout — proudění vzduchu způsobuje praskání vrstev</div>
-            <div class="card"><strong class="card-label">Adhesivum</strong>Kores tyčinka nebo Magigoo na podložku — výrazně snižuje warping</div>
-            <div class="card"><strong class="card-label">Enclosure</strong>Uzavřená skříň udržuje stabilní teplotu okolí ~40–50 °C</div>
-            <div class="card"><strong class="card-label">Smoothing</strong>Acetón smoothing — viz kap. 07 pro dokonalý povrch</div>
-          </div>
-        </div>
-      </div>
+</div>
 
-      <!-- ASA -->
-      <div class="card card-long" id="asa-acrylonitrile-styrene-acrylate">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--red">ASA</div>
-          <h3>ASA — Acrylonitrile Styrene Acrylate<small>Jako ABS ale UV odolný · Venkovní použití · Stejná náročnost</small></h3>
-        </div>
-        <div class="card-body">
-          <p>ASA je funkčně velmi podobné ABS, ale s výrazně lepší odolností vůči UV záření a povětrnostním vlivům. Zatímco ABS venku za pár měsíců křehne a vybledne, ASA zůstane stabilní roky. Primárně určené pro venkovní aplikace.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>240–260 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>100–110 °C</td></tr>
-            <tr><td>Chlazení</td><td>0 % (větrák vypnutý)</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>1–2 mm</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Kdy použít ASA:</strong> Venkovní díly — držáky antén, krytky, zahradní komponenty, díly na auta (exteriér), signální tagy. Všude kde ABS po čase praskne a vybledne.</div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>KOBRA X:</strong> Stejná omezení jako ABS — max 100 °C podložka, nutný kryt. Tisk bez krytu téměř jistě skončí warpingem nebo delaminací vrstev.</div>
-          </div>
-        </div>
-      </div>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-accent">PETG</span></div><h3 class="card-title" id="petg-polyethylene-terephthalate-glycol">PETG — Polyethylene Terephthalate Glycol<br/><small>Nejoblíbenější po PLA · Houževnatý · Chemicky odolný</small></h3>
 
-      <!-- TPU -->
-      <div class="card card-long" id="tpu-thermoplastic-polyurethane">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--black">TPU</div>
-          <h3>TPU — Thermoplastic Polyurethane<small>Pružný · Gumový · Direct Drive výhoda</small></h3>
-        </div>
-        <div class="card-body">
-          <p>TPU je pružný termoplast s vlastnostmi podobnými gumy. Vytisknuté díly lze ohýbat, mačkat a natahovat — a vrátí se do původního tvaru. Shore tvrdost určuje tuhost: Shore 95A je téměř tuhé, Shore 83A je velmi měkké a pružné.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>220–240 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>30–60 °C</td></tr>
-            <tr><td>Rychlost tisku</td><td>15–35 mm/s (pomalé!)</td></tr>
-            <tr><td>Chlazení</td><td>30–50 %</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>0–1 mm (minimální)</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Pružné a houževnaté</span>
-            <span class="chip"><span>✓</span>Odolné oděru</span>
-            <span class="chip"><span>✓</span>Chemicky odolné</span>
-            <span class="chip"><span>✗</span>Pomalý tisk</span>
-            <span class="chip"><span>✗</span>Stringing při vyšší rychlosti</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div><strong>Použití:</strong> Ochranné pouzdra na telefony, těsnění, protiskluzové podložky, kola robotů, flexibilní klouby, boty na figurky, hadičky, náramky.</div>
-          </div>
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div><strong>KOBRA X — výhoda Direct Drive:</strong> Bowden tiskárny mají s TPU velké problémy — pružná struna se v dlouhé hadičce mačká a zdeformuje. Direct Drive Kobry X podává TPU přímo a krátce — tisk je výrazně spolehlivější. Použijte Shore 95A pro začátek.</div>
-          </div>
-          <h3>Tipy pro tisk</h3>
-          <div class="card-grid cols-narrow">
-            <div class="card"><strong class="card-label">Rychlost</strong>Max 25–30 mm/s — rychlejší tisk způsobuje knedlíkování filamentu</div>
-            <div class="card"><strong class="card-label">Retrakce</strong>Minimální nebo žádná — retrakce u TPU způsobuje grinding</div>
-            <div class="card"><strong class="card-label">Direct feed</strong>Zkontrolujte, že trubice vede přímo bez ohybů</div>
-            <div class="card"><strong class="card-label">Infill</strong>Gyroid nebo honeycomb pro rovnoměrnou pružnost celého dílu</div>
-          </div>
-        </div>
-      </div>
+<p>PETG je modifikace PET plastu (ze kterého jsou plastové lahve) s přidaným glykolem pro lepší tisknutelnost. Kombinuje vysokou pevnost a houževnatost PLA se zlepšenou tepelnou odolností a chemickou rezistencí. Je to materiál pro funkční díly.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>230–250 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>70–85 °C</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>30–60 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>30–50 % (ne plný větrák!)</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>1–2 mm</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Houževnatý, odolný rázům</span>
+<span class="tag tag-success">✓ Tepelná odolnost ~80 °C</span>
+<span class="tag tag-success">✓ Chemická odolnost</span>
+<span class="tag tag-success">✓ Poloprůhledný / lesklý</span>
+<span class="tag tag-danger">✗ Stringing (nitkování)</span>
+<span class="tag tag-danger">✗ Přilepuje se k podložce</span>
+</div>
 
-      <!-- NYLON -->
-      <div class="card card-long" id="nylon-pa-polyamid">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--red">Nylon</div>
-          <h3>Nylon (PA) — Polyamid<small>Extrémně pevný · Houževnatý · Náročný na vlhkost</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Nylon (PA6, PA12) je jeden z nejpevnějších a nejhouževnatějších materiálů dostupných pro FDM tisk. Odolává opakovanému ohybu bez praskání, má nízký koeficient tření a výbornou chemickou odolnost. Hlavní nevýhoda: silně absorbuje vlhkost z vzduchu — musí být sušen před tiskem.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>240–270 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>70–90 °C</td></tr>
-            <tr><td>Chlazení</td><td>20–40 %</td></tr>
-            <tr><td>Nutné sušení</td><td>80 °C / 6–12 hod před tiskem</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Vlhkost — největší nepřítel Nylonu:</strong> Nylon absorbuje vlhkost z vzduchu za pouhé hodiny. Vlhký Nylon prská, tvoří bubliny a špatně přilne. <strong>Vždy sušte 80 °C / 6–12 hodin</strong> před tiskem a tiskněte přímo z dry boxu (sušičky).</div>
-          </div>
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>KOBRA X:</strong> Max teplota podložky 100 °C postačuje pro PA12 (nejlépe tisknutelný Nylon). Pro PA6 doporučujeme enclosure. Bez sušičky Nylon vůbec nezkoušejte.</div>
-          </div>
-        </div>
-      </div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Výhody:</strong> Výborný pro funkční díly — svorky, konzoly, kryty mechanismů, nádoby na kapaliny, venkovní díly (UV odolnější než PLA). Poloprůhledné varianty jsou esteticky velmi zajímavé.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Nevýhody:</strong> Sklon ke stringing — nalaďte retrakci a teplotu. Příliš horká podložka způsobí, že se model přilepí tak silně, že se PEI poškodí — nepřekračujte 85 °C. Nebruste — PETG se maže místo broušení.</div></div>
+<h3 id="tipy-pro-tisk-2">Tipy pro tisk</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card"><span class="card-title">Chlazení</span><span class="card-text">Max 50 % větráku — příliš chlazení způsobuje špatnou přilnavost vrstev</span></div>
+<div class="card"><span class="card-title">Podložka</span><span class="card-text">PEI max 80 °C — vyšší teplota způsobuje přilepení modelu</span></div>
+<div class="card"><span class="card-title">Stringing</span><span class="card-text">Zvyšte retrakci na 1,5–2 mm, snižte teplotu o 5 °C</span></div>
+<div class="card"><span class="card-title">První vrstva</span><span class="card-text">Z-Offset trochu výš než u PLA — PETG přilne agresivně</span></div>
+</div>
 
-      <!-- PC -->
-      <div class="card card-long" id="pc-polykarbonat">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--red">PC</div>
-          <h3>PC — Polykarbonát<small>Extrémní pevnost · Vysoká tepelná odolnost · Kobra X: problematické</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Polykarbonát je jeden z nejpevnějších dostupných FDM materiálů s tepelnou odolností až 135 °C. Průhledné varianty jsou opticky čiré. Vyžaduje extrémně vysoké teploty tisku a podložky — hraničí s možnostmi většiny domácích tiskáren.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>260–300 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>110–120 °C</td></tr>
-            <tr><td>Nutné</td><td>Uzavřená skříň, všechna opatření</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>KOBRA X — nedoporučeno:</strong> Kobra X má maximální teplotu podložky 100 °C. PC potřebuje 110–120 °C — na Kobře X bude masivní warping a delaminarce. Pokud nutně potřebujete PC vlastnosti, použijte PC/ABS blend (méně náročný) nebo zvažte jinou tiskárnu.</div>
-          </div>
-        </div>
-      </div>
+</div>
 
-      <!-- HIPS -->
-      <div class="card card-long" id="hips-high-impact-polystyrene">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--orange">HIPS</div>
-          <h3>HIPS — High Impact Polystyrene<small>Podpěrový materiál pro ABS · Rozpustný v limonen</small></h3>
-        </div>
-        <div class="card-body">
-          <p>HIPS se tiskne při podobných teplotách jako ABS a je proto ideálním podpěrovým materiálem pro ABS tisky v dual-extrusion sestavách. Hlavní výhoda: HIPS je rozpustný v D-limonenu (citrusový rozpouštěč) — podpory jednoduše zmizí v lázni.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>230–240 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>100 °C</td></tr>
-            <tr><td>Rozpouštědlo</td><td>D-Limonen (citrus)</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div>HIPS lze tisknout i samostatně — je lehčí než ABS a snáze se brousí. Jako samostatný materiál: modely, makety, prototypy. Kobra X: stejná omezení jako ABS (max 100 °C bed).</div>
-          </div>
-        </div>
-      </div>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-danger">ABS</span></div><h3 class="card-title" id="abs-acrylonitrile-butadiene-styrene">ABS — Acrylonitrile Butadiene Styrene<br/><small>Pevný · Tepelně odolný · Náročný na podmínky tisku</small></h3>
 
-      <!-- PVA -->
-      <div class="card card-long" id="pva-polyvinyl-alcohol">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--orange">PVA</div>
-          <h3>PVA — Polyvinyl Alcohol<small>Podpěrový materiál · Rozpustný ve vodě</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PVA je vodou rozpustný polymer ideální jako podpěrový materiál pro PLA tisky. Podpory z PVA zmizí ponořením do vody — žádné mechanické odstraňování, žádné jizvy na modelu.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>185–200 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>45–60 °C</td></tr>
-            <tr><td>Rozpouštědlo</td><td>Voda (~25–40 °C, 4–12 hod)</td></tr>
-          </table>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Skladování:</strong> PVA je extrémně citlivé na vlhkost — v otevřeném vzduchu se začne degradovat za hodiny. Vždy skladujte v uzavřeném sáčku s desikantem, ideálně v dry boxu. Vlhké PVA se nerozpustí správně a způsobí ucpání trysky.</div>
-          </div>
-        </div>
-      </div>
+<p>ABS je jeden z nejstarších plastů pro FDM tisk — z tohoto materiálu jsou například kostky LEGO. Je pevný, tepelně odolný a lze ho chemicky zpracovávat acetonem. Nevýhodou je silný zápach, tendence k warpingu a nutnost uzavřené skříně.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>230–250 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>100–110 °C (ideálně 110 °C)</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>30–60 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>0 % (větrák vypnutý!)</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>1–2 mm</td></tr>
+</table></div>
 
-      <!-- CF kompozity -->
-      <div class="card card-long" id="cf-kompozity-carbon-fiber-filled">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--rainbow">CF</div>
-          <h3>CF Kompozity — Carbon Fiber filled<small>PLA-CF · PETG-CF · Pevné jako kov · Abraze trysky!</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Carbon Fiber kompozity jsou standardní filamenty (PLA, PETG, Nylon) plněné krátkými vlákny uhlíkového vlákna. Výsledný díl je výrazně tužší a pevnější než čistý základní materiál. Uhlíková vlákna jsou však abrazivní — standardní mosazná tryska se rychle opotřebuje.</p>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Extrémní tuhost a pevnost</span>
-            <span class="chip"><span>✓</span>Nízká hmotnost</span>
-            <span class="chip"><span>✓</span>Profesionální vzhled</span>
-            <span class="chip"><span>✗</span>Abrazivní — ničí mosazné trysky</span>
-            <span class="chip"><span>✗</span>Nelze brousit ani lepit standardně</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>KOBRA X — tryska je připravená:</strong> Kobra X má z výroby <strong>trysku z tvrzené oceli (hardened steel)</strong>, která CF materiály zvládne. Mosazná tryska by se při tisku CF opotřebovala za desítky hodin na nepoužitelný stav — pokud máte mosaznou trysku jako náhradní, na CF materiály ji nepoužívejte.</div>
-          </div>
-        </div>
-      </div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Nevýhody:</strong> Silný zápach (styrén) — tisknout jen ve větrané místnosti nebo s filtrací. Silný warping — nutná uzavřená skříň a adhesivum (Kores tyčinka, hairspray). Praskání vrstev bez uzavřeného prostoru.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>KOBRA X — omezení:</strong> Max teplota podložky je <strong>100 °C</strong>, ABS potřebuje ideálně 110 °C. Tisk je možný, ale na hranici — vyšší riziko warpingu a delaminace. Důrazně doporučujeme enclosure (uzavřená skříň) a adhesivum na podložku. Zvažte místo ABS použití ASA nebo PETG.</div></div>
+<h3 id="tipy-pro-tisk-3">Tipy pro tisk</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card"><span class="card-title">Větrák</span><span class="card-text">Větrák zcela vypnout — proudění vzduchu způsobuje praskání vrstev</span></div>
+<div class="card"><span class="card-title">Adhesivum</span><span class="card-text">Kores tyčinka nebo Magigoo na podložku — výrazně snižuje warping</span></div>
+<div class="card"><span class="card-title">Enclosure</span><span class="card-text">Uzavřená skříň udržuje stabilní teplotu okolí ~40–50 °C</span></div>
+<div class="card"><span class="card-title">Smoothing</span><span class="card-text">Aceton smoothing — viz <a href="07_3D_post_processing.html#aceton-smoothing-abs-asa">kap. 07</a> pro dokonalý povrch</span></div>
+</div>
 
-      <!-- PCTG -->
-      <div class="card card-long" id="pctg-vylepsene-petg">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--yellow">PCTG</div>
-          <h3>PCTG — vylepšené PETG<small>Houževnatější · UV odolnější · Stejně snadný tisk jako PETG</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PCTG je kopolyester — vylepšená verze PETG s výrazně vyšší houževnatostí, lepší optickou čirostí a nižší absorpcí vlhkosti. Tiskne se na otevřené tiskárně stejně snadno jako PETG, ale výsledný díl je pevnější a odolnější. Pokud tisknete funkční díly z PETG, PCTG je přímý upgrade.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>250–270 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>70–80 °C</td></tr>
-            <tr><td>Rychlost tisku</td><td>30–60 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>30–50 %</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>1–2 mm</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Výrazně houževnatější než PETG</span>
-            <span class="chip"><span>✓</span>Lepší UV odolnost</span>
-            <span class="chip"><span>✓</span>Nižší absorpce vlhkosti</span>
-            <span class="chip"><span>✓</span>Optická čirost</span>
-            <span class="chip"><span>✓</span>Snadný tisk bez enclosure</span>
-            <span class="chip"><span>✗</span>Dražší než PETG</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Kdy zvolit PCTG místo PETG:</strong> Mechanicky namáhané díly, konzoly, kryty, součásti vystavené UV. Stejná příprava podložky jako PETG — nutná separační vrstva (PVA / Magigoo) na PEI.</div>
-          </div>
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>KOBRA X:</strong> Plně kompatibilní. Tisk bez krytu, stejné nastavení jako PETG. Doporučená alternativa k PETG pro funkční díly.</div>
-          </div>
-        </div>
-      </div>
+</div>
 
-      <!-- PLA HT -->
-      <div class="card card-long" id="pla-ht-vysokoteplotni-pla">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--white">PLA HT</div>
-          <h3>PLA HT — vysokoteplotní PLA<small>Tiskne se jako PLA · Po vyžíhání odolá 150 °C · Náhrada inženýrských plastů</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PLA HT (High Temperature) od Polymakeru se tiskne jako běžné PLA — bez zápachu, bez krytu, bez problémů s warpingem. Klíčová vlastnost: po volitelném vyžíhání (annealingu) v troubě při 90–110 °C po dobu 30–60 minut výtisk dosáhne tepelné odolnosti až 150 °C. To překonává i mnohem náročnější inženýrské plasty.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>210–230 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>50–60 °C</td></tr>
-            <tr><td>Rychlost tisku</td><td>40–80 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>80–100 %</td></tr>
-            <tr><td>Annealing</td><td>90–110 °C / 30–60 min v troubě</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Tisk snadný jako PLA</span>
-            <span class="chip"><span>✓</span>Po annealing: odolnost do 150 °C</span>
-            <span class="chip"><span>✓</span>Bez zápachu, bez krytu</span>
-            <span class="chip"><span>✓</span>Náhrada ABS/ASA pro tepelné aplikace</span>
-            <span class="chip"><span>✗</span>Annealing nutný pro tepelnou odolnost</span>
-            <span class="chip"><span>✗</span>Při annealingu dochází k mírnému smrštění (~0,5 %)</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div>
-              <strong>Praktické použití — tepelně odolné domácí díly:</strong>
-              <ul>
-                <li><strong>Regenerace silicagelu</strong> — kelímky a tácky pro sušení v troubě při 120 °C</li>
-                <li><strong>Díly sušičky potravin</strong> — záchyty, mřížky, separátory vystavené teplému vzduchu</li>
-                <li><strong>Kryty osvětlení, svítidla</strong> — blízko žárovek nebo LED s vyšším výkonem</li>
-                <li><strong>Díly do motorového prostoru</strong> — držáky, kryty kabelů (omezené)</li>
-                <li><strong>Kuchyňské díly</strong> — stojánky, formy (po annealingu, kontakt s jídlem viz níže)</li>
-              </ul>
-            </div>
-          </div>
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Postup annealingu:</strong> 1) Vytiskněte díl. 2) Vložte do studené trouby na kovový tácek (ne přímo na rošt). 3) Zahřejte na 90–100 °C. 4) Nechte 30–60 minut. 5) Nechte volně vychladnout v troubě — nevytahujte hned. Díl se mírně smrští — navrhněte s tolerancí +0,5 % pokud záleží na přesných rozměrech.</div>
-          </div>
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div><strong>KOBRA X:</strong> Plně kompatibilní. Tisk jako standardní PLA. Existuje také <strong>PLA HT GF</strong> (se skelnými vlákny) pro maximální tuhost — vyžaduje tvrzenou trysku Kobry X.</div>
-          </div>
-        </div>
-      </div>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-danger">ASA</span></div><h3 class="card-title" id="asa-acrylonitrile-styrene-acrylate">ASA — Acrylonitrile Styrene Acrylate<br/><small>Jako ABS ale UV odolný · Venkovní použití · Stejná náročnost</small></h3>
 
-      <!-- PETG PTFE -->
-      <div class="card card-long" id="petg-ptfe-samomazny-petg">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--yellow">PETG-PTFE</div>
-          <h3>PETG PTFE — samomazný PETG<small>Extrémně kluzký povrch · Nízké tření · Mechanické díly</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PETG PTFE (od Fiberlogy) je PETG obohacené o 10 % teflonu (PTFE). Výsledný povrch je extrémně kluzký a samo-lubrikační — výtisky mají výrazně nižší koeficient tření než standardní PETG nebo PLA. Ideální pro pohyblivé mechanické díly kde nechcete mazat. Tiskne se stejně snadno jako PETG.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>230–250 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>70–80 °C</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>1–2 mm</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Minimální tření povrchu</span>
-            <span class="chip"><span>✓</span>Samo-lubrikační — bez mazání</span>
-            <span class="chip"><span>✓</span>Snadný tisk jako PETG</span>
-            <span class="chip"><span>✓</span>Výborné pro vodítka filamentu</span>
-            <span class="chip"><span>✗</span>Dražší než standardní PETG</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div>
-              <strong>Ideální pro:</strong> Kluzná ložiska, ozubená kola, vodítka filamentu a komponentů AMS systémů, posuvné zámky, kolejničky, šuplíky. Všude kde chcete klouzavý pohyb bez nutnosti mazání.<br><br>
-              <strong>🎯 Špalky pro filamenty:</strong> PETG PTFE je výborná volba pro tisk vlastních cívek a špalků na filament — kluzký povrch zajistí plynulé odvíjení struny bez tření o vodítka.
-            </div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>KOBRA X:</strong> Plně kompatibilní. Stejný postup jako PETG — separační vrstva na PEI nutná.</div>
-          </div>
-        </div>
-      </div>
+<p>ASA je funkčně velmi podobné ABS, ale s výrazně lepší odolností vůči UV záření a povětrnostním vlivům. Zatímco ABS venku za pár měsíců křehne a vybledne, ASA zůstane stabilní roky. Primárně určené pro venkovní aplikace.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>240–260 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>100–110 °C</td></tr>
+<tr><th scope="row">Chlazení</th><td>0 % (větrák vypnutý)</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>1–2 mm</td></tr>
+</table></div>
 
-      <!-- FOOD SAFE -->
-      <div class="card card-long" id="potravinarsky-bezpecne-filamenty">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--green">FOOD</div>
-          <h3>Potravinářsky bezpečné filamenty<small>Food Safe · Kontakt s jídlem · Co je bezpečné a jak to poznat</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Téma "food safe" 3D tisku je složitější než se zdá. Samotný filament může být potravinářsky bezpečný, ale 3D tisk jako technologie má svá omezení — vrstvená struktura tvoří mikropraskliny kde se hromadí bakterie. Pro kontakt s jídlem platí přísná pravidla.</p>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div>
-              <strong>Tři podmínky bezpečného kontaktu s jídlem — musí platit VŠECHNY:</strong>
-              <ul>
-                <li><strong>Filament s certifikací food safe</strong> — hledejte označení FDA, EU 10/2011 nebo EN 71-3. Nestačí jen "bez BPA".</li>
-                <li><strong>Čistá nerezová nebo hardened steel tryska</strong> — standardní mosazné trysky mohou obsahovat olovo nebo zinek. Kobra X má hardened steel ✓</li>
-                <li><strong>Povrch bez kontaktu přímého</strong> — nebo opatřit food-safe lakem/epoxidem (např. Ecopoxy) který vyplní mezivrstevní štěrbiny</li>
-              </ul>
-            </div>
-          </div>
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div>
-              <strong>Vhodné food safe filamenty:</strong>
-              <ul>
-                <li><strong>PLA food safe</strong> (např. Prusament, colorFabb) — pro jednorázové nebo suché aplikace. Nízkoteplotní odolnost — nemyje se v myčce.</li>
-                <li><strong>PETG food safe</strong> — odolnější než PLA, vhodný pro opakované použití. Hledejte EU 10/2011 certifikát.</li>
-                <li><strong>HIPS food safe</strong> — varianty certifikované pro kontakt s potravinami, tepelná odolnost do 95 °C — zvládne horkou vodu.</li>
-                <li><strong>PP (Polypropylen)</strong> — přirozeně potravinářsky bezpečný (z PP jsou jogurtové kelímky), chemicky odolný. Tisk je náročnější — warping.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div><strong>Jak certifikát poznám?</strong> Na balení filamentu hledejte symboly: 🍴 (vidlička a sklenička = vhodné pro kontakt s jídlem), text "FDA compliant", "EU 10/2011" nebo "food safe". Výrobci jako Prusament, colorFabb, Fiberlogy nebo Polymaker uvádějí certifikáty na svých stránkách u každého produktu.</div>
-          </div>
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div><strong>KOBRA X výhoda:</strong> Tvrzená hardened steel tryska z výroby je jednou ze tří podmínek food safe tisku — oproti tiskárnám s mosaznou tryskou máte tento bod splněn automaticky.</div>
-          </div>
-        </div>
-      </div>
-      <!-- PP (doplněno 2026-11-18, O1b) -->
-      <div class="card card-long" id="pp-polypropylen">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--green">PP</div>
-          <h3>PP — Polypropylen<small>Potravinářsky bezpečný · Chemicky odolný · Lehký a pružný</small></h3>
-        </div>
-        <div class="card-body">
-          <p>PP (polypropylen) je lehký, pružný a chemicky velmi odolný plast — vyrábějí se z něj kelímky od jogurtu, krabičky na jídlo nebo víčka. Je přirozeně potravinářsky bezpečný. Při tisku se ale špatně lepí na běžné podložky a má silný sklon ke kroucení (warping), proto patří k náročnějším materiálům.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>220–245 °C</td></tr>
-            <tr><td>Teplota podložky</td><td>70–100 °C</td></tr>
-            <tr><td>Rychlost tisku</td><td>30–50 mm/s</td></tr>
-            <tr><td>Chlazení</td><td>20–50 %</td></tr>
-            <tr><td>Retrakce (Direct Drive)</td><td>1–2 mm</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Přirozeně potravinářsky bezpečný</span>
-            <span class="chip"><span>✓</span>Vysoká chemická odolnost</span>
-            <span class="chip"><span>✓</span>Pružný — vydrží opakované ohýbání (pant)</span>
-            <span class="chip"><span>✓</span>Velmi lehký</span>
-            <span class="chip"><span>✗</span>Špatná přilnavost k běžným podložkám</span>
-            <span class="chip"><span>✗</span>Silný warping</span>
-            <span class="chip"><span>✗</span>Běžná lepidla na PP nedrží</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>Výhody:</strong> Ideální pro nádoby, krabičky a víčka na potraviny, pružné panty a spony a pro díly, které přijdou do styku s chemikáliemi (koupelna, dílna). Pro kontakt s jídlem patří k nejvhodnějším materiálům.</div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Nevýhody:</strong> Na PEI ani na skle bez úpravy téměř nedrží — bez přípravy podložky se výtisk odlepí nebo zkroutí. Velké ploché díly se kroutí i na dobře připravené podložce. Běžná lepidla na PP nedrží — díly navrhujte z jednoho kusu nebo na šroubování.</div>
-          </div>
-          <div class="alert alert-info">
-            <div class="alert-icon">📖</div>
-            <div><strong>PP a jídlo:</strong> Výtisk z PP určeného pro potraviny nátěr nepotřebuje (viz <a href="07_3D_post_processing.html#potravinarska-epoxidova-pryskyrice-food-safe">07 · Potravinářská epoxidová pryskyřice</a>). Ostatní podmínky z karty <a href="#potravinarsky-bezpecne-filamenty">Potravinářsky bezpečné filamenty</a> platí i pro PP.</div>
-          </div>
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div><strong>KOBRA X:</strong> Max teplota podložky 100 °C pro PP stačí. Tiskárna nemá kryt — začněte malými díly a nádobami a používejte široký límec (brim) proti odlepování rohů.</div>
-          </div>
-          <h3>Tipy pro tisk</h3>
-          <div class="card-grid cols-narrow">
-            <div class="card"><strong class="card-label">Podložka</strong>Podložka nebo lepidlo určené pro PP, případně PP lepicí páska — na čistém PEI PP nedrží</div>
-            <div class="card"><strong class="card-label">Teplota</strong>Začněte na 230 °C a Temperature Tower testujte od 220 do 245 °C</div>
-            <div class="card"><strong class="card-label">Chlazení</strong>Jen 20–50 % — silné chlazení zvětšuje warping</div>
-            <div class="card"><strong class="card-label">První vrstva</strong>Pomalu a s límcem (brim) 5–10 mm — rohy se nebudou zvedat</div>
-          </div>
-          <a href="https://www.youtube.com/results?search_query=polypropylene+PP+3D+print+settings+tips&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ YouTube: PP (polypropylen) tisk nastavení a tipy</a>
-        </div>
-      </div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Kdy použít ASA:</strong> Venkovní díly — držáky antén, krytky, zahradní komponenty, díly na auta (exteriér), signální tagy. Všude kde ABS po čase praskne a vybledne.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>KOBRA X:</strong> Stejná omezení jako ABS — max 100 °C podložka, nutná uzavřená skříň. Tisk bez skříně téměř jistě skončí warpingem nebo delaminací vrstev.</div></div>
 
-      <!-- ČISTICÍ FILAMENT (doplněno 2026-11-18, O1c) -->
-      <div class="card card-long" id="cistici-filament">
-        <div class="card-header">
-          <div class="tuf-badge tuf-badge--orange">CLEAN</div>
-          <h3>Čisticí filament<small>Cleaning filament · Čištění trysky · Přechod mezi materiály</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Čisticí filament (cleaning filament) není určen k tisku modelů. Je to speciální materiál, kterým se z trysky a hotendu vytlačí zbytky předchozího filamentu. Hodí se při přechodu mezi materiály s rozdílnou teplotou (např. z PETG na PLA), při změně z tmavé barvy na světlou a jako pomoc při částečně ucpané trysce.</p>
-          <table class="table-spec">
-            <tr><td>Teplota trysky</td><td>Podle posledního materiálu v trysce (v rozsahu výrobce čisticího filamentu)</td></tr>
-            <tr><td>Teplota podložky</td><td>Není potřeba (netiskne se)</td></tr>
-            <tr><td>Množství</td><td>Několik desítek centimetrů na jedno čištění</td></tr>
-          </table>
-          <div class="chips">
-            <span class="chip"><span>✓</span>Vytlačí zbytky a barvu z trysky</span>
-            <span class="chip"><span>✓</span>Čistší přechod mezi materiály</span>
-            <span class="chip"><span>✓</span>Pomáhá při studeném tahu (Cold Pull)</span>
-            <span class="chip"><span>✗</span>Netiskne se z něj</span>
-            <span class="chip"><span>✗</span>Neodstraní tvrdou ucpávku</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="alert alert-tip">
-            <div class="alert-icon">💡</div>
-            <div>
-              <strong>Postup čištění:</strong>
-              <ol class="steps">
-                <li>Zahřejte trysku na teplotu posledního použitého materiálu.</li>
-                <li>Vytáhněte původní filament a zaveďte čisticí filament.</li>
-                <li>Vytlačujte, dokud z trysky nevychází čistý materiál bez barvy a zbytků.</li>
-                <li>Podle potřeby proveďte <a href="01_3D_uvod.html#cold-pull-studeny-tah">studený tah (Cold Pull)</a>.</li>
-                <li>Zaveďte nový filament a vytlačujte, dokud nevychází čistá nová barva.</li>
-              </ol>
-            </div>
-          </div>
-          <div class="alert alert-warn">
-            <div class="alert-icon">🔥</div>
-            <div><strong>Pozor:</strong> Čisticí filament neodstraní spečenou ani kovovou ucpávku a neopraví poškozenou trysku — v takovém případě viz <a href="11_3D_udrzba.html#jak-poznat-ucpanou-trysku">11 · Jak poznat ucpanou trysku</a>. Dodržujte teplotní rozsah uvedený výrobcem čisticího filamentu.</div>
-          </div>
-          <a href="https://www.youtube.com/results?search_query=3D+printer+cleaning+filament+nozzle&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ YouTube: Čisticí filament — čištění trysky</a>
-        </div>
-      </div>
+</div>
 
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-neutral">TPU</span></div><h3 class="card-title" id="tpu-thermoplastic-polyurethane">TPU — Thermoplastic Polyurethane<br/><small>Pružný · Gumový · Direct Drive výhoda</small></h3>
 
-      <!-- POKROČILÉ SPECIALIZOVANÉ -->
-      <div class="card card-long" id="pokrocile-a-specializovane-materialy">
-        <div class="card-header">
-          <span class="card-num card-num--white">ADV</span>
-          <h3>Pokročilé a specializované materiály<small>PEBA · TPU Air · ASA CF · PLA HT GF · PPS — přehled pro pokročilé</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Přehled zajímavých materiálů pro specifické aplikace — od pěnových flexibilních materiálů po extrémně tepelně odolné polymery. U každého je uveden vztah ke Kobře X.</p>
-        </div>
-        <div class="card-footer">
-          <div class="card-grid cols-narrow">
-            <div class="card"><span class="tuf-badge tuf-badge--black">TPU</span><strong class="card-label">PEBA / TPU Air</strong>Pěnové flexibilní materiály s měnitelnou tvrdostí (70A–90A) dle teploty tisku. Extrémně lehké, ideální pro tlumicí aplikace. Kobra X: Direct Drive zvládne, ale nelze přes ACE selektor — tisknout přímo.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--rainbow">CF/GF</span><strong class="card-label">ASA CF / ASA GF</strong>ASA vyztužená uhlíkovými (CF) nebo skelnými (GF) vlákny. UV odolnost + tuhost + tepelná odolnost 103 °C. Tvrzená tryska Kobry X je nutností. Omezení: nutný enclosure kvůli warpingu ASA základu.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--rainbow">GF</span><strong class="card-label">PLA HT GF</strong>PLA HT se sklenými vlákny — maximální tuhost a rozměrová stálost. Po annealingu odolá 150 °C. Tisk bez krytu. Vyžaduje tvrzenou trysku. Kobra X: plně kompatibilní.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--yellow">PETG</span><strong class="card-label">PETG s magnetitem</strong>PETG plněné 40 % magnetitem od Prusa Research — extrémně těžký materiál reagující na magnety. Pro senzory, spínače nebo závaží modelů. Abrazivní — tvrzená tryska nutná. Kobra X: plně kompatibilní.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--yellow">PCTG</span><strong class="card-label">PCTG / CPE</strong>Kopolyestery — odolnější alternativy PETG s lepší chemickou a tepelnou odolností. Antibakteriální CPE (s nanočásticemi stříbra) pro kuchyňské nebo zdravotnické aplikace. Kobra X: plně kompatibilní.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--rainbow">CF</span><strong class="card-label">PPS / PPA CF — mimo rozsah Kobry X</strong>Extrémní inženýrské plasty (PPS, PPS CF, PPA CF) vyžadují teploty trysky 290–310 °C a aktivně vyhřívanou komoru. Kobra X hardwarově nestačí. Pro tyto materiály je nutná průmyslová tiskárna.</div>
-          </div>
-        </div>
-      </div>
+<p>TPU je pružný termoplast s vlastnostmi podobnými gumy. Vytisknuté díly lze ohýbat, mačkat a natahovat — a vrátí se do původního tvaru. Shore tvrdost určuje tuhost: Shore 95A je téměř tuhé, Shore 83A je velmi měkké a pružné.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>220–240 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>30–60 °C</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>15–35 mm/s (pomalé!)</td></tr>
+<tr><th scope="row">Chlazení</th><td>30–50 %</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>0–1 mm (minimální)</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Pružné a houževnaté</span>
+<span class="tag tag-success">✓ Odolné oděru</span>
+<span class="tag tag-success">✓ Chemicky odolné</span>
+<span class="tag tag-danger">✗ Pomalý tisk</span>
+<span class="tag tag-danger">✗ Stringing při vyšší rychlosti</span>
+</div>
 
-      <!-- Exotické -->
-      <div class="card card-long" id="exoticke-filamenty">
-        <div class="card-header">
-          <span class="card-num card-num--white">EX</span>
-          <h3>Exotické filamenty<small>Wood · Metal · Glow · Silk — dekorativní a speciální efekty</small></h3>
-        </div>
-        <div class="card-body">
-          <p>Exotické filamenty jsou většinou PLA nebo PETG plněné speciálními přísadami pro unikátní vizuální efekty. Tisknutí je podobné jako u základního materiálu, ale vyžadují pozornost k opotřebení trysky a speciálnímu zpracování povrchu.</p>
-        </div>
-        <div class="card-footer">
-          <div class="card-grid cols-narrow">
-            <div class="card"><span class="tuf-badge tuf-badge--white">PLA</span><strong class="card-label">Wood Fill</strong>Dřevěná vlákna v PLA — matný povrch, lehce opracovatelný. Abrazivní — nerezová tryska. Lze brusit a mořit dřevokaznou barvou.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--white">PLA</span><strong class="card-label">Metal Fill</strong>Kovové (měď, bronz, ocel) částice v PLA. Těžký díl s kovovým leskem. Leštění hrubým papírem odhalí kovový povrch.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--white">PLA</span><strong class="card-label">Glow in the Dark</strong>Fosforeskující přísada — svítí po nabití světlem. Abrazivní (nerezová tryska). Tiskne se jako PLA.</div>
-            <div class="card"><span class="tuf-badge tuf-badge--white">PLA</span><strong class="card-label">Silk / Rainbow</strong>Hedvábně lesklý povrch nebo barevný přechod na jedné cívce. Tiskne se jako PLA — žádná speciální opatření. Čistě dekorativní.</div>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Použití:</strong> Ochranné pouzdra na telefony, těsnění, protiskluzové podložky, kola robotů, flexibilní klouby, boty na figurky, hadičky, náramky.</div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>KOBRA X — výhoda Direct Drive:</strong> Bowden tiskárny mají s TPU velké problémy — pružná struna se v dlouhé hadičce mačká a zdeformuje. Direct Drive Kobry X podává TPU přímo a krátce — tisk je výrazně spolehlivější. Použijte Shore 95A pro začátek.</div></div>
+<h3 id="tipy-pro-tisk-4">Tipy pro tisk</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card"><span class="card-title">Rychlost</span><span class="card-text">Max 25–30 mm/s — rychlejší tisk způsobuje knedlíkování filamentu</span></div>
+<div class="card"><span class="card-title">Retrakce</span><span class="card-text">Minimální nebo žádná — retrakce u TPU způsobuje grinding</span></div>
+<div class="card"><span class="card-title">Direct feed</span><span class="card-text">Zkontrolujte, že trubice vede přímo bez ohybů</span></div>
+<div class="card"><span class="card-title">Infill</span><span class="card-text">Gyroid nebo honeycomb pro rovnoměrnou pružnost celého dílu</span></div>
+</div>
 
-    <!-- ═══════════════════════════════════════
-         SKLADOVÁNÍ A SUŠENÍ
-    ════════════════════════════════════════ -->
-    <div class="section" id="skladovani-a-suseni-filamentu">
-      <div class="section-header"><h2>Skladování a sušení filamentu</h2></div>
-      <p>Filament je hygroskopický — absorbuje vlhkost z okolního vzduchu. Vlhký filament se při tisku chová hůře: tvoří bubliny, prská, špatně přilne a ztrácí na pevnosti. Pro PLA je to menší problém, pro Nylon nebo PVA může vlhkost zcela zničit cívku za jediný den.</p>
+</div>
 
-      <h3 id="priznaky-vlhkeho-filamentu">Příznaky vlhkého filamentu</h3>
-      <div class="card-grid cols-narrow">
-        <div class="card" id="praskani-a-prskani"><strong class="card-label">Praskání a prskání</strong>Slyšitelné praskání při tisku — páry vody se mění v plyn uvnitř taveniny</div>
-        <div class="card" id="bubliny-na-povrchu"><strong class="card-label">Bubliny na povrchu</strong>Viditelné bublinky nebo póry ve stěnách vytisknutého modelu</div>
-        <div class="card" id="slabe-spoje-vrstev"><strong class="card-label">Slabé spoje vrstev</strong>Vrstvy se snadněji odlupují, pevnost modelu je výrazně nižší</div>
-        <div class="card" id="stringing-a-nitky"><strong class="card-label">Stringing a nitky</strong>Více pavučinek a nití než obvykle, i při správném nastavení retrakce</div>
-        <div class="card" id="zmena-barvy"><strong class="card-label">Změna barvy</strong>Průhledné materiály (PETG, PC) jsou zakalené místo čiré</div>
-        <div class="card" id="civka-pokrivena"><strong class="card-label">Cívka pokřivená</strong>PETG a Nylon se mohou slepit do sebe nebo zkřivit cívku</div>
-      </div>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-danger">Nylon</span></div><h3 class="card-title" id="nylon-pa-polyamid">Nylon (PA) — Polyamid<br/><small>Extrémně pevný · Houževnatý · Náročný na vlhkost</small></h3>
 
-      <h3 id="jak-skladovat-filament">Jak skladovat filament</h3>
-      <div class="card-grid cols-narrow">
-        <div class="card" id="zip-sacky-s-desikantem"><strong class="card-label">Zip sáčky s desikantem</strong>Základní řešení — zipový sáček + 1–2 sáčky silikagelu. Ekonomické, funkční pro PLA a PETG.</div>
-        <div class="card" id="vakuove-sacky"><strong class="card-label">Vakuové sáčky</strong>Vakuovací sáčky + pumpa odstraní vzduch. Výborné pro Nylon a PVA které jsou extrémně citlivé.</div>
-        <div class="card" id="dry-box"><strong class="card-label">Dry box</strong>Plastová nádoba (IKEA Samla, Vraket) s těsněním a desikantem. Pojme více cívek najednou. Cívky lze i přímo z dry boxu tisknout.</div>
-        <div class="card" id="susicka-filamentu"><strong class="card-label">Sušička filamentu</strong>Aktivní řízené sušení — nejlepší řešení. SUNLU S1/S2, Polymaker PolyDryer. Lze tisknout přímo ze sušičky za chodu.</div>
-      </div>
+<p>Nylon (PA6, PA12) je jeden z nejpevnějších a nejhouževnatějších materiálů dostupných pro FDM tisk. Odolává opakovanému ohybu bez praskání, má nízký koeficient tření a výbornou chemickou odolnost. Hlavní nevýhoda: silně absorbuje vlhkost z vzduchu — musí být sušen před tiskem.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>240–270 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>70–90 °C</td></tr>
+<tr><th scope="row">Chlazení</th><td>20–40 %</td></tr>
+<tr><th scope="row">Nutné sušení</th><td>80 °C / 6–12 hod před tiskem</td></tr>
+</table></div>
 
-      <h3 id="tabulka-suseni-filamentu">Tabulka sušení filamentu</h3>
-      <table>
-        <thead>
-          <tr><th>Materiál</th><th>Teplota sušení</th><th>Doba</th><th>Priorita</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>PLA</td><td>45–55 °C</td><td>4–6 hodin</td><td>Nízká (ale pomáhá)</td></tr>
-          <tr><td>PLA+</td><td>50–55 °C</td><td>4–6 hodin</td><td>Nízká</td></tr>
-          <tr><td>PETG</td><td>65 °C</td><td>6–8 hodin</td><td>Střední</td></tr>
-          <tr><td>ABS / ASA</td><td>65–70 °C</td><td>4–6 hodin</td><td>Střední</td></tr>
-          <tr><td>TPU</td><td>55–65 °C</td><td>4–8 hodin</td><td>Střední</td></tr>
-          <tr><td>Nylon (PA)</td><td>80 °C</td><td>8–12 hodin</td><td>Kritická — vždy sušit!</td></tr>
-          <tr><td>PC</td><td>80 °C</td><td>6–8 hodin</td><td>Vysoká</td></tr>
-          <tr><td>PVA</td><td>45 °C</td><td>6–10 hodin</td><td>Kritická — okamžitě zpět do sáčku!</td></tr>
-          <tr><td>CF kompozity</td><td>Dle základu</td><td>Dle základu</td><td>Střední</td></tr>
-        </tbody>
-      </table>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Vlhkost — největší nepřítel Nylonu:</strong> Nylon absorbuje vlhkost z vzduchu za pouhé hodiny. Vlhký Nylon prská, tvoří bubliny a špatně přilne. <strong>Vždy sušte 80 °C / 6–12 hodin</strong> před tiskem a tiskněte přímo z dry boxu (sušičky).</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>KOBRA X:</strong> Max teplota podložky 100 °C postačuje pro PA12 (nejlépe tisknutelný Nylon). Pro PA6 doporučujeme enclosure. Bez sušičky Nylon vůbec nezkoušejte.</div></div>
 
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>KOBRA X — nemá integrovaný dry box:</strong> Cívky jsou na otevřeném držáku — pro PLA a PETG to nevadí, ale pro Nylon nebo PVA je to problém. Doporučená řešení: <strong>SUNLU S1 Plus</strong> (lze z ní tisknout přímo), nebo improvizace se sušičkou potravin (EMOS/Romo, 50–60 °C) s přidaným teplotním čidlem.</div>
-      </div>
-    </div>
+</div>
 
-    <!-- ═══════════════════════════════════════
-         ZNAČKY A KDE KOUPIT
-    ════════════════════════════════════════ -->
-    <div class="section" id="znacky-a-kde-koupit">
-      <div class="section-header"><h2>Značky a kde koupit</h2></div>
-      <p>Kvalita filamentu výrazně ovlivňuje výsledek tisku. Levné no-name cívky mají nekonzistentní průměr, špatnou toleranci a někdy i špatně sušený plast. Zde jsou prověřené značky v různých cenových kategoriích.</p>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-danger">PC</span></div><h3 class="card-title" id="pc-polykarbonat">PC — Polykarbonát<br/><small>Extrémní pevnost · Vysoká tepelná odolnost · Kobra X: problematické</small></h3>
 
-      <div class="card-grid">
-        <div class="card" id="anycubic">
-          <h4><a href="https://www.anycubic.com" target="_blank">Anycubic</a></h4>
-          <p>Výrobce tiskárny Kobra X. Vlastní filamenty (PLA, PLA+, PETG, TPU a další) za dostupnou cenu; profily pro ně najdete přímo ve sliceru výrobce. Nejjednodušší start bez ladění.</p>
-        </div>
-        <div class="card" id="elegoo">
-          <h4><a href="https://www.elegoo.com" target="_blank">ELEGOO</a></h4>
-          <p>Čínský výrobce tiskáren a filamentů. Velmi dostupné PLA, PLA+ a PETG včetně řad pro rychlý tisk. Dobrá volba pro běžné tisky ve velkém množství.</p>
-        </div>
-        <div class="card" id="sunlu">
-          <h4><a href="https://www.sunlu.com" target="_blank">SUNLU</a></h4>
-          <p>Čínský výrobce cenově dostupných filamentů a sušiček filamentu. Široký výběr základních materiálů a barev, často v akcích a vícebalení.</p>
-        </div>
-        <div class="card" id="esun">
-          <h4><a href="https://www.esun3d.com" target="_blank">eSUN</a></h4>
-          <p>Čínský výrobce s globální distribucí a skvělou reputací v komunitě. Obrovský výběr materiálů a barev, konzistentní kvalita, výborná cena.</p>
-        </div>
-        <div class="card" id="creality">
-          <h4><a href="https://www.creality.com" target="_blank">Creality</a></h4>
-          <p>Čínský výrobce tiskáren (Ender, K1) s vlastní řadou filamentů, např. Hyper PLA pro rychlý tisk. Dostupná cena, široká dostupnost.</p>
-        </div>
-        <div class="card" id="nebula">
-          <h4><a href="https://nebulafilaments.com/en" target="_blank">Nebula</a></h4>
-          <p>Polská značka levných základních materiálů — PLA, PETG, ABS, ASA a HIPS. Dobrý poměr cena/výkon pro běžné tisky, dostupná i v českých eshopech.</p>
-        </div>
-        <div class="card" id="devil-design">
-          <h4><a href="https://www.almapol.cz" target="_blank">Devil Design</a></h4>
-          <p>Polský výrobce s výborným poměrem cena/výkon. Nejdostupnější doporučovaný filament — PLA a PETG za velmi dobrou cenu. Prodej přes almapol.cz a JRC.cz v ČR.</p>
-        </div>
-        <div class="card" id="rosa3d">
-          <h4><a href="https://www.rosa3d.pl" target="_blank">ROSA3D</a></h4>
-          <p>Polský výrobce (Rosa Plast) s desítkami let zkušeností s plasty. Známý duhovými a vícebarevnými PLA (Rainbow, Multicolour) i technickými kompozity.</p>
-        </div>
-        <div class="card" id="spectrum">
-          <h4><a href="https://spectrumfilaments.com" target="_blank">Spectrum</a></h4>
-          <p>Polský výrobce, jeden z největších v Evropě, přes 80 druhů filamentů. Každá cívka má vlastní protokol kvality (průměr a ovalita po celé délce).</p>
-        </div>
-        <div class="card" id="filament-pm-plasty-mladec">
-          <h4><a href="https://www.filament-pm.cz" target="_blank">Filament-PM (Plasty Mladeč)</a></h4>
-          <p>Český výrobce z Moravy s dlouhou historií. Poctivá a konzistentní kvalita, výroba v ČR. Výborné PLA, PETG a speciální materiály. Dostupné v eshopech po celé ČR.</p>
-        </div>
-        <div class="card" id="fiberlogy">
-          <h4><a href="https://fiberlogy.com" target="_blank">Fiberlogy</a></h4>
-          <p>Polský výrobce od Krakova, prémiová a technická řada (Nylon, CF, ASA, flexibilní). Přesná tolerance průměru ±0,02 mm, část materiálů i jako náplň bez cívky.</p>
-        </div>
-        <div class="card" id="polymaker">
-          <h4><a href="https://www.polymaker.com" target="_blank">Polymaker</a></h4>
-          <p>Inovativní výrobce s unikátními produkty — PolyLite, PolyMax, PolySmooth (pro smoothing bez acetónu). Výborná kvalita, kreativní materiálové řešení. Dostupné přes 3DJake.cz.</p>
-        </div>
-        <div class="card" id="fillamentum">
-          <h4><a href="https://www.fillamentum.com" target="_blank">Fillamentum</a></h4>
-          <p>Česko-slovenský výrobce specialit — technické materiály, unikátní barvy a kompozity. Extrafill PLA/PETG jsou bezkonkurenční v barevné hloubce. Pro náročné uživatele a umělce.</p>
-        </div>
-        <div class="card" id="bambu-lab">
-          <h4><a href="https://www.bambulab.com" target="_blank">Bambu Lab</a></h4>
-          <p>Vlastní filamenty optimalizované pro tiskárny Bambu Lab, ale fungují skvěle i na jiných. RFID čip (na Kobře X nevyužit). Výborná kvalita, prémiová cena, dostupné v ČR přes autorizované prodejce.</p>
-        </div>
-        <div class="card" id="prusament">
-          <h4><a href="https://www.prusament.com" target="_blank">Prusament</a></h4>
-          <p>Prémiová česká značka od Prusa Research. Extrémně přísná kontrola průměru (±0,02 mm), každá cívka má certifikát kvality. Dražší, ale spolehlivost na nejvyšší úrovni.</p>
-        </div>
-      </div>
+<p>Polykarbonát je jeden z nejpevnějších dostupných FDM materiálů s tepelnou odolností až 135 °C. Průhledné varianty jsou opticky čiré. Vyžaduje extrémně vysoké teploty tisku a podložky — hraničí s možnostmi většiny domácích tiskáren.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>260–300 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>110–120 °C</td></tr>
+<tr><th scope="row">Nutné</th><td>Uzavřená skříň, všechna opatření</td></tr>
+</table></div>
 
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>Kde nakupovat v ČR:</strong> <a href="https://www.3djake.cz" target="_blank">3DJake.cz</a>, <a href="https://www.alza.cz" target="_blank">Alza.cz</a>, <a href="https://www.na3d.cz" target="_blank">na3d.cz</a>, <a href="https://www.materialpro3d.cz" target="_blank">materialpro3d.cz</a>, <a href="https://www.akros.cz" target="_blank">akros.cz</a>. Pro levnější nákupy: <a href="https://www.aliexpress.com/" target="_blank">Aliexpress</a>, <a href="https://allegro.cz/" target="_blank">Allegro</a>, <a href="https://www.temu.com/" target="_blank">Temu</a> nebo <a href="https://www.amazon.de/" target="_blank">Amazon.de</a> (eSUN, ELEGOO, SUNLU, Polymaker) — zpravidla dodání 2–3 týdny.</div>
-      </div>
-    </div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>KOBRA X — nedoporučeno:</strong> Kobra X má maximální teplotu podložky 100 °C. PC potřebuje 110–120 °C — na Kobře X bude masivní warping a delaminarce. Pokud nutně potřebujete PC vlastnosti, použijte PC/ABS blend (méně náročný) nebo zvažte jinou tiskárnu.</div></div>
 
-    <div id="pn"></div>
+</div>
 
-  </div>
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-warning">HIPS</span></div><h3 class="card-title" id="hips-high-impact-polystyrene">HIPS — High Impact Polystyrene<br/><small>Podpěrový materiál pro ABS · Rozpustný v limonen</small></h3>
+
+<p>HIPS se tiskne při podobných teplotách jako ABS a je proto ideálním podpěrovým materiálem pro ABS tisky v dual-extrusion sestavách. Hlavní výhoda: HIPS je rozpustný v D-limonenu (citrusový rozpouštěč) — podpory jednoduše zmizí v lázni.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>230–240 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>100 °C</td></tr>
+<tr><th scope="row">Rozpouštědlo</th><td>D-Limonen (citrus)</td></tr>
+</table></div>
+
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">HIPS lze tisknout i samostatně — je lehčí než ABS a snáze se brousí. Jako samostatný materiál: modely, makety, prototypy. Kobra X: stejná omezení jako ABS (max 100 °C bed).</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-warning">PVA</span></div><h3 class="card-title" id="pva-polyvinyl-alcohol">PVA — Polyvinyl Alcohol<br/><small>Podpěrový materiál · Rozpustný ve vodě</small></h3>
+
+<p>PVA je vodou rozpustný polymer ideální jako podpěrový materiál pro PLA tisky. Podpory z PVA zmizí ponořením do vody — žádné mechanické odstraňování, žádné jizvy na modelu.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>185–200 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>45–60 °C</td></tr>
+<tr><th scope="row">Rozpouštědlo</th><td>Voda (~25–40 °C, 4–12 hod)</td></tr>
+</table></div>
+
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Skladování:</strong> PVA je extrémně citlivé na vlhkost — v otevřeném vzduchu se začne degradovat za hodiny. Vždy skladujte v uzavřeném sáčku s desikantem, ideálně v dry boxu. Vlhké PVA se nerozpustí správně a způsobí ucpání trysky.</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-group-4">CF</span></div><h3 class="card-title" id="cf-kompozity-carbon-fiber-filled">CF Kompozity — Carbon Fiber filled<br/><small>PLA-CF · PETG-CF · Pevné jako kov · Abraze trysky!</small></h3>
+
+<p>Carbon Fiber kompozity jsou standardní filamenty (PLA, PETG, Nylon) plněné krátkými vlákny uhlíkového vlákna. Výsledný díl je výrazně tužší a pevnější než čistý základní materiál. Uhlíková vlákna jsou však abrazivní — standardní mosazná tryska se rychle opotřebuje.</p>
+<div class="card-tags">
+<span class="tag tag-success">✓ Extrémní tuhost a pevnost</span>
+<span class="tag tag-success">✓ Nízká hmotnost</span>
+<span class="tag tag-success">✓ Profesionální vzhled</span>
+<span class="tag tag-danger">✗ Abrazivní — ničí mosazné trysky</span>
+<span class="tag tag-danger">✗ Nelze brousit ani lepit standardně</span>
+</div>
+
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>KOBRA X — tryska je připravená:</strong> Kobra X má z výroby <strong>trysku hardened steel (tvrzená ocel)</strong>, která CF materiály zvládne. Mosazná tryska by se při tisku CF opotřebovala za desítky hodin na nepoužitelný stav — pokud máte mosaznou trysku jako náhradní, na CF materiály ji nepoužívejte.</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-accent">PCTG</span></div><h3 class="card-title" id="pctg-vylepsene-petg">PCTG — vylepšené PETG<br/><small>Houževnatější · UV odolnější · Stejně snadný tisk jako PETG</small></h3>
+
+<p>PCTG je kopolyester — vylepšená verze PETG s výrazně vyšší houževnatostí, lepší optickou čirostí a nižší absorpcí vlhkosti. Tiskne se na otevřené tiskárně stejně snadno jako PETG, ale výsledný díl je pevnější a odolnější. Pokud tisknete funkční díly z PETG, PCTG je přímý upgrade.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>250–270 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>70–80 °C</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>30–60 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>30–50 %</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>1–2 mm</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Výrazně houževnatější než PETG</span>
+<span class="tag tag-success">✓ Lepší UV odolnost</span>
+<span class="tag tag-success">✓ Nižší absorpce vlhkosti</span>
+<span class="tag tag-success">✓ Optická čirost</span>
+<span class="tag tag-success">✓ Snadný tisk bez enclosure</span>
+<span class="tag tag-danger">✗ Dražší než PETG</span>
+</div>
+
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Kdy zvolit PCTG místo PETG:</strong> Mechanicky namáhané díly, konzoly, kryty, součásti vystavené UV. Stejná příprava podložky jako PETG — nutná separační vrstva (PVA / Magigoo) na PEI.</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>KOBRA X:</strong> Plně kompatibilní. Tisk bez skříně, stejné nastavení jako PETG. Doporučená alternativa k PETG pro funkční díly.</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-group-3">PLA HT</span></div><h3 class="card-title" id="pla-ht-vysokoteplotni-pla">PLA HT — vysokoteplotní PLA<br/><small>Tiskne se jako PLA · Po vyžíhání odolá 150 °C · Náhrada inženýrských plastů</small></h3>
+
+<p>PLA HT (High Temperature) od Polymakeru se tiskne jako běžné PLA — bez zápachu, bez skříně, bez problémů s warpingem. Klíčová vlastnost: po volitelném annealing (vyžíhání) v troubě při 90–110 °C po dobu 30–60 minut výtisk dosáhne tepelné odolnosti až 150 °C. To překonává i mnohem náročnější inženýrské plasty.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>210–230 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>50–60 °C</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>40–80 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>80–100 %</td></tr>
+<tr><th scope="row">Annealing</th><td>90–110 °C / 30–60 min v troubě</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Tisk snadný jako PLA</span>
+<span class="tag tag-success">✓ Po annealing: odolnost do 150 °C</span>
+<span class="tag tag-success">✓ Bez zápachu, bez skříně</span>
+<span class="tag tag-success">✓ Náhrada ABS/ASA pro tepelné aplikace</span>
+<span class="tag tag-danger">✗ Annealing nutný pro tepelnou odolnost</span>
+<span class="tag tag-danger">✗ Při annealingu dochází k mírnému smrštění (~0,5 %)</span>
+</div>
+
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body">
+<strong>Praktické použití — tepelně odolné domácí díly:</strong>
+<ul>
+<li><strong>Regenerace silicagelu</strong> — kelímky a tácky pro sušení v troubě při 120 °C</li>
+<li><strong>Díly sušičky potravin</strong> — záchyty, mřížky, separátory vystavené teplému vzduchu</li>
+<li><strong>Kryty osvětlení, svítidla</strong> — blízko žárovek nebo LED s vyšším výkonem</li>
+<li><strong>Díly do motorového prostoru</strong> — držáky, kryty kabelů (omezené)</li>
+<li><strong>Kuchyňské díly</strong> — stojánky, formy (po annealingu, kontakt s jídlem viz níže)</li>
+</ul>
+</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Postup annealingu:</strong> 1) Vytiskněte díl. 2) Vložte do studené trouby na kovový tácek (ne přímo na rošt). 3) Zahřejte na 90–100 °C. 4) Nechte 30–60 minut. 5) Nechte volně vychladnout v troubě — nevytahujte hned. Díl se mírně smrští — navrhněte s tolerancí +0,5 % pokud záleží na přesných rozměrech.</div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>KOBRA X:</strong> Plně kompatibilní. Tisk jako standardní PLA. Existuje také <strong>PLA HT GF</strong> (se skelnými vlákny) pro maximální tuhost — vyžaduje tvrzenou trysku Kobry X.</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-accent">PETG-PTFE</span></div><h3 class="card-title" id="petg-ptfe-samomazny-petg">PETG PTFE — samomazný PETG<br/><small>Extrémně kluzký povrch · Nízké tření · Mechanické díly</small></h3>
+
+<p>PETG PTFE (od Fiberlogy) je PETG obohacené o 10 % teflonu (PTFE). Výsledný povrch je extrémně kluzký a samo-lubrikační — výtisky mají výrazně nižší koeficient tření než standardní PETG nebo PLA. Ideální pro pohyblivé mechanické díly kde nechcete mazat. Tiskne se stejně snadno jako PETG.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>230–250 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>70–80 °C</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>1–2 mm</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Minimální tření povrchu</span>
+<span class="tag tag-success">✓ Samo-lubrikační — bez mazání</span>
+<span class="tag tag-success">✓ Snadný tisk jako PETG</span>
+<span class="tag tag-success">✓ Výborné pro vodítka filamentu</span>
+<span class="tag tag-danger">✗ Dražší než standardní PETG</span>
+</div>
+
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">
+<strong>Ideální pro:</strong> Kluzná ložiska, ozubená kola, vodítka filamentu a komponentů AMS systémů, posuvné zámky, kolejničky, šuplíky. Všude kde chcete klouzavý pohyb bez nutnosti mazání.<br/><br/>
+<strong>🎯 Špalky pro filamenty:</strong> PETG PTFE je výborná volba pro tisk vlastních cívek a špalků na filament — kluzký povrch zajistí plynulé odvíjení struny bez tření o vodítka.
+            </div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>KOBRA X:</strong> Plně kompatibilní. Stejný postup jako PETG — separační vrstva na PEI nutná.</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-success">FOOD</span></div><h3 class="card-title" id="potravinarsky-bezpecne-filamenty">Potravinářsky bezpečné filamenty<br/><small>Food Safe · Kontakt s jídlem · Co je bezpečné a jak to poznat</small></h3>
+
+<p>Téma "food safe" 3D tisku je složitější než se zdá. Samotný filament může být potravinářsky bezpečný, ale 3D tisk jako technologie má svá omezení — vrstvená struktura tvoří mikropraskliny kde se hromadí bakterie. Pro kontakt s jídlem platí přísná pravidla.</p>
+
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body">
+<strong>Tři podmínky bezpečného kontaktu s jídlem — musí platit VŠECHNY:</strong>
+<ul>
+<li><strong>Filament s certifikací food safe</strong> — hledejte označení FDA, EU 10/2011 nebo EN 71-3. Nestačí jen "bez BPA".</li>
+<li><strong>Čistá nerezová nebo hardened steel tryska</strong> — standardní mosazné trysky mohou obsahovat olovo nebo zinek. Kobra X má hardened steel ✓</li>
+<li><strong>Povrch bez kontaktu přímého</strong> — nebo opatřit food-safe lakem/epoxidem (např. Ecopoxy) který vyplní mezivrstevní štěrbiny</li>
+</ul>
+</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body">
+<strong>Vhodné food safe filamenty:</strong>
+<ul>
+<li><strong>PLA food safe</strong> (např. Prusament, colorFabb) — pro jednorázové nebo suché aplikace. Nízkoteplotní odolnost — nemyje se v myčce.</li>
+<li><strong>PETG food safe</strong> — odolnější než PLA, vhodný pro opakované použití. Hledejte EU 10/2011 certifikát.</li>
+<li><strong>HIPS food safe</strong> — varianty certifikované pro kontakt s potravinami, tepelná odolnost do 95 °C — zvládne horkou vodu.</li>
+<li><strong>PP (polypropylen)</strong> — přirozeně potravinářsky bezpečný (z PP jsou jogurtové kelímky), chemicky odolný. Tisk je náročnější — warping.</li>
+</ul>
+</div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Jak certifikát poznám?</strong> Na balení filamentu hledejte symboly: 🍴 (vidlička a sklenička = vhodné pro kontakt s jídlem), text "FDA compliant", "EU 10/2011" nebo "food safe". Výrobci jako Prusament, colorFabb, Fiberlogy nebo Polymaker uvádějí certifikáty na svých stránkách u každého produktu.</div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>KOBRA X výhoda:</strong> Tvrzená hardened steel tryska z výroby je jednou ze tří podmínek food safe tisku — oproti tiskárnám s mosaznou tryskou máte tento bod splněn automaticky.</div></div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-success">PP</span></div><h3 class="card-title" id="pp-polypropylen">PP — Polypropylen<br/><small>Potravinářsky bezpečný · Chemicky odolný · Lehký a pružný</small></h3>
+
+<p>PP (polypropylen) je lehký, pružný a chemicky velmi odolný plast — vyrábějí se z něj kelímky od jogurtu, krabičky na jídlo nebo víčka. Je přirozeně potravinářsky bezpečný. Při tisku se ale špatně lepí na běžné podložky a má silný sklon k warping (kroucení), proto patří k náročnějším materiálům.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>220–245 °C</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>70–100 °C</td></tr>
+<tr><th scope="row">Rychlost tisku</th><td>30–50 mm/s</td></tr>
+<tr><th scope="row">Chlazení</th><td>20–50 %</td></tr>
+<tr><th scope="row">Retrakce (Direct Drive)</th><td>1–2 mm</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Přirozeně potravinářsky bezpečný</span>
+<span class="tag tag-success">✓ Vysoká chemická odolnost</span>
+<span class="tag tag-success">✓ Pružný — vydrží opakované ohýbání (pant)</span>
+<span class="tag tag-success">✓ Velmi lehký</span>
+<span class="tag tag-danger">✗ Špatná přilnavost k běžným podložkám</span>
+<span class="tag tag-danger">✗ Silný warping</span>
+<span class="tag tag-danger">✗ Běžná lepidla na PP nedrží</span>
+</div>
+
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Výhody:</strong> Ideální pro nádoby, krabičky a víčka na potraviny, pružné panty a spony a pro díly, které přijdou do styku s chemikáliemi (koupelna, dílna). Pro kontakt s jídlem patří k nejvhodnějším materiálům.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Nevýhody:</strong> Na PEI ani na skle bez úpravy téměř nedrží — bez přípravy podložky se výtisk odlepí nebo zkroutí. Velké ploché díly se kroutí i na dobře připravené podložce. Běžná lepidla na PP nedrží — díly navrhujte z jednoho kusu nebo na šroubování.</div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>PP a jídlo:</strong> Výtisk z PP určeného pro potraviny nátěr nepotřebuje (viz <a href="07_3D_post_processing.html#potravinarska-epoxidova-pryskyrice-food-safe">07 · Potravinářská epoxidová pryskyřice</a>). Ostatní podmínky z karty <a href="#potravinarsky-bezpecne-filamenty">Potravinářsky bezpečné filamenty</a> platí i pro PP.</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>KOBRA X:</strong> Max teplota podložky 100 °C pro PP stačí. Tiskárna nemá uzavřenou skříň — začněte malými díly a nádobami a používejte široký brim (límec) proti odlepování rohů.</div></div>
+<h3 id="tipy-pro-tisk-5">Tipy pro tisk</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card"><span class="card-title">Podložka</span><span class="card-text">Podložka nebo lepidlo určené pro PP, případně PP lepicí páska — na čistém PEI PP nedrží</span></div>
+<div class="card"><span class="card-title">Teplota</span><span class="card-text">Začněte na 230 °C a Temperature Tower testujte od 220 do 245 °C</span></div>
+<div class="card"><span class="card-title">Chlazení</span><span class="card-text">Jen 20–50 % — silné chlazení zvětšuje warping</span></div>
+<div class="card"><span class="card-title">První vrstva</span><span class="card-text">Pomalu a s brim (límec) 5–10 mm — rohy se nebudou zvedat</span></div>
+</div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=polypropylene+PP+3D+print+settings+tips&amp;hl=cs" rel="noopener" target="_blank">YouTube: PP (polypropylen) tisk nastavení a tipy</a>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-solid tag-warning">CLEAN</span></div><h3 class="card-title" id="cistici-filament">Čisticí filament<br/><small>Cleaning filament · Čištění trysky · Přechod mezi materiály</small></h3>
+
+<p>Cleaning filament (čisticí filament) není určen k tisku modelů. Je to speciální materiál, kterým se z trysky a hotendu vytlačí zbytky předchozího filamentu. Hodí se při přechodu mezi materiály s rozdílnou teplotou (např. z PETG na PLA), při změně z tmavé barvy na světlou a jako pomoc při částečně ucpané trysce.</p>
+<div class="table-scroll"><table class="table-spec">
+<tr><th scope="row">Teplota trysky</th><td>Podle posledního materiálu v trysce (v rozsahu výrobce čisticího filamentu)</td></tr>
+<tr><th scope="row">Teplota podložky</th><td>Není potřeba (netiskne se)</td></tr>
+<tr><th scope="row">Množství</th><td>Několik desítek centimetrů na jedno čištění</td></tr>
+</table></div>
+<div class="card-tags">
+<span class="tag tag-success">✓ Vytlačí zbytky a barvu z trysky</span>
+<span class="tag tag-success">✓ Čistší přechod mezi materiály</span>
+<span class="tag tag-success">✓ Pomáhá při Cold Pull (studený tah)</span>
+<span class="tag tag-danger">✗ Netiskne se z něj</span>
+<span class="tag tag-danger">✗ Neodstraní tvrdou ucpávku</span>
+</div>
+
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body">
+<strong>Postup čištění:</strong>
+<ol>
+<li>Zahřejte trysku na teplotu posledního použitého materiálu.</li>
+<li>Vytáhněte původní filament a zaveďte čisticí filament.</li>
+<li>Vytlačujte, dokud z trysky nevychází čistý materiál bez barvy a zbytků.</li>
+<li>Podle potřeby proveďte <a href="01_3D_uvod.html#cold-pull-studeny-tah">Cold Pull (studený tah)</a>.</li>
+<li>Zaveďte nový filament a vytlačujte, dokud nevychází čistá nová barva.</li>
+</ol>
+</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Pozor:</strong> Čisticí filament neodstraní spečenou ani kovovou ucpávku a neopraví poškozenou trysku — v takovém případě viz <a href="11_3D_udrzba.html#jak-poznat-ucpanou-trysku">11 · Jak poznat ucpanou trysku</a>. Dodržujte teplotní rozsah uvedený výrobcem čisticího filamentu.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+printer+cleaning+filament+nozzle&amp;hl=cs" rel="noopener" target="_blank">YouTube: Čisticí filament — čištění trysky</a>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-neutral">ADV</span></div><h3 class="card-title" id="pokrocile-a-specializovane-materialy">Pokročilé a specializované materiály<br/><small>PEBA · TPU Air · ASA CF · PLA HT GF · PPS — přehled pro pokročilé</small></h3>
+
+<p>Přehled zajímavých materiálů pro specifické aplikace — od pěnových flexibilních materiálů po extrémně tepelně odolné polymery. U každého je uveden vztah ke Kobře X.</p>
+
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-neutral">TPU</span></span><span class="card-title">PEBA / TPU Air</span><span class="card-text">Pěnové flexibilní materiály s měnitelnou tvrdostí (70A–90A) dle teploty tisku. Extrémně lehké, ideální pro tlumicí aplikace. Kobra X: Direct Drive zvládne, ale nelze přes ACE selektor — tisknout přímo.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-4">CF/GF</span></span><span class="card-title">ASA CF / ASA GF</span><span class="card-text">ASA vyztužená uhlíkovými (CF) nebo skelnými (GF) vlákny. UV odolnost + tuhost + tepelná odolnost 103 °C. Tvrzená tryska Kobry X je nutností. Omezení: nutný enclosure kvůli warpingu ASA základu.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-4">GF</span></span><span class="card-title">PLA HT GF</span><span class="card-text">PLA HT se skelnými vlákny — maximální tuhost a rozměrová stálost. Po annealingu odolá 150 °C. Tisk bez skříně. Vyžaduje tvrzenou trysku. Kobra X: plně kompatibilní.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-accent">PETG</span></span><span class="card-title">PETG s magnetitem</span><span class="card-text">PETG plněné 40 % magnetitem od Prusa Research — extrémně těžký materiál reagující na magnety. Pro senzory, spínače nebo závaží modelů. Abrazivní — tvrzená tryska nutná. Kobra X: plně kompatibilní.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-accent">PCTG</span></span><span class="card-title">PCTG / CPE</span><span class="card-text">Kopolyestery — odolnější alternativy PETG s lepší chemickou a tepelnou odolností. Antibakteriální CPE (s nanočásticemi stříbra) pro kuchyňské nebo zdravotnické aplikace. Kobra X: plně kompatibilní.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-4">CF</span></span><span class="card-title">PPS / PPA CF — mimo rozsah Kobry X</span><span class="card-text">Extrémní inženýrské plasty (PPS, PPS CF, PPA CF) vyžadují teploty trysky 290–310 °C a aktivně vyhřívanou komoru. Kobra X hardwarově nestačí. Pro tyto materiály je nutná průmyslová tiskárna.</span></div>
+</div>
+
+</div>
+
+<div class="card">
+<div class="card-tags"><span class="tag tag-neutral">EX</span></div><h3 class="card-title" id="exoticke-filamenty">Exotické filamenty<br/><small>Wood · Metal · Glow · Silk — dekorativní a speciální efekty</small></h3>
+
+<p>Exotické filamenty jsou většinou PLA nebo PETG plněné speciálními přísadami pro unikátní vizuální efekty. Tisknutí je podobné jako u základního materiálu, ale vyžadují pozornost k opotřebení trysky a speciálnímu zpracování povrchu.</p>
+
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-3">PLA</span></span><span class="card-title">Wood Fill</span><span class="card-text">Dřevěná vlákna v PLA — matný povrch, lehce opracovatelný. Abrazivní — nerezová tryska. Lze brusit a mořit dřevokaznou barvou.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-3">PLA</span></span><span class="card-title">Metal Fill</span><span class="card-text">Kovové (měď, bronz, ocel) částice v PLA. Těžký díl s kovovým leskem. Leštění hrubým papírem odhalí kovový povrch.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-3">PLA</span></span><span class="card-title">Glow in the Dark</span><span class="card-text">Fosforeskující přísada — svítí po nabití světlem. Abrazivní (nerezová tryska). Tiskne se jako PLA.</span></div>
+<div class="card"><span class="card-tags"><span class="tag tag-solid tag-group-3">PLA</span></span><span class="card-title">Silk / Rainbow</span><span class="card-text">Hedvábně lesklý povrch nebo barevný přechod na jedné cívce. Tiskne se jako PLA — žádná speciální opatření. Čistě dekorativní.</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2 id="skladovani-a-suseni-filamentu">Skladování a sušení filamentu</h2>
+<p>Filament je hygroskopický — absorbuje vlhkost z okolního vzduchu. Vlhký filament se při tisku chová hůře: tvoří bubliny, prská, špatně přilne a ztrácí na pevnosti. Pro PLA je to menší problém, pro Nylon nebo PVA může vlhkost zcela zničit cívku za jediný den.</p>
+<h3 id="priznaky-vlhkeho-filamentu">Příznaky vlhkého filamentu</h3>
+<div class="card-grid cards-per-row-6 cards-medium-3">
+<div class="card" id="praskani-a-prskani"><span class="card-title">Praskání a prskání</span><span class="card-text">Slyšitelné praskání při tisku — páry vody se mění v plyn uvnitř taveniny</span></div>
+<div class="card" id="bubliny-na-povrchu"><span class="card-title">Bubliny na povrchu</span><span class="card-text">Viditelné bublinky nebo póry ve stěnách vytisknutého modelu</span></div>
+<div class="card" id="slabe-spoje-vrstev"><span class="card-title">Slabé spoje vrstev</span><span class="card-text">Vrstvy se snadněji odlupují, pevnost modelu je výrazně nižší</span></div>
+<div class="card" id="stringing-a-nitky"><span class="card-title">Stringing a nitky</span><span class="card-text">Více nitek než obvykle, i při správném nastavení retrakce</span></div>
+<div class="card" id="zmena-barvy"><span class="card-title">Změna barvy</span><span class="card-text">Průhledné materiály (PETG, PC) jsou zakalené místo čiré</span></div>
+<div class="card" id="civka-pokrivena"><span class="card-title">Cívka pokřivená</span><span class="card-text">PETG a Nylon se mohou slepit do sebe nebo zkřivit cívku</span></div>
+</div>
+<h3 id="jak-skladovat-filament">Jak skladovat filament</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card" id="zip-sacky-s-desikantem"><span class="card-title">Zip sáčky s desikantem</span><span class="card-text">Základní řešení — zipový sáček + 1–2 sáčky silikagelu. Ekonomické, funkční pro PLA a PETG.</span></div>
+<div class="card" id="vakuove-sacky"><span class="card-title">Vakuové sáčky</span><span class="card-text">Vakuovací sáčky + pumpa odstraní vzduch. Výborné pro Nylon a PVA které jsou extrémně citlivé.</span></div>
+<div class="card" id="dry-box"><span class="card-title">Dry box</span><span class="card-text">Plastová nádoba (IKEA Samla, Vraket) s těsněním a desikantem. Pojme více cívek najednou. Cívky lze i přímo z dry boxu tisknout.</span></div>
+<div class="card" id="susicka-filamentu"><span class="card-title">Sušička filamentu</span><span class="card-text">Aktivní řízené sušení — nejlepší řešení. SUNLU S1/S2, Polymaker PolyDryer. Lze tisknout přímo ze sušičky za chodu.</span></div>
+</div>
+<h3 id="tabulka-suseni-filamentu">Tabulka sušení filamentu</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Materiál</th><th>Teplota sušení</th><th>Doba</th><th>Priorita</th></tr>
+</thead>
+<tbody>
+<tr><td>PLA</td><td>45–55 °C</td><td>4–6 hodin</td><td>Nízká (ale pomáhá)</td></tr>
+<tr><td>PLA+</td><td>50–55 °C</td><td>4–6 hodin</td><td>Nízká</td></tr>
+<tr><td>PETG</td><td>65 °C</td><td>6–8 hodin</td><td>Střední</td></tr>
+<tr><td>ABS / ASA</td><td>65–70 °C</td><td>4–6 hodin</td><td>Střední</td></tr>
+<tr><td>TPU</td><td>55–65 °C</td><td>4–8 hodin</td><td>Střední</td></tr>
+<tr><td>Nylon (PA)</td><td>80 °C</td><td>8–12 hodin</td><td>Kritická — vždy sušit!</td></tr>
+<tr><td>PC</td><td>80 °C</td><td>6–8 hodin</td><td>Vysoká</td></tr>
+<tr><td>PVA</td><td>45 °C</td><td>6–10 hodin</td><td>Kritická — okamžitě zpět do sáčku!</td></tr>
+<tr><td>CF kompozity</td><td>Dle základu</td><td>Dle základu</td><td>Střední</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>KOBRA X — nemá integrovaný dry box:</strong> Cívky jsou na otevřeném držáku — pro PLA a PETG to nevadí, ale pro Nylon nebo PVA je to problém. Doporučená řešení: <strong>SUNLU S1 Plus</strong> (lze z ní tisknout přímo), nebo improvizace se sušičkou potravin (EMOS/Romo, 50–60 °C) s přidaným teplotním čidlem.</div></div>
+</div>
+
+<div class="section">
+<h2 id="znacky-a-kde-koupit">Značky a kde koupit</h2>
+<p>Kvalita filamentu výrazně ovlivňuje výsledek tisku. Levné no-name cívky mají nekonzistentní průměr, špatnou toleranci a někdy i špatně sušený plast. Zde jsou prověřené značky v různých cenových kategoriích.</p>
+<div class="card-grid cards-per-row-5 cards-medium-3">
+<div class="card">
+<h4 class="card-title" id="anycubic"><a class="link-external" href="https://www.anycubic.com" rel="noopener" target="_blank">Anycubic</a></h4>
+<p>Výrobce tiskárny Kobra X. Vlastní filamenty (PLA, PLA+, PETG, TPU a další) za dostupnou cenu; profily pro ně najdete přímo ve sliceru výrobce. Nejjednodušší start bez ladění.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="elegoo"><a class="link-external" href="https://www.elegoo.com" rel="noopener" target="_blank">ELEGOO</a></h4>
+<p>Čínský výrobce tiskáren a filamentů. Velmi dostupné PLA, PLA+ a PETG včetně řad pro rychlý tisk. Dobrá volba pro běžné tisky ve velkém množství.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="sunlu"><a class="link-external" href="https://www.sunlu.com" rel="noopener" target="_blank">SUNLU</a></h4>
+<p>Čínský výrobce cenově dostupných filamentů a sušiček filamentu. Široký výběr základních materiálů a barev, často v akcích a vícebaleních.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="esun"><a class="link-external" href="https://www.esun3d.com" rel="noopener" target="_blank">eSUN</a></h4>
+<p>Čínský výrobce s globální distribucí a skvělou reputací v komunitě. Obrovský výběr materiálů a barev, konzistentní kvalita, výborná cena.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="creality"><a class="link-external" href="https://www.creality.com" rel="noopener" target="_blank">Creality</a></h4>
+<p>Čínský výrobce tiskáren (Ender, K1) s vlastní řadou filamentů, např. Hyper PLA pro rychlý tisk. Dostupná cena, široká dostupnost.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nebula"><a class="link-external" href="https://nebulafilaments.com/en" rel="noopener" target="_blank">Nebula</a></h4>
+<p>Polská značka levných základních materiálů — PLA, PETG, ABS, ASA a HIPS. Dobrý poměr cena/výkon pro běžné tisky, dostupná i v českých eshopech.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="devil-design"><a class="link-external" href="https://www.almapol.cz" rel="noopener" target="_blank">Devil Design</a></h4>
+<p>Polský výrobce s výborným poměrem cena/výkon. Nejdostupnější doporučovaný filament — PLA a PETG za velmi dobrou cenu. Prodej přes almapol.cz a JRC.cz v ČR.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="rosa3d"><a class="link-external" href="https://www.rosa3d.pl" rel="noopener" target="_blank">ROSA3D</a></h4>
+<p>Polský výrobce (Rosa Plast) s desítkami let zkušeností s plasty. Známý duhovými a vícebarevnými PLA (Rainbow, Multicolour) i technickými kompozity.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="spectrum"><a class="link-external" href="https://spectrumfilaments.com" rel="noopener" target="_blank">Spectrum</a></h4>
+<p>Polský výrobce, jeden z největších v Evropě, přes 80 druhů filamentů. Každá cívka má vlastní protokol kvality (průměr a ovalita po celé délce).</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="filament-pm-plasty-mladec"><a class="link-external" href="https://www.filament-pm.cz" rel="noopener" target="_blank">Filament-PM (Plasty Mladeč)</a></h4>
+<p>Český výrobce z Moravy s dlouhou historií. Poctivá a konzistentní kvalita, výroba v ČR. Výborné PLA, PETG a speciální materiály. Dostupné v eshopech po celé ČR.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="fiberlogy"><a class="link-external" href="https://fiberlogy.com" rel="noopener" target="_blank">Fiberlogy</a></h4>
+<p>Polský výrobce od Krakova, prémiová a technická řada (Nylon, CF, ASA, flexibilní). Přesná tolerance průměru ±0,02 mm, část materiálů i jako náplň bez cívky.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="polymaker"><a class="link-external" href="https://www.polymaker.com" rel="noopener" target="_blank">Polymaker</a></h4>
+<p>Inovativní výrobce s unikátními produkty — PolyLite, PolyMax, PolySmooth (pro smoothing bez acetonu). Výborná kvalita, kreativní materiálové řešení. Dostupné přes 3DJake.cz.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="fillamentum"><a class="link-external" href="https://www.fillamentum.com" rel="noopener" target="_blank">Fillamentum</a></h4>
+<p>Česko-slovenský výrobce specialit — technické materiály, unikátní barvy a kompozity. Extrafill PLA/PETG jsou bezkonkurenční v barevné hloubce. Pro náročné uživatele a umělce.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="bambu-lab"><a class="link-external" href="https://www.bambulab.com" rel="noopener" target="_blank">Bambu Lab</a></h4>
+<p>Vlastní filamenty optimalizované pro tiskárny Bambu Lab, ale fungují skvěle i na jiných. RFID čip (na Kobře X nevyužit). Výborná kvalita, prémiová cena, dostupné v ČR přes autorizované prodejce.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="prusament"><a class="link-external" href="https://www.prusament.com" rel="noopener" target="_blank">Prusament</a></h4>
+<p>Prémiová česká značka od Prusa Research. Extrémně přísná kontrola průměru (±0,02 mm), každá cívka má certifikát kvality. Dražší, ale spolehlivost na nejvyšší úrovni.</p>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Kde nakupovat v ČR:</strong> <a class="link-external" href="https://www.3djake.cz" rel="noopener" target="_blank">3DJake.cz</a>, <a class="link-external" href="https://www.alza.cz" rel="noopener" target="_blank">Alza.cz</a>, <a class="link-external" href="https://www.na3d.cz" rel="noopener" target="_blank">na3d.cz</a>, <a class="link-external" href="https://www.materialpro3d.cz" rel="noopener" target="_blank">materialpro3d.cz</a>, <a class="link-external" href="https://www.akros.cz" rel="noopener" target="_blank">akros.cz</a>. Pro levnější nákupy: <a class="link-external" href="https://www.aliexpress.com/" rel="noopener" target="_blank">Aliexpress</a>, <a class="link-external" href="https://allegro.cz/" rel="noopener" target="_blank">Allegro</a>, <a class="link-external" href="https://www.temu.com/" rel="noopener" target="_blank">Temu</a> nebo <a class="link-external" href="https://www.amazon.de/" rel="noopener" target="_blank">Amazon.de</a> (eSUN, ELEGOO, SUNLU, Polymaker) — zpravidla dodání 2–3 týdny.</div></div>
+</div>
+<div id="sidebar-pager"></div>
 </main>
-
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

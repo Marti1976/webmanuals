@@ -1,766 +1,582 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>06 Příprava tisku a tisk — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="06">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "sw-priprava-model-a-slicer",
-      "num": "06.01",
-      "name": "SW příprava — model a slicer"
-    },
-    {
-      "id": "zalozni-filament-filament-backup",
-      "num": "06.02",
-      "name": "Filament Backup (záložní filament)"
-    },
-    {
-      "id": "monitoring-tisku-kamera",
-      "num": "06.03",
-      "name": "Monitoring tisku — kamera"
-    },
-    {
-      "id": "hw-priprava-tiskova-podlozka",
-      "num": "06.04",
-      "name": "HW příprava — tisková podložka"
-    },
-    {
-      "id": "hw-priprava-tiskarna",
-      "num": "06.05",
-      "name": "HW příprava — tiskárna"
-    },
-    {
-      "id": "zapnuti-a-inicializace-kobry-x",
-      "num": "06.06",
-      "name": "Zapnutí a inicializace Kobry X"
-    },
-    {
-      "id": "sledovani-prvni-vrstvy",
-      "num": "06.07",
-      "name": "Sledování první vrstvy"
-    },
-    {
-      "id": "behem-tisku-co-sledovat",
-      "num": "06.08",
-      "name": "Během tisku — co sledovat"
-    },
-    {
-      "id": "po-tisku-vyjmuti-modelu",
-      "num": "06.09",
-      "name": "Po tisku — vyjmutí modelu"
-    },
-    {
-      "id": "upravy-a-dokoncovani-vytisku",
-      "num": "06.10",
-      "name": "Úpravy a dokončování výtisků"
-    },
-    {
-      "id": "nejcastejsi-problemy-a-rychla-reseni",
-      "num": "06.11",
-      "name": "Nejčastější problémy a rychlá řešení"
-    }
-  ]
-}
-</script>
-
 <main class="main-content">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 06</span>
-        <span class="ver-badge">PRAXE</span>
-      </div>
-      <h1>Příprava <span>&amp; tisk</span></h1>
-      <p>Jak správně připravit tiskárnu, podložku i model před každým tiskem — a co sledovat když tisk běží. Platí pro každý tisk, nejen ten první.</p>
-    </div>
-  </div>
+<header class="page-header page-header-plain">
+<span class="page-header-label">PRAXE</span>
+<h1>Příprava &amp; tisk</h1>
+<p class="lead">Jak správně připravit tiskárnu, podložku i model před každým tiskem — a co sledovat když tisk běží. Platí pro každý tisk, nejen ten první.</p>
+</header>
 
-  <div class="wrapper">
+<div class="divider">ČÁST A · Příprava tisku</div>
+<p><small>Správná příprava rozhoduje o 80 % výsledku. Tato část pokrývá vše co udělat <em>před</em> stiskem tlačítka Print — od SW nastavení po fyzický stav tiskárny.</small></p>
 
-    <!-- ═══════════════════════════════════════════════════
-         ČÁST A — PŘÍPRAVA TISKU
-    ════════════════════════════════════════════════════ -->
-    <div class="part-divider">
-      <span class="tuf-badge">ČÁST A</span>
-      <span class="part-title">Příprava <span>tisku</span></span>
-      <div class="part-line"></div>
-    </div>
+<div class="section">
+<h2 id="sw-priprava-model-a-slicer">SW příprava — model a slicer</h2>
+<p>Než cokoliv pošlete na tiskárnu, projděte rychlý SW checklist. Jde o základy — detailní nastavení najdete v kapitolách <a href="05a_3D_slicer_tisk.html">05a</a>, <a href="05b_3D_slicer_rychlost.html">05b</a> a <a href="05c_3D_slicer_filament.html">05c</a>.</p>
+<div class="card-stack">
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW1</span>
+<div>
+<h4 class="card-title" id="spravny-profil-tiskarny-a-materialu">Správný profil tiskárny a materiálu</h4>
+<p>V Anycubic Slicer Next zkontrolujte, že je vybrán profil Kobra X a správný materiál (PLA / PETG / ABS…). Profil nastavuje základní teploty, rychlosti a retrakci. Špatný profil = garantovaný špatný výtisk.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW2</span>
+<div>
+<h4 class="card-title" id="teplota-trysky-a-podlozky">Teplota trysky a podložky</h4>
+<p>Zkontrolujte teploty dle materiálu — viz <a href="08a_3D_filamenty.html">kap. 08 Filamenty</a>. Kobra X: podložka max 100 °C, tryska max 300 °C. Pro PLA: tryska 185–235 °C (typicky 210 °C) / podložka 50–60 °C. Různé značky PLA se mohou lišit — vždy respektujte doporučení výrobce filamentu.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW3</span>
+<div>
+<h4 class="card-title" id="vyska-vrstvy-rychlost-vs-kvalita">Výška vrstvy — rychlost vs. kvalita</h4>
+<p>Výška vrstvy je nejdůležitější parametr pro poměr kvalita/čas. Pro trysku 0,4 mm platí: <strong>0,1 mm</strong> = jemné detaily (pomalé), <strong>0,2 mm</strong> = standard (doporučeno pro začátek), <strong>0,28–0,32 mm</strong> = rychlý tisk (hrubší povrch). Max. výška = 80 % průměru trysky.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW4</span>
+<div>
+<h4 class="card-title" id="orientace-modelu-na-podlozce">Orientace modelu na podložce</h4>
+<p>Model by měl mít největší plochu dole — minimalizuje podpory a maximalizuje přilnavost první vrstvy. Model nesmí "viset ve vzduchu" — musí ležet přesně na Z=0.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW5</span>
+<div>
+<h4 class="card-title" id="podpory-a-prilnavost-brim-raft">Podpory a přilnavost (Brim / Raft)</h4>
+<p>Zapněte podpory pokud má model převisy &gt;45°. Pro vysoké nebo tenké modely přidejte Brim (5–8 mm). Detaily: <a href="05a_3D_slicer_tisk.html">kap. 05a — Parametry tisku</a>.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW6</span>
+<div>
+<h4 class="card-title" id="nahled-vrstev-pred-exportem">Náhled vrstev před exportem</h4>
+<p>Přepněte do Preview a proklikejte vrstvy. Zkontrolujte první vrstvu, umístění podpor a celkový průběh tisku. Problémy odhalíte za 30 sekund — ne za 3 hodiny tisku.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">SW7</span>
+<div>
+<h4 class="card-title" id="odhadovany-cas-a-spotreba-filamentu">Odhadovaný čas a spotřeba filamentu</h4>
+<p>Slicer zobrazí čas tisku a hmotnost filamentu. Ověřte, že máte dostatek materiálu na cívce. Kobra X: filament runout sensor tisk pozastaví, ale lepší je mít zásobu dopředu.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">Detailní nastavení všech parametrů sliceru: <a href="05a_3D_slicer_tisk.html">05a Parametry tisku</a> · <a href="05b_3D_slicer_rychlost.html">05b Parametry rychlosti</a> · <a href="05c_3D_slicer_filament.html">05c Parametry filamentu</a></div></div>
+<h3 id="specialne-pro-vicebarevny-tisk-kobra-x-4-civky">Speciálně pro vícebarevný tisk (Kobra X — 4 cívky)</h3>
+<div class="card-stack">
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">MC1</span>
+<div>
+<h4 class="card-title" id="prirazeni-barev-v-sliceru">Přiřazení barev v sliceru</h4>
+<p>V Anycubic Slicer Next přiřaďte každé části modelu správnou extruder pozici (1–4). Zkontrolujte náhled barev před exportem — záměna extruderů = špatné barvy v tisku.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">MC2</span>
+<div>
+<h4 class="card-title" id="purge-tower-cistici-vezicka">Purge Tower (čisticí věž)</h4>
+<p>Při změně barvy tiskárna potřebuje vytlačit zbytek předchozího materiálu — vytváří se Purge Tower (sloupek plastu mimo model). Je to normální a nutné. Zkontrolujte v náhledu, že věžička leží na tiskové ploše a nepřekáží modelu.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">MC3</span>
+<div>
+<h4 class="card-title" id="kompatibilita-materialu">Kompatibilita materiálů</h4>
+<p>Všechny 4 filamenty musí mít <strong>podobné tiskové teploty</strong> (max. ±20 °C rozdíl). Kombinace PLA + PLA (různé barvy) = ideální. Kombinace PLA + PETG = problematické — rozdílné teploty způsobují špatné spoje. Více: <a href="08a_3D_filamenty.html">kap. 08 Filamenty</a>.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">MC4</span>
+<div>
+<h4 class="card-title" id="cislovani-teflonovych-trubic">Číslování teflonových trubic</h4>
+<p>Zkontrolujte fyzicky, že trubice 1–4 jsou zapojeny ve správném pořadí jak ve sliceru tak na tiskárně. Záměna = tiskárna podává špatnou barvu. Kobra X: porty jsou číslovány na selektoru ACE Hub.</p>
+</div>
+</div>
+</div>
+</div>
 
-    <p class="source-note">Správná příprava rozhoduje o 80 % výsledku. Tato část pokrývá vše co udělat <em>před</em> stiskem tlačítka Print — od SW nastavení po fyzický stav tiskárny.</p>
+<div class="section">
+<h2 data-sidebar-label="Záložní filament" id="zalozni-filament-filament-backup">Filament Backup (záložní filament)</h2>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>KOBRA X:</strong> Má vestavěnou funkci záložního filamentu — při dopnutí cívky tiskárna automaticky přepne na záložní slot bez přerušení tisku. Ideální pro velké a dlouhé tisky.</div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Kompromis barev:</strong> Pro Filament Backup potřebujete 2 sloty se stejným materiálem a barvou — zbývají tedy jen 2 sloty pro barvy. Pokud tisknete jednou barvou nebo netisknete vícebarevně, žádný kompromis neexistuje.</div></div>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Zapnout na displeji</span>
+<div class="step-text"><p>Printing → Print Settings → <strong>Filament Backup → zapnout</strong></p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Vložit záložní cívku</span>
+<div class="step-text"><p>Stejný materiál + stejná barva do dvou různých držáků. Záměna materiálu nebo barvy = funkce se neaktivuje.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Nastavit filament ručně (bez čipu)</span>
+<div class="step-text"><p>Anycubic originální cívky s čipem — tiskárna rozpozná automaticky. Cívky třetích stran — ručně nastavte oba sloty na stejný materiál a barvu v menu filamentů.</p></div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Upozornění:</strong> Opotřebované nebo zanesené PTFE trubice mohou způsobit selhání přepnutí. Před dlouhým tiskem zkontrolujte stav trubic. Cívky nesmí být zamotané ani pod nadměrným tahem. Zdroj: <a class="link-external" href="https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x/filament-backup-guide" rel="noopener" target="_blank">Anycubic Wiki — Filament Backup Guide</a></div></div>
+</div>
 
-    <!-- ─── SW: MODEL A SLICER ─── -->
-    <div class="section" id="sw-priprava-model-a-slicer">
-      <div class="section-header"><h2>SW příprava — model a slicer</h2></div>
-      <p>Než cokoliv pošlete na tiskárnu, projděte rychlý SW checklist. Jde o základy — detailní nastavení najdete v kapitolách <a href="05a_3D_slicer_tisk.html">05a</a>, <a href="05b_3D_slicer_rychlost.html">05b</a> a <a href="05c_3D_slicer_filament.html">05c</a>.</p>
-
-      <div class="card-stack">
-        <div class="card" id="spravny-profil-tiskarny-a-materialu">
-          <span class="card-num card-num--accent">SW1</span>
-          <div>
-            <h4>Správný profil tiskárny a materiálu</h4>
-            <p>V Anycubic Slicer Next zkontrolujte, že je vybrán profil Kobra X a správný materiál (PLA / PETG / ABS…). Profil nastavuje základní teploty, rychlosti a retrakcí. Špatný profil = garantovaný špatný výtisk.</p>
-          </div>
-        </div>
-        <div class="card" id="teplota-trysky-a-podlozky">
-          <span class="card-num card-num--accent">SW2</span>
-          <div>
-            <h4>Teplota trysky a podložky</h4>
-            <p>Zkontrolujte teploty dle materiálu — viz <a href="08a_3D_filamenty.html">kap. 08 Filamenty</a>. Kobra X: podložka max 100 °C, tryska max 260 °C. Pro PLA: tryska 185–235 °C (typicky 210 °C) / podložka 50–60 °C. Různé značky PLA se mohou lišit — vždy respektujte doporučení výrobce filamentu.</p>
-          </div>
-        </div>
-        <div class="card" id="vyska-vrstvy-rychlost-vs-kvalita">
-          <span class="card-num card-num--accent">SW3</span>
-          <div>
-            <h4>Výška vrstvy — rychlost vs. kvalita</h4>
-            <p>Výška vrstvy je nejdůležitější parametr pro poměr kvalita/čas. Pro trysku 0,4 mm platí: <strong>0,1 mm</strong> = jemné detaily (pomalé), <strong>0,2 mm</strong> = standard (doporučeno pro začátek), <strong>0,28–0,32 mm</strong> = rychlý tisk (hrubší povrch). Max. výška = 80 % průměru trysky.</p>
-          </div>
-        </div>
-        <div class="card" id="orientace-modelu-na-podlozce">
-          <span class="card-num card-num--accent">SW4</span>
-          <div>
-            <h4>Orientace modelu na podložce</h4>
-            <p>Model by měl mít největší plochu dole — minimalizuje podpory a maximalizuje přilnavost první vrstvy. Model nesmí "viset ve vzduchu" — musí ležet přesně na Z=0.</p>
-          </div>
-        </div>
-        <div class="card" id="podpory-a-prilnavost-brim-raft">
-          <span class="card-num card-num--accent">SW5</span>
-          <div>
-            <h4>Podpory a přilnavost (Brim / Raft)</h4>
-            <p>Zapněte podpory pokud má model převisy &gt;45°. Pro vysoké nebo tenké modely přidejte Brim (5–8 mm). Detaily: <a href="05a_3D_slicer_tisk.html">kap. 05a — Parametry tisku</a>.</p>
-          </div>
-        </div>
-        <div class="card" id="nahled-vrstev-pred-exportem">
-          <span class="card-num card-num--accent">SW6</span>
-          <div>
-            <h4>Náhled vrstev před exportem</h4>
-            <p>Přepněte do Preview a proklikejte vrstvy. Zkontrolujte první vrstvu, umístění podpor a celkový průběh tisku. Problémy odhalíte za 30 sekund — ne za 3 hodiny tisku.</p>
-          </div>
-        </div>
-        <div class="card" id="odhadovany-cas-a-spotreba-filamentu">
-          <span class="card-num card-num--accent">SW7</span>
-          <div>
-            <h4>Odhadovaný čas a spotřeba filamentu</h4>
-            <p>Slicer zobrazí čas tisku a hmotnost filamentu. Ověřte, že máte dostatek materiálu na cívce. Kobra X: filament runout sensor tisk pozastaví, ale lepší je mít zásobu dopředu.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>Detailní nastavení všech parametrů sliceru: <a href="05a_3D_slicer_tisk.html">05a Parametry tisku</a> · <a href="05b_3D_slicer_rychlost.html">05b Parametry rychlosti</a> · <a href="05c_3D_slicer_filament.html">05c Parametry filamentu</a></div>
-      </div>
-
-      <h3 id="specialne-pro-vicebarevny-tisk-kobra-x-4-civky">Speciálně pro vícebarevný tisk (Kobra X — 4 cívky)</h3>
-      <div class="card-stack">
-        <div class="card" id="prirazeni-barev-v-sliceru">
-          <span class="card-num card-num--accent">MC1</span>
-          <div>
-            <h4>Přiřazení barev v sliceru</h4>
-            <p>V Anycubic Slicer Next přiřaďte každé části modelu správnou extruder pozici (1–4). Zkontrolujte náhled barev před exportem — záměna extruderů = špatné barvy v tisku.</p>
-          </div>
-        </div>
-        <div class="card" id="purge-tower-cistici-vezicka">
-          <span class="card-num card-num--accent">MC2</span>
-          <div>
-            <h4>Purge Tower (čistící věžička)</h4>
-            <p>Při změně barvy tiskárna potřebuje vytlačit zbytek předchozího materiálu — vytváří se Purge Tower (sloupek plastu mimo model). Je to normální a nutné. Zkontrolujte v náhledu, že věžička leží na tiskové ploše a nepřekáží modelu.</p>
-          </div>
-        </div>
-        <div class="card" id="kompatibilita-materialu">
-          <span class="card-num card-num--accent">MC3</span>
-          <div>
-            <h4>Kompatibilita materiálů</h4>
-            <p>Všechny 4 filamenty musí mít <strong>podobné tiskové teploty</strong> (max. ±20 °C rozdíl). Kombinace PLA + PLA (různé barvy) = ideální. Kombinace PLA + PETG = problematické — rozdílné teploty způsobují špatné spoje. Více: <a href="08a_3D_filamenty.html">kap. 08 Filamenty</a>.</p>
-          </div>
-        </div>
-        <div class="card" id="cislovani-teflonovych-trubic">
-          <span class="card-num card-num--accent">MC4</span>
-          <div>
-            <h4>Číslování teflonových trubic</h4>
-            <p>Zkontrolujte fyzicky, že trubice 1–4 jsou zapojeny ve správném pořadí jak ve sliceru tak na tiskárně. Záměna = tiskárna podává špatnou barvu. Kobra X: porty jsou číslovány na selektoru ACE Hub.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ─── FILAMENT BACKUP ─── -->
-    <div class="section" id="zalozni-filament-filament-backup">
-      <div class="section-header"><h2>Filament Backup (záložní filament)</h2></div>
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>KOBRA X:</strong> Má vestavěnou funkci záložního filamentu — při dopnutí cívky tiskárna automaticky přepne na záložní slot bez přerušení tisku. Ideální pro velké a dlouhé tisky.</div>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>Kompromis barev:</strong> Pro Filament Backup potřebujete 2 sloty se stejným materiálem a barvou — zbývají tedy jen 2 sloty pro barvy. Pokud tisknete jednou barvou nebo netisknete vícebarevně, žádný kompromis neexistuje.</div>
-      </div>
-
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Zapnout na displeji</strong><p>Printing → Print Settings → <strong>Filament Backup → zapnout</strong></p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Vložit záložní cívku</strong><p>Stejný materiál + stejná barva do dvou různých držáků. Záměna materiálu nebo barvy = funkce se neaktivuje.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Nastavit filament ručně (bez čipu)</strong><p>Anycubic originální cívky s čipem — tiskárna rozpozná automaticky. Cívky třetích stran — ručně nastavte oba sloty na stejný materiál a barvu v menu filamentů.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Upozornění:</strong> Opotřebované nebo zanesené PTFE trubice mohou způsobit selhání přepnutí. Před dlouhým tiskem zkontrolujte stav trubic. Cívky nesmí být zamotané ani pod nadměrným tahem. Zdroj: <a href="https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x/filament-backup-guide" target="_blank">Anycubic Wiki — Filament Backup Guide</a></div>
-      </div>
-    </div>
-
-    <!-- ─── KAMERA A MONITORING ─── -->
-    <div class="section" id="monitoring-tisku-kamera">
-      <div class="section-header"><h2>Monitoring tisku — kamera</h2></div>
-      <p>Kobra X je vybavena vestavěnou kamerou. Tisk můžete sledovat vzdáleně přes Anycubic App nebo přímo na displeji tiskárny.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="sledovani-pres-anycubic-app">
-          <h4>Sledování přes Anycubic App</h4>
-          <p>Po spárování tiskárny s aplikací (Settings → Account → QR kód) uvidíte živý obraz z kamery kdykoli na telefonu. Tisk lze vzdáleně pozastavit nebo zastavit. Ideální pro dlouhé tisky přes noc.</p>
-        </div>
-        <div class="card" id="detekce-spaghetti-spaghetti-detection">
-          <h4>Spaghetti Detection (detekce spaghetti)</h4>
-          <p>Firmware Kobry X sleduje průběh tisku a dokáže detekovat tzv. "spaghetti" — situaci kdy se model odlepí a tryska táhne vlákna vzduchem. Při detekci tiskárna tisk pozastaví a upozorní vás přes app. Zapnout v: Settings → Print Settings → Spaghetti Detection.</p>
-        </div>
-        <div class="card" id="timelapse">
-          <h4>Timelapse</h4>
-          <p>Kobra X umí automaticky pořizovat timelapse video z průběhu tisku. Zapnout v sliceru nebo přímo na displeji před tiskem. Video se uloží na interní paměť a lze stáhnout přes app.</p>
-        </div>
-        <div class="card" id="lan-monitoring-bez-cloudu">
-          <h4>LAN monitoring (bez cloudu)</h4>
-          <p>Pokud nechcete sdílet data přes Anycubic cloud, lze tiskárnu ovládat čistě přes lokální síť (LAN mode). Nastavit v: Settings → Network → LAN Mode. Funguje i bez připojení k internetu.</p>
-        </div>
-      </div>
-    </div>
-    <div class="section" id="hw-priprava-tiskova-podlozka">
-      <div class="section-header"><h2>HW příprava — tisková podložka</h2></div>
-      <p>Příprava tiskové podložky je <strong>nejčastěji podceňovaný krok</strong> a zároveň nejčastější příčina selhání tisku. Studená nebo mastná podložka zaručeně způsobí odlepení modelu.</p>
-
-      <h3 id="spravna-podlozka-pro-dany-material">Správná podložka pro daný materiál</h3>
-      <p>Kobra X je vybavena <strong>magnetickým PEI textured plátem</strong> — ten je vhodný pro PLA, PLA+, PETG (opatrně!) a TPU. Pro náročnější materiály je třeba upravit přípravu povrchu:</p>
-
-      <table>
-        <thead>
-          <tr><th>Materiál</th><th>PEI Textured (Kobra X)</th><th>Příprava povrchu</th><th>Poznámka</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>PLA</td><td class="t-ok">✓ Výborné</td><td>IPA + čistý plát</td><td>Nejjednodušší varianta</td></tr>
-          <tr><td>PLA+</td><td class="t-ok">✓ Výborné</td><td>IPA + čistý plát</td><td>—</td></tr>
-          <tr><td>PETG</td><td class="t-warn">⚠ Opatrně</td><td>IPA + tenká vrstva PVA lepidla nebo Magigoo</td><td>Bez separační vrstvy hrozí odloupnutí PEI!</td></tr>
-          <tr><td>TPU</td><td class="t-ok">✓ Dobré</td><td>IPA + čistý plát</td><td>Teplota podložky 40–85 °C, nižší = snadnější oddělení</td></tr>
-          <tr><td>ABS / ASA</td><td class="t-warn">⚠ Nutné adhesivum</td><td>IPA + Kores tyčinka / Magigoo ABS</td><td>Enclosure nutné, jinak warping</td></tr>
-          <tr><td>Nylon (PA)</td><td class="t-warn">⚠ Problematické</td><td>IPA + Magigoo PA / PEI smooth plát</td><td>Vyžaduje speciální povrch</td></tr>
-          <tr><td>PC</td><td class="t-bad">✗ Nedoporučeno</td><td>—</td><td>Kobra X: nedostatečná teplota podložky</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>PETG a PEI — velké riziko:</strong> PETG se k čistému odmaštěnému PEI plátu přilepí natolik silně, že při vyjímání odloupne PEI povrch. Vždy používejte separační vrstvu — PVA lepidlová tyčinka (Kores), Magigoo nebo záblesk laku na vlasy. Tenká vrstva stačí.</div>
-      </div>
-
-      <h3 id="cisteni-podlozky-pred-tiskem">Čištění podložky před tiskem</h3>
-      <p>Toto je <strong>nejdůležitější rutina</strong> — provádějte před každým tiskem nebo alespoň každých 3–5 tisků. Otisky prstů a mastnota jsou největší příčina špatné přilnavosti.</p>
-
-      <div class="card-stack">
-        <div class="card" id="nastrikejte-ipa-90-na-studeny-plat">
-          <span class="card-num card-num--accent">P1</span>
-          <div>
-            <h4>Nastříkejte IPA (90 %+) na studený plát</h4>
-            <p>Vždy čistěte na studeném plátu — na horkém povrchu IPA okamžitě vyprchá bez účinku. Postačí pár stříků z rozprašovače nebo navlhčený hadřík.</p>
-          </div>
-        </div>
-        <div class="card" id="otrete-neparfemovanou-papirovou-uterkou">
-          <span class="card-num card-num--accent">P2</span>
-          <div>
-            <h4>Otřete neparfémovanou papírovou utěrkou</h4>
-            <p>Papírová utěrka (ne tkanina!) — tkanina zanechává vlákna na povrchu. Otřete jedním tahem od středu k okraji, nevracejte se přes stejné místo mastnou stranou utěrky.</p>
-          </div>
-        </div>
-        <div class="card" id="nedotykejte-se-cisteho-povrchu-holou-rukou">
-          <span class="card-num card-num--accent">P3</span>
-          <div>
-            <h4>Nedotýkejte se čistého povrchu holou rukou</h4>
-            <p>Jeden otisk prstu = špatná přilnavost na tom místě. Po čištění uchopte plát pouze za okraje. Pokud se omylem dotknete středu — opakujte čištění.</p>
-          </div>
-        </div>
-        <div class="card" id="pri-silnem-znecisteni-mydlova-voda">
-          <span class="card-num card-num--accent">P4</span>
-          <div>
-            <h4>Při silném znečištění — mýdlová voda</h4>
-            <p>Pokud IPA nestačí (zbytky lepidla, pigmentu), omyjte plát teplou vodou s kapkou mycího prostředku. Opláchněte, osušte a dočistěte IPA. Pak nechte zcela vyschnout.</p>
-          </div>
-        </div>
-        <div class="card" id="nikdy-aceton-na-pei-plat">
-          <span class="card-num card-num--accent">P5</span>
-          <div>
-            <h4>Nikdy acetón na PEI plát</h4>
-            <p>Acetón trvale poškodí PEI povrch. Používejte pouze IPA nebo mýdlovou vodu. Acetón je povolený pouze pro ABS díly v kapitole post-processingu — ne pro čištění podložky.</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 id="adhesiva-kdy-a-jak-pouzit">Adhesiva — kdy a jak použít</h3>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>
-          <strong>Důležité: lepidlo ≠ separační bariéra — jsou to dva různé účely</strong><br>
+<div class="section">
+<h2 id="monitoring-tisku-kamera">Monitoring tisku — kamera</h2>
+<p>Kobra X je vybavena vestavěnou kamerou. Tisk můžete sledovat vzdáleně přes Anycubic App nebo přímo na displeji tiskárny.</p>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="sledovani-pres-anycubic-app">Sledování přes Anycubic App</h4>
+<p>Po spárování tiskárny s aplikací (Settings → Account → QR kód) uvidíte živý obraz z kamery kdykoli na telefonu. Tisk lze vzdáleně pozastavit nebo zastavit. Ideální pro dlouhé tisky přes noc.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="detekce-spaghetti-spaghetti-detection">Spaghetti Detection (detekce spaghetti)</h4>
+<p>Firmware Kobry X sleduje průběh tisku a dokáže detekovat tzv. "spaghetti" — situaci kdy se model odlepí a tryska táhne vlákna vzduchem. Při detekci tiskárna tisk pozastaví a upozorní vás přes app. Zapnout v: Settings → Print Settings → Spaghetti Detection.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="timelapse">Timelapse</h4>
+<p>Kobra X umí automaticky pořizovat timelapse video z průběhu tisku. Zapnout v sliceru nebo přímo na displeji před tiskem. Video se uloží na interní paměť a lze stáhnout přes app.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="lan-monitoring-bez-cloudu">LAN monitoring (bez cloudu)</h4>
+<p>Pokud nechcete sdílet data přes Anycubic cloud, lze tiskárnu ovládat čistě přes LAN mode (lokální síť). Nastavit v: Settings → Network → LAN Mode. Funguje i bez připojení k internetu.</p>
+</div>
+</div>
+</div>
+<div class="section">
+<h2 id="hw-priprava-tiskova-podlozka">HW příprava — tisková podložka</h2>
+<p>Příprava tiskové podložky je <strong>nejčastěji podceňovaný krok</strong> a zároveň nejčastější příčina selhání tisku. Studená nebo mastná podložka zaručeně způsobí odlepení modelu.</p>
+<h3 id="spravna-podlozka-pro-dany-material">Správná podložka pro daný materiál</h3>
+<p>Kobra X je vybavena <strong>magnetickým PEI textured plátem</strong> — ten je vhodný pro PLA, PLA+, PETG (opatrně!) a TPU. Pro náročnější materiály je třeba upravit přípravu povrchu:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Materiál</th><th>PEI Textured (Kobra X)</th><th>Příprava povrchu</th><th>Poznámka</th></tr>
+</thead>
+<tbody>
+<tr><td>PLA</td><td><span class="tag tag-success">✓ Výborné</span></td><td>IPA + čistý plát</td><td>Nejjednodušší varianta</td></tr>
+<tr><td>PLA+</td><td><span class="tag tag-success">✓ Výborné</span></td><td>IPA + čistý plát</td><td>—</td></tr>
+<tr><td>PETG</td><td><span class="tag tag-warning">⚠ Opatrně</span></td><td>IPA + tenká vrstva PVA lepidla nebo Magigoo</td><td>Bez separační vrstvy hrozí odloupnutí PEI!</td></tr>
+<tr><td>TPU</td><td><span class="tag tag-success">✓ Dobré</span></td><td>IPA + čistý plát</td><td>Teplota podložky 40–85 °C, nižší = snadnější oddělení</td></tr>
+<tr><td>ABS / ASA</td><td><span class="tag tag-warning">⚠ Nutné adhesivum</span></td><td>IPA + Kores tyčinka / Magigoo ABS</td><td>Enclosure nutné, jinak warping</td></tr>
+<tr><td>Nylon (PA)</td><td><span class="tag tag-warning">⚠ Problematické</span></td><td>IPA + Magigoo PA / PEI smooth plát</td><td>Vyžaduje speciální povrch</td></tr>
+<tr><td>PC</td><td><span class="tag tag-danger">✗ Nedoporučeno</span></td><td>—</td><td>Kobra X: nedostatečná teplota podložky</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>PETG a PEI — velké riziko:</strong> PETG se k čistému odmaštěnému PEI plátu přilepí natolik silně, že při vyjímání odloupne PEI povrch. Vždy používejte separační vrstvu — PVA lepidlová tyčinka (Kores), Magigoo nebo záblesk laku na vlasy. Tenká vrstva stačí.</div></div>
+<h3 id="cisteni-podlozky-pred-tiskem">Čištění podložky před tiskem</h3>
+<p>Toto je <strong>nejdůležitější rutina</strong> — provádějte před každým tiskem nebo alespoň každých 3–5 tisků. Otisky prstů a mastnota jsou největší příčina špatné přilnavosti.</p>
+<div class="card-stack">
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">P1</span>
+<div>
+<h4 class="card-title" id="nastrikejte-ipa-90-na-studeny-plat">Nastříkejte IPA (90 %+) na studený plát</h4>
+<p>Vždy čistěte na studeném plátu — na horkém povrchu IPA okamžitě vyprchá bez účinku. Postačí pár stříků z rozprašovače nebo navlhčený hadřík.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">P2</span>
+<div>
+<h4 class="card-title" id="otrete-neparfemovanou-papirovou-uterkou">Otřete neparfémovanou papírovou utěrkou</h4>
+<p>Papírová utěrka (ne tkanina!) — tkanina zanechává vlákna na povrchu. Otřete jedním tahem od středu k okraji, nevracejte se přes stejné místo mastnou stranou utěrky.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">P3</span>
+<div>
+<h4 class="card-title" id="nedotykejte-se-cisteho-povrchu-holou-rukou">Nedotýkejte se čistého povrchu holou rukou</h4>
+<p>Jeden otisk prstu = špatná přilnavost na tom místě. Po čištění uchopte plát pouze za okraje. Pokud se omylem dotknete středu — opakujte čištění.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">P4</span>
+<div>
+<h4 class="card-title" id="pri-silnem-znecisteni-mydlova-voda">Při silném znečištění — mýdlová voda</h4>
+<p>Pokud IPA nestačí (zbytky lepidla, pigmentu), omyjte plát teplou vodou s kapkou mycího prostředku. Opláchněte, osušte a dočistěte IPA. Pak nechte zcela vyschnout.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">P5</span>
+<div>
+<h4 class="card-title" id="nikdy-aceton-na-pei-plat">Nikdy aceton na PEI plát</h4>
+<p>Aceton trvale poškodí PEI povrch. Používejte pouze IPA nebo mýdlovou vodu. Aceton je povolený pouze pro ABS díly v kapitole post-processingu — ne pro čištění podložky.</p>
+</div>
+</div>
+</div>
+<h3 id="adhesiva-kdy-a-jak-pouzit">Adhesiva — kdy a jak použít</h3>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">
+<strong>Důležité: lepidlo ≠ separační bariéra — jsou to dva různé účely</strong><br/>
           Adhezivní přípravky při 3D tisku plní <em>dva zcela odlišné úkoly</em> podle materiálu:
           <ul>
-            <li><strong>Přilepení</strong> — materiály které na PEI špatně drží (ABS, ASA, Nylon). Lepidlo zde skutečně pomáhá modelu přilnout.</li>
-            <li><strong>Separační bariéra</strong> — materiály které na PEI drží <em>příliš silně</em> (PETG, TPU). Tenká vrstva PVA nebo Magigoo Original zde paradoxně <em>zabrání</em> přilepení — bez ní by PETG při vyjímání odlouplo část PEI povrchu. Vrstva zajistí, že tisk sice neodpadne během práce, ale po vychladnutí se snadno oddělí.</li>
-          </ul>
+<li><strong>Přilepení</strong> — materiály které na PEI špatně drží (ABS, ASA, Nylon). Lepidlo zde skutečně pomáhá modelu přilnout.</li>
+<li><strong>Separační bariéra</strong> — materiály které na PEI drží <em>příliš silně</em> (PETG, TPU). Tenká vrstva PVA nebo Magigoo Original zde paradoxně <em>zabrání</em> přilepení — bez ní by PETG při vyjímání odlouplo část PEI povrchu. Vrstva zajistí, že tisk sice neodpadne během práce, ale po vychladnutí se snadno oddělí.</li>
+</ul>
           Nepomíchejte tyto dva účely — pro každý materiál nanášíte správný přípravek ze správného důvodu.
-        </div>
-      </div>
+        </div></div>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="pva-lepidlova-tycinka-kores-pritt">PVA lepidlová tyčinka (Kores, Pritt)</h4>
+<p>Nejdostupnější volba. Naneste <strong>tenkou</strong> vrstvu na studený plát a nechte zaschnout. Pro PETG a TPU funguje jako <strong>separační bariéra</strong> — zabrání trvalému přilepení k PEI. Pro ABS/ASA zlepšuje přilnavost. Po tisku snadno smyjete teplou vodou.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="magigoo-original-petg-a-tpu">Magigoo Original — PETG &amp; TPU</h4>
+<p>Specializovaná tekutá separační bariéra s aplikátorem. Nanáší se na studenou podložku, schne za 1–2 min. Za tepla zajistí, že model neodpadne — za studena model samo pustí. Ideální pro PETG a flexibilní TPU kde hrozí odloupnutí PEI. Smývá se vodou.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="magigoo-pa-vyhradne-pro-nylon">Magigoo PA — výhradně pro Nylon</h4>
+<p>Vysoce specializované adhesivum navržené <strong>výhradně pro Nylon (Polyamid = PA)</strong>. Nylon je extrémně náchylný k warpingu — na běžném PEI ani s Kores tyčinkou nespolehlivě drží. Verze PA obsahuje chemické složení které molekuly nylonu pevně spojí a udrží model rovný po celou dobu tisku.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="lak-na-vlasy-nouzove-reseni">Lak na vlasy (nouzové řešení)</h4>
+<p>Záblesk laku na vlasy (bez kondicionérů) funguje jako nouzová separační vrstva pro PETG. Nenechte zaschnout silnou vrstvu — po tisku se obtížně čistí. Použijte jen pokud nemáte PVA tyčinku nebo Magigoo po ruce.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="lepidlo-na-sklo-ponal-vitrea">Lepidlo na sklo (Ponal, Vitrea)</h4>
+<p>Ředěné ve vodě (1:10) a nanesené štětcem vytváří spolehlivou adhezní vrstvu pro ABS a ASA. Klasická metoda která funguje spolehlivě i na Kobře X. Smývá se teplou vodou.</p>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">
+<strong>Kde koupit:</strong> PVA tyčinka Kores — běžně v papírnictvích a supermarketech. Magigoo Original a Magigoo PA — <a class="link-external" href="https://www.magigoo.com" rel="noopener" target="_blank">magigoo.com</a>, na3d.cz, materialpro3d.cz, filament-pm.cz. Vždy zkontrolujte, že kupujete správnou variantu (Original / PA / ABS…).
+        </div></div>
+</div>
 
-      <div class="card-grid">
-        <div class="card" id="pva-lepidlova-tycinka-kores-pritt">
-          <h4>PVA lepidlová tyčinka (Kores, Pritt)</h4>
-          <p>Nejdostupnější volba. Naneste <strong>tenkou</strong> vrstvu na studený plát a nechte zaschnout. Pro PETG a TPU funguje jako <strong>separační bariéra</strong> — zabrání trvalému přilepení k PEI. Pro ABS/ASA zlepšuje přilnavost. Po tisku snadno smyjete teplou vodou.</p>
-        </div>
-        <div class="card" id="magigoo-original-petg-a-tpu">
-          <h4>Magigoo Original — PETG &amp; TPU</h4>
-          <p>Specializovaná tekutá separační bariéra s aplikátorem. Nanáší se na studenou podložku, schne za 1–2 min. Za tepla zajistí, že model neodpadne — za studena model samo pustí. Ideální pro PETG a flexibilní TPU kde hrozí odloupnutí PEI. Smývá se vodou.</p>
-        </div>
-        <div class="card" id="magigoo-pa-vyhradne-pro-nylon">
-          <h4>Magigoo PA — výhradně pro Nylon</h4>
-          <p>Vysoce specializované adhesivum navržené <strong>výhradně pro Nylon (Polyamid = PA)</strong>. Nylon je extrémně náchylný k warpingu — na běžném PEI ani s Kores tyčinkou nespolehlivě drží. Verze PA obsahuje chemické složení které molekuly nylonu pevně spojí a udrží model rovný po celou dobu tisku.</p>
-        </div>
-        <div class="card" id="lak-na-vlasy-nouzove-reseni">
-          <h4>Lak na vlasy (nouzové řešení)</h4>
-          <p>Záblesk laku na vlasy (bez kondicionérů) funguje jako nouzová separační vrstva pro PETG. Nenechte zaschnout silnou vrstvu — po tisku se obtížně čistí. Použijte jen pokud nemáte PVA tyčinku nebo Magigoo po ruce.</p>
-        </div>
-        <div class="card" id="lepidlo-na-sklo-ponal-vitrea">
-          <h4>Lepidlo na sklo (Ponal, Vitrea)</h4>
-          <p>Ředěné ve vodě (1:10) a nanesené štětcem vytváří spolehlivou adhezní vrstvu pro ABS a ASA. Klasická metoda která funguje spolehlivě i na Kobře X. Smývá se teplou vodou.</p>
-        </div>
-      </div>
+<div class="section">
+<h2 id="hw-priprava-tiskarna">HW příprava — tiskárna</h2>
+<div class="card-stack">
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW1</span>
+<div>
+<h4 class="card-title" id="spravna-tryska-prumer-a-material">Správná tryska — průměr a materiál</h4>
+<p>Zkontrolujte, že průměr trysky v sliceru odpovídá skutečně osazené trysce (standard Kobra X = <strong>0,4 mm hardened steel</strong> — tvrzená ocel z výroby). Výměna trysky je rychlá díky Quick-Release systému. Více: <a href="02_3D_tiskarna.html">kap. 02 Tiskárna</a>.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW2</span>
+<div>
+<h4 class="card-title" id="tryska-cista-purge-a-kontrola-prutoku">Tryska čistá — purge a kontrola průtoku</h4>
+<p>Po změně materiálu spusťte purge dokud nevychází čistý plast. <strong>Příznak ucpané trysky:</strong> filament se nepodává, tisk je slabý nebo přerušovaný, extruder kliká. Rychlé řešení — <strong>Cold Pull:</strong> zahřejte trysku na 200 °C, zaveďte filament, ochlaďte na 90 °C a filament prudce vytáhněte — vytáhne špunt znečištění s sebou. Opakujte 2–3×. Detailní postup: <a href="13_3D_troubleshooting.html">kap. 13 Troubleshooting</a>.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW3</span>
+<div>
+<h4 class="card-title" id="filament-spravne-zaveden-teflonove-trubice-14">Filament správně zaveden — teflonové trubice 1–4</h4>
+<p>Zkontrolujte, že filament je zasunut až do extruderu a správně prochází teflonovou trubicí. Kobra X: každá trubice musí být v správně číslovaném portu. Po zavedení tiskárna pípne a zobrazí typ materiálu.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW4</span>
+<div>
+<h4 class="card-title" id="kontrola-dostatku-filamentu-na-civce">Kontrola dostatku filamentu na cívce</h4>
+<p>Odhadněte spotřebu ze sliceru a zkontrolujte zbývající množství. Pokud filament nestačí, nachystejte záložní cívku stejného materiálu a barvy — Kobra X podporuje automatický Filament Backup (viz sekce výše).</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW5</span>
+<div>
+<h4 class="card-title" id="suchy-filament-ne-vlhky">Suchý filament — ne vlhký</h4>
+<p>Vlhký filament prská, tvoří bubliny a špatně přilne. Pokud cívka leží déle než týden na otevřeném vzduchu, před tiskem sušte. PLA 45–55 °C / 4–6 h, PETG 65 °C / 6–8 h, Nylon 80 °C / 12 h. Více: <a href="08a_3D_filamenty.html">kap. 08 Filamenty</a>.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW6</span>
+<div>
+<h4 class="card-title" id="tiskarna-je-cista-purge-wiper-bez-zbytku">Tiskárna je čistá — Purge Wiper bez zbytků</h4>
+<p>Zkontrolujte podložku a okolí trysky. Zbytky plastu kolem trysky spadnou do tisku a způsobí defekty. <strong>Purge Wiper</strong> (silikonová stěrka vlevo na rámu) — otřete jej vlhkým hadříkem nebo párátkem pokud je pokrytý ztuhlým plastem. Opotřebovaný nebo zdeformovaný Wiper vyměňte (náhradní díl).</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW7</span>
+<div>
+<h4 class="card-title" id="osy-jsou-promazane-a-pohyb-je-plynuly">Osy jsou promazané a pohyb je plynulý</h4>
+<p>Suchý kluz os způsobuje nerovnoměrný pohyb a ghosting. Pravidelně promazávejte lineární tyče strojním olejem, trapézový šroub Z tukem. Detailně v <a href="11_3D_udrzba.html">kap. 11 Údržba</a>.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW8</span>
+<div>
+<h4 class="card-title" id="remeny-jsou-spravne-napnute">Řemeny jsou správně napnuté</h4>
+<p>Povolený řemen způsobuje ghosting (vlnky na stěnách) a nepřesné rozměry. Test: přiložte prst k řemenu a pinknete — má znít jako nízká basová nota, ne prázdné plácaní. Kobra X: šrouby napínání na ose X a Y.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">HW9</span>
+<div>
+<h4 class="card-title" id="okoli-tiskarny-je-volne">Okolí tiskárny je volné</h4>
+<p>Podložka se pohybuje až 26 cm dopředu. Odstraňte předměty z dosahu. Pro ABS/ASA: uzavřete enclosure (pokud máte) a zavřete okna — průvan způsobuje praskání vrstev.</p>
+</div>
+</div>
+</div>
 
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>
-          <strong>Kde koupit:</strong> PVA tyčinka Kores — běžně v papírnictvích a supermarketech. Magigoo Original a Magigoo PA — <a href="https://www.magigoo.com" target="_blank">magigoo.com</a>, na3d.cz, materialpro3d.cz, filament-pm.cz. Vždy zkontrolujte, že kupujete správnou variantu (Original / PA / ABS…).
-        </div>
-      </div>
-    </div>
+<a class="card" href="00_3D_index.html#ostatni_prilohy">
+<span aria-hidden="true" class="card-icon">📋</span>
+<h4 id="checklist-pred-tiskem" class="card-title">→ Checklist před tiskem</h4>
+<p>Jednostránkový přehled všech kroků — připravte si ho vedle tiskárny · Dostupné v Ostatní přílohy</p>
+</a>
+</div>
 
-    <!-- ─── HW: TISKÁRNA ─── -->
-    <div class="section" id="hw-priprava-tiskarna">
-      <div class="section-header"><h2>HW příprava — tiskárna</h2></div>
+<div class="divider">ČÁST B · Tisk samotný</div>
+<p><small>Příprava je hotová — spouštíme tisk. Tato část popisuje co sledovat, jak reagovat na problémy za chodu a jak správně vyjmout hotový model.</small></p>
 
-      <div class="card-stack">
-        <div class="card" id="spravna-tryska-prumer-a-material">
-          <span class="card-num card-num--accent">HW1</span>
-          <div>
-            <h4>Správná tryska — průměr a materiál</h4>
-            <p>Zkontrolujte, že průměr trysky v sliceru odpovídá skutečně osazené trysce (standard Kobra X = <strong>0,4 mm hardened steel</strong> — tvrzená ocel z výroby). Výměna trysky je rychlá díky Quick-Release systému. Více: <a href="02_3D_tiskarna.html">kap. 02 Tiskárna</a>.</p>
-          </div>
-        </div>
-        <div class="card" id="tryska-cista-purge-a-kontrola-prutoku">
-          <span class="card-num card-num--accent">HW2</span>
-          <div>
-            <h4>Tryska čistá — purge a kontrola průtoku</h4>
-            <p>Po změně materiálu spusťte purge dokud nevychází čistý plast. <strong>Příznak ucpané trysky:</strong> filament se nepodává, tisk je slabý nebo přerušovaný, extruder kliká. Rychlé řešení — <strong>Cold Pull:</strong> zahřejte trysku na 200 °C, zaveďte filament, ochlaďte na 90 °C a filament prudce vytáhněte — vytáhne špunt znečistění s sebou. Opakujte 2–3×. Detailní postup: <a href="13_3D_troubleshooting.html">kap. 13 Troubleshooting</a>.</p>
-          </div>
-        </div>
-        <div class="card" id="filament-spravne-zaveden-teflonove-trubice-14">
-          <span class="card-num card-num--accent">HW3</span>
-          <div>
-            <h4>Filament správně zaveden — teflonové trubice 1–4</h4>
-            <p>Zkontrolujte, že filament je zasunut až do extruderu a správně prochází teflonovou trubicí. Kobra X: každá trubice musí být v správně číslovaném portu. Po zavedení tiskárna pípne a zobrazí typ materiálu.</p>
-          </div>
-        </div>
-        <div class="card" id="kontrola-dostatku-filamentu-na-civce">
-          <span class="card-num card-num--accent">HW4</span>
-          <div>
-            <h4>Kontrola dostatku filamentu na cívce</h4>
-            <p>Odhadněte spotřebu ze sliceru a zkontrolujte zbývající množství. Pokud filament nestačí, nachystejte záložní cívku stejného materiálu a barvy — Kobra X podporuje automatický Filament Backup (viz sekce výše).</p>
-          </div>
-        </div>
-        <div class="card" id="suchy-filament-ne-vlhky">
-          <span class="card-num card-num--accent">HW5</span>
-          <div>
-            <h4>Suchý filament — ne vlhký</h4>
-            <p>Vlhký filament prská, tvoří bubliny a špatně přilne. Pokud cívka leží déle než týden na otevřeném vzduchu, před tiskem sušte. PLA 45–55 °C / 4–6 h, PETG 65 °C / 6–8 h, Nylon 80 °C / 12 h. Více: <a href="08a_3D_filamenty.html">kap. 08 Filamenty</a>.</p>
-          </div>
-        </div>
-        <div class="card" id="tiskarna-je-cista-purge-wiper-bez-zbytku">
-          <span class="card-num card-num--accent">HW6</span>
-          <div>
-            <h4>Tiskárna je čistá — Purge Wiper bez zbytků</h4>
-            <p>Zkontrolujte podložku a okolí trysky. Zbytky plastu kolem trysky spadnou do tisku a způsobí defekty. <strong>Purge Wiper</strong> (silikonová stěrka vlevo na rámu) — otřete jej vlhkým hadříkem nebo párátkem pokud je pokrytý ztuhlým plastem. Opotřebovaný nebo zdeformovaný Wiper vyměňte (náhradní díl).</p>
-          </div>
-        </div>
-        <div class="card" id="osy-jsou-promazane-a-pohyb-je-plynuly">
-          <span class="card-num card-num--accent">HW7</span>
-          <div>
-            <h4>Osy jsou promazané a pohyb je plynulý</h4>
-            <p>Suchý kluz os způsobuje nerovnoměrný pohyb a ghosting. Pravidelně promazávejte lineární tyče strojním olejem, trapézový šroub Z tukem. Detailně v <a href="11_3D_udrzba.html">kap. 11 Údržba</a>.</p>
-          </div>
-        </div>
-        <div class="card" id="remeny-jsou-spravne-napnute">
-          <span class="card-num card-num--accent">HW8</span>
-          <div>
-            <h4>Řemeny jsou správně napnuté</h4>
-            <p>Povolený řemen způsobuje ghosting (vlnky na stěnách) a nepřesné rozměry. Test: přiložte prst k řemenu a pinknete — má znít jako nízká basová nota, ne prázdné plácaní. Kobra X: šrouby napínání na ose X a Y.</p>
-          </div>
-        </div>
-        <div class="card" id="okoli-tiskarny-je-volne">
-          <span class="card-num card-num--accent">HW9</span>
-          <div>
-            <h4>Okolí tiskárny je volné</h4>
-            <p>Podložka se pohybuje až 26 cm dopředu. Odstraňte předměty z dosahu. Pro ABS/ASA: uzavřete enclosure (pokud máte) a zavřete okna — průvan způsobuje praskání vrstev.</p>
-          </div>
-        </div>
-      </div>
+<div class="section">
+<h2 id="zapnuti-a-inicializace-kobry-x">Zapnutí a inicializace Kobry X</h2>
+<p>Při prvním zapnutí tiskárna provede průvodce nastavením (jazyk, Wi-Fi, spárování s aplikací). Při každém dalším zapnutí proběhne pouze rychlá samokontrola a auto-leveling.</p>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Homing (reset na nulu)</span>
+<div class="step-text"><p>Tiskárna najede do výchozí pozice na všech osách. Trvá 30–60 sekund.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Auto-Level (automatické vyrovnání podložky)</span>
+<div class="step-text"><p>Senzor změří vzdálenost trysky od podložky v síti bodů a uloží kompenzační mapu. Proběhne automaticky před každým tiskem — neřeší se ručně.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Zahřátí trysky a podložky</span>
+<div class="step-text"><p>Tiskárna zahřeje trysku a podložku na nastavené teploty. PLA: čekejte cca 2–3 minuty. ABS: 5–8 minut.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Purge (čistění trysky)</span>
+<div class="step-text"><p>Tiskárna najede k Purge Wiperu a vytlačí malé množství plastu pro pročistění trysky. Normální chování — nevyzvedávejte plast ihned.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>▶</span></span>
+<span class="step-title">Tisk spuštěn — první vrstva</span>
+<div class="step-text"><p>Tiskárna přejede na podložku a začne tisknout. Zůstaňte u tiskárny po celou první vrstvu.</p></div>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>KOBRA X — auto-leveling při každém tisku:</strong> Senzor před tiskem vždy automaticky zmapuje podložku. Nemusíte nic nastavovat ručně — systém kompenzuje prohnutí a teplotní roztažnost rámu. Pokud auto-leveling selže nebo oznámí chybu, zkontrolujte čistotu senzoru a podložky.</div></div>
+</div>
 
-      <!-- ODKAZ NA CHECKLIST -->
-      <a href="00_3D_index.html#ostatni_prilohy" class="card card-accent">
-        <div class="card-icon">📋</div>
-        <h4>→ Checklist před tiskem</h4>
-        <p>Jednostránkový přehled všech kroků — připravte si ho vedle tiskárny · Dostupné v Ostatní přílohy</p>
-      </a>
-    </div>
+<div class="section">
+<h2 id="sledovani-prvni-vrstvy">Sledování první vrstvy</h2>
+<p>První vrstva je klíčová — zůstaňte u tiskárny celé 2–5 minut které trvá. Pokud první vrstva vypadá dobře, zbytek tisku obvykle proběhne v pořádku.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Pravidlo 80 %:</strong> Správná první vrstva = 80 % úspěchu celého tisku. Linky by měly být mírně zploštělé, rovnoměrné a pevně přilepené k podložce.</div></div>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="callout callout-success" id="idealni-prvni-vrstva"><span aria-hidden="true" class="callout-icon">✅</span><div class="callout-body"><span class="callout-title">Ideální první vrstva</span><p>Linky zploštělé, navzájem propojené. Povrch rovnoměrný, bez mezer ani přebytku materiálu.</p></div></div>
+<div class="callout callout-danger" id="tryska-prilis-nizko"><span aria-hidden="true" class="callout-icon">❌</span><div class="callout-body"><span class="callout-title">Tryska příliš nízko</span><p>Plast se hromadí, tryska škrábe. Zvyšte Z-Offset (tryska výš) po kroku 0,05 mm.</p></div></div>
+<div class="callout callout-danger" id="tryska-prilis-vysoko"><span aria-hidden="true" class="callout-icon">❌</span><div class="callout-body"><span class="callout-title">Tryska příliš vysoko</span><p>Kulaté linky, nedrží. Model se odlepí. Snižte Z-Offset (tryska níž).</p></div></div>
+<div class="callout callout-warning" id="nerovnomerna-vrstva"><span aria-hidden="true" class="callout-icon">⚠️</span><div class="callout-body"><span class="callout-title">Nerovnoměrná vrstva</span><p>OK na jedné straně, špatně na druhé. Znečistěná podložka nebo problém s auto-levelingem.</p></div></div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body">
+<strong>Z-Offset za chodu — kde ho najít na Kobře X:</strong> Během tisku první vrstvy klepněte na displej → <strong>Tune → Z-Offset</strong>. Typické hodnoty jsou v rozsahu –2 až +2 mm. <strong>Záporná hodnota</strong> = tryska blíž k podložce (linky zploštělejší). <strong>Kladná hodnota</strong> = tryska dál (linky kulatější). Upravujte po <strong>0,05 mm</strong> a počkejte 2–3 linky na výsledek. Hodnotu si zapište — příště víte kde začít.
+        </div></div>
+</div>
 
-    <!-- ═══════════════════════════════════════════════════
-         ČÁST B — TISK SAMOTNÝ
-    ════════════════════════════════════════════════════ -->
-    <div class="part-divider">
-      <span class="tuf-badge">ČÁST B</span>
-      <span class="part-title">Tisk <span>samotný</span></span>
-      <div class="part-line"></div>
-    </div>
+<div class="section">
+<h2 id="behem-tisku-co-sledovat">Během tisku — co sledovat</h2>
+<div class="card-stack">
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">→</span>
+<div>
+<h4 class="card-title" id="model-drzi-na-podlozce-zadny-warping">Model drží na podložce — žádný warping</h4>
+<p>Rohy se nezvedají. Pokud začnou odlepovat — zastavte tisk, přidejte Brim nebo adhesivum a zkuste znovu.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">→</span>
+<div>
+<h4 class="card-title" id="kontinualni-prutok-zadne-mezery-ve-stenach">Kontinuální průtok — žádné mezery ve stěnách</h4>
+<p>Z trysky vytéká rovnoměrná linie plastu. Přerušení = ucpaná tryska nebo problém s podáváním filamentu.</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">→</span>
+<div>
+<h4 class="card-title" id="zadne-neobvykle-zvuky">Žádné neobvyklé zvuky</h4>
+<p>Normální: klikání, šumění, vrčení. Neobvyklé: hlasité praskání (vlhký filament), kovové skřípání os, opakované cvakání extruderu (grinding).</p>
+</div>
+</div>
+<div class="card card-numbered">
+<span class="card-number tag tag-accent">→</span>
+<div>
+<h4 class="card-title" id="vrstvy-rostou-rovnomerne-zadny-layer-shift">Vrstvy rostou rovnoměrně — žádný layer shift</h4>
+<p>Model roste přímo nahoru. Layer shift (posunuté vrstvy) = přeskočený krok motoru → zastavte tisk a diagnostikujte.</p>
+</div>
+</div>
+</div>
+<h3 id="vzdalene-monitorovani-pres-anycubic-app">Vzdálené monitorování přes Anycubic App</h3>
+<p>Po spárování tiskárny s Anycubic účtem (viz <a href="02_3D_tiskarna.html">kap. 02</a>) sledujte průběh tisku přes vestavěnou kameru odkudkoliv. V aplikaci vidíte živý obraz, procento dokončení a teploty. Tisk lze vzdáleně zastavit.</p>
+<div class="card-grid cards-per-row-2">
+<div class="card">
+<h4 class="card-title" id="pozastavit-pause">Pause (pozastavit)</h4>
+<p>Na displeji klepněte Pause. Tiskárna přejede stranou a čeká. Pro kontrolu modelu nebo výměnu filamentu. Pokračujte tlačítkem Resume.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="zastavit-cancel">Cancel (zastavit)</h4>
+<p>Tisk nenávratně ukončen. Tryska se vrátí do home pozice. Nikdy nevypínejte hlavním vypínačem — tryska zůstane v modelu.</p>
+</div>
+</div>
+</div>
 
-    <p class="source-note">Příprava je hotová — spouštíme tisk. Tato část popisuje co sledovat, jak reagovat na problémy za chodu a jak správně vyjmout hotový model.</p>
+<div class="section">
+<h2 id="po-tisku-vyjmuti-modelu">Po tisku — vyjmutí modelu</h2>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Počkejte na vychladnutí podložky</span>
+<div class="step-text"><p>PEI plát pustí model sám při poklesu pod ~35 °C. Uslyšíte prasknutí — model se sám odlepí. Trvá 5–15 minut. Nespěchejte.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Vyjměte magnetický plát z podložky</span>
+<div class="step-text"><p>Sundejte plát za roh — pracuje se s ním pohodlněji mimo tiskárnu.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Ohněte plát do oblouku</span>
+<div class="step-text"><p>Obě ruce, jeden roh dopředu druhý dozadu. Plát se ohne a model bezpečně odpadne. Funguje pro 95 % modelů.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Špachtle pokud model stále drží</span>
+<div class="step-text"><p>Zasuňte tenkou plastovou špachtli pod okraj a jemně páčte podél hrany. Nikdy bodově — zlomíte model nebo poškrábete PEI.</p></div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Nikdy nestrháváte model z horké podložky.</strong> Horká PEI je měkká — škrábance a odloupnutí povrchu jsou nevratné. Vždy počkejte na vychladnutí.</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Model nejde odlepit ani po vychladnutí?</strong> Dejte plát na 10 minut do mrazáku. Prudká změna teploty způsobí, že se PEI a plast smrští různou rychlostí a model se uvolní sám.</div></div>
+<h3 id="bezpecne-vypnuti-tiskarny">Bezpečné vypnutí tiskárny</h3>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>✓</span></span>
+<span class="step-title">Nechte tiskárnu dokončit cooldown</span>
+<div class="step-text"><p>Po dokončení tisku tiskárna automaticky spustí cooldown — tryska a podložka se chladí na bezpečnou teplotu. <strong>Nevypínejte tiskárnu dokud tryska neklesne pod 50 °C</strong>. Horký filament uvnitř trysky se při náhlém vypnutí může ztuhnout ve špatné poloze.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>✓</span></span>
+<span class="step-title">Vypněte hlavním vypínačem</span>
+<div class="step-text"><p>Až po vychladnutí vypněte tiskárnu kolébkovým vypínačem na zadní straně základny. Nikdy nevytrhávejte kabel — firmware ukládá data o kalibraci při správném vypnutí.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>✓</span></span>
+<span class="step-title">Uložte filament</span>
+<div class="step-text"><p>Pokud netisknete další den — stáhněte cívky do sáčku se silikagelem, zejména PETG, Nylon a TPU. Vlhký filament příště prská a tvoří bubliny.</p></div>
+</div>
+</div>
+</div>
 
-    <!-- ─── INICIALIZACE ─── -->
-    <div class="section" id="zapnuti-a-inicializace-kobry-x">
-      <div class="section-header"><h2>Zapnutí a inicializace Kobry X</h2></div>
-      <p>Při prvním zapnutí tiskárna provede průvodce nastavením (jazyk, Wi-Fi, spárování s aplikací). Při každém dalším zapnutí proběhne pouze rychlá samokontrola a auto-leveling.</p>
+<div class="section">
+<h2 id="upravy-a-dokoncovani-vytisku">Úpravy a dokončování výtisků</h2>
+<p>Tisk je konec technické části — ale začátek té řemeslné. Každý materiál umožňuje jiné úpravy: od rychlého odhranění po profesionální chemický smoothing. Přehled co jde udělat a s čím.</p>
+<div class="card-grid cards-per-row-2">
+<div class="card">
+<h4 class="card-title" id="odhraneni-a-zakladni-cisteni">✂️ Odhranění a základní čištění</h4>
+<p>Nejčastější operace — odstranění Elephant's Foot (sloní patka na spodní vrstvě), otřepů na hranách a zbytků supportů.<br/><br/>
+<strong>Nástroje:</strong> Zahnutý deburring knife (odhranovací nůž) — jediný správný nástroj pro čisté hrany. Skalpel nebo žiletka pro jemné detaily. Pinzeta a boční kleště pro supporty.<br/><br/>
+<strong>Funguje u:</strong> PLA, PLA+, PETG, ABS, ASA, HIPS, TPU — prakticky vše. U flexibilních materiálů (TPU) spíše kleště, nůž klouže.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="brouseni-kdy-a-jak">🪄 Broušení — kdy a jak</h4>
+<p>Broušení funguje skvěle pro přípravu povrchu před lakováním nebo pro odstraňování viditelných vrstev.<br/><br/>
+<strong>Postup:</strong> Začněte hrubým papírem (120–180), přejděte na jemnější (320–600), finální lesk 1000–2000 se sekaným brusným papírem nebo houbičkou.<br/><br/>
+<strong>Funguje u:</strong> PLA, PLA+, ABS, ASA, HIPS, PC — materiály které jsou tvrdé a nemazavé.<br/><br/>
+<strong>Nefunguje u:</strong> PETG — maže se místo broušení, tvoří plastické vlákno. TPU a flexi materiály — deformují se pod tlakem.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="aceton-smoothing-abs-a-asa">🧪 Aceton smoothing — ABS a ASA</h4>
+<p>Aceton rozpouští ABS a ASA povrch na molekulární úrovni — vrstvy se "slijí" dohromady a vznikne hladký lesklý povrch bez viditelných vrstev.<br/><br/>
+<strong>Metoda 1 — tampon:</strong> Vatový tampon namočený v acetonu, opatrně přejíždět po povrchu. Rychlé, ale nerovnoměrné.<br/><br/>
+<strong>Metoda 2 — parní komora:</strong> Model zavřete do nádoby s malým množstvím acetonu (nevylitým) na dno, model nestojí v acetonu. Páry rovnoměrně obklopí model 15–30 min. Profesionální výsledek.<br/><br/>
+<strong>⚠ Bezpečnost:</strong> Aceton je velmi hořlavý. Pracujte venku nebo u otevřeného okna, daleko od ohně. Nikdy v uzavřené místnosti.<br/><br/>
+<strong>Nefunguje u:</strong> PLA, PETG, TPU, Nylon — aceton tyto materiály nerozpouští.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="opaleni-odstraneni-pavucin">🔥 Opálení — odstranění stringing (nitkování)</h4>
+<p>Rychlý průchod plamenem nad povrchem spálí tenké nitky po stringing (nitkování) bez poškození modelu.<br/><br/>
+<strong>Nástroj:</strong> Malý kuchyňský nebo zlatnický hořák (butanový nebo propanový). Zapalovač pro jemné detaily.<br/><br/>
+<strong>Technika:</strong> Rychlý pohyb — nikdy nezastavovat, plamen nesmí být na jednom místě déle než 0,5 sekundy.<br/><br/>
+<strong>Funguje u:</strong> PLA, PLA+, PETG, ABS — pro odstranění nitek po tisku. Nepoužívat pro "vyhlazení vrstev" — to nefunguje a model poškodí.<br/><br/>
+<strong>Nefunguje u:</strong> TPU, flexi materiály — vzplanou nebo deformují.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="annealing-tepelna-uprava-pla-ht">🌡 Annealing — tepelná úprava PLA HT</h4>
+<p>Vyžíhání v troubě zvýší tepelnou odolnost PLA HT z ~60 °C na až 150 °C. Zároveň zlepší mechanické vlastnosti — díl se "zkrystalizuje" a zpevní.<br/><br/>
+<strong>Postup:</strong> Vložte model na kovový tácek do studené trouby. Zahřejte na 90–110 °C. Nechte 30–60 minut. Nechte volně vychladnout v troubě — nevytahujte hned.<br/><br/>
+<strong>Pozor:</strong> Při annealingu dochází k mírnému smrštění ~0,5 %. Pokud záleží na přesných rozměrech, navrhněte model s tolerancí. Model musí být položen na rovné podložce — jinak se deformuje.<br/><br/>
+<strong>Funguje u:</strong> PLA HT (Polymaker), některé verze PLA+. Standardní PLA annealing nepomůže — deformuje se.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="lakovani-a-povrchova-uprava">🎨 Lakování a povrchová úprava</h4>
+<p>Lakování skryje vrstvy, chrání povrch a dodá profesionální vzhled.<br/><br/>
+<strong>Příprava:</strong> Obruste povrch (PLA/ABS), nebo naneste tmelicí primer (filler primer ve spreji) který vyplní mezery mezi vrstvami. Před lakováním vždy vybruste základní vrstvu primeru.<br/><br/>
+<strong>Barvy:</strong> Akrylátové spreje fungují na všechny materiály. Nitrocelulózové barvy (NC) fungují na PLA/ABS, ale mohou napadat PETG a TPU.<br/><br/>
+<strong>Tip:</strong> Pro figurky — akrylové modelářské barvy štětcem (Citadel, Vallejo). Pro funkční díly — dvousložkový lak pro ochranu před vlhkostí a otěrem.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="lepeni-a-spojovani-dilu">🔩 Lepení a spojování dílů</h4>
+<p>Velké modely se tisknou po částech a lepí — nebo se opravují praskliny.<br/><br/>
+<strong>CA lepidlo (vteřinové):</strong> Funguje na PLA, ABS, PETG. Rychlé, pevné. Doplnit primerem (aktivátorem) pro ještě pevnější spoj.<br/><br/>
+<strong>Epoxid (dvousložkový):</strong> Nejpevnější spoj, vyplní mezery. Nutná přesná příprava. Pro mechanicky namáhané spoje.<br/><br/>
+<strong>Aceton (ABS/ASA):</strong> Roztokové svaření — nanést štětcem na obě plochy, přitlačit. Chemický spoj pevnější než CA lepidlo.<br/><br/>
+<strong>Tavná pistole:</strong> Jen pro nenamáhané spoje a dočasné fixace — nízká pevnost.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="vkladani-zavitovych-vlozek">🏗 Vkládání závitových vložek</h4>
+<p>Kovové heat-set inserts (závitové vložky) se tavnou pájkou nebo speciálním hrotem zapraví do předem vytisknutého otvoru. Vznikne pevný kovový závit ve plastovém díle — mnohem odolnější než plastový závit.<br/><br/>
+<strong>Postup:</strong> Otvor v modelu vytiskněte o 0,3–0,5 mm menší než vnější průměr vložky. Zahřejte hrot pájky. Přiložte vložku na otvor a rovnoměrným tlakem zatlačte do plastiku.<br/><br/>
+<strong>Funguje u:</strong> PLA, PLA+, PETG, ABS — všechny termoplasty. Doporučeno pro díly kde budete šrouby opakovaně utahovat.</p>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">Detailní postupy broušení, smoothingu, lakování a aceton vaporu najdete v <a href="07_3D_post_processing.html">kapitole 07 — Post-processing</a>.</div></div>
+</div>
 
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Homing (reset na nulu)</strong><p>Tiskárna najede do výchozí pozice na všech osách. Trvá 30–60 sekund.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Auto-Level (automatické vyrovnání podložky)</strong><p>Senzor změří vzdálenost trysky od podložky v síti bodů a uloží kompenzační mapu. Proběhne automaticky před každým tiskem — neřeší se ručně.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Zahřátí trysky a podložky</strong><p>Tiskárna zahřeje trysku a podložku na nastavené teploty. PLA: čekejte cca 2–3 minuty. ABS: 5–8 minut.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">4</div>
-          <div class="step-content"><strong>Purge (čistění trysky)</strong><p>Tiskárna najede k Purge Wiperu a vytlačí malé množství plastu pro pročistění trysky. Normální chování — nevyzvedávejte plast ihned.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">▶</div>
-          <div class="step-content"><strong>Tisk spuštěn — první vrstva</strong><p>Tiskárna přejede na podložku a začne tisknout. Zůstaňte u tiskárny po celou první vrstvu.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>KOBRA X — auto-leveling při každém tisku:</strong> Senzor před tiskem vždy automaticky zmapuje podložku. Nemusíte nic nastavovat ručně — systém kompenzuje prohnutí a teplotní roztažnost rámu. Pokud auto-leveling selže nebo oznámí chybu, zkontrolujte čistotu senzoru a podložky.</div>
-      </div>
-    </div>
-
-    <!-- ─── PRVNÍ VRSTVA ─── -->
-    <div class="section" id="sledovani-prvni-vrstvy">
-      <div class="section-header"><h2>Sledování první vrstvy</h2></div>
-      <p>První vrstva je klíčová — zůstaňte u tiskárny celé 2–5 minut které trvá. Pokud první vrstva vypadá dobře, zbytek tisku obvykle proběhne v pořádku.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Pravidlo 80 %:</strong> Správná první vrstva = 80 % úspěchu celého tisku. Linky by měly být mírně zploštělé, rovnoměrné a pevně přilepené k podložce.</div>
-      </div>
-
-      <div class="card-grid cols-narrow">
-        <div class="card card--ok" id="idealni-prvni-vrstva">
-          <div class="card-icon">✅</div>
-          <h4>Ideální první vrstva</h4>
-          <p>Linky zploštělé, navzájem propojené. Povrch rovnoměrný, bez mezer ani přebytku materiálu.</p>
-        </div>
-        <div class="card card--bad" id="tryska-prilis-nizko">
-          <div class="card-icon">❌</div>
-          <h4>Tryska příliš nízko</h4>
-          <p>Plast se hromadí, tryska škrábe. Zvyšte Z-Offset (tryska výš) po kroku 0,05 mm.</p>
-        </div>
-        <div class="card card--bad" id="tryska-prilis-vysoko">
-          <div class="card-icon">❌</div>
-          <h4>Tryska příliš vysoko</h4>
-          <p>Kulaté linky, nedrží. Model se odlepí. Snižte Z-Offset (tryska níž).</p>
-        </div>
-        <div class="card card--warn" id="nerovnomerna-vrstva">
-          <div class="card-icon">⚠️</div>
-          <h4>Nerovnoměrná vrstva</h4>
-          <p>OK na jedné straně, špatně na druhé. Znečistěná podložka nebo problém s auto-levelingem.</p>
-        </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div>
-          <strong>Z-Offset za chodu — kde ho najít na Kobře X:</strong> Během tisku první vrstvy klepněte na displej → <strong>Tune → Z-Offset</strong>. Typické hodnoty jsou v rozsahu –2 až +2 mm. <strong>Záporná hodnota</strong> = tryska blíž k podložce (linky zploštělejší). <strong>Kladná hodnota</strong> = tryska dál (linky kulatější). Upravujte po <strong>0,05 mm</strong> a počkejte 2–3 linky na výsledek. Hodnotu si zapište — příště víte kde začít.
-        </div>
-      </div>
-    </div>
-
-    <!-- ─── BĚHEM TISKU ─── -->
-    <div class="section" id="behem-tisku-co-sledovat">
-      <div class="section-header"><h2>Během tisku — co sledovat</h2></div>
-
-      <div class="card-stack">
-        <div class="card" id="model-drzi-na-podlozce-zadny-warping">
-          <span class="card-num card-num--accent">→</span>
-          <div>
-            <h4>Model drží na podložce — žádný warping</h4>
-            <p>Rohy se nezvedají. Pokud začnou odlepovat — zastavte tisk, přidejte Brim nebo adhesivum a zkuste znovu.</p>
-          </div>
-        </div>
-        <div class="card" id="kontinualni-prutok-zadne-mezery-ve-stenach">
-          <span class="card-num card-num--accent">→</span>
-          <div>
-            <h4>Kontinuální průtok — žádné mezery ve stěnách</h4>
-            <p>Z trysky vytéká rovnoměrná linie plastu. Přerušení = ucpaná tryska nebo problém s podáváním filamentu.</p>
-          </div>
-        </div>
-        <div class="card" id="zadne-neobvykle-zvuky">
-          <span class="card-num card-num--accent">→</span>
-          <div>
-            <h4>Žádné neobvyklé zvuky</h4>
-            <p>Normální: klikání, šumění, vrčení. Neobvyklé: hlasité praskání (vlhký filament), kovové skřípání os, opakované cvakání extruderu (grinding).</p>
-          </div>
-        </div>
-        <div class="card" id="vrstvy-rostou-rovnomerne-zadny-layer-shift">
-          <span class="card-num card-num--accent">→</span>
-          <div>
-            <h4>Vrstvy rostou rovnoměrně — žádný layer shift</h4>
-            <p>Model roste přímo nahoru. Posunuté vrstvy (layer shift) = přeskočený krok motoru → zastavte tisk a diagnostikujte.</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 id="vzdalene-monitorovani-pres-anycubic-app">Vzdálené monitorování přes Anycubic App</h3>
-      <p>Po spárování tiskárny s Anycubic účtem (viz <a href="02_3D_tiskarna.html">kap. 02</a>) sledujte průběh tisku přes vestavěnou kameru odkudkoliv. V aplikaci vidíte živý obraz, procento dokončení a teploty. Tisk lze vzdáleně zastavit.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="pozastavit-pause">
-          <h4>Pause (pozastavit)</h4>
-          <p>Na displeji klepněte Pause. Tiskárna přejede stranou a čeká. Pro kontrolu modelu nebo výměnu filamentu. Pokračujte tlačítkem Resume.</p>
-        </div>
-        <div class="card" id="zastavit-cancel">
-          <h4>Cancel (zastavit)</h4>
-          <p>Tisk nenávratně ukončen. Tryska se vrátí do home pozice. Nikdy nevypínejte hlavním vypínačem — tryska zůstane v modelu.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- ─── PO TISKU ─── -->
-    <div class="section" id="po-tisku-vyjmuti-modelu">
-      <div class="section-header"><h2>Po tisku — vyjmutí modelu</h2></div>
-
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Počkejte na vychladnutí podložky</strong><p>PEI plát pustí model sám při poklesu pod ~35 °C. Uslyšíte prasknutí — model se sám odlepí. Trvá 5–15 minut. Nespěchejte.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Vyjměte magnetický plát z podložky</strong><p>Sundejte plát za roh — pracuje se s ním pohodlněji mimo tiskárnu.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Ohněte plát do oblouku</strong><p>Obě ruce, jeden roh dopředu druhý dozadu. Plát se ohne a model bezpečně odpadne. Funguje pro 95 % modelů.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">4</div>
-          <div class="step-content"><strong>Špachtle pokud model stále drží</strong><p>Zasuňte tenkou plastovou špachtli pod okraj a jemně páčte podél hrany. Nikdy bodově — zlomíte model nebo poškrábete PEI.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Nikdy nestrháváte model z horké podložky.</strong> Horká PEI je měkká — škrábance a odloupnutí povrchu jsou nevratné. Vždy počkejte na vychladnutí.</div>
-      </div>
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Model nejde odlepit ani po vychladnutí?</strong> Dejte plát na 10 minut do mrazáku. Prudká změna teploty způsobí, že se PEI a plast smrští různou rychlostí a model se uvolní sám.</div>
-      </div>
-
-      <h3 id="bezpecne-vypnuti-tiskarny">Bezpečné vypnutí tiskárny</h3>
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">✓</div>
-          <div class="step-content"><strong>Nechte tiskárnu dokončit cooldown</strong><p>Po dokončení tisku tiskárna automaticky spustí cooldown — tryska a podložka se chladí na bezpečnou teplotu. <strong>Nevypínejte tiskárnu dokud tryska neklesne pod 50 °C</strong>. Horký filament uvnitř trysky se při náhlém vypnutí může ztuhnout ve špatné poloze.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">✓</div>
-          <div class="step-content"><strong>Vypněte hlavním vypínačem</strong><p>Až po vychladnutí vypněte tiskárnu kolébkovým vypínačem na zadní straně základny. Nikdy nevytrhávejte kabel — firmware ukládá data o kalibraci při správném vypnutí.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">✓</div>
-          <div class="step-content"><strong>Uložte filament</strong><p>Pokud netisknete další den — stáhněte cívky do sáčku se silikagelem, zejména PETG, Nylon a TPU. Vlhký filament příště prská a tvoří bubliny.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ─── ÚPRAVY VÝTISKŮ ─── -->
-    <div class="section" id="upravy-a-dokoncovani-vytisku">
-      <div class="section-header"><h2>Úpravy a dokončování výtisků</h2></div>
-      <p>Tisk je konec technické části — ale začátek té řemeslné. Každý materiál umožňuje jiné úpravy: od rychlého odhranění po profesionální chemický smoothing. Přehled co jde udělat a s čím.</p>
-
-      <div class="card-grid">
-
-        <div class="card" id="odhraneni-a-zakladni-cisteni">
-          <h4>✂️ Odhranění a základní čištění</h4>
-          <p>Nejčastější operace — odstranění prvníliné "slon" spodní vrstvy (Elephant's Foot), otřepů na hranách a zbytků supportů.<br><br>
-          <strong>Nástroje:</strong> Zahnutý odhranovací nůž (deburring knife) — jediný správný nástroj pro čisté hrany. Skalpel nebo žiletka pro jemné detaily. Pinzeta a boční kleště pro supporty.<br><br>
-          <strong>Funguje u:</strong> PLA, PLA+, PETG, ABS, ASA, HIPS, TPU — prakticky vše. U flexibilních materiálů (TPU) spíše kleště, nůž klouže.</p>
-        </div>
-
-        <div class="card" id="brouseni-kdy-a-jak">
-          <h4>🪄 Broušení — kdy a jak</h4>
-          <p>Broušení funguje skvěle pro přípravu povrchu před lakováním nebo pro odstraňování viditelných vrstev.<br><br>
-          <strong>Postup:</strong> Začněte hrubým papírem (120–180), přejděte na jemnější (320–600), finální lesk 1000–2000 se sekaným brousícím papírem nebo houbičkou.<br><br>
-          <strong>Funguje u:</strong> PLA, PLA+, ABS, ASA, HIPS, PC — materiály které jsou tvrdé a nemazavé.<br><br>
-          <strong>Nefunguje u:</strong> PETG — maže se místo broušení, tvoří plastické vlákno. TPU a flexi materiály — deformují se pod tlakem.</p>
-        </div>
-
-        <div class="card" id="aceton-smoothing-abs-a-asa">
-          <h4>🧪 Acetón smoothing — ABS a ASA</h4>
-          <p>Acetón rozpouští ABS a ASA povrch na molekulární úrovni — vrstvy se "slijí" dohromady a vznikne hladký lesklý povrch bez viditelných vrstev.<br><br>
-          <strong>Metoda 1 — tampon:</strong> Vatový tampon namočený v acetónu, opatrně přejíždět po povrchu. Rychlé, ale nerovnoměrné.<br><br>
-          <strong>Metoda 2 — parní komora:</strong> Model zavřete do nádoby s malým množstvím acetónu (nevylitým) na dno, model nestojí v acetónu. Páry rovnoměrně obklopí model 15–30 min. Profesionální výsledek.<br><br>
-          <strong>⚠ Bezpečnost:</strong> Acetón je velmi hořlavý. Pracujte venku nebo u otevřeného okna, daleko od ohně. Nikdy v uzavřené místnosti.<br><br>
-          <strong>Nefunguje u:</strong> PLA, PETG, TPU, Nylon — acetón tyto materiály nerozpouští.</p>
-        </div>
-
-        <div class="card" id="opaleni-odstraneni-pavucin">
-          <h4>🔥 Opálení — odstranění pavučin</h4>
-          <p>Rychlý průchod plamenem nad povrchem spálí tenké stringing pavučiny bez poškození modelu.<br><br>
-          <strong>Nástroj:</strong> Malý kuchyňský nebo zlatnický hořák (butanový nebo propanový). Zapalovač pro jemné detaily.<br><br>
-          <strong>Technika:</strong> Rychlý pohyb — nikdy nezastavovat, plamen nesmí být na jednom místě déle než 0,5 sekundy.<br><br>
-          <strong>Funguje u:</strong> PLA, PLA+, PETG, ABS — pro odstranění pavučin po tisku. Nepoužívat pro "vyhlazení vrstev" — to nefunguje a model poškodí.<br><br>
-          <strong>Nefunguje u:</strong> TPU, flexi materiály — vzplanou nebo deformují.</p>
-        </div>
-
-        <div class="card" id="annealing-tepelna-uprava-pla-ht">
-          <h4>🌡 Annealing — tepelná úprava PLA HT</h4>
-          <p>Vyžíhání v troubě zvýší tepelnou odolnost PLA HT z ~60 °C na až 150 °C. Zároveň zlepší mechanické vlastnosti — díl se "zkrystalizuje" a zpevní.<br><br>
-          <strong>Postup:</strong> Vložte model na kovový tácek do studené trouby. Zahřejte na 90–110 °C. Nechte 30–60 minut. Nechte volně vychladnout v troubě — nevytahujte hned.<br><br>
-          <strong>Pozor:</strong> Při annealingu dochází k mírnému smrštění ~0,5 %. Pokud záleží na přesných rozměrech, navrhněte model s tolerancí. Model musí být položen na rovné podložce — jinak se deformuje.<br><br>
-          <strong>Funguje u:</strong> PLA HT (Polymaker), některé verze PLA+. Standardní PLA annealing nepomůže — deformuje se.</p>
-        </div>
-
-        <div class="card" id="lakovani-a-povrchova-uprava">
-          <h4>🎨 Lakování a povrchová úprava</h4>
-          <p>Lakování skryje vrstvy, chrání povrch a dodá profesionální vzhled.<br><br>
-          <strong>Příprava:</strong> Obruste povrch (PLA/ABS), nebo naneste tmelicí primer (filler primer ve spreji) který vyplní mezery mezi vrstvami. Před lakováním vždy vybruste základní vrstvu primeru.<br><br>
-          <strong>Barvy:</strong> Akrylátové spreje fungují na všechny materiály. Nitrocelulózové barvy (NC) fungují na PLA/ABS, ale mohou napadat PETG a TPU.<br><br>
-          <strong>Tip:</strong> Pro figurky — akrylové modelářské barvy štětcem (Citadel, Vallejo). Pro funkční díly — dvousložkový lak pro ochranu před vlhkostí a otěrem.</p>
-        </div>
-
-        <div class="card" id="lepeni-a-spojovani-dilu">
-          <h4>🔩 Lepení a spojování dílů</h4>
-          <p>Velké modely se tisknou po částech a lepí — nebo se opravují praskliny.<br><br>
-          <strong>CA lepidlo (vteřinové):</strong> Funguje na PLA, ABS, PETG. Rychlé, pevné. Doplnit primerem (aktivátorem) pro ještě pevnější spoj.<br><br>
-          <strong>Epoxid (dvousložkový):</strong> Nejpevnější spoj, vyplní mezery. Nutná přesná příprava. Pro mechanicky namáhané spoje.<br><br>
-          <strong>Acetón (ABS/ASA):</strong> Roztokové svaření — nanést štětcem na obě plochy, přitlačit. Chemický spoj pevnější než CA lepidlo.<br><br>
-          <strong>Tavná pistole:</strong> Jen pro nenamáhané spoje a dočasné fixace — nízká pevnost.</p>
-        </div>
-
-        <div class="card" id="vkladani-zavitovych-vlozek">
-          <h4>🏗 Vkládání závitových vložek</h4>
-          <p>Kovové závitové vložky (heat-set inserts) se tavnou pájkou nebo speciálním hrotem zapraví do předem vytisknutého otvoru. Vznikne pevný kovový závit ve plastovém díle — mnohem odolnější než plastový závit.<br><br>
-          <strong>Postup:</strong> Otvor v modelu vytiskněte o 0,3–0,5 mm menší než vnější průměr vložky. Zahřejte hrot pájky. Přiložte vložku na otvor a rovnoměrným tlakem zatlačte do plastiku.<br><br>
-          <strong>Funguje u:</strong> PLA, PLA+, PETG, ABS — všechny termoplasty. Doporučeno pro díly kde budete šrouby opakovaně utahovat.</p>
-        </div>
-
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>Detailní postupy broušení, smoothingu, lakování a acetón vaporu najdete v <a href="07_3D_post_processing.html">kapitole 07 — Post-processing</a>.</div>
-      </div>
-    </div>
-
-    <!-- ─── SELHÁNÍ TISKU ─── -->
-    <div class="section" id="nejcastejsi-problemy-a-rychla-reseni">
-      <div class="section-header"><h2>Nejčastější problémy a rychlá řešení</h2></div>
-      <p>Tisk selhal nebo nevypadá dobře? Zde jsou nejčastější příčiny a okamžitá řešení. Detailní troubleshooting najdete v <a href="13_3D_troubleshooting.html">kap. 13</a>.</p>
-
-      <div class="card-grid">
-        <div class="card" id="model-se-odlepuje-warping">
-          <h4>❌ Model se odlepuje — warping</h4>
-          <p><strong>Příčina:</strong> Studená nebo mastná podložka, chybí adhesivum, průvan.<br>
-          <strong>Řešení:</strong> Otřete IPA, přidejte Brim v sliceru, naneste PVA tyčinku, zavřete okna. Pro ABS/ASA nutný enclosure.</p>
-        </div>
-        <div class="card" id="spatna-prvni-vrstva-nedrzi">
-          <h4>❌ Špatná první vrstva — nedrží</h4>
-          <p><strong>Příčina:</strong> Špatný Z-Offset — tryska příliš vysoko.<br>
-          <strong>Řešení:</strong> Za chodu upravte Z-Offset na displeji → Tune → Z-Offset, snižujte po 0,05 mm dokud linky nejsou zploštělé.</p>
-        </div>
-        <div class="card" id="pavuciny-mezi-dily-stringing">
-          <h4>❌ Pavučiny mezi díly — stringing</h4>
-          <p><strong>Příčina:</strong> Příliš vysoká teplota trysky nebo malá retrakce.<br>
-          <strong>Řešení:</strong> Snižte teplotu o 5 °C, zvyšte retrakci na 1–2 mm (Direct Drive). Zkontrolujte vlhkost filamentu.</p>
-        </div>
-        <div class="card" id="posunute-vrstvy-layer-shift">
-          <h4>❌ Posunuté vrstvy — layer shift</h4>
-          <p><strong>Příčina:</strong> Přeskočený krok motoru — povolený řemen, příliš rychlý tisk, mechanická překážka.<br>
-          <strong>Řešení:</strong> Zastavte tisk. Zkontrolujte napnutí řemenů, snižte rychlost tisku o 20 %.</p>
-        </div>
-        <div class="card" id="tiskarna-prestane-podavat-material">
-          <h4>❌ Tiskárna přestane podávat materiál</h4>
-          <p><strong>Příčina:</strong> Ucpaná tryska, vlhký filament, heat creep, grinding struny.<br>
-          <strong>Řešení:</strong> Zkontrolujte, zda struna není omletá u extruderu. Spusťte Cold Pull (studený tah) pro vyčištění trysky. Více: <a href="13_3D_troubleshooting.html">kap. 13</a>.</p>
-        </div>
-        <div class="card" id="praskly-nebo-krehky-tisk">
-          <h4>❌ Prasklý nebo křehký tisk</h4>
-          <p><strong>Příčina:</strong> Příliš nízká teplota trysky, vlhký filament, příliš rychlý tisk.<br>
-          <strong>Řešení:</strong> Zvyšte teplotu o 5–10 °C, zkontrolujte vlhkost filamentu (praskání při tisku = vlhkost), snižte rychlost.</p>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Jak zastavit tisk při selhání:</strong> Na displeji klepněte <strong>Stop / Cancel</strong> — tiskárna přejede do home pozice a bezpečně ukončí tisk. Nikdy nevypínejte hlavním vypínačem uprostřed tisku — tryska zůstane zanoření v modelu a při ochlazení může poškodit hotend nebo podložku.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+tisk+prvni+vrstva+z+offset+kalibrace+podlozka&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ YouTube: první vrstva, Z-Offset a příprava podložky</a>
-    </div>
-
-    <div id="pn"></div>
-
-  </div><!-- /wrapper -->
+<div class="section">
+<h2 id="nejcastejsi-problemy-a-rychla-reseni">Nejčastější problémy a rychlá řešení</h2>
+<p>Tisk selhal nebo nevypadá dobře? Zde jsou nejčastější příčiny a okamžitá řešení. Detailní troubleshooting najdete v <a href="13_3D_troubleshooting.html">kap. 13</a>.</p>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="model-se-odlepuje-warping">❌ Model se odlepuje — warping</h4>
+<p><strong>Příčina:</strong> Studená nebo mastná podložka, chybí adhesivum, průvan.<br/>
+<strong>Řešení:</strong> Otřete IPA, přidejte Brim v sliceru, naneste PVA tyčinku, zavřete okna. Pro ABS/ASA nutný enclosure.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="spatna-prvni-vrstva-nedrzi">❌ Špatná první vrstva — nedrží</h4>
+<p><strong>Příčina:</strong> Špatný Z-Offset — tryska příliš vysoko.<br/>
+<strong>Řešení:</strong> Za chodu upravte Z-Offset na displeji → Tune → Z-Offset, snižujte po 0,05 mm dokud linky nejsou zploštělé.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="pavuciny-mezi-dily-stringing">❌ Stringing (nitkování) mezi díly</h4>
+<p><strong>Příčina:</strong> Příliš vysoká teplota trysky nebo malá retrakce.<br/>
+<strong>Řešení:</strong> Snižte teplotu o 5 °C, zvyšte retrakci na 1–2 mm (Direct Drive). Zkontrolujte vlhkost filamentu.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="posunute-vrstvy-layer-shift">❌ Posunuté vrstvy — layer shift</h4>
+<p><strong>Příčina:</strong> Přeskočený krok motoru — povolený řemen, příliš rychlý tisk, mechanická překážka.<br/>
+<strong>Řešení:</strong> Zastavte tisk. Zkontrolujte napnutí řemenů, snižte rychlost tisku o 20 %.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="tiskarna-prestane-podavat-material">❌ Tiskárna přestane podávat materiál</h4>
+<p><strong>Příčina:</strong> Ucpaná tryska, vlhký filament, heat creep, grinding struny.<br/>
+<strong>Řešení:</strong> Zkontrolujte, zda struna není omletá u extruderu. Spusťte Cold Pull (studený tah) pro vyčištění trysky. Více: <a href="13_3D_troubleshooting.html">kap. 13</a>.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="praskly-nebo-krehky-tisk">❌ Prasklý nebo křehký tisk</h4>
+<p><strong>Příčina:</strong> Příliš nízká teplota trysky, vlhký filament, příliš rychlý tisk.<br/>
+<strong>Řešení:</strong> Zvyšte teplotu o 5–10 °C, zkontrolujte vlhkost filamentu (praskání při tisku = vlhkost), snižte rychlost.</p>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Jak zastavit tisk při selhání:</strong> Na displeji klepněte <strong>Stop / Cancel</strong> — tiskárna přejede do home pozice a bezpečně ukončí tisk. Nikdy nevypínejte hlavním vypínačem uprostřed tisku — tryska zůstane zanoření v modelu a při ochlazení může poškodit hotend nebo podložku.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+tisk+prvni+vrstva+z+offset+kalibrace+podlozka&amp;hl=cs" rel="noopener" target="_blank">YouTube: první vrstva, Z-Offset a příprava podložky</a>
+</div>
+<div id="sidebar-pager"></div>
 </main>
-
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

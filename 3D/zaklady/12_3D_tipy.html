@@ -1,607 +1,445 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>12 Tipy & triky — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="12">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "1-kalibracni-vytisky",
-      "num": "12.01",
-      "name": "Kalibrační výtisky"
-    },
-    {
-      "id": "2-triky-pro-lepsi-vytisky",
-      "num": "12.02",
-      "name": "Triky pro lepší výtisky"
-    },
-    {
-      "id": "3-komunity-a-kde-hledat-pomoc",
-      "num": "12.03",
-      "name": "Komunity a kde hledat pomoc"
-    },
-    {
-      "id": "4-doporucene-youtube-kanaly",
-      "num": "12.04",
-      "name": "Doporučené YouTube kanály"
-    },
-    {
-      "id": "5-uzitecne-online-nastroje",
-      "num": "12.05",
-      "name": "Užitečné online nástroje"
-    },
-    {
-      "id": "6-profil-kobry-x-v-orcasliceru",
-      "num": "12.06",
-      "name": "Profil Kobry X v OrcaSliceru"
-    }
-  ]
-}
-</script>
-
-
-<!-- MAIN -->
 <main class="main-content">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 12</span>
-        <span class="ver-badge">POKROČILÉ</span>
-      </div>
-      <h1>Tipy & <span>triky</span></h1>
-      <p>Kalibrační výtisky, užitečné zdroje, komunity a triky které vám ušetří hodiny ladění.</p>
-    </div>
-  </div>
-
-  <div class="wrapper">
-
-    <!-- ══════════════════════════════════════
-         SEKCE 1 — KALIBRAČNÍ VÝTISKY
-    ══════════════════════════════════════ -->
-    <div class="section" id="1-kalibracni-vytisky">
-      <div class="section-header"><h2>Kalibrační výtisky</h2></div>
-
-      <p>Kalibrační výtisky jsou standardní testovací modely, které vám odhalí co je špatně nastaveno dříve, než zkazíte hodiny tisku na reálném projektu. Tiskněte je vždy po změně filamentu, trysky nebo nastavení teploty.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Tip — pořadí kalibrace:</strong> Začněte vždy Bed Level Testem (první vrstva musí sedět). Pak XYZ Cube (rozměry). Pak Temperature Tower a Retraction Tower. Speed Tower nechte na závěr — má smysl až když jsou ostatní parametry správně.</div>
-      </div>
-
-      <div class="card-grid">
-
-        <div class="card" id="xyz-cube">
-          <div class="card-icon">🧊</div>
-          <h3>XYZ Cube</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Rozměrová přesnost os X, Y, Z</div>
-          <p>Jednoduchá 20×20×20 mm kostka s písmeny X, Y, Z na každé straně. Tiskne se rychle (~20 min) a okamžitě ukáže, zda jsou vaše nastavení na správné cestě.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Rozměry musí být ±0,2 mm od 20 mm. Šikmé stěny = problém s napnutím řemene. Zaoblené rohy = příliš vysoká rychlost nebo špatný Input Shaping.</div>
-          <p>↗ Hledat XYZ Calibration Cube: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="temperature-tower">
-          <div class="card-icon">🌡️</div>
-          <h3>Temperature Tower</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Ideální teplota trysky pro daný filament</div>
-          <p>Věž s různými teplotními zónami (typicky 190–230 °C pro PLA, každá zóna o 5 °C méně). V jednom tisku otestuje celé teplotní spektrum a ukáže kde je povrch nejhezčí.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Nejhladší povrch bez stringing a s dobrou mezivrstvou adhezí. Příliš horko = stringing a přepálený povrch. Příliš málo = matný povrch a slabé vrstvy.</div>
-          <p>↗ Hledat Temperature Tower: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="retraction-tower">
-          <div class="card-icon">🔁</div>
-          <h3>Retraction Tower</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Optimální vzdálenost a rychlost retrakce</div>
-          <p>Podobně jako Temperature Tower — věž testuje různé hodnoty retrakce v jednom tisku. Ideální pro nalezení sweet spotu bez ucpání extrudéru ani nadměrného stringuingu.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Nejméně vláken (stringing) mezi věžemi. Pro Kobru X s přímým náhonem (Direct Drive): obvyklá retrakce 0,5–2 mm. Příliš mnoho retrakce = grinding filamentu nebo ucpání.</div>
-          <p>↗ Hledat Retraction Tower: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="bed-level-test">
-          <div class="card-icon">📋</div>
-          <h3>Bed Level Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Rovnoměrnost první vrstvy po celé podložce</div>
-          <p>Sada tenkých plošek (nebo čar) rozmístěných po celé ploše podložky. Umožňuje vizuálně zkontrolovat, zda je mesh leveling správně nastaven v každém rohu i středu.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Všechny plošky stejně splačené a lesklé. Příliš tenká = tryska příliš nízko. Vzduchové mezery = tryska příliš vysoko. Nerovnoměrnost = mesh leveling potřebuje rekalibraci.</div>
-          <p>↗ Hledat Bed Level Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="overhang-test">
-          <div class="card-icon">📐</div>
-          <h3>Overhang Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Schopnost tisku převisů bez podpor</div>
-          <p>Model s postupně se zvyšujícím úhlem převisu — obvykle 10° až 80° ve stupních po 10°. Ukáže přesně od jakého úhlu vaše tiskárna (a nastavení chlazení) potřebuje podpory.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Kobra X s dobře nastaveným chlazením zvládne 45–55° bez podpor. Nad tím záleží na rychlosti tisku, teplotě a chlazení. Výsledky si zaznamenejte pro budoucí projekty.</div>
-          <p>↗ Hledat Overhang Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="stringing-test">
-          <div class="card-icon">🕸️</div>
-          <h3>Stringing Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Kombinace retrakce, teploty a rychlosti cestování</div>
-          <p>Klasický model dvou věžiček mezi kterými tiskárna cestuje — veškeré stringing vlákna jsou ihned viditelné. Ideální pro finální doladění po Temperature a Retraction Tower.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Žádná vlákna mezi věžemi = ideální. Lehký stringing = snižte teplotu o 5 °C nebo zvyšte retrakci o 0,5 mm. Silný stringing = oboje zároveň, nebo snižte rychlost cestování.</div>
-          <p>↗ Hledat Stringing Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="flow-calibration-cube">
-          <div class="card-icon">📦</div>
-          <h3>Flow Calibration Cube</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Správnost flow rate (průtok filamentu)</div>
-          <p>Dutý čtverec s tloušťkou stěny přesně 1 nebo 2 trysky. Změřte posuvným měřítkem skutečnou tloušťku stěny a podle odchylky upravte Flow Rate % v sliceru. Základní kalibrace pro každý nový filament.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Tloušťka stěny musí odpovídat průměru trysky (0,4 mm = jedna stěna = 0,4 mm). Odchylka více než ±0,05 mm = upravte Flow Rate. Každý filament a barva mohou mít jiný průtok.</div>
-          <p>↗ Hledat Flow Calibration Cube: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="speed-tower">
-          <div class="card-icon">⚡</div>
-          <h3>Speed Tower</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Maximální rychlost pro daný filament a nastavení</div>
-          <p>Věž testující různé rychlosti tisku — od pomalé po rychlou. Ukáže kde se začínají objevovat artefakty (ghosting, nedotisk rohů, stringing) a kde je vaše reálné maximum kvality.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Bod kde výtisk přestane být hladký nebo se začnou zaoblovat ostré hrany. To je vaše praktické maximum. Pro Kobru X se zákazníkům osvědčilo 80–120 mm/s pro PLA. Tiskněte Speed Tower jako poslední — až máte ostatní parametry v pořádku.</div>
-          <p>↗ Hledat Speed Tower: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="bridging-test">
-          <div class="card-icon">🌉</div>
-          <h3>Bridging Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Kvalitu přemostění (bridging) — chlazení a rychlost mostů</div>
-          <p>Model s vodorovnými mosty různé délky (obvykle 10–50 mm) nataženými mezi dvěma sloupky. Ukáže, jak dlouhý most vytisknete bez podpěr (supports).</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Spodní strana mostu má být rovná, vlákna napnutá a položená vedle sebe. Prověšené nebo roztřepené mosty = slabé chlazení nebo příliš vysoká rychlost mostů. V OrcaSliceru upravte nastavení mostů (Bridge) — rychlost a průtok (flow).</div>
-          <p>↗ Hledat Bridging Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="tolerance-test">
-          <div class="card-icon">🧩</div>
-          <h3>Tolerance Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Vůli mezi díly, které do sebe mají zapadnout</div>
-          <p>Kolíčky nebo kroužky v otvorech s postupně větší vůlí (např. 0,1–0,5 mm), tištěné najednou. Zjistíte, jakou mezeru potřebujete u skládaných dílů a u modelů tištěných rovnou složených (print-in-place).</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Nejmenší vůli, při které jde díl uvolnit a volně se otáčí. Tuto hodnotu pak používejte u vlastních návrhů. Pokud se slepí i větší vůle, zkontrolujte průtok (Flow Rate) — přebytečný materiál mezery zaplní.</div>
-          <p>↗ Hledat Tolerance Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="pressure-advance-test">
-          <div class="card-icon">📈</div>
-          <h3>Pressure Advance Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Ostré rohy a stejně široké čáry (předstih tlaku — pressure advance)</div>
-          <p>Při zrychlení a zpomalení tryska nestíhá měnit tlak plastu — v rozích vznikají boule a na začátcích čar mezery. OrcaSlicer má test přímo v menu Kalibrace (Calibration → Pressure Advance) a vytiskne čáry nebo věž s různými hodnotami.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Hodnotu, při které jsou rohy ostré a čáry stejně široké po celé délce. Zapište ji do profilu filamentu. Kobra X má přímý extruder (Direct Drive), u kterého vycházejí nižší hodnoty než u Bowden systému — nepřebírejte proto hodnoty z návodů pro Bowden.</div>
-          <p>↗ Hledat Pressure Advance Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="benchy">
-          <div class="card-icon">🚤</div>
-          <h3>3DBenchy</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Celkovou kvalitu tisku najednou — převisy, mosty, detaily</div>
-          <p>Známá lodička, kterou tiskaři po celém světě používají jako srovnávací test. Na jednom malém modelu jsou převisy, mosty, kruhové otvory, drobné nápisy i šikmé plochy.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Čistý komín a okna bez pavučin, hladký trup bez vln, čitelný nápis na zádi a rovná střecha kabiny. Tiskněte jako závěrečnou kontrolu — až máte ostatní kalibrace hotové.</div>
-          <p>↗ Hledat 3DBenchy: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="support-test">
-          <div class="card-icon">🏗️</div>
-          <h3>Support Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Nastavení podpěr (supports) — jak drží a jak jdou odstranit</div>
-          <p>Model s převisy a plochami, pod které slicer vytvoří podpěry. Ukáže, jak se podpěry tisknou a jak snadno se po tisku oddělí od modelu.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Podpěry mají stabilně držet, ale jít odlomit bez poškození povrchu. Spodní plocha nad podpěrou má být čistá. Když podpěry nejdou odstranit, zvětšete mezeru mezi podpěrou a modelem (Top Z distance); když je plocha nad nimi propadlá, mezeru zmenšete. Vyzkoušejte i stromové podpěry (Tree supports).</div>
-          <p>↗ Hledat Support Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="ironing-test">
-          <div class="card-icon">✨</div>
-          <h3>Ironing Test</h3>
-          <div class="card-tags card-tags--accent">TESTUJE → Hladkost horní plochy po žehlení (ironing)</div>
-          <p>Plochý model s několika poli, na kterých se mění nastavení žehlení. Při žehlení tryska po dokončení horní vrstvy přejede plochu ještě jednou s velmi malým průtokem a uhladí ji.</p>
-          <div class="note note--green"><strong>Co hledat:</strong> Pole s nejhladší horní plochou bez rýh a lesklých pruhů. Žehlení zapnete v OrcaSliceru v nastavení kvality (Quality → Ironing); ladí se průtok (Ironing flow), rozteč čar (Ironing line spacing) a rychlost. Tisk se tím prodlouží — používejte jen tam, kde záleží na vzhledu horní plochy.</div>
-          <p>↗ Hledat Ironing Test: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-        <div class="card" id="dalsi-3d-testy">
-          <div class="card-icon">🔎</div>
-          <h3>A další testy — např. Cooling Test, Ringing Tower, Max Volumetric Speed, Cornering Test, Hole Test</h3>
-          <div class="card-tags card-tags--accent">INFO → Kalibračních a zkušebních výtisků existuje mnohem víc</div>
-          <p>Kromě výtisků na této stránce najdete testy chlazení (cooling), zvlnění za rohy (ringing, ghosting), maximálního průtoku trysky (max volumetric speed), ostrosti rohů (cornering), přesnosti kruhových otvorů (hole) a mnoho dalších. Vybírejte podle toho, co právě ladíte.</p>
-          <div class="note note--green"><strong>Jak vybírat:</strong> Čtěte popis a komentáře u modelu — autoři obvykle píšou, co test ukazuje a jak ho vyhodnotit. Přednost dejte modelům s fotkami výtisků od ostatních uživatelů.</div>
-          <p>↗ Hledat „3D test“: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></p>
-        </div>
-
-      </div>
-
-      <figure class="figure"><img src="pic/1201_all-in-one-test.png" alt="Kombinovaný kalibrační výtisk: převisy 30–90°, mosty 25–90 mm, stringing, tolerance a kostka 20 mm na jedné desce"></figure>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Tip — kombinované kalibrační výtisky (all-in-one test):</strong> Existují i modely, které spojují více testů do jednoho tisku. Na jedné malé desce bývají převisy pod různými úhly, mosty různé délky, test vůle, věžičky na stringing, kruhové otvory, drobné nápisy a kontrola rozměrů. <strong>Výhoda:</strong> jeden tisk místo několika samostatných a rychlý přehled, kde má profil slabiny. <strong>Nevýhoda:</strong> každá vlastnost se zkouší jen při jednom nastavení — kombinovaný test ukáže, <em>kde</em> je problém, ale přesnou hodnotu najdete až samostatným testem (např. Temperature Tower nebo Retraction Tower). <strong>Kdy ho tisknout:</strong> na začátku s novým filamentem nebo po změně profilu (rychlá diagnostika) a na konci kalibrace jako kontrolu, že je vše v pořádku. ↗ Hledat „all in one 3D test“: <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a> · <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> · <a href="https://www.printables.com/model" target="_blank">Printables</a></div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════
-         SEKCE 2 — TRIKY PRO LEPŠÍ VÝTISKY
-    ══════════════════════════════════════ -->
-    <div class="section" id="2-triky-pro-lepsi-vytisky">
-      <div class="section-header"><h2>Triky pro lepší výtisky</h2></div>
-
-      <p>Drobné změny v nastavení nebo workflow, které mají velký vliv na výsledek. Každý z těchto tipů vychází z praxe a běžných chyb začátečníků.</p>
-
-      <div class="card-grid">
-
-        <div class="card" id="prvni-vrstva-pomaleji">
-          <span class="card-num card-num--accent">TIP 01</span>
-          <h4>První vrstva pomaleji</h4>
-          <p>Nastavte rychlost první vrstvy na 30–40 % normální rychlosti. Pomalejší první vrstva lépe přilne k podložce a kompenzuje drobné nepřesnosti nivelace.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Initial layer speed → 30 mm/s</div>
-        </div>
-
-        <div class="card" id="vyssi-teplota-prvni-vrstvy">
-          <span class="card-num card-num--accent">TIP 02</span>
-          <h4>Vyšší teplota první vrstvy</h4>
-          <p>Zvyšte teplotu trysky o +5 °C pro první vrstvu oproti zbytku tisku. Roztavenější plast lépe zatéká do textury podložky a přilnutí je výrazně lepší.</p>
-          <div class="card-tags card-tags--accent">Příklad PLA: první vrstva 215 °C, zbytek 210 °C</div>
-        </div>
-
-        <div class="card" id="ipa-pred-kazdym-tiskem">
-          <span class="card-num card-num--accent">TIP 03</span>
-          <h4>IPA před každým tiskem</h4>
-          <p>Odmastěte tiskovou podložku izopropylalkoholem před každým tiskem — i pokud vypadá čistě. Mastné otisky prstů jsou nejčastější příčina špatné přilnavosti první vrstvy.</p>
-          <div class="card-tags card-tags--accent">IPA 70–90 %, papírový ubrousek, před tiskem</div>
-        </div>
-
-        <div class="card" id="brim-pro-vysoke-tenke-modely">
-          <span class="card-num card-num--accent">TIP 04</span>
-          <h4>Brim pro vysoké tenké modely</h4>
-          <p>Zapněte Brim (okraj) pro modely s malou kontaktní plochou — vysoké figurky, tenké stojany, objekty s ostrými dolními hranami. Brim 5–8 mm výrazně zabrání warpingu.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Brim → Brim width: 5 mm</div>
-        </div>
-
-        <div class="card" id="tree-supports-vzdy-lepsi">
-          <span class="card-num card-num--accent">TIP 05</span>
-          <h4>Tree supports vždy lepší</h4>
-          <p>Tree Supports (organické stromečkové podpory) jsou téměř vždy lepší než normální mřížkové. Jsou snazší na odstranění, zanechávají menší jizvy a používají méně filamentu.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Support → Tree (Organic)</div>
-        </div>
-
-        <div class="card" id="seam-rear-pro-estetiku">
-          <span class="card-num card-num--accent">TIP 06</span>
-          <h4>Seam „Rear" pro estetiku</h4>
-          <p>Nastavte umístění seam (spoj vrstev) na „Rear" (zadní strana). Švový artefakt se skryje na nejméně viditelné straně modelu — zejména u figurek a dekorativních předmětů.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Seam position → Rear</div>
-        </div>
-
-        <div class="card" id="vypnout-vetrak-pro-prvni-vrstvy">
-          <span class="card-num card-num--accent">TIP 07</span>
-          <h4>Vypnout větrák pro první vrstvy</h4>
-          <p>Nastavte part cooling ventilátor na 0 % pro první 2–3 vrstvy. Pomalejší chladnutí první vrstvy zlepší přilnavost k podložce — zejména pro ABS, ASA a Nylon.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Cooling → Disable fan for first X layers: 3</div>
-        </div>
-
-        <div class="card" id="vice-malych-objektu-najednou">
-          <span class="card-num card-num--accent">TIP 08</span>
-          <h4>Více malých objektů najednou</h4>
-          <p>Tiskněte několik malých objektů současně. Každý objekt má více času vychladnout před dalším layerem — výsledek je čistší než při tisku jednoho kusu (zejména pro malé detailní modely).</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Cooling → Minimum layer time: 10–15 s</div>
-        </div>
-
-        <div class="card" id="ironing-pro-hladky-vrsek">
-          <span class="card-num card-num--accent">TIP 09</span>
-          <h4>Ironing pro hladký vršek</h4>
-          <p>Ironing (žehlení) přejede hotend po poslední vrstvě bez extruze a uhladí ji. Výsledek je lesklý, téměř hladký povrch na vrchní straně modelu bez dalšího post-processingu.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Ironing → Enabled (pomalejší tisk)</div>
-        </div>
-
-        <div class="card" id="gyroid-infill-pro-pevnost">
-          <span class="card-num card-num--accent">TIP 10</span>
-          <h4>Gyroid infill pro pevnost</h4>
-          <p>Gyroid infill je trojrozměrná struktura která poskytuje stejnoměrnou pevnost ve všech směrech a rychle se tiskne. Lepší volba než cubic nebo honeycomb pro díly pod mechanickým namáháním.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Sparse infill pattern → Gyroid, 20–30 %</div>
-        </div>
-
-        <div class="card" id="horizontalni-rozsireni-otvoru">
-          <span class="card-num card-num--accent">TIP 11</span>
-          <h4>Horizontální rozšíření otvorů</h4>
-          <p>FDM tisk mírně zmenšuje otvory a díry. Nastavte Hole Horizontal Expansion (rozšíření otvorů) na +0,1 až +0,2 mm pro díly kde potřebujete přesné šroubové otvory nebo lícování.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Advanced → Hole Horizontal Expansion</div>
-        </div>
-
-        <div class="card" id="pause-pro-vlozeni-magnetu-matky">
-          <span class="card-num card-num--accent">TIP 12</span>
-          <h4>Pause pro vložení magnetu/matky</h4>
-          <p>Přidejte do G-kódu „Pause at Height" v místě kde chcete vložit magnet nebo matku. Tiskárna se zastaví, vy vložíte komponent, a tisk pokračuje — perfektně zakomponovaný hardware.</p>
-          <div class="card-tags card-tags--accent">OrcaSlicer: Insert custom G-code at layer height</div>
-        </div>
-
-        <div class="card" id="live-adjust-z-za-tisku">
-          <span class="card-num card-num--accent">TIP 13</span>
-          <h4>Live Adjust Z za tisku</h4>
-          <p>Kobra X umožňuje upravit Z-offset přímo za tisku první vrstvy. Spusťte tisk, sledujte první vrstvu a točte kolečkem nebo klepejte na displeji +/− dokud první vrstva nevypadá správně. Změna se uloží automaticky.</p>
-          <div class="card-tags card-tags--accent">Kobra X displej: během tisku → Z-offset → +/−0,05 mm</div>
-        </div>
-
-        <div class="card" id="tisk-z-telefonu-pres-anycubic-app">
-          <span class="card-num card-num--accent">TIP 14</span>
-          <h4>Tisk z telefonu přes Anycubic app</h4>
-          <p>Kobra X se připojí na Wi-Fi a přes aplikaci Anycubic (iOS/Android) lze spouštět tisky, sledovat kameru, upravovat Z-offset a zastavit tisk — vše vzdáleně z telefonu. Nastavte v menu: Nastavení → Wi-Fi.</p>
-          <div class="card-tags card-tags--accent">App: Anycubic · iOS App Store / Google Play</div>
-        </div>
-
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Tip — dokumentujte si nastavení:</strong> Vedete si poznámky nebo spreadsheet s nastavením pro každý filament (teplota, rychlost, retrakce, flow). Každý nový materiál a každá nová cívka mohou vyžadovat jiné hodnoty — záznamy vám ušetří hodiny opakovaného ladění.</div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════
-         SEKCE 3 — KOMUNITY
-    ══════════════════════════════════════ -->
-    <div class="section" id="3-komunity-a-kde-hledat-pomoc">
-      <div class="section-header"><h2>Komunity a kde hledat pomoc</h2></div>
-
-      <p>3D tisk má jednu z nejpřátelštějších a nejochotnějších online komunit. Ať se stane cokoliv — ktokoliv tuhle chybu udělal před vámi a řešení existuje. Stačí se zeptat.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Při psaní dotazu vždy uveďte:</strong> Model tiskárny (Anycubic Kobra X), použitý filament (výrobce, typ, barva), tiskové parametry (teplota, rychlost), fotku problematického výtisku a co jste již zkoušeli. Čím více info, tím rychlejší a přesnější odpověď dostanete.</div>
-      </div>
-
-      <div class="card-grid">
-
-        <a href="https://www.reddit.com/r/3Dprinting/" target="_blank" class="card" id="r-3dprinting">
-          <span class="cm-platform cm-reddit">Reddit</span>
-          <h3>r/3Dprinting</h3>
-          <p>Největší anglická komunita 3D tisku. Přes 3 miliony členů, denně stovky dotazů a odpovědí. Ideální pro obecné problémy, inspiraci a showcase výtisků.</p>
-          <div class="card-tags">🌍 Anglicky · r/3Dprinting</div>
-        </a>
-
-        <a href="https://www.reddit.com/r/AnycubicKobra/" target="_blank" class="card" id="r-anycubickobra">
-          <span class="cm-platform cm-reddit">Reddit</span>
-          <h3>r/AnycubicKobra</h3>
-          <p>Subreddit specificky pro Anycubic Kobra tiskárny. Problémy specifické pro Kobru X, zkušenosti uživatelů, firmware updaty a hardware tipy přímo pro vaší tiskárnu.</p>
-          <div class="card-tags">🌍 Anglicky · r/AnycubicKobra</div>
-        </a>
-
-        <a href="https://www.facebook.com/groups/3dtiskcz" target="_blank" class="card" id="3d-tisk-cz-sk">
-          <span class="cm-platform cm-facebook">Facebook</span>
-          <h3>3D tisk CZ/SK</h3>
-          <p>Česká a slovenská Facebook komunita 3D tiskařů. Přátelská atmosféra, rychlé odpovědi v češtině. Vhodné pro začátečníky kteří preferují komunikaci v rodném jazyce.</p>
-          <div class="card-tags">🇨🇿 Česky / Slovensky · Facebook Group</div>
-        </a>
-
-        <a href="https://discord.gg/printables" target="_blank" class="card" id="printables-discord">
-          <span class="cm-platform cm-discord">Discord</span>
-          <h3>Printables Discord</h3>
-          <p>Oficiální Discord server Printables (Prusa). Živý chat, speciální kanály pro různé tiskárny a materiály, help kanál pro rychlé dotazy. Aktivní komunita 24/7.</p>
-          <div class="card-tags">🌍 Anglicky · Discord server</div>
-        </a>
-
-        <a href="https://forum.printables.com" target="_blank" class="card" id="printables-forum">
-          <span class="cm-platform cm-forum">Forum</span>
-          <h3>Printables Forum</h3>
-          <p>Strukturované fórum s CZ/SK sekcí. Hledání archivovaných odpovědí je zde jednodušší než na Redditu — mnoho problémů bylo dávno vyřešeno, stačí vyhledat.</p>
-          <div class="card-tags">🇨🇿 CZ sekce dostupná · forum.printables.com</div>
-        </a>
-
-        <a href="https://support.anycubic.com" target="_blank" class="card" id="anycubic-support">
-          <span class="cm-platform cm-forum">Podpora</span>
-          <h3>Anycubic Support</h3>
-          <p>Oficiální podpora výrobce. Dokumentace, FAQ, firmware ke stažení a ticketový systém pro reklamace a záruční opravy. První zastávka při hardwarovém problému s tiskárnou.</p>
-          <div class="card-tags">🌍 Anglicky · support.anycubic.com</div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════
-         SEKCE 4 — YOUTUBE KANÁLY
-    ══════════════════════════════════════ -->
-    <div class="section" id="4-doporucene-youtube-kanaly">
-      <div class="section-header"><h2>Doporučené YouTube kanály</h2></div>
-
-      <p>Video vysvětlení jsou pro 3D tisk výrazně lepší než text — vidíte přesně jak nastavení vypadá v praxi. Tyto kanály patří k nejkvalitnějším zdrojům ve světě 3D tisku.</p>
-
-      <div class="card-grid">
-
-        <a href="https://www.youtube.com/results?search_query=Teaching+Tech+3D+printing+calibration" target="_blank" class="card" id="teaching-tech">
-          <div class="card-icon card-icon--yt">▶</div>
-          <h3>Teaching Tech</h3>
-          <p>Nejlepší anglický vzdělávací kanál pro 3D tisk. Systematická kalibrace krok za krokem, vědecké testy a srozumitelné vysvětlení každého parametru. Začněte jeho kalibrační sérii.</p>
-          <span class="card-tags card-tags--yt">🌍 Anglicky — doporučujeme jako #1</span>
-        </a>
-
-        <a href="https://www.youtube.com/results?search_query=CNC+Kitchen+3D+printing" target="_blank" class="card" id="cnc-kitchen">
-          <div class="card-icon card-icon--yt">▶</div>
-          <h3>CNC Kitchen</h3>
-          <p>Vědecké testy pevnosti různých nastavení, filamentů a infill vzorů. Stefan doslova testuje výtisky na trhacích strojích. Ideální pokud tisknete funkční díly a chcete vědět proč.</p>
-          <span class="card-tags card-tags--yt">🌍 Anglicky — vědecký přístup</span>
-        </a>
-
-        <a href="https://www.youtube.com/results?search_query=Anycubic+official+tutorial+Kobra" target="_blank" class="card" id="anycubic-official">
-          <div class="card-icon card-icon--yt">▶</div>
-          <h3>Anycubic Official</h3>
-          <p>Oficiální kanál výrobce. Návody na sestavení, kalibraci a základní obsluhu Kobra tiskáren. Výchozí bod pro nové majitele Kobry X — první kroky a setup.</p>
-          <span class="card-tags card-tags--yt">🌍 Anglicky — výrobce</span>
-        </a>
-
-        <a href="https://www.youtube.com/results?search_query=3D+tisk+n%C3%A1vod+CZ+kalibrace" target="_blank" class="card" id="3d-tisk-navod-cz">
-          <div class="card-icon card-icon--yt">▶</div>
-          <h3>3D tisk návod CZ</h3>
-          <p>Česky mluvící kanály pro 3D tisk. Hledejte „3D tisk návod CZ" nebo „3D tiskárna CZ" — komunita roste a česky vysvětlený obsah šetří čas při pochopení složitějších konceptů.</p>
-          <span class="card-tags card-tags--yt">🇨🇿 Česky — hledejte na YouTube</span>
-        </a>
-
-        <a href="https://www.youtube.com/results?search_query=Maker%27s+Muse+3D+printing+tips" target="_blank" class="card" id="maker-s-muse">
-          <div class="card-icon card-icon--yt">▶</div>
-          <h3>Maker's Muse</h3>
-          <p>Design pro 3D tisk, post-processing, materiály a kreativní projekty. Angus se zaměřuje na to jak navrhovat modely s ohledem na tiskové omezení. Skvělý pro přechod od tisku k tvorbě.</p>
-          <span class="card-tags card-tags--yt">🌍 Anglicky — design & materiály</span>
-        </a>
-
-        <a href="https://www.youtube.com/results?search_query=Prusa3D+tips+slicer+tutorial" target="_blank" class="card" id="prusa3d">
-          <div class="card-icon card-icon--yt">▶</div>
-          <h3>Prusa3D</h3>
-          <p>Přestože jde o kanál výrobce Prusa, valná část obsahu je obecně platná pro všechny FDM tiskárny. Výborné návody na OrcaSlicer/PrusaSlicer funkce a materiálové tipy.</p>
-          <span class="card-tags card-tags--yt">🌍 Anglicky — slicer a materiály</span>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════
-         SEKCE 5 — UŽITEČNÉ ONLINE NÁSTROJE
-    ══════════════════════════════════════ -->
-    <div class="section" id="5-uzitecne-online-nastroje">
-      <div class="section-header"><h2>Užitečné online nástroje</h2></div>
-
-      <p>Weby a nástroje které vám ušetří čas při diagnostice problémů, výběru materiálů nebo ladění nastavení.</p>
-
-      <div class="card-stack">
-      <a href="https://teachingtechyt.github.io/calibration.html" target="_blank" class="card" id="teaching-tech-calibration-site">
-          <div class="card-icon">🎯</div>
-          <h3>Teaching Tech Calibration Site</h3>
-          <p>Interaktivní kalibrační průvodce přímo v prohlížeči — generuje G-kódy pro Temperature Tower, Retraction Tower a další kalibrační výtisky přesně pro vaše parametry tiskárny. Nejlepší nástroj pro systematickou kalibraci.</p>
-          <div class="link-mono link-mono--sub">teachingtechyt.github.io/calibration.html</div>
-        </a>
-
-      <a href="https://www.cnckitchen.com" target="_blank" class="card" id="cnc-kitchen-materialove-testy">
-          <div class="card-icon">🔬</div>
-          <h3>CNC Kitchen — materiálové testy</h3>
-          <p>Databáze vědeckých testů pevnosti filamentů, infill vzorů a nastavení tisku. Pokud se rozhodujete mezi materiály pro funkční díl, zde najdete reálná data z trhacích zkoušek.</p>
-          <div class="link-mono link-mono--sub">cnckitchen.com</div>
-        </a>
-
-      <a href="https://www.simplify3d.com/resources/print-quality-troubleshooting/" target="_blank" class="card" id="3d-print-troubleshooting-chart">
-          <div class="card-icon">📊</div>
-          <h3>3D Print Troubleshooting Chart</h3>
-          <p>Vizuální průvodce problematikou 3D tisku — fotky běžných problémů s popisem příčin a řešení. Rychlá diagnostika: uvidíte problém na výtisku, najdete stejnou fotku a hned víte co nastavit.</p>
-          <div class="link-mono link-mono--sub">simplify3d.com — Print Quality Troubleshooting</div>
-        </a>
-
-      <a href="https://www.makeronline.com/en/" target="_blank" class="card" id="makeronline-repozitar-modelu">
-          <div class="card-icon">🐍</div>
-          <h3>MakerOnline — repozitář modelů</h3>
-          <p>Komunita přímo od Anycubic. Modely jsou testovány na tiskárnách Anycubic — včetně Kobry X. Tiskové parametry jsou pro váš stroj již přednastaveny. Menší databáze než ostatní, ale relevantní obsah.</p>
-          <div class="link-mono link-mono--sub">makeronline.com/en</div>
-        </a>
-
-      <a href="https://makerworld.com/cs" target="_blank" class="card" id="makerworld-repozitar-modelu">
-          <div class="card-icon">🌍</div>
-          <h3>MakerWorld — repozitář modelů</h3>
-          <p>Nejrychleji rostoucí platforma momentálně. Moderní UI, výborné filtrování, systém odměn pro autory (body za stažení). Hodně kvalitních modelů s detailními tisk. parametry. Bezplatná registrace.</p>
-          <div class="link-mono link-mono--sub">makerworld.com/cs</div>
-        </a>
-
-      <a href="https://www.printables.com/model" target="_blank" class="card" id="printables-com-repozitar-modelu">
-          <div class="card-icon">🗂️</div>
-          <h3>Printables.com — repozitář modelů</h3>
-          <p>Největší repozitář 3D modelů od Prusa Research. Všechny modely zdarma, kategorizované, s hodnoceními a tipy od komunity. Nejen modely — najdete zde i remixovatelné kalibrační výtisky a náhradní díly pro Kobru.</p>
-          <div class="link-mono link-mono--sub">printables.com/model</div>
-        </a>
-
-      <a href="https://filaments.ca/pages/3d-printing-glossary" target="_blank" class="card" id="3d-printing-glossary">
-          <div class="card-icon">📖</div>
-          <h3>3D Printing Glossary</h3>
-          <p>Slovník termínů 3D tisku v angličtině. Když narazíte na neznámý výraz v anglickém návodu nebo komunitě — zde najdete definici. Rychlá záchrana při čtení anglické dokumentace.</p>
-          <div class="link-mono link-mono--sub">filaments.ca — 3D Printing Glossary</div>
-        </a>
-
-      <a href="https://orcaslicer.readthedocs.io" target="_blank" class="card" id="orcaslicer-dokumentace">
-          <div class="card-icon">⚙️</div>
-          <h3>OrcaSlicer Dokumentace</h3>
-          <p>Oficiální dokumentace OrcaSliceru. Popis každého parametru, kalibrační funkce (PA, Flow, Max volumetric speed) a návody na nastavení specifická pro různé tiskárny. Neocenitelné pro pokročilé nastavení.</p>
-          <div class="link-mono link-mono--sub">orcaslicer.readthedocs.io</div>
-        </a>
-      </div>
-
-    </div>
-
-    <!-- ══════════════════════════════════════
-         SEKCE 6 — PROFIL KOBRY X V ORCASLICERU
-    ══════════════════════════════════════ -->
-    <div class="section" id="6-profil-kobry-x-v-orcasliceru">
-      <div class="section-header"><h2>Profil Kobry X v OrcaSliceru</h2></div>
-
-      <p>OrcaSlicer má vestavěnou databázi tiskáren — Kobra X tam je, ale komunitní profily jsou často přesnější a lépe naladěné. Zde je přehled jak profil získat, ověřit a co zkontrolovat.</p>
-
-      <div class="card-stack">
-      <a href="https://github.com/SoftFever/OrcaSlicer/releases" target="_blank" class="card" id="orcaslicer-stazeni">
-          <div class="card-icon">⬇️</div>
-          <h3>OrcaSlicer — stažení</h3>
-          <p>Stáhněte nejnovější verzi OrcaSliceru z oficiálního GitHub repozitáře. Windows / macOS / Linux. Při prvním spuštění vyberte tiskárnu z databáze — Anycubic → Kobra X.</p>
-          <div class="link-mono link-mono--sub">github.com/SoftFever/OrcaSlicer/releases</div>
-        </a>
-      </div>
-
-      <h3 id="klicova-nastaveni-profilu-pro-kobru-x">Klíčová nastavení profilu pro Kobru X</h3>
-      <div class="card-grid">
-
-        <div class="card" id="rozmery-tiskove-plochy">
-          <span class="card-num card-num--accent">Tiskárna</span>
-          <h4>Rozměry tiskové plochy</h4>
-          <p>Ověřte správné rozměry: X=400, Y=400, Z=450 mm. Střed podložky musí odpovídat — nesprávné hodnoty způsobí tisk mimo plochu nebo G-kód mimo rozsah.</p>
-          <div class="card-tags card-tags--accent">Printer Settings → Bed size: 400×400×450 mm</div>
-        </div>
-
-        <div class="card" id="purge-line-a-homing">
-          <span class="card-num card-num--accent">Start G-kód</span>
-          <h4>Purge line a homing</h4>
-          <p>Zkontrolujte Start G-kód — musí obsahovat G28 (homing), G29 (auto-leveling) a purge line na okraji podložky. Bez G29 se mesh leveling neprovede a první vrstva nebude rovná.</p>
-          <div class="card-tags card-tags--accent">Printer Settings → Machine start G-code</div>
-        </div>
-
-        <div class="card" id="bowden-retrakce">
-          <span class="card-num card-num--accent">Extrudér</span>
-          <h4>Retrakce Direct Drive</h4>
-          <p>Kobra X má přímý náhon (Direct Drive) — retrakce má být 0,5–2 mm (ne 4–7 mm jako Bowden). Výchozí profil v OrcaSliceru může mít nesprávnou hodnotu — vždy ověřte před tiskem.</p>
-          <div class="card-tags card-tags--accent">Filament Settings → Retraction: 0,8 mm / 30 mm/s</div>
-        </div>
-
-        <div class="card" id="limity-kobry-x">
-          <span class="card-num card-num--accent">Max. teploty</span>
-          <h4>Limity Kobry X</h4>
-          <p>Nastavte správné limity: Hotend max. 260 °C, Heatbed max. 100 °C. OrcaSlicer vás varuje pokud profil přesáhne limity — zabrání poškození hardwaru nesprávným G-kódem.</p>
-          <div class="card-tags card-tags--accent">Printer Settings → Max temp: hotend 260°C / bed 100°C</div>
-        </div>
-
-        <div class="card" id="resonance-compensation">
-          <span class="card-num card-num--accent">Input Shaping</span>
-          <h4>Resonance Compensation</h4>
-          <p>Kobra X má vestavěný Input Shaping v firmware. V OrcaSliceru nenastavujte vlastní hodnoty akcelerace — tiskárna ji řídí sama. Nechte Acceleration na hodnotách z výchozího profilu.</p>
-          <div class="card-tags card-tags--accent">Printer Settings → Motion ability → Resonance Compensation: dle profilu</div>
-        </div>
-
-        <div class="card" id="github-a-printables">
-          <span class="card-num card-num--accent">Komunitní profily</span>
-          <h4>GitHub, MakerOnline, MakerWorld a Printables</h4>
-          <p>Komunitní profily jsou často lépe naladěné než výchozí. Hledejte „Anycubic Kobra X OrcaSlicer profile" na GitHubu, <a href="https://www.makeronline.com/en/" target="_blank">MakerOnline</a>, <a href="https://makerworld.com/cs" target="_blank">MakerWorld</a> nebo <a href="https://www.printables.com/model" target="_blank">Printables</a> — stáhněte .json a importujte přes File → Import Config.</p>
-          <div class="card-tags card-tags--accent">File → Import → Import Configs (.json)</div>
-        </div>
-
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Doporučený postup:</strong> Stáhněte OrcaSlicer, vyberte Kobru X z databáze, vytiskněte XYZ Cube a Flow Calibration Cube. Pokud rozměry sedí do ±0,3 mm — profil je v pořádku. Pokud ne — zkontrolujte E-steps a Flow Rate podle kapitoly 12.01 (Kalibrační výtisky).</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=OrcaSlicer+Anycubic+Kobra+setup+profile&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: OrcaSlicer Anycubic Kobra setup profile</a>
-    </div>
-
-    <div id="pn"></div>
-
-  </div><!-- /wrapper -->
+<header class="page-header page-header-plain">
+<span class="page-header-label">POKROČILÉ</span>
+<h1>Tipy &amp; triky</h1>
+<p class="lead">Kalibrační výtisky, užitečné zdroje, komunity a triky které vám ušetří hodiny ladění.</p>
+</header>
+
+<div class="section">
+<h2 id="1-kalibracni-vytisky">Kalibrační výtisky</h2>
+<p>Kalibrační výtisky jsou standardní testovací modely, které vám odhalí co je špatně nastaveno dříve, než zkazíte hodiny tisku na reálném projektu. Tiskněte je vždy po změně filamentu, trysky nebo nastavení teploty.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Tip — pořadí kalibrace:</strong> Začněte vždy Bed Level Testem (první vrstva musí sedět). Pak XYZ Cube (rozměry). Pak Temperature Tower a Retraction Tower. Speed Tower nechte na závěr — má smysl až když jsou ostatní parametry správně.</div></div>
+<div class="card-grid cards-per-row-3 cards-medium-2 cards-long-text">
+<div class="card">
+<span aria-hidden="true" class="card-icon">🧊</span>
+<h3 class="card-title" id="xyz-cube">XYZ Cube</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Rozměrová přesnost os X, Y, Z</strong></p>
+<p>Jednoduchá 20×20×20 mm kostka s písmeny X, Y, Z na každé straně. Tiskne se rychle (~20 min) a okamžitě ukáže, zda jsou vaše nastavení na správné cestě.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Rozměry musí být ±0,2 mm od 20 mm. Šikmé stěny = problém s napnutím řemene. Zaoblené rohy = příliš vysoká rychlost nebo špatný Input Shaping.</div></div>
+<p>↗ Hledat XYZ Calibration Cube: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🌡️</span>
+<h3 class="card-title" id="temperature-tower">Temperature Tower</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Ideální teplota trysky pro daný filament</strong></p>
+<p>Věž s různými teplotními zónami (typicky 190–230 °C pro PLA, každá zóna o 5 °C méně). V jednom tisku otestuje celé teplotní spektrum a ukáže kde je povrch nejhezčí.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Nejhladší povrch bez stringing a s dobrou mezivrstvou adhezí. Příliš horko = stringing a přepálený povrch. Příliš málo = matný povrch a slabé vrstvy.</div></div>
+<p>↗ Hledat Temperature Tower: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🔁</span>
+<h3 class="card-title" id="retraction-tower">Retraction Tower</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Optimální vzdálenost a rychlost retrakce</strong></p>
+<p>Podobně jako Temperature Tower — věž testuje různé hodnoty retrakce v jednom tisku. Ideální pro nalezení sweet spotu bez ucpání extrudéru ani nadměrného stringuingu.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Nejmenší stringing (nitkování) mezi věžemi. Pro Kobru X s Direct Drive (přímý extruder): obvyklá retrakce 0,5–2 mm. Příliš mnoho retrakce = grinding filamentu nebo ucpání.</div></div>
+<p>↗ Hledat Retraction Tower: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">📋</span>
+<h3 class="card-title" id="bed-level-test">Bed Level Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Rovnoměrnost první vrstvy po celé podložce</strong></p>
+<p>Sada tenkých plošek (nebo čar) rozmístěných po celé ploše podložky. Umožňuje vizuálně zkontrolovat, zda je mesh leveling správně nastaven v každém rohu i středu.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Všechny plošky stejně zploštělé a lesklé. Příliš tenká = tryska příliš nízko. Vzduchové mezery = tryska příliš vysoko. Nerovnoměrnost = mesh leveling potřebuje rekalibraci.</div></div>
+<p>↗ Hledat Bed Level Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">📐</span>
+<h3 class="card-title" id="overhang-test">Overhang Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Schopnost tisku převisů bez podpor</strong></p>
+<p>Model s postupně se zvyšujícím úhlem převisu — obvykle 10° až 80° ve stupních po 10°. Ukáže přesně od jakého úhlu vaše tiskárna (a nastavení chlazení) potřebuje podpory.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Kobra X s dobře nastaveným chlazením zvládne 45–55° bez podpor. Nad tím záleží na rychlosti tisku, teplotě a chlazení. Výsledky si zaznamenejte pro budoucí projekty.</div></div>
+<p>↗ Hledat Overhang Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🕸️</span>
+<h3 class="card-title" id="stringing-test">Stringing Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Kombinace retrakce, teploty a rychlosti cestování</strong></p>
+<p>Klasický model dvou věžiček mezi kterými tiskárna cestuje — veškeré stringing vlákna jsou ihned viditelné. Ideální pro finální doladění po Temperature a Retraction Tower.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Žádná vlákna mezi věžemi = ideální. Lehký stringing = snižte teplotu o 5 °C nebo zvyšte retrakci o 0,5 mm. Silný stringing = oboje zároveň, nebo snižte cestovní rychlost.</div></div>
+<p>↗ Hledat Stringing Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">📦</span>
+<h3 class="card-title" id="flow-calibration-cube">Flow Calibration Cube</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Správnost flow rate (průtok filamentu)</strong></p>
+<p>Dutý čtverec s tloušťkou stěny přesně 1 nebo 2 trysky. Změřte posuvným měřítkem skutečnou tloušťku stěny a podle odchylky upravte Flow Rate % v sliceru. Základní kalibrace pro každý nový filament.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Tloušťka stěny musí odpovídat průměru trysky (0,4 mm = jedna stěna = 0,4 mm). Odchylka více než ±0,05 mm = upravte Flow Rate. Každý filament a barva mohou mít jiný průtok.</div></div>
+<p>↗ Hledat Flow Calibration Cube: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">⚡</span>
+<h3 class="card-title" id="speed-tower">Speed Tower</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Maximální rychlost pro daný filament a nastavení</strong></p>
+<p>Věž testující různé rychlosti tisku — od pomalé po rychlou. Ukáže kde se začínají objevovat artefakty (ghosting, nedotisk rohů, stringing) a kde je vaše reálné maximum kvality.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Bod kde výtisk přestane být hladký nebo se začnou zaoblovat ostré hrany. To je vaše praktické maximum. Pro Kobru X se zákazníkům osvědčilo 80–120 mm/s pro PLA. Tiskněte Speed Tower jako poslední — až máte ostatní parametry v pořádku.</div></div>
+<p>↗ Hledat Speed Tower: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🌉</span>
+<h3 class="card-title" id="bridging-test">Bridging Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Kvalitu bridging (přemostění) — chlazení a rychlost mostů</strong></p>
+<p>Model s vodorovnými mosty různé délky (obvykle 10–50 mm) nataženými mezi dvěma sloupky. Ukáže, jak dlouhý most vytisknete bez supports (podpěry).</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Spodní strana mostu má být rovná, vlákna napnutá a položená vedle sebe. Prověšené nebo roztřepené mosty = slabé chlazení nebo příliš vysoká rychlost mostů. V OrcaSliceru upravte nastavení Bridge (mosty) — rychlost a flow (průtok).</div></div>
+<p>↗ Hledat Bridging Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🧩</span>
+<h3 class="card-title" id="tolerance-test">Tolerance Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Vůli mezi díly, které do sebe mají zapadnout</strong></p>
+<p>Kolíčky nebo kroužky v otvorech s postupně větší vůlí (např. 0,1–0,5 mm), tištěné najednou. Zjistíte, jakou mezeru potřebujete u skládaných dílů a u modelů print-in-place (tištěné rovnou složené).</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Nejmenší vůli, při které jde díl uvolnit a volně se otáčí. Tuto hodnotu pak používejte u vlastních návrhů. Pokud se slepí i větší vůle, zkontrolujte Flow Rate (průtok) — přebytečný materiál mezery zaplní.</div></div>
+<p>↗ Hledat Tolerance Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">📈</span>
+<h3 class="card-title" id="pressure-advance-test">Pressure Advance Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Ostré rohy a stejně široké čáry — pressure advance (předstih tlaku)</strong></p>
+<p>Při zrychlení a zpomalení tryska nestíhá měnit tlak plastu — v rozích vznikají boule a na začátcích čar mezery. OrcaSlicer má test přímo v menu Calibration → Pressure Advance (kalibrace → předstih tlaku) a vytiskne čáry nebo věž s různými hodnotami.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Hodnotu, při které jsou rohy ostré a čáry stejně široké po celé délce. Zapište ji do profilu filamentu. Kobra X má Direct Drive (přímý extruder), u kterého vycházejí nižší hodnoty než u Bowden systému — nepřebírejte proto hodnoty z návodů pro Bowden.</div></div>
+<p>↗ Hledat Pressure Advance Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🚤</span>
+<h3 class="card-title" id="benchy">3DBenchy</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Celkovou kvalitu tisku najednou — převisy, mosty, detaily</strong></p>
+<p>Známá lodička, kterou tiskaři po celém světě používají jako srovnávací test. Na jednom malém modelu jsou převisy, mosty, kruhové otvory, drobné nápisy i šikmé plochy.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Čistý komín a okna bez nitek, hladký trup bez vln, čitelný nápis na zádi a rovná střecha kabiny. Tiskněte jako závěrečnou kontrolu — až máte ostatní kalibrace hotové.</div></div>
+<p>↗ Hledat 3DBenchy: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🏗️</span>
+<h3 class="card-title" id="support-test">Support Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Nastavení supports (podpěry) — jak drží a jak jdou odstranit</strong></p>
+<p>Model s převisy a plochami, pod které slicer vytvoří podpěry. Ukáže, jak se podpěry tisknou a jak snadno se po tisku oddělí od modelu.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Podpěry mají stabilně držet, ale jít odlomit bez poškození povrchu. Spodní plocha nad podpěrou má být čistá. Když podpěry nejdou odstranit, zvětšete Top Z distance (mezera mezi podpěrou a modelem); když je plocha nad nimi propadlá, mezeru zmenšete. Vyzkoušejte i Tree supports (stromové podpěry).</div></div>
+<p>↗ Hledat Support Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">✨</span>
+<h3 class="card-title" id="ironing-test">Ironing Test</h3>
+<p class="card-text"><strong class="text-accent">TESTUJE → Hladkost horní plochy po ironing (žehlení)</strong></p>
+<p>Plochý model s několika poli, na kterých se mění nastavení žehlení. Při žehlení tryska po dokončení horní vrstvy přejede plochu ještě jednou s velmi malým průtokem a uhladí ji.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Co hledat:</strong> Pole s nejhladší horní plochou bez rýh a lesklých pruhů. Žehlení zapnete v OrcaSliceru v Quality → Ironing (kvalita → žehlení); ladí se Ironing flow (průtok žehlení), Ironing line spacing (rozteč čar) a rychlost. Tisk se tím prodlouží — používejte jen tam, kde záleží na vzhledu horní plochy.</div></div>
+<p>↗ Hledat Ironing Test: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🔎</span>
+<h3 class="card-title" id="dalsi-3d-testy">A další testy — např. Cooling Test, Ringing Tower, Max Volumetric Speed, Cornering Test, Hole Test</h3>
+<p class="card-text"><strong class="text-accent">INFO → Kalibračních a zkušebních výtisků existuje mnohem víc</strong></p>
+<p>Kromě výtisků na této stránce najdete testy cooling (chlazení), ringing a ghosting (zvlnění za rohy), max volumetric speed (maximální objemová rychlost), cornering (ostrost rohů), hole (přesnost kruhových otvorů) a mnoho dalších. Vybírejte podle toho, co právě ladíte.</p>
+<div class="callout callout-tip"><div class="callout-body"><strong>Jak vybírat:</strong> Čtěte popis a komentáře u modelu — autoři obvykle píšou, co test ukazuje a jak ho vyhodnotit. Přednost dejte modelům s fotkami výtisků od ostatních uživatelů.</div></div>
+<p>↗ Hledat „3D test“: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></p>
+</div>
+</div>
+<figure class="image"><img alt="Kombinovaný kalibrační výtisk: převisy 30–90°, mosty 25–90 mm, stringing, tolerance a kostka 20 mm na jedné desce" src="pic/1201_all-in-one-test.png"/></figure>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Tip — all-in-one test (kombinované kalibrační výtisky):</strong> Existují i modely, které spojují více testů do jednoho tisku. Na jedné malé desce bývají převisy pod různými úhly, mosty různé délky, test vůle, věžičky na stringing, kruhové otvory, drobné nápisy a kontrola rozměrů. <strong>Výhoda:</strong> jeden tisk místo několika samostatných a rychlý přehled, kde má profil slabiny. <strong>Nevýhoda:</strong> každá vlastnost se zkouší jen při jednom nastavení — kombinovaný test ukáže, <em>kde</em> je problém, ale přesnou hodnotu najdete až samostatným testem (např. Temperature Tower nebo Retraction Tower). <strong>Kdy ho tisknout:</strong> na začátku s novým filamentem nebo po změně profilu (rychlá diagnostika) a na konci kalibrace jako kontrolu, že je vše v pořádku. ↗ Hledat „all in one 3D test“: <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a> · <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> · <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a></div></div>
+</div>
+
+<div class="section">
+<h2 id="2-triky-pro-lepsi-vytisky">Triky pro lepší výtisky</h2>
+<p>Drobné změny v nastavení nebo workflow, které mají velký vliv na výsledek. Každý z těchto tipů vychází z praxe a běžných chyb začátečníků.</p>
+<div class="card-grid cards-per-row-3 cards-medium-2 cards-long-text">
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 01</span></span>
+<h4 class="card-title" id="prvni-vrstva-pomaleji">První vrstva pomaleji</h4>
+<p>Nastavte rychlost první vrstvy na 30–40 % normální rychlosti. Pomalejší první vrstva lépe přilne k podložce a kompenzuje drobné nepřesnosti nivelace.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Initial layer speed → 30 mm/s</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 02</span></span>
+<h4 class="card-title" id="vyssi-teplota-prvni-vrstvy">Vyšší teplota první vrstvy</h4>
+<p>Zvyšte teplotu trysky o +5 °C pro první vrstvu oproti zbytku tisku. Roztavenější plast lépe zatéká do textury podložky a přilnutí je výrazně lepší.</p>
+<p class="card-text"><strong class="text-accent">Příklad PLA: první vrstva 215 °C, zbytek 210 °C</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 03</span></span>
+<h4 class="card-title" id="ipa-pred-kazdym-tiskem">IPA před každým tiskem</h4>
+<p>Odmastěte tiskovou podložku izopropylalkoholem před každým tiskem — i pokud vypadá čistě. Mastné otisky prstů jsou nejčastější příčina špatné přilnavosti první vrstvy.</p>
+<p class="card-text"><strong class="text-accent">IPA 70–90 %, papírový ubrousek, před tiskem</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 04</span></span>
+<h4 class="card-title" id="brim-pro-vysoke-tenke-modely">Brim pro vysoké tenké modely</h4>
+<p>Zapněte Brim (límec) pro modely s malou kontaktní plochou — vysoké figurky, tenké stojany, objekty s ostrými dolními hranami. Brim 5–8 mm výrazně zabrání warpingu.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Brim → Brim width: 5 mm</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 05</span></span>
+<h4 class="card-title" id="tree-supports-vzdy-lepsi">Tree supports vždy lepší</h4>
+<p>Tree Supports (stromové podpěry) jsou téměř vždy lepší než normální mřížkové. Jsou snazší na odstranění, zanechávají menší jizvy a používají méně filamentu.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Support → Tree (Organic)</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 06</span></span>
+<h4 class="card-title" id="seam-rear-pro-estetiku">Seam „Rear" pro estetiku</h4>
+<p>Nastavte umístění seam (spoj vrstev) na „Rear" (zadní strana). Švový artefakt se skryje na nejméně viditelné straně modelu — zejména u figurek a dekorativních předmětů.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Seam position → Rear</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 07</span></span>
+<h4 class="card-title" id="vypnout-vetrak-pro-prvni-vrstvy">Vypnout větrák pro první vrstvy</h4>
+<p>Nastavte part cooling ventilátor na 0 % pro první 2–3 vrstvy. Pomalejší chladnutí první vrstvy zlepší přilnavost k podložce — zejména pro ABS, ASA a Nylon.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Cooling → Disable fan for first X layers: 3</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 08</span></span>
+<h4 class="card-title" id="vice-malych-objektu-najednou">Více malých objektů najednou</h4>
+<p>Tiskněte několik malých objektů současně. Každý objekt má více času vychladnout před dalším layerem — výsledek je čistší než při tisku jednoho kusu (zejména pro malé detailní modely).</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Cooling → Minimum layer time: 10–15 s</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 09</span></span>
+<h4 class="card-title" id="ironing-pro-hladky-vrsek">Ironing pro hladký vršek</h4>
+<p>Ironing (žehlení) přejede hotend po poslední vrstvě bez extruze a uhladí ji. Výsledek je lesklý, téměř hladký povrch na vrchní straně modelu bez dalšího post-processingu.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Ironing → Enabled (pomalejší tisk)</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 10</span></span>
+<h4 class="card-title" id="gyroid-infill-pro-pevnost">Gyroid infill pro pevnost</h4>
+<p>Gyroid infill je trojrozměrná struktura která poskytuje stejnoměrnou pevnost ve všech směrech a rychle se tiskne. Lepší volba než cubic nebo honeycomb pro díly pod mechanickým namáháním.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Sparse infill pattern → Gyroid, 20–30 %</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 11</span></span>
+<h4 class="card-title" id="horizontalni-rozsireni-otvoru">Horizontální rozšíření otvorů</h4>
+<p>FDM tisk mírně zmenšuje otvory a díry. Nastavte Hole Horizontal Expansion (rozšíření otvorů) na +0,1 až +0,2 mm pro díly kde potřebujete přesné šroubové otvory nebo lícování.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Advanced → Hole Horizontal Expansion</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 12</span></span>
+<h4 class="card-title" id="pause-pro-vlozeni-magnetu-matky">Pause pro vložení magnetu/matky</h4>
+<p>Přidejte do G-kódu „Pause at Height" v místě kde chcete vložit magnet nebo matku. Tiskárna se zastaví, vy vložíte komponent, a tisk pokračuje — perfektně zakomponovaný hardware.</p>
+<p class="card-text"><strong class="text-accent">OrcaSlicer: Insert custom G-code at layer height</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 13</span></span>
+<h4 class="card-title" id="live-adjust-z-za-tisku">Live Adjust Z za tisku</h4>
+<p>Kobra X umožňuje upravit Z-offset přímo za tisku první vrstvy. Spusťte tisk, sledujte první vrstvu a točte kolečkem nebo klepejte na displeji +/− dokud první vrstva nevypadá správně. Změna se uloží automaticky.</p>
+<p class="card-text"><strong class="text-accent">Kobra X displej: během tisku → Z-offset → +/−0,05 mm</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">TIP 14</span></span>
+<h4 class="card-title" id="tisk-z-telefonu-pres-anycubic-app">Tisk z telefonu přes Anycubic app</h4>
+<p>Kobra X se připojí na Wi-Fi a přes aplikaci Anycubic (iOS/Android) lze spouštět tisky, sledovat kameru, upravovat Z-offset a zastavit tisk — vše vzdáleně z telefonu. Nastavte v menu: Nastavení → Wi-Fi.</p>
+<p class="card-text"><strong class="text-accent">App: Anycubic · iOS App Store / Google Play</strong></p>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Tip — dokumentujte si nastavení:</strong> Vedete si poznámky nebo spreadsheet s nastavením pro každý filament (teplota, rychlost, retrakce, flow). Každý nový materiál a každá nová cívka mohou vyžadovat jiné hodnoty — záznamy vám ušetří hodiny opakovaného ladění.</div></div>
+</div>
+
+<div class="section">
+<h2 id="3-komunity-a-kde-hledat-pomoc">Komunity a kde hledat pomoc</h2>
+<p>3D tisk má jednu z nejpřátelštějších a nejochotnějších online komunit. Ať se stane cokoliv — ktokoliv tuhle chybu udělal před vámi a řešení existuje. Stačí se zeptat.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Při psaní dotazu vždy uveďte:</strong> Model tiskárny (Anycubic Kobra X), použitý filament (výrobce, typ, barva), tiskové parametry (teplota, rychlost), fotku problematického výtisku a co jste již zkoušeli. Čím více info, tím rychlejší a přesnější odpověď dostanete.</div></div>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<a class="card" href="https://www.reddit.com/r/3Dprinting/" rel="noopener" target="_blank">
+<span class="card-tags"><span class="tag tag-warning">Reddit</span></span>
+<h3 class="card-title" id="r-3dprinting">r/3Dprinting</h3>
+<p>Největší anglická komunita 3D tisku. Přes 3 miliony členů, denně stovky dotazů a odpovědí. Ideální pro obecné problémy, inspiraci a showcase výtisků.</p>
+<div class="card-tags"><span class="tag tag-neutral">🌍 Anglicky · r/3Dprinting</span></div>
+</a>
+<a class="card" href="https://www.reddit.com/r/AnycubicKobra/" rel="noopener" target="_blank">
+<span class="card-tags"><span class="tag tag-warning">Reddit</span></span>
+<h3 class="card-title" id="r-anycubickobra">r/AnycubicKobra</h3>
+<p>Subreddit specificky pro Anycubic Kobra tiskárny. Problémy specifické pro Kobru X, zkušenosti uživatelů, firmware updaty a hardware tipy přímo pro vaši tiskárnu.</p>
+<div class="card-tags"><span class="tag tag-neutral">🌍 Anglicky · r/AnycubicKobra</span></div>
+</a>
+<a class="card" href="https://www.facebook.com/groups/3dtiskcz" rel="noopener" target="_blank">
+<span class="card-tags"><span class="tag tag-info">Facebook</span></span>
+<h3 class="card-title" id="3d-tisk-cz-sk">3D tisk CZ/SK</h3>
+<p>Česká a slovenská Facebook komunita 3D tiskařů. Přátelská atmosféra, rychlé odpovědi v češtině. Vhodné pro začátečníky kteří preferují komunikaci v rodném jazyce.</p>
+<div class="card-tags"><span class="tag tag-neutral">🇨🇿 Česky / Slovensky · Facebook Group</span></div>
+</a>
+<a class="card" href="https://discord.gg/printables" rel="noopener" target="_blank">
+<span class="card-tags"><span class="tag tag-note">Discord</span></span>
+<h3 class="card-title" id="printables-discord">Printables Discord</h3>
+<p>Oficiální Discord server Printables (Prusa). Živý chat, speciální kanály pro různé tiskárny a materiály, help kanál pro rychlé dotazy. Aktivní komunita 24/7.</p>
+<div class="card-tags"><span class="tag tag-neutral">🌍 Anglicky · Discord server</span></div>
+</a>
+<a class="card" href="https://forum.printables.com" rel="noopener" target="_blank">
+<span class="card-tags"><span class="tag tag-success">Forum</span></span>
+<h3 class="card-title" id="printables-forum">Printables Forum</h3>
+<p>Strukturované fórum s CZ/SK sekcí. Hledání archivovaných odpovědí je zde jednodušší než na Redditu — mnoho problémů bylo dávno vyřešeno, stačí vyhledat.</p>
+<div class="card-tags"><span class="tag tag-neutral">🇨🇿 CZ sekce dostupná · forum.printables.com</span></div>
+</a>
+<a class="card" href="https://support.anycubic.com" rel="noopener" target="_blank">
+<span class="card-tags"><span class="tag tag-success">Podpora</span></span>
+<h3 class="card-title" id="anycubic-support">Anycubic Support</h3>
+<p>Oficiální podpora výrobce. Dokumentace, FAQ, firmware ke stažení a ticketový systém pro reklamace a záruční opravy. První zastávka při hardwarovém problému s tiskárnou.</p>
+<div class="card-tags"><span class="tag tag-neutral">🌍 Anglicky · support.anycubic.com</span></div>
+</a>
+</div>
+</div>
+
+<div class="section">
+<h2 id="4-doporucene-youtube-kanaly">Doporučené YouTube kanály</h2>
+<p>Video vysvětlení jsou pro 3D tisk výrazně lepší než text — vidíte přesně jak nastavení vypadá v praxi. Tyto kanály patří k nejkvalitnějším zdrojům ve světě 3D tisku.</p>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<a class="card" href="https://www.youtube.com/results?search_query=Teaching+Tech+3D+printing+calibration" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">▶</span>
+<h3 class="card-title" id="teaching-tech">Teaching Tech</h3>
+<p>Nejlepší anglický vzdělávací kanál pro 3D tisk. Systematická kalibrace krok za krokem, vědecké testy a srozumitelné vysvětlení každého parametru. Začněte jeho kalibrační sérii.</p>
+<span class="card-tags"><span class="tag tag-neutral">🌍 Anglicky — doporučujeme jako #1</span></span>
+</a>
+<a class="card" href="https://www.youtube.com/results?search_query=CNC+Kitchen+3D+printing" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">▶</span>
+<h3 class="card-title" id="cnc-kitchen">CNC Kitchen</h3>
+<p>Vědecké testy pevnosti různých nastavení, filamentů a infill vzorů. Stefan doslova testuje výtisky na trhacích strojích. Ideální pokud tisknete funkční díly a chcete vědět proč.</p>
+<span class="card-tags"><span class="tag tag-neutral">🌍 Anglicky — vědecký přístup</span></span>
+</a>
+<a class="card" href="https://www.youtube.com/results?search_query=Anycubic+official+tutorial+Kobra" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">▶</span>
+<h3 class="card-title" id="anycubic-official">Anycubic Official</h3>
+<p>Oficiální kanál výrobce. Návody na sestavení, kalibraci a základní obsluhu Kobra tiskáren. Výchozí bod pro nové majitele Kobry X — první kroky a setup.</p>
+<span class="card-tags"><span class="tag tag-neutral">🌍 Anglicky — výrobce</span></span>
+</a>
+<a class="card" href="https://www.youtube.com/results?search_query=3D+tisk+n%C3%A1vod+CZ+kalibrace" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">▶</span>
+<h3 class="card-title" id="3d-tisk-navod-cz">3D tisk návod CZ</h3>
+<p>Česky mluvící kanály pro 3D tisk. Hledejte „3D tisk návod CZ" nebo „3D tiskárna CZ" — komunita roste a česky vysvětlený obsah šetří čas při pochopení složitějších konceptů.</p>
+<span class="card-tags"><span class="tag tag-neutral">🇨🇿 Česky — hledejte na YouTube</span></span>
+</a>
+<a class="card" href="https://www.youtube.com/results?search_query=Maker%27s+Muse+3D+printing+tips" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">▶</span>
+<h3 class="card-title" id="maker-s-muse">Maker's Muse</h3>
+<p>Design pro 3D tisk, post-processing, materiály a kreativní projekty. Angus se zaměřuje na to jak navrhovat modely s ohledem na tiskové omezení. Skvělý pro přechod od tisku k tvorbě.</p>
+<span class="card-tags"><span class="tag tag-neutral">🌍 Anglicky — design &amp; materiály</span></span>
+</a>
+<a class="card" href="https://www.youtube.com/results?search_query=Prusa3D+tips+slicer+tutorial" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">▶</span>
+<h3 class="card-title" id="prusa3d">Prusa3D</h3>
+<p>Přestože jde o kanál výrobce Prusa, valná část obsahu je obecně platná pro všechny FDM tiskárny. Výborné návody na OrcaSlicer/PrusaSlicer funkce a materiálové tipy.</p>
+<span class="card-tags"><span class="tag tag-neutral">🌍 Anglicky — slicer a materiály</span></span>
+</a>
+</div>
+</div>
+
+<div class="section">
+<h2 id="5-uzitecne-online-nastroje">Užitečné online nástroje</h2>
+<p>Weby a nástroje které vám ušetří čas při diagnostice problémů, výběru materiálů nebo ladění nastavení.</p>
+<div class="card-stack">
+<a class="card" href="https://teachingtechyt.github.io/calibration.html" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">🎯</span>
+<h3 class="card-title" id="teaching-tech-calibration-site">Teaching Tech Calibration Site</h3>
+<p>Interaktivní kalibrační průvodce přímo v prohlížeči — generuje G-kódy pro Temperature Tower, Retraction Tower a další kalibrační výtisky přesně pro vaše parametry tiskárny. Nejlepší nástroj pro systematickou kalibraci.</p>
+<span class="link-card-url">teachingtechyt.github.io/calibration.html</span>
+</a>
+<a class="card" href="https://www.cnckitchen.com" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">🔬</span>
+<h3 class="card-title" id="cnc-kitchen-materialove-testy">CNC Kitchen — materiálové testy</h3>
+<p>Databáze vědeckých testů pevnosti filamentů, infill vzorů a nastavení tisku. Pokud se rozhodujete mezi materiály pro funkční díl, zde najdete reálná data z trhacích zkoušek.</p>
+<span class="link-card-url">cnckitchen.com</span>
+</a>
+<a class="card" href="https://www.simplify3d.com/resources/print-quality-troubleshooting/" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">📊</span>
+<h3 class="card-title" id="3d-print-troubleshooting-chart">3D Print Troubleshooting Chart</h3>
+<p>Vizuální průvodce problematikou 3D tisku — fotky běžných problémů s popisem příčin a řešení. Rychlá diagnostika: uvidíte problém na výtisku, najdete stejnou fotku a hned víte co nastavit.</p>
+<span class="link-card-url">simplify3d.com — Print Quality Troubleshooting</span>
+</a>
+<a class="card" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">🐍</span>
+<h3 class="card-title" id="makeronline-repozitar-modelu">MakerOnline — repozitář modelů</h3>
+<p>Komunita přímo od Anycubic. Modely jsou testovány na tiskárnách Anycubic — včetně Kobry X. Tiskové parametry jsou pro váš stroj již přednastaveny. Menší databáze než ostatní, ale relevantní obsah.</p>
+<span class="link-card-url">makeronline.com/en</span>
+</a>
+<a class="card" href="https://makerworld.com/cs" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">🌍</span>
+<h3 class="card-title" id="makerworld-repozitar-modelu">MakerWorld — repozitář modelů</h3>
+<p>Nejrychleji rostoucí platforma momentálně. Moderní UI, výborné filtrování, systém odměn pro autory (body za stažení). Hodně kvalitních modelů s detailními tisk. parametry. Bezplatná registrace.</p>
+<span class="link-card-url">makerworld.com/cs</span>
+</a>
+<a class="card" href="https://www.printables.com/model" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">🗂️</span>
+<h3 class="card-title" id="printables-com-repozitar-modelu">Printables.com — repozitář modelů</h3>
+<p>Největší repozitář 3D modelů od Prusa Research. Všechny modely zdarma, kategorizované, s hodnoceními a tipy od komunity. Nejen modely — najdete zde i remixovatelné kalibrační výtisky a náhradní díly pro Kobru.</p>
+<span class="link-card-url">printables.com/model</span>
+</a>
+<a class="card" href="https://filaments.ca/pages/3d-printing-glossary" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">📖</span>
+<h3 class="card-title" id="3d-printing-glossary">3D Printing Glossary</h3>
+<p>Slovník termínů 3D tisku v angličtině. Když narazíte na neznámý výraz v anglickém návodu nebo komunitě — zde najdete definici. Rychlá záchrana při čtení anglické dokumentace.</p>
+<span class="link-card-url">filaments.ca — 3D Printing Glossary</span>
+</a>
+<a class="card" href="https://orcaslicer.readthedocs.io" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">⚙️</span>
+<h3 class="card-title" id="orcaslicer-dokumentace">OrcaSlicer Dokumentace</h3>
+<p>Oficiální dokumentace OrcaSliceru. Popis každého parametru, kalibrační funkce (PA, Flow, Max volumetric speed) a návody na nastavení specifická pro různé tiskárny. Neocenitelné pro pokročilé nastavení.</p>
+<span class="link-card-url">orcaslicer.readthedocs.io</span>
+</a>
+</div>
+</div>
+
+<div class="section">
+<h2 id="6-profil-kobry-x-v-orcasliceru">Profil Kobry X v OrcaSliceru</h2>
+<p>OrcaSlicer má vestavěnou databázi tiskáren — Kobra X tam je, ale komunitní profily jsou často přesnější a lépe naladěné. Zde je přehled jak profil získat, ověřit a co zkontrolovat.</p>
+<div class="card-stack">
+<a class="card" href="https://github.com/SoftFever/OrcaSlicer/releases" rel="noopener" target="_blank">
+<span aria-hidden="true" class="card-icon">⬇️</span>
+<h3 class="card-title" id="orcaslicer-stazeni">OrcaSlicer — stažení</h3>
+<p>Stáhněte nejnovější verzi OrcaSliceru z oficiálního GitHub repozitáře. Windows / macOS / Linux. Při prvním spuštění vyberte tiskárnu z databáze — Anycubic → Kobra X.</p>
+<span class="link-card-url">github.com/SoftFever/OrcaSlicer/releases</span>
+</a>
+</div>
+<h3 id="klicova-nastaveni-profilu-pro-kobru-x">Klíčová nastavení profilu pro Kobru X</h3>
+<div class="card-grid cards-per-row-3 cards-medium-2 cards-long-text">
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">Tiskárna</span></span>
+<h4 class="card-title" id="rozmery-tiskove-plochy">Rozměry tiskové plochy</h4>
+<p>Ověřte správné rozměry: X=260, Y=260, Z=260 mm. Střed podložky musí odpovídat — nesprávné hodnoty způsobí tisk mimo plochu nebo G-kód mimo rozsah.</p>
+<p class="card-text"><strong class="text-accent">Printer Settings → Bed size: 260×260×260 mm</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">Start G-kód</span></span>
+<h4 class="card-title" id="purge-line-a-homing">Purge line a homing</h4>
+<p>Zkontrolujte Start G-kód — musí obsahovat G28 (homing), G29 (auto-leveling) a purge line na okraji podložky. Bez G29 se mesh leveling neprovede a první vrstva nebude rovná.</p>
+<p class="card-text"><strong class="text-accent">Printer Settings → Machine start G-code</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">Extrudér</span></span>
+<h4 class="card-title" id="bowden-retrakce">Retrakce Direct Drive</h4>
+<p>Kobra X má Direct Drive (přímý extruder) — retrakce má být 0,5–2 mm (ne 4–7 mm jako Bowden). Výchozí profil v OrcaSliceru může mít nesprávnou hodnotu — vždy ověřte před tiskem.</p>
+<p class="card-text"><strong class="text-accent">Filament Settings → Retraction: 0,8 mm / 30 mm/s</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">Max. teploty</span></span>
+<h4 class="card-title" id="limity-kobry-x">Limity Kobry X</h4>
+<p>Nastavte správné limity: Hotend max. 300 °C, Heatbed max. 100 °C. OrcaSlicer vás varuje pokud profil přesáhne limity — zabrání poškození hardwaru nesprávným G-kódem.</p>
+<p class="card-text"><strong class="text-accent">Printer Settings → Max temp: hotend 300°C / bed 100°C</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">Input Shaping</span></span>
+<h4 class="card-title" id="resonance-compensation">Resonance Compensation</h4>
+<p>Kobra X má vestavěný Input Shaping v firmware. V OrcaSliceru nenastavujte vlastní hodnoty akcelerace — tiskárna ji řídí sama. Nechte Acceleration na hodnotách z výchozího profilu.</p>
+<p class="card-text"><strong class="text-accent">Printer Settings → Motion ability → Resonance Compensation: dle profilu</strong></p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">Komunitní profily</span></span>
+<h4 class="card-title" id="github-a-printables">GitHub, MakerOnline, MakerWorld a Printables</h4>
+<p>Komunitní profily jsou často lépe naladěné než výchozí. Hledejte „Anycubic Kobra X OrcaSlicer profile" na GitHubu, <a class="link-external" href="https://www.makeronline.com/en/" rel="noopener" target="_blank">MakerOnline</a>, <a class="link-external" href="https://makerworld.com/cs" rel="noopener" target="_blank">MakerWorld</a> nebo <a class="link-external" href="https://www.printables.com/model" rel="noopener" target="_blank">Printables</a> — stáhněte .json a importujte přes File → Import Config.</p>
+<p class="card-text"><strong class="text-accent">File → Import → Import Configs (.json)</strong></p>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Doporučený postup:</strong> Stáhněte OrcaSlicer, vyberte Kobru X z databáze, vytiskněte XYZ Cube a Flow Calibration Cube. Pokud rozměry sedí do ±0,3 mm — profil je v pořádku. Pokud ne — zkontrolujte E-steps a Flow Rate podle kapitoly <a href="#1-kalibracni-vytisky">Kalibrační výtisky</a>.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=OrcaSlicer+Anycubic+Kobra+setup+profile&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: OrcaSlicer Anycubic Kobra setup profile</a>
+</div>
+<div id="sidebar-pager"></div>
 </main>
-
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

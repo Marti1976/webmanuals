@@ -1,726 +1,486 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>05c Parametry filamentu — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="05c">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "profily-workflow",
-      "num": "05c.01",
-      "name": "Jak vybrat, vytvořit a uložit profil filamentu"
-    },
-    {
-      "id": "zalozka-filament",
-      "num": "05c.02",
-      "name": "Záložka Filament (základní vlastnosti materiálu)"
-    },
-    {
-      "id": "zalozka-chlazeni",
-      "num": "05c.03",
-      "name": "Záložka Cooling (chlazení)"
-    },
-    {
-      "id": "zalozka-prepsani",
-      "num": "05c.04",
-      "name": "Záložka Override (přepsání nastavení) — retrakce pro tento filament"
-    },
-    {
-      "id": "zalozka-gcode",
-      "num": "05c.05",
-      "name": "Záložky Filament G-code a Notes (poznámky)"
-    },
-    {
-      "id": "ucpana-tryska",
-      "num": "05c.06",
-      "name": "Proč se ucpe tryska a jak tomu předejít"
-    },
-    {
-      "id": "hloubkova-kalibrace",
-      "num": "05c.07",
-      "name": "Chcete jít ještě hlouběji?"
-    }
-  ]
-}
-</script>
-
 <main class="main-content">
-
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 05c</span>
-        <span class="ver-badge">DETAILNÍ PARAMETRY</span>
-      </div>
-      <h1>Parametry <span>filamentu</span></h1>
-      <p>Kompletní rozpis okna Filament Settings (nastavení materiálu) v Anycubic Slicer Next — pole po poli, přesně tak, jak je vidíte na obrazovce v zapnutém režimu Advanced (pokročilé). Plus návod, jak si vytvořit vlastní profil pro filament, který v programu chybí.</p>
-    </div>
-  </div>
-
-  <div class="wrapper">
-
-    <div class="alert alert-info">
-      <div class="alert-icon">📖</div>
-      <div><strong>Jak je tahle kapitola udělaná:</strong> Místo obecné teorie sliceru jdeme pole po poli přesně podle okna <strong>Filament Settings</strong> (nastavení materiálu) v Anycubic Slicer Next, tak jak ho vidíte na obrazovce v zapnutém režimu Advanced (pokročilé). Hlavní název je vždy <strong>anglický</strong> (přesně jak v programu — čeština v Anycubic Slicer Next nefunguje spolehlivě), český překlad je v malé poznámce pod ním. Anycubic Slicer Next je postavený na OrcaSlicer, takže anglické názvy najdete identické i tam.</div>
-    </div>
-
-    <p>Propojení s ostatními kapitolami:
-      <a href="05a_3D_slicer_tisk.html" class="link-pill link-pill--accent">→ 05a Parametry tisku</a>
-      <a href="05b_3D_slicer_rychlost.html" class="link-pill link-pill--accent">→ 05b Parametry rychlosti</a>
-      <a href="08a_3D_filamenty.html" class="link-pill link-pill--accent">→ 08 Filamenty (přehled materiálů)</a>
-    </p>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 1 — WORKFLOW PROFILŮ
-    ════════════════════════════════════════════ -->
-    <div class="section" id="profily-workflow">
-      <div class="section-header">
-        <h2>Jak vybrat, vytvořit a uložit profil filamentu</h2>
-      </div>
-
-      <p>Než se pustíme do jednotlivých polí, je třeba pochopit, jak profily filamentu v programu vůbec fungují — kde je vybrat, jak vytvořit vlastní (např. pro filament, který v programu není), a co se s profilem stane po slicování.</p>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>Nejdůležitější věc na pochopení: profil žije jen v PC programu.</strong> Tiskárna sama o sobě si <strong>neukládá</strong> žádný "profil filamentu" se jménem jako "Anycubic PLA+". Když slicujete, program vezme všechny hodnoty z profilu (teploty, retrakci, rychlosti...) a zapíše je přímo do G-code souboru jako konkrétní příkazy (např. <code class="kbd">M104 S210</code> = nastav teplotu trysky na 210 °C). Tiskárna pak jen čte a provádí tyto příkazy řádek po řádku — neví, že "profil" vůbec existoval. Profil je tedy nástroj <strong>pro vás v programu</strong>, ne nastavení uložené v tiskárně.</div>
-      </div>
-
-      <h3 id="kde-profil-filamentu-vybrat">Kde profil filamentu vybrat</h3>
-      <p>V hlavním okně programu (ne v dialogu Filament Settings) je rozbalovací seznam filamentu — v horní části panelu vpravo, kde vidíte aktuálně vybraný profil (např. "Anycubic PLA+"). Kliknutím na tento seznam se rozbalí nabídka rozdělená na dvě skupiny:</p>
-
-      <table>
-        <thead><tr><th>Skupina v seznamu</th><th>Co obsahuje</th></tr></thead>
-        <tbody>
-          <tr><td>User Presets<br><small class="source-note">uživatelská přednastavení</small></td><td>Vaše vlastní vytvořené nebo upravené profily (např. "[Výrobce] PLA+ @Anycubic Kobra X 0.4 nozzle")</td></tr>
-          <tr><td>System Presets<br><small class="source-note">systémová přednastavení</small></td><td>Předpřipravené profily od Anycubic — Anycubic PLA, PLA+, PLA Glow, PLA High Speed, PLA Matte, PLA Silk, PLA Translucent, ABS, ASA, PETG, PVA, TPU 95A, TPU for ACE</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Praktický tip pro filament, který v seznamu není:</strong> Než vytváříte úplně nový profil od nuly, zkuste nejdřív vybrat nejbližší systémový profil stejného typu materiálu — např. pro PLA+ od jiné značky to bude <strong>Anycubic PLA+</strong>. Vytisknete s ním zkušební vzorek, a pak hodnoty doladíte (hlavně teplotu trysky podle toho, co je napsáno na cívce) a uložíte jako svůj vlastní profil. Je to rychlejší a bezpečnější než hádat všechny hodnoty od začátku.</div>
-      </div>
-
-      <h3 id="jak-vytvorit-novy-vlastni-profil-krok-za-krokem">Jak vytvořit nový vlastní profil — krok za krokem</h3>
-
-      <ol class="steps">
-        <li><strong>Vyberte nejbližší existující profil</strong> (např. "Anycubic PLA+"), který bude základem pro úpravu</li>
-        <li>Otevřete dialog <strong>Filament Settings</strong> (nastavení materiálu) (ikona tužky/úprav vedle rozbalovacího seznamu filamentu, nebo přes menu)</li>
-        <li>Upravte hodnoty, které se u nového filamentu liší — nejčastěji <strong>Doporučená teplota trysky</strong> (podle údaje na cívce), případně <strong>Teplota podložky</strong></li>
-        <li>V horní liště dialogu klikněte na ikonu <strong>uložit (disketa)</strong> — tlačítko <strong>Save current filament</strong> (uložit stávající filament)</li>
-        <li>Zadejte vlastní název, např. <strong>„[Výrobce] PLA+ @Anycubic Kobra X 0.4 nozzle"</strong> — doporučujeme dodržet stejný formát názvu jako u systémových profilů (název materiálu + tiskárna + tryska), ať se v seznamu dobře hledá</li>
-        <li>Profil se uloží do skupiny <strong>User Presets</strong> (uživatelská přednastavení) a od teď je vždy dostupný v rozbalovacím seznamu</li>
-      </ol>
-
-      <h3 id="vytvorit-uplne-novy-filament-ne-jen-upraveny-profil">Vytvořit úplně nový filament (ne jen upravený profil)</h3>
-      <p>Pokud chcete přidat nový materiál se zachováním vlastní karty výrobce (ne jen upravit existující profil), použijte dialog <strong>Create Filament</strong> (vytvořit filament) — typicky dostupný přes tlačítko „+" u seznamu filamentu nebo přes menu Filament. Otevře se formulář:</p>
-
-      <div class="card-stack">
-      <div class="card" id="vyrobce">
-        <div class="card-head"><h3>Manufacturer<small>Výrobce</small></h3></div>
-        <p>Vyberte ze seznamu, nebo zaškrtněte <strong>„Can't find vendor I want"</strong> (nemohu najít požadovaného výrobce), pokud výrobce vašeho filamentu v nabídce není — pak zadáte název ručně.</p>
-      </div>
-
-      <div class="card" id="typ">
-        <div class="card-head"><h3>Type<small>Typ materiálu</small></h3></div>
-        <p>Vyberte základní typ materiálu — PLA, PETG, ABS, ASA, TPU atd. Toto určuje, který výchozí teplotní rozsah a sadu parametrů program nabídne jako startovní bod.</p>
-      </div>
-
-      <div class="card" id="seriove-cislo">
-        <div class="card-head"><h3>Serial / Variant name<small>Sériové číslo</small></h3></div>
-        <p>Volné textové pole pro rozlišení varianty — např. "Basic", "Matte", "Silk", "Marble" (jak program sám napovídá). Pro PLA+ sem můžete napsat třeba "Plus".</p>
-      </div>
-
-      <div class="card" id="pridat-prednastaveni-filamentu-pod-tento-filament">
-        <div class="card-head"><h3>Add filament preset under this filament<small>přidat přednastavení filamentu pod tento filament</small></h3></div>
-        <p><strong>Create based on current filament</strong> (vytvořit na základě aktuálního filamentu) — nový profil zdědí všechny hodnoty z profilu, který jste měli vybraný před otevřením dialogu (doporučeno — ušetří přepisování). <strong>Copy Current Filament Preset</strong> (kopírovat aktuální filamentový přednastavený profil) — vytvoří přesnou kopii bez vazby na originál.</p>
-      </div>
-      </div>
-
-      <h3 id="systemove-vs-samostatne-materialy-co-je-rozdil">System vs Custom Materials (systémové vs samostatné materiály) — co je rozdíl</h3>
-      <p>V dialogu pro výběr/filtrování materiálů (ikona se dvěma tlačítky v záhlaví okna Filament) najdete dvě záložky:</p>
-
-      <table>
-        <thead><tr><th>Záložka</th><th>Co obsahuje</th></tr></thead>
-        <tbody>
-          <tr><td>System materials<br><small class="source-note">systémové materiály</small></td><td>Filtrovací seznam všech předpřipravených profilů — můžete zaškrtnutím/odškrtnutím vybrat, které se zobrazují v hlavním rozbalovacím seznamu (podle tiskárny, typu filamentu — PLA/ABS/TPU/ASA/PETG/PETG-CF/PLA-CF/PVA, a dodavatele — Generic/Anycubic)</td></tr>
-          <tr><td>User/Custom materials<br><small class="source-note">samostatné materiály</small></td><td>Zde se zobrazují vaše vlastní vytvořené profily (přes tlačítko <strong>Create New</strong> — nové). Profil vytvořený postupem výše by se objevil zde</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Proč filtrovat seznam materiálů:</strong> Pokud nepoužíváte ABS ani TPU, odškrtnutím těchto typů ve filtru zkrátíte rozbalovací seznam jen na materiály, které skutečně máte — usnadní to výběr a snižuje riziko, že omylem vyberete nesprávný profil.</div>
-      </div>
-
-      <h3 id="hledat-v-prednastaveni-a-pokrocile">Search in Preset (hledat v přednastavení) a Advanced (pokročilé)</h3>
-      <p>V horní liště dialogu Filament Settings jsou dvě další důležité ikony/ovládací prvky:</p>
-
-      <table>
-        <thead><tr><th>Ovládací prvek</th><th>Funkce</th></tr></thead>
-        <tbody>
-          <tr><td>🔍 Search in preset<br><small class="source-note">hledat v přednastavení</small></td><td>Rychlé vyhledávání konkrétního pole/parametru v rámci celého dialogu, pokud nevíte, na které záložce se nachází</td></tr>
-          <tr><td>Advanced (přepínač)<br><small class="source-note">pokročilé</small></td><td>Zapnutím se zobrazí <strong>všechna</strong> dostupná pole, včetně pokročilých/expertních, která jsou ve výchozím (jednoduchém) zobrazení skryta. Pro běžné používání může zůstat vypnuto, pro detailní ladění (jako v této kapitole) doporučujeme zapnout</td></tr>
-        </tbody>
-      </table>
-
-      <h3 id="cistici-objem-pro-vymenu-filamentu-co-to-je-a-kdy-se-to-tyka">Flushing Volumes (čisticí objem) pro výměnu filamentu — co to je a kdy se to týká vás</h3>
-      <p>Tlačítko <strong>Flushing Volumes</strong> (čisticí objem) otevře matici hodnot, kolik materiálu (v mm³) se musí propláchnout při přechodu mezi jednotlivými filamentovými sloty (1–4) — relevantní jen pokud máte připojený <strong>ACE Pro</strong> (multi-cívkový systém) a tisknete s více barvami/materiály najednou.</p>
-
-      <div class="card-stack">
-      <div class="card" id="multiplikator">
-        <div class="card-head"><h3>Flushing volume multiplier<small>Multiplikátor</small></h3><span class="card-num card-num--accent">0,70 (rozsah 0,00–3,00)</span></div>
-        <p>Globální násobič, kterým se vynásobí všechny hodnoty v matici. Nižší multiplikátor = méně proplachovacího materiálu = méně odpadu, ale riziko zbytkové barvy v novém filamentu. Tlačítko <strong>Recalculate</strong> (přepočítat) hodnoty matice znovu vygeneruje na základě barevné odlišnosti mezi jednotlivými sloty.</p>
-      </div>
-
-      <div class="card" id="synchronize-filament-list-from-ace-pro">
-        <div class="card-head"><h3>Synchronize filament list from ACE Pro<small>synchronizovat seznam filamentů z ACE Pro</small></h3></div>
-        <p>Tlačítko (ikona vedle Čisticího objemu) stáhne aktuální obsazení slotů 1–4 přímo z připojeného ACE Pro do sliceru — program se "zeptá" tiskárny/ACE Pro, jaký materiál je fyzicky vložený v každém portu, a podle toho předvyplní filament sloty v projektu. <strong>Toto je jediný případ, kdy je profil filamentu skutečně synchronizován s tiskárnou</strong> — ale jde jen o informaci "co je v jakém slotu", ne o přenos celého teplotního profilu.</p>
-      </div>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>Pokud nemáte ACE Pro a tisknete jen z jedné cívky:</strong> Čisticí objem ani Synchronize tlačítko pro vás nejsou relevantní — týkají se jen multi-material tisku. Ignorujte tuto sekci, pokud máte standardní jednocívkové nastavení Kobry X.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+create+custom+filament+profile&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: Anycubic Slicer Next create custom filament profile</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 2 — ZÁLOŽKA FILAMENT
-    ════════════════════════════════════════════ -->
-    <div class="section" id="zalozka-filament">
-      <div class="section-header">
-        <h2>Záložka Filament (základní vlastnosti materiálu)</h2>
-      </div>
-
-      <div class="ui-tabs">
-        <span class="active">Filament</span><span>Cooling</span><span>Override</span><span>Filament G-code</span><span>Notes</span>
-      </div>
-
-      <p>Toto je první a nejdůležitější záložka okna Filament Settings. Obsahuje čtyři skupiny polí: Basic Information, Flow Ratio and Pressure Advance, Chamber Temperature, Nozzle Temperature a Bed Temperature, a Volumetric Speed Limit.</p>
-
-      <h3 id="zakladni-informace">Basic Information (základní informace)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="typ-2">
-        <div class="card-head"><h3>Filament type<small>Typ</small></h3><span class="card-num card-num--accent">PLA</span></div>
-        <p>Základní kategorie materiálu (PLA, PETG, ABS, ASA, TPU...). Toto pole je obvykle <strong>zašedlé/needitovatelné</strong>, pokud profil vychází ze systémového přednastavení — typ se nastaví už při vytváření profilu (viz Sekce 1) a později se nemění, protože ovlivňuje, jaké další výchozí hodnoty program nabízí.</p>
-      </div>
-
-      <div class="card" id="vyrobce-2">
-        <div class="card-head"><h3>Vendor / Manufacturer<small>Výrobce</small></h3><span class="card-num card-num--accent">Anycubic</span></div>
-        <p>Informační údaj o výrobci — u vlastního profilu by zde po vytvoření stál výrobce zadaný v dialogu Create Filament. Nemá vliv na slicování, jen organizační/přehledová informace.</p>
-      </div>
-
-      <div class="card" id="prumer">
-        <div class="card-head"><h3>Filament diameter<small>Průměr</small></h3><span class="card-num card-num--accent">1,75 mm</span></div>
-        <p>Průměr struny filamentu. Kobra X i naprostá většina spotřebitelských tiskárn používá standard <strong>1,75 mm</strong>. Neměňte, pokud nemáte explicitně filament jiného průměru (vzácné, hlavně u průmyslových tiskáren s 2,85 mm).</p>
-        <div class="alert alert-warn"><div class="alert-icon">🔥</div><div><strong>Riziko při špatné hodnotě:</strong> Pokud je zde jiná hodnota než skutečný průměr vašeho filamentu, program nesprávně vypočítá množství extrudovaného materiálu → over/under-extrusion v celém tisku.</div></div>
-      </div>
-
-      <div class="card" id="hustota">
-        <div class="card-head"><h3>Filament density<small>Hustota</small></h3><span class="card-num card-num--accent">1,24 g/cm³ (PLA)</span></div>
-        <p>Hustota materiálu — používá se jen pro výpočet hmotnosti a odhadu spotřeby, nemá vliv na samotné slicování ani kvalitu tisku. PLA ≈ 1,24 g/cm³, PETG ≈ 1,27 g/cm³, ABS ≈ 1,05 g/cm³, TPU ≈ 1,20 g/cm³. Nechte hodnotu podle typu materiálu (u PLA+ hodnotu PLA), případně upravte podle datasheetu výrobce, pokud ho má k dispozici.</p>
-      </div>
-
-      <div class="card" id="srazeni-xy">
-        <div class="card-head"><h3>Shrinkage (XY) / Horizontal size compensation<small>Srážení (XY)</small></h3><span class="card-num card-num--accent">100 % (výchozí, bez kompenzace)</span></div>
-        <p>Procentuální přizpůsobení rozměrů modelu v rovině XY pro kompenzaci smršťování materiálu po vychladnutí. Hodnota <strong>100 %</strong> znamená žádnou kompenzaci — model se vytiskne v přesných rozměrech, jak je navržen. Hodnota nad 100 % (např. 101–102 %) model mírně zvětší, aby výsledný (smrštěný) rozměr odpovídal požadovanému — typicky potřeba u ABS/ASA, které se smršťují výrazněji než PLA.</p>
-      </div>
-
-      <div class="card" id="srazeni-z">
-        <div class="card-head"><h3>Shrinkage (Z)<small>Srážení (Z)</small></h3><span class="card-num card-num--accent">100 %</span></div>
-        <p>Stejný princip jako Srážení (XY), ale pro svislý rozměr (výšku) modelu. Materiály se obvykle smršťují v Z ose jinak (často méně) než v rovině XY, proto je toto oddělené pole.</p>
-      </div>
-
-      <div class="card" id="filament-ramming-length">
-        <div class="card-head"><h3>Filament ramming length<small>délka rammingu (filament change length)</small></h3><span class="card-num card-num--accent">10 mm</span></div>
-        <p><strong>Ramming</strong> je rychlé vytlačení malého množství filamentu těsně před výměnou nástroje/filamentu (jen u multi-material tisku s ACE Pro) — má za cíl "vyčistit" tvar konce filamentu a omezit prosakování (oozing) při výměně. Tato hodnota je <strong>relevantní jen pro multi-material tisk</strong> — pokud tisknete z jedné cívky, toto pole je při slicování fakticky nevyužito a nemusíte se jím zabývat.</p>
-        <div class="alert alert-warn"><div class="alert-icon">🔥</div><div><strong>Riziko:</strong> U single-filament (jednocívkového) tisku tato hodnota nehraje roli. U multi-material tisku ji neměňte bez důvodu — vyšší hodnota zbytečně prodlužuje a prodražuje každou výměnu barvy bez přínosu ke kvalitě.</div></div>
-      </div>
-
-      <div class="card" id="cena">
-        <div class="card-head"><h3>Cost<small>Cena</small></h3><span class="card-num card-num--accent">Kč/kg (volitelné)</span></div>
-        <p>Cena za kilogram filamentu — čistě informační údaj pro odhad cenu výtisku v náhledu (Preview). Nemá žádný vliv na slicování. Zadejte skutečnou cenu, za kterou jste cívku koupili.</p>
-      </div>
-
-      <div class="card" id="teplota-meknuti">
-        <div class="card-head"><h3>Softening temperature / Glass transition temperature (Tg)<small>Teplota měknutí</small></h3><span class="card-num card-num--accent">54–60 °C (PLA)</span></div>
-        <p>Teplota, při které materiál začíná měknout (přechází ze sklovité do pružné/měknoucí fáze) — odborně <strong>teplota skelného přechodu (Tg)</strong>. U PLA je to typicky 54–60 °C. Program tuto hodnotu používá hlavně jako bezpečný horní limit pro teplotu podložky a teplotu v komoře — pokud by byla teplota podložky vyšší než Teplota měknutí, spodní vrstvy výtisku by se mohly nežádoucně deformovat (boulit, měknout).</p>
-        <div class="alert alert-warn"><div class="alert-icon">🔥</div><div><strong>Riziko při příliš vysoké teplotě podložky vůči této hodnotě:</strong> Spodní vrstvy modelu měknou, mohou se zdeformovat nebo způsobit "elephant foot" efekt (rozšířenou základnu modelu).</div></div>
-      </div>
-
-      <div class="card" id="teplota-pri-necinnosti">
-        <div class="card-head"><h3>Idle temperature / Standby temperature offset<small>Teplota při nečinnosti</small></h3><span class="card-num card-num--accent">0 °C (jednocívkový tisk)</span></div>
-        <p>Teplota, na kterou se tryska sníží, když je <strong>nečinná</strong> (nepoužívá se) — relevantní hlavně u multi-material tisku, kde jedna tryska čeká, zatímco druhá tiskne. Hodnota <strong>0 °C zde fakticky znamená "nepřepisovat", tedy zachovat běžnou pracovní teplotu</strong> u jednocívkového tisku, kde k nečinnosti trysky během tisku nedochází.</p>
-      </div>
-
-      <div class="card" id="doporucena-teplota-trysky-min-max">
-        <div class="card-head"><h3>Recommended nozzle temperature range<small>Doporučená teplota trysky — Min / Max</small></h3><span class="card-num card-num--accent">190–230 °C (PLA)</span></div>
-        <p>Bezpečný rozsah teplot, ve kterém by se měla pohybovat skutečná pracovní teplota trysky (viz Teplota tisku níže). Toto pole slouží primárně jako <strong>orientační/varovný rozsah</strong> — pokud nastavíte teplotu tisku mimo tento rozsah, program vás na to může upozornit. Zadejte rozsah uvedený výrobcem na cívce nebo v datasheetu (typicky bývá širší nebo užší než výchozí Anycubic rozsah).</p>
-      </div>
-      </div>
-
-      <h3 id="pomer-prutoku-a-pressure-advance">Flow Ratio and Pressure Advance (poměr průtoku a pressure advance)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="pomer-prutoku">
-        <div class="card-head"><h3>Flow ratio<small>Poměr průtoku</small></h3><span class="card-num card-num--accent">0,96–0,98 (typicky)</span></div>
-        <p>Globální korekce množství extrudovaného materiálu vzhledem k teoretickému výpočtu. Hodnota <strong>1,00</strong> by znamenala přesně teoretické množství; v praxi bývá lehce pod 1 (0,95–0,98), protože skutečná extruze je téměř vždy o trochu vyšší než ideální výpočet. Kalibruje se vytištěním jednostěnné krychle a změřením tloušťky stěny posuvným měřítkem — pokud je stěna silnější než nastavená šířka linie, snižte tento poměr.</p>
-        <div class="alert alert-warn"><div class="alert-icon">🔥</div><div><strong>Riziko při příliš vysoké hodnotě:</strong> Over-extrusion — přebytečný plast, vyboulené stěny, zalepené malé otvory, nepřesné rozměry. <strong>Riziko při příliš nízké hodnotě:</strong> Under-extrusion — mezery mezi liniemi, slabé spoje vrstev, křehký model.</div></div>
-      </div>
-
-      <div class="card" id="povolit-predstih-tlaku">
-        <div class="card-head"><h3>Enable Pressure Advance<small>Povolit předstih tlaku</small></h3><span class="card-num card-num--accent">zapnuto (zaškrtnuto)</span></div>
-        <p>Hlavní vypínač funkce Pressure Advance (viz níže). Pro běžné používání doporučujeme nechat zapnuto — bez této kompenzace budou rohy modelu méně přesné (buď s kapkami přebytečného plastu, nebo propadlé).</p>
-      </div>
-
-      <div class="card" id="predstih-tlaku">
-        <div class="card-head"><h3>Pressure Advance value<small>Předstih tlaku</small></h3><span class="card-num card-num--accent">0,036–0,05 (direct drive PLA)</span></div>
-        <p>Hodnota, jak agresivně firmware predikuje a kompenzuje změny tlaku taveniny v hotendu při zrychlení/zpomalení trysky. Kobra X má <strong>direct drive</strong> extruder (filament jde přímo do hotendu, bez dlouhé Bowden trubice) — proto jsou hodnoty pro Kobru X nižší (cca 0,03–0,06) než byste našli v tutoriálech pro Bowden tiskárny (tam bývá 0,4–0,8). Vyšší hodnota = výraznější kompenzace.</p>
-        <div class="alert alert-tip"><div class="alert-icon">💡</div><div><strong>Jak kalibrovat:</strong> Program nabízí v menu Calibration (kalibrace) test Pressure Advance — vytiskne testovací vzorek s postupně narůstající hodnotou, vy vizuálně vyberete segment s nejostřejšími a nejrovnoměrnějšími rohy a tuto hodnotu zadáte sem.</div></div>
-      </div>
-
-      <div class="card" id="povolit-adaptivni-pressure-advance-beta">
-        <div class="card-head"><h3>Enable Adaptive Pressure Advance (beta)<small>Povolit adaptivní pressure advance (beta)</small></h3><span class="card-num card-num--accent">vypnuto (experimentální)</span></div>
-        <p>Experimentální funkce, která by měla automaticky upravovat Pressure Advance v reálném čase podle aktuální rychlosti tisku, místo jedné fixní hodnoty. Je oznacena jako <strong>beta</strong> (nedokončená/testovací) — pro běžné používání doporučujeme nechat vypnuto, dokud nebude funkce plně stabilní.</p>
-      </div>
-      </div>
-
-      <h3 id="teplota-v-tiskove-komore">Chamber Temperature (teplota v tiskové komoře)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="teplota-v-komore">
-        <div class="card-head"><h3>Chamber temperature<small>Teplota v komoře</small></h3><span class="card-num card-num--accent">0 °C (Kobra X nemá vyhřívanou komoru)</span></div>
-        <p>Cílová teplota uzavřeného tiskového prostoru. <strong>Kobra X nemá aktivně vyhřívanou ani zcela uzavřenou komoru</strong> z výroby, takže toto pole zůstává na 0 (nepoužito), pokud si nepořídíte vlastní improvizovaný kryt s vyhříváním. Pro materiály jako ABS/ASA je vyhřívaná komora velkým přínosem pro omezení warpingu — ale jde o doplňkový hardware nad rámec standardní výbavy Kobry X.</p>
-      </div>
-
-      <div class="card" id="aktivovat-rizeni-teploty">
-        <div class="card-head"><h3>Activate temperature control / Support control chamber temperature<small>Aktivovat řízení teploty</small></h3><span class="card-num card-num--accent">vypnuto (bez hardwarové podpory)</span></div>
-        <p>Zapnutím by program do G-code vložil příkaz, který čeká, až komora dosáhne cílové teploty, než začne tisknout. Toto nastavení má smysl pouze pokud má tiskárna fyzicky instalovaný a firmwarem podporovaný ohřev komory — pro standardní Kobru X nechte vypnuto.</p>
-      </div>
-      </div>
-
-      <h3 id="teplota-tisku">Nozzle Temperature (teplota tisku)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="tryska-kalena-ocel-prvni-vrstva">
-        <div class="card-head"><h3>Nozzle temperature, first layer<small>Tryska (Kalená ocel) — První vrstva</small></h3><span class="card-num card-num--accent">220 °C (PLA/PLA+)</span></div>
-        <p>Teplota trysky při tisku úplně první vrstvy. Bývá o 5–10 °C vyšší než pracovní teplota ostatních vrstev — teplejší plast lépe "přivaří" první vrstvu k podložce. Popisek <strong>„Kalená ocel"</strong> (Hardened steel) odkazuje na materiál trysky — pokud byste měli jinou trysku (např. mosaznou nebo s rubínovým hrotem), program by zde mohl zobrazit samostatný řádek s jinými hodnotami pro daný typ trysky.</p>
-      </div>
-
-      <div class="card" id="tryska-kalena-ocel-ostatni-vrstvy">
-        <div class="card-head"><h3>Nozzle temperature, other layers<small>Tryska (Kalená ocel) — Ostatní vrstvy</small></h3><span class="card-num card-num--accent">210 °C (PLA+) / 220 °C (PLA Anycubic vzorový profil)</span></div>
-        <p>Pracovní teplota trysky pro všechny vrstvy po první. Zde zadejte teplotu doporučenou výrobcem na cívce — pokud výrobce udává rozsah (např. 200–220 °C), začněte uprostřed a doluďte podle kvality výtisku (vyšší teplota = lepší spojení vrstev, ale víc stringing; nižší = méně stringing, ale riziko špatné přilnavosti).</p>
-        <div class="alert alert-warn"><div class="alert-icon">🔥</div><div><strong>Toto je nejčastější příčina ucpané trysky:</strong> Pokud nastavíte teplotu výrazně níž, než materiál potřebuje (např. PLA+ potřebuje 215 °C a vy nastavíte 195 °C, protože jste zkopírovali profil od jiného PLA), plast se nerozteče dostatečně a může se "zaseknout" v hrdle hotendu (heatbreak) — to je pravděpodobně to, co se stalo při vašem prvním pokusu.</div></div>
-      </div>
-      </div>
-
-      <h3 id="teplota-podlozky-tri-typy-desek">Bed Temperature (teplota podložky) — tři typy desek</h3>
-
-      <p>Program zobrazuje <strong>tři samostatné řádky teploty podložky</strong> — pro každý typ tiskové desky, kterou lze na Kobru X nasadit, jinou hodnotu. Program podle vybrané desky v profilu tiskárny automaticky použije odpovídající řádek.</p>
-
-      <div class="card-stack">
-      <div class="card" id="textured-pei-podlozka">
-        <div class="card-head"><h3>Textured PEI plate<small>Textured PEI Podložka</small></h3><span class="card-num card-num--accent">60 °C (1. vrstva i ostatní)</span></div>
-        <p>Standardní textury povrch s PEI vrstvou — dodávaná s Kobrou X z výroby. Drsnější struktura zlepšuje přilnavost první vrstvy.</p>
-      </div>
-
-      <div class="card" id="smooth-plate">
-        <div class="card-head"><h3>Smooth Plate<small>hladká podložka</small></h3><span class="card-num card-num--accent">60 °C (1. vrstva i ostatní)</span></div>
-        <p>Hladká varianta desky (pokud ji vlastníte jako příslušenství/upgrade) — dává hladší spodní povrch modelu, ale obvykle vyžaduje pečlivější kalibraci Z-offsetu pro správnou přilnavost.</p>
-      </div>
-
-      <div class="card" id="cool-podlozka">
-        <div class="card-head"><h3>Cool plate<small>Cool Podložka</small></h3><span class="card-num card-num--accent">35 °C (1. vrstva i ostatní)</span></div>
-        <p>Deska optimalizovaná pro materiály, které vyžadují nízkou teplotu podložky (typicky TPU nebo speciální flexibilní materiály) — nižší teplota zabraňuje přílišnému "lepení" měkkého materiálu k povrchu.</p>
-      </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Teplota podložky podle typu desky:</strong> Vyplňte řádek pro každou desku, kterou používáte — <strong>Textured PEI plate</strong> (Textured PEI podložka, výchozí na Kobře X), Smooth Plate i Cool plate — teplotou dle doporučení výrobce na cívce (typicky 55–65 °C pro PLA+). Program použije vždy jen ten řádek, který odpovídá typu desky vybranému v profilu tiskárny.</div>
-      </div>
-
-      <h3 id="omezeni-objemove-rychlosti">Volumetric Speed Limit (omezení objemové rychlosti)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="maximalni-objemova-rychlost">
-        <div class="card-head"><h3>Max volumetric speed<small>Maximální objemová rychlost</small></h3><span class="card-num card-num--accent">13–18 mm³/s (PLA/PLA+, tryska 0,4 mm)</span></div>
-        <p>Maximální objem taveniny, který tryska/hotend dokáže zpracovat za sekundu (mm³/s). Pokud by zvolená kombinace rychlosti tisku, šířky linie a výšky vrstvy vyžadovala vyšší průtok, program <strong>automaticky zpomalí</strong> tisk, aby tuto hranici nepřekročil. Vyšší hodnota umožňuje rychlejší tisk bez automatického omezení, ale pokud nastavíte víc, než hotend skutečně zvládne, dojde k under-extrusion.</p>
-        <div class="alert alert-tip"><div class="alert-icon">💡</div><div><strong>Jak kalibrovat:</strong> Program nabízí v menu Calibration (kalibrace) test Max Volumetric Speed (Flow Rate) — vytiskne pyramidu/věž se zrychlujícím se průtokem, vy najdete bod, kde se kvalita začne zhoršovat (lesklý/matný přechod, slabší vrstvy), a tuto hraniční hodnotu zadáte sem, případně o 10–20 % nižší pro rezervu.</div></div>
-      </div>
-
-      <div class="card" id="ramming-volumetric-speed">
-        <div class="card-head"><h3>Ramming volumetric speed<small>objemová rychlost rammingu</small></h3><span class="card-num card-num--accent">-1 (= nepřepisovat, použít výchozí)</span></div>
-        <p>Objemová rychlost extruze konkrétně během procesu rammingu (viz Filament ramming length výše) — relevantní jen pro multi-material tisk. Hodnota <strong>-1</strong> je speciální "vypnuto/výchozí" stav — program použije svou interní výchozí hodnotu místo vlastní. Pro jednocívkový tisk toto pole nemá praktický dopad.</p>
-      </div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+filament+settings+temperature+explained&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: Anycubic Slicer Next filament settings temperature explained</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 3 — ZÁLOŽKA CHLAZENÍ
-    ════════════════════════════════════════════ -->
-    <div class="section" id="zalozka-chlazeni">
-      <div class="section-header">
-        <h2>Záložka Cooling (chlazení)</h2>
-      </div>
-
-      <div class="ui-tabs">
-        <span>Filament</span><span class="active">Cooling</span><span>Override</span><span>Filament G-code</span><span>Notes</span>
-      </div>
-
-      <p>Tato záložka řídí všechny ventilátory tiskárny — hlavní part-cooling ventilátor (chladí čerstvě vytištěný plast), případný přídavný ventilátor a box fan (pokud máte Kobru X v uzavřeném krytu s cirkulací vzduchu). Čtyři skupiny polí: Layer Cooling, Part Cooling Fan, Auxiliary Fan P2, Box fan P3.</p>
-
-      <h3 id="chlazeni-pro-konkretni-vrstvu">Layer Cooling (chlazení pro konkrétní vrstvu)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="special-layers-first-layer">
-        <div class="card-head"><h3>Close fan for the first X layers<small>Special layers — vypnout ventilátor pro prvních X vrstev</small></h3><span class="card-num card-num--accent">1 vrstva, 0 % rychlost ventilátoru</span></div>
-        <p>Definuje, že od vrstvy 1 do zadaného čísla (zde "1 Vrstva" = jen první vrstva) bude ventilátor nastaven na zadanou rychlost — v tomto případě <strong>0 %</strong>. Větrák je při první vrstvě vždy vypnutý bez ohledu na materiál — chlazení by ochlazovalo podložku a rušilo přilnavost čerstvě nanesené první vrstvy.</p>
-      </div>
-
-      <div class="card" id="remaining-layers-after-layer">
-        <div class="card-head"><h3>Full speed at layer<small>Remaining layers — zbývající vrstvy od zadané vrstvy dál</small></h3><span class="card-num card-num--accent">0 vrstva, 100 % rychlost ventilátoru</span></div>
-        <p>Od jaké vrstvy dál (po "Special layers" bloku výše) se ventilátor rozjede na zadanou rychlost — zde 100 %. Kombinace obou řádků: vrstva 1 = 0 % větrák, od vrstvy 2 dál = 100 % (nebo lineární přechod mezi nimi, podle konkrétní logiky verze programu).</p>
-      </div>
-      </div>
-
-      <h3 id="ventilator-chlazeni-casti-part-cooling-fan">Part Cooling Fan (ventilátor chlazení části)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="min-rychlosti-ventilatoru-kalena-ocel">
-        <div class="card-head"><h3>Min fan speed<small>Min rychlosti ventilátoru (Kalená ocel)</small></h3><span class="card-num card-num--accent">60 %</span></div>
-        <p>Spodní hranice, na kterou program nikdy nepůjde níž (mimo první vrstvu, kde je vždy 0 %) — i při pomalém tisku zůstane ventilátor alespoň na této rychlosti. Vázáno na typ trysky ("Kalená ocel" = Hardened steel, viz Sekce 2) — pokud máte jinou trysku, program by mohl nabídnout samostatný řádek.</p>
-      </div>
-
-      <div class="card" id="max-rychlosti-ventilatoru-kalena-ocel">
-        <div class="card-head"><h3>Max fan speed<small>Max rychlosti ventilátoru (Kalená ocel)</small></h3><span class="card-num card-num--accent">90 %</span></div>
-        <p>Horní hranice rychlosti ventilátoru. Program se mezi Min a Max plynule pohybuje podle toho, jak rychle se tiskne aktuální vrstva (viz Čas vrstvy níže) — pomalejší/menší vrstvy = ventilátor blíž k Max, rychlejší/velké vrstvy = blíž k Min.</p>
-      </div>
-
-      <div class="card" id="cas-vrstvy-pro-min-max-rychlosti">
-        <div class="card-head"><h3>Layer time<small>Čas vrstvy — pro Min/Max rychlosti</small></h3><span class="card-num card-num--accent">Min: 80 s · Max: 8 s</span></div>
-        <p>Tyto dvě hodnoty čas vrstvy definují prahy pro výpočet rychlosti ventilátoru: pokud vrstva trvá <strong>80 s nebo déle</strong>, použije se Min rychlost ventilátoru (60 %) — vrstva má dost času vychladnout přirozeně, není třeba agresivní chlazení. Pokud vrstva trvá <strong>8 s nebo méně</strong>, použije se Max rychlost (90 %) — vrstva je tištěna rychle a potřebuje aktivní chlazení, aby ztuhla včas. Mezi těmito hodnotami program lineárně interpoluje.</p>
-      </div>
-
-      <div class="card" id="ventilator-vzdy-zapnuty">
-        <div class="card-head"><h3>Keep fan always on<small>Ventilátor vždy zapnutý</small></h3><span class="card-num card-num--accent">zapnuto</span></div>
-        <p>Větrák nikdy neklesne na 0 % (kromě výslovného nastavení pro první vrstvu) — nikdy se nevypíná a znovu nerozjíždí od nuly, což je šetrnější k motoru ventilátoru a dává konzistentnější chlazení.</p>
-      </div>
-
-      <div class="card" id="zpomalte-tisk-pro-lepsi-chlazeni-vrstvy">
-        <div class="card-head"><h3>Slow down for layer cooling / Slow printing down for better layer cooling<small>Zpomalte tisk pro lepší chlazení vrstvy</small></h3><span class="card-num card-num--accent">zapnuto</span></div>
-        <p>Hlavní vypínač funkce, která automaticky zpomalí tisk malých/rychlých vrstev (viz Minimální rychlost tisku níže), aby plast stihl ztuhnout. Klíčové pro úspěšný tisk malých detailů a tenkých věžiček.</p>
-      </div>
-
-      <div class="card" id="nesnizovat-rychlost-vnejsich-sten">
-        <div class="card-head"><h3>Don't slow down outer walls<small>Nesnižovat rychlost vnějších stěn</small></h3><span class="card-num card-num--accent">vypnuto</span></div>
-        <p>Pokud zaškrtnuto, funkce "Zpomalte tisk pro lepší chlazení vrstvy" se <strong>nebude</strong> aplikovat na vnější stěny modelu — vnější stěna si zachová svou nastavenou rychlost i v případě, že ostatní úseky vrstvy se zpomalují. Užitečné, pokud chcete maximální vizuální kvalitu vnějšího povrchu za každou cenu, i za cenu mírně horšího chlazení malých detailů.</p>
-      </div>
-
-      <div class="card" id="minimalni-rychlost-tisku">
-        <div class="card-head"><h3>Min print speed<small>Minimální rychlost tisku</small></h3><span class="card-num card-num--accent">20 mm/s</span></div>
-        <p>Spodní limit, na který program zpomalí při snaze dosáhnout minimálního času vrstvy. Zabraňuje extrémnímu zpomalení (např. na 1–2 mm/s), které by způsobilo přehřátí plastu na jednom místě, protože by tam tryska "postála" déle.</p>
-      </div>
-
-      <div class="card" id="vynutit-chlazeni-pro-previsy-a-mosty">
-        <div class="card-head"><h3>Force cooling for overhangs and bridges<small>Vynutit chlazení pro převisy a mosty</small></h3><span class="card-num card-num--accent">zapnuto</span></div>
-        <p>I u materiálů, kde je běžné chlazení nízké (např. PETG nebo ABS), se při tisku převisů a mostů dočasně <strong>vynutí</strong> zvýšené chlazení — rychlé ztuhnutí je v těchto krátkých kritických úsecích důležitější než riziko delaminace, protože jde o krátký úsek tisku, ne celý model.</p>
-      </div>
-
-      <div class="card" id="prahova-hodnota-aktivace-chlazeni-previsu">
-        <div class="card-head"><h3>Overhang fan threshold<small>Prahová hodnota aktivace chlazení převisů</small></h3><span class="card-num card-num--accent">50 %</span></div>
-        <p>Od jak velkého procenta "převisu" (jak málo je daný úsek podepřen materiálem pod ním) se aktivuje vynucené chlazení z řádku výše. Při 50 % se vynucené chlazení spustí, jakmile je úsek alespoň z poloviny nepodepřený.</p>
-      </div>
-
-      <div class="card" id="rychlost-ventilatoru-pro-previsy-a-vnejsi-mosty">
-        <div class="card-head"><h3>Overhang / external bridge fan speed<small>Rychlost ventilátoru pro převisy a vnější mosty</small></h3><span class="card-num card-num--accent">100 %</span></div>
-        <p>Konkrétní rychlost ventilátoru použitá při vynuceném chlazení převisů a vnějších (viditelných) mostů — typicky maximum pro nejrychlejší možné tuhnutí.</p>
-      </div>
-
-      <div class="card" id="rychlost-ventilatoru-pro-vnitrni-mosty">
-        <div class="card-head"><h3>Internal bridge fan speed<small>Rychlost ventilátoru pro vnitřní mosty</small></h3><span class="card-num card-num--accent">-1 (= nepřepisovat, použít obecné chlazení)</span></div>
-        <p>Stejné jako výše, ale pro mosty <strong>uvnitř</strong> modelu (nejsou vidět zvenčí). Hodnota -1 znamená "nepoužívat speciální hodnotu", tedy ponechat normální chlazení dané vrstvy/úseku.</p>
-      </div>
-
-      <div class="card" id="rychlost-ventilatoru-kontaktnich-vrstev-podper">
-        <div class="card-head"><h3>Support interface fan speed<small>Rychlost ventilátoru kontaktních vrstev podpěr</small></h3><span class="card-num card-num--accent">-1 (= nepřepisovat)</span></div>
-        <p>Speciální rychlost chlazení pro kontaktní (interface) vrstvy podpěr — místo, kde se podpěra dotýká samotného modelu. Hodnota -1 znamená opět "použít výchozí/obecné nastavení".</p>
-      </div>
-      </div>
-
-      <h3 id="pridavny-ventilator-chlazeni-p2-external-circulation">External Circulation — Auxiliary Fan P2 (přídavný ventilátor chlazení)</h3>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>Tato skupina polí (Special layers, Remaining layers se stejnou logikou jako u hlavního part-cooling ventilátoru výše) se týká <strong>druhého, přídavného ventilátoru</strong> — pokud má vaše konfigurace Kobry X instalovaný doplňkový externí ventilátor (např. pro lepší chlazení u širších modelů nebo speciální úpravy chladicí soustavy). Pro standardní Kobru X bez úprav zůstávají tyto hodnoty na 0 (nepoužito).</div>
-      </div>
-
-      <h3 id="box-fan-internal-circulation-vnitrni-cirkulace-v-krytu">Box fan — Internal circulation (vnitřní cirkulace v krytu)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="aktivovat-filtrovani-vzduchu">
-        <div class="card-head"><h3>Activate air filtration<small>Aktivovat filtrování vzduchu</small></h3><span class="card-num card-num--accent">vypnuto (bez instalovaného filtru)</span></div>
-        <p>Zapíná řízení doplňkového ventilátoru pro filtraci vzduchu (odsávání výparů, relevantní hlavně u ABS/ASA). Vyžaduje fyzicky instalovaný box fan/filtr — pro standardní Kobru X bez tohoto příslušenství nechte vypnuto.</p>
-      </div>
-
-      <div class="card" id="filtration-fan-speed-p3-behem-tisku-dokoncit-tisk">
-        <div class="card-head"><h3>Filtration fan speed — during print / at finish<small>P3 — během tisku / dokončit tisk</small></h3><span class="card-num card-num--accent">60 % / 80 %</span></div>
-        <p>Pokud je filtrace aktivována, určuje rychlost odsávacího ventilátoru během tisku (60 %) a po jeho dokončení (80 % — vyšší rychlost na konci pomáhá rychleji odvětrat zbytkové výpary z uzavřeného prostoru).</p>
-      </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Co na této záložce upravit nejčastěji:</strong> <strong>Min/Max fan speed</strong> (min/max rychlost ventilátoru) podle typu materiálu — 60–100 % je rozumný rozsah pro PLA materiály, u ostatních vyjděte ze systémového profilu daného typu — a případně <strong>Min print speed</strong> (minimální rychlost tisku), pokud tisknete hodně drobných detailů. Přídavný ventilátor, box fan a vnitřní mosty nastavte podle vybavení tiskárny a materiálu — nejvíc se uplatní u materiálů jako ABS/ASA/PETG.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+print+cooling+fan+settings+PLA+explained&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: 3D print cooling fan settings PLA explained</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 4 — ZÁLOŽKA PŘEPSÁNÍ NASTAVENÍ (RETRAKCE)
-    ════════════════════════════════════════════ -->
-    <div class="section" id="zalozka-prepsani">
-      <div class="section-header">
-        <h2>Záložka Override (přepsání nastavení) — retrakce pro tento filament</h2>
-      </div>
-
-      <div class="ui-tabs">
-        <span>Filament</span><span>Cooling</span><span class="active">Override</span><span>Filament G-code</span><span>Notes</span>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>Co znamená „Override" (přepsání nastavení):</strong> Retrakce má svou <strong>globální</strong> hodnotu nastavenou v profilu tiskárny (Printer Settings). Tato záložka umožňuje pro konkrétní filament tuto globální hodnotu <strong>přepsat (override)</strong> — proto je u každého řádku zaškrtávací pole vlevo. Pokud je zaškrtnuto, hodnota z tohoto filament profilu "vyhraje" nad globálním nastavením tiskárny. Pokud není zaškrtnuto, řádek je zašedlý a použije se globální hodnota z profilu tiskárny.</div>
-      </div>
-
-      <p>Příklad: když je zaškrtnuto jen <strong>Retraction length</strong> (vzdálenost, 0,8 mm) a <strong>Wipe distance</strong> (vzdálenost čištění, 2 mm), všechny ostatní řádky retrakce jsou nezaškrtnuté, tedy se použije globální nastavení z profilu tiskárny Anycubic Kobra X.</p>
-
-      <h3 id="retrakce">Retraction (retrakce)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="vzdalenost">
-        <div class="card-head"><h3>Retraction length<small>Vzdálenost</small></h3><span class="card-num card-num--accent">0,8 mm (zaškrtnuto/přepsáno)</span></div>
-        <p>Kolik milimetrů filamentu se stáhne zpět při přesunu trysky bez tisku. Kobra X má <strong>direct drive</strong> extruder (filament jde přímo do hotendu) — proto je tato hodnota výrazně nižší než byste viděli v tutoriálech pro Bowden tiskárny (tam 4–7 mm). Pro direct drive je rozumný rozsah <strong>0,5–2 mm</strong>; hodnota 0,8 mm je v tomto rozsahu zcela v pořádku.</p>
-        <div class="alert alert-warn"><div class="alert-icon">🔥</div><div><strong>Riziko při použití Bowden hodnot (4–7 mm) na Kobře X:</strong> Tato délka je na direct drive extruderu zbytečně velká — při každé retrakci by se filament stahoval hluboko zpět a znovu natahoval, což zvyšuje opotřebení (grinding) a riziko, že se filament v hrdle hotendu nesprávně zasekne. Pravděpodobně NE toto byla příčina vašeho ucpání (0,8 mm je bezpečná hodnota), ale je důležité vědět, že kopírování Bowden hodnot na Kobru X je častá chyba.</div></div>
-      </div>
-
-      <div class="card" id="vyska-z-hopu">
-        <div class="card-head"><h3>Z-hop height / Z lift<small>Výška Z-hopu</small></h3><span class="card-num card-num--accent">0,4 mm (nezaškrtnuto = použít globální)</span></div>
-        <p>O kolik milimetrů se tryska nadzvedne v ose Z při přesunu bez tisku, aby se nezachytila o hrany již vytištěného modelu. Nezaškrtnuto = bere se hodnota z profilu tiskárny.</p>
-      </div>
-
-      <div class="card" id="typ-z-hopu">
-        <div class="card-head"><h3>Z-hop type<small>Typ Z-hopu</small></h3><span class="card-num card-num--accent">Slope (sklon) / jiné: Normal, Spiral</span></div>
-        <p>Způsob, jakým se provádí pohyb nahoru/dolů při Z-hopu. <strong>Slope</strong> (sklon) — tryska stoupá postupně po šikmé dráze současně s pohybem do strany (rychlejší, méně ostrých zastavení). <strong>Normal</strong> — čisté svislé zvednutí, pak teprve pohyb do strany. <strong>Spiral</strong> — spirálovitý pohyb nahoru, který může lépe zabránit zachycení o tenké svislé prvky.</p>
-      </div>
-
-      <div class="card" id="zvednout-z-pouze-pod-pouze-nad">
-        <div class="card-head"><h3>Only lift Z below / above<small>Zvednout Z pouze pod / pouze nad</small></h3><span class="card-num card-num--accent">259 mm / 0 mm</span></div>
-        <p>Omezuje, v jakém rozsahu výšky Z se Z-hop vůbec aplikuje. „Zvednout Z pouze pod 259 mm" by znamenalo, že nad touto výškou se Z-hop nepoužije (užitečné třeba u vysokých tenkých modelů, kde nadbytečné Z-hopy nad určitou výškou už nejsou potřeba nebo by způsobily problém s prostorem nad modelem).</p>
-      </div>
-
-      <div class="card" id="na-povrsich">
-        <div class="card-head"><h3>On surfaces<small>Na površích</small></h3><span class="card-num card-num--accent">Všechny povrchy / jiné možnosti</span></div>
-        <p>Na jakém typu povrchu se Z-hop provádí — typicky volba mezi "Všechny povrchy" (Z-hop při každém travel pohybu) nebo omezení jen na určité situace (např. jen při křížení perimetrů).</p>
-      </div>
-
-      <div class="card" id="rychlost-retrakce">
-        <div class="card-head"><h3>Retraction speed<small>Rychlost Retrakce</small></h3><span class="card-num card-num--accent">30 mm/s</span></div>
-        <p>Jak rychle se filament stahuje zpět při retrakci. Příliš pomalá rychlost = tavenina stihne vytékat i během stahování. Příliš rychlá = riziko grinding (ozubené kolečko extruderu prokluzuje a obrušuje filament). 30 mm/s je bezpečná střední hodnota pro PLA na direct drive.</p>
-      </div>
-
-      <div class="card" id="rychlost-deretrakce">
-        <div class="card-head"><h3>Deretraction speed<small>Rychlost Deretrakce</small></h3><span class="card-num card-num--accent">30 mm/s</span></div>
-        <p>Rychlost, jakou se filament posune zpět (deretrakce) před pokračováním v tisku po přesunu. Často nastavena stejně jako rychlost retrakce, ale lze i odlišit — pomalejší deretrakce může pomoct s drobnými "blob" artefakty na začátku linie po retrakci.</p>
-      </div>
-
-      <div class="card" id="extra-vzdalenost-pri-navratu">
-        <div class="card-head"><h3>Extra restart distance / Extra length on restart<small>Extra vzdálenost při návratu</small></h3><span class="card-num card-num--accent">0 mm</span></div>
-        <p>Po retrakci a přesunu, kolik filamentu navíc (oproti přesnému množství, které bylo staženo) se vytlačí při obnovení tisku. Kladná hodnota kompenzuje ztrátu tlaku v tavenině po retrakci — pomáhá, pokud vidíte mezery/slabý začátek linie po každém přesunu. Hodnota 0 je bezpečný výchozí start.</p>
-      </div>
-
-      <div class="card" id="hranice-cestovni-vzdalenosti">
-        <div class="card-head"><h3>Retract when crossing perimeters / Minimum travel for retraction<small>Hranice cestovní vzdálenosti</small></h3><span class="card-num card-num--accent">1 mm</span></div>
-        <p>Pokud je travel pohyb (přesun bez tisku) kratší než tato hodnota, retrakce se vůbec nevykoná — u velmi krátkých přesunů (pod 1 mm) je riziko vytečení minimální, takže retrakce by jen zpomalovala tisk a zbytečně opotřebovávala extruder.</p>
-      </div>
-
-      <div class="card" id="retrakce-pri-zmene-vrstvy">
-        <div class="card-head"><h3>Retract on layer change<small>Retrakce při změně vrstvy</small></h3><span class="card-num card-num--accent">zapnuto</span></div>
-        <p>Provede retrakci při každém přechodu na novou vrstvu (Z pohyb nahoru). Zabraňuje vzniku malé kapky plastu na hraně mezi vrstvami. Doporučeno mít zapnuté.</p>
-      </div>
-
-      <div class="card" id="ocistit-pri-retrakci">
-        <div class="card-head"><h3>Wipe while retracting<small>Očistit při retrakci</small></h3><span class="card-num card-num--accent">zapnuto</span></div>
-        <p>Tryska se při retrakci pohybuje krátce podél poslední vytištěné linie — "otírá" případnou kapku taveniny o povrch modelu (kde je méně vidět) místo do vzduchu. Zlepšuje vzhled povrchu v místě švu/retrakce.</p>
-      </div>
-
-      <div class="card" id="vzdalenost-cisteni">
-        <div class="card-head"><h3>Wipe distance<small>Vzdálenost čištění</small></h3><span class="card-num card-num--accent">2 mm (zaškrtnuto/přepsáno)</span></div>
-        <p>Délka dráhy, po které se tryska pohybuje při procesu "Očistit při retrakci". Hodnota 2 mm je standardní, dostatečná délka pro efektivní otření bez zbytečného prodloužení trasy.</p>
-      </div>
-
-      <div class="card" id="delka-retrakce-pred-ocistenim">
-        <div class="card-head"><h3>Retract before wipe<small>Délka retrakce před očištěním</small></h3><span class="card-num card-num--accent">0 % (nezaškrtnuto)</span></div>
-        <p>Procentuální část celkové retrakce, která se provede <strong>ještě před</strong> pohybem čištění (wipe), zbytek až po něm. Pomáhá minimalizovat oozing rozdělením retrakce na dvě fáze kolem wipe pohybu.</p>
-      </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Výchozí bod retrakce na Kobře X:</strong> Pro PLA je na direct drive Kobře X bezpečným startem vzdálenost kolem 0,8 mm a rychlost kolem 30 mm/s. U jiných materiálů začněte hodnotami ze systémového profilu daného typu a u každého nového filamentu je ověřte zkušebním tiskem. Pokud uvidíte pavučiny (stringing), zvyšte <strong>Retraction length</strong> (vzdálenost) po krocích 0,2 mm. Pokud vidíte mezery na začátku linií, zkuste přidat malou kladnou hodnotu do "Extra vzdálenost při návratu".</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+retraction+settings+direct+drive&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: Anycubic Slicer Next retraction settings direct drive</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 5 — FILAMENT G-CODE A POZNÁMKY
-    ════════════════════════════════════════════ -->
-    <div class="section" id="zalozka-gcode">
-      <div class="section-header">
-        <h2>Záložky Filament G-code a Notes (poznámky)</h2>
-      </div>
-
-      <div class="ui-tabs">
-        <span>Filament</span><span>Cooling</span><span>Override</span><span class="active">Filament G-code</span><span>Notes</span>
-      </div>
-
-      <h3 id="filament-zacatek-g-kod-filament-konec-g-kod">Filament Start G-code / Filament End G-code (filament začátek/konec g-kód)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="filament-zacatek-g-kod">
-        <div class="card-head"><h3>Filament start G-code<small>Filament Začátek G-kód</small></h3><span class="card-num card-num--accent">; filament start gcode (výchozí prázdné)</span></div>
-        <p>Vlastní G-code příkazy, které se vloží <strong>při každém přechodu na tento filament</strong> — tedy buď na úplném začátku tisku, nebo (u multi-material) při každé výměně na tento konkrétní materiál. Liší se od Start G-code v profilu tiskárny (ten se vykoná jen jednou na úplném začátku celého tisku, bez ohledu na filament).</p>
-      </div>
-
-      <div class="card" id="filament-konec-g-kod">
-        <div class="card-head"><h3>Filament end G-code<small>Filament Konec G-kód</small></h3><span class="card-num card-num--accent">; filament end gcode (výchozí prázdné)</span></div>
-        <p>Stejný princip, ale příkazy se vykonají při opuštění tohoto filamentu (konec tisku s ním, nebo výměna na jiný materiál u multi-material tisku).</p>
-      </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Pro běžné používání nezasahujte do těchto polí.</strong> Vkládání vlastních G-code příkazů vyžaduje přesnou znalost syntaxe a může způsobit neočekávané chování tiskárny (např. příkaz, který očekává parametr, ale nedostane ho, nebo příkaz nekompatibilní s firmwarem Kobry X). Pro 99 % uživatelů — včetně vytvoření vlastního profilu filamentu — zůstávají tato pole prázdná/výchozí.</div>
-      </div>
-
-      <h3 id="poznamky">Notes (poznámky)</h3>
-
-      <div class="card-stack">
-      <div class="card" id="poznamky-2">
-        <div class="card-head"><h3>Filament notes<small>Poznámky</small></h3><span class="card-num card-num--accent">volné textové pole</span></div>
-        <p>Čistě informační textové pole bez vlivu na slicování — místo, kam si můžete zapsat cokoliv užitečného o tomto konkrétním profilu/filamentu. Sem se vyplatí zapsat třeba datum nákupu, číslo šarže (batch), nebo poznámku typu "potřebuje sušení po 2 týdnech na vzduchu" — cokoliv, co byste si jinak nezapamatovali.</p>
-      </div>
-      </div>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 6 — BEZPEČNOST: PROČ SE UCPE TRYSKA
-    ════════════════════════════════════════════ -->
-    <div class="section" id="ucpana-tryska">
-      <div class="section-header">
-        <h2>Proč se ucpe tryska a jak tomu předejít</h2>
-      </div>
-
-      <p>Ucpaná tryska je nejčastější důsledek špatně nastaveného nebo nedotaženého filament profilu. Tady jsou konkrétní kombinace nastavení, které k tomu vedou — a jak je poznat dřív, než se to stane.</p>
-
-      <h3 id="hlavni-priciny-ucpani-spojene-s-filament-profilem">Hlavní příčiny ucpání spojené s filament profilem</h3>
-
-      <table>
-        <thead><tr><th>Příčina</th><th>Co se stane</th><th>Jak to poznat včas</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>Teplota trysky nastavena příliš nízko pro daný materiál</td>
-            <td>Plast se nerozteče dostatečně, hromadí se v hrdle hotendu (heatbreak) a postupně blokuje průchod</td>
-            <td>Extruder "cvaká" nebo přeskakuje (klikání kroků), tisk najednou přestane extrudovat plast i když se hlava pohybuje</td>
-          </tr>
-          <tr>
-            <td>Flow ratio (poměr průtoku) nastaven příliš vysoko v kombinaci s nízkou teplotou</td>
-            <td>Program žádá víc materiálu, než kolik hotend při dané teplotě stihne roztavit a protlačit</td>
-            <td>Extruder vydává zvuk skřípání/cvakání, na výtisku vidíte přerušovanou extruzi</td>
-          </tr>
-          <tr>
-            <td>Max volumetric speed (maximální objemová rychlost) nastavena vyšší, než hotend skutečně zvládá</td>
-            <td>Program nezpomalí tisk tam, kde by měl — žádá rychlejší průtok, než je fyzicky možný</td>
-            <td>Postupné zhoršování kvality při rychlejších úsecích tisku (např. výplň), nedostatečná extruze</td>
-          </tr>
-          <tr>
-            <td>Zkopírování retrakčních hodnot pro Bowden extruder (4–7 mm) na Kobru X (direct drive)</td>
-            <td>Příliš dlouhá retrakce může zatáhnout konec filamentu nad bod, kde je ještě měkký, a způsobit zaseknutí při dalším posunu</td>
-            <td>Extruder dělá nezvyklý zvuk při každé retrakci, postupné zhoršování extruze v průběhu tisku</td>
-          </tr>
-          <tr>
-            <td>Vlhký filament (zejména po dlouhém skladování PLA+/PETG na vzduchu)</td>
-            <td>Voda v materiálu se při tavení odpařuje, způsobuje praskání/syčení a nerovnoměrnou extruzi, což zhoršuje ucpávání</td>
-            <td>Slyšitelné praskání/syčení při tisku, povrch výtisku má drobné bublinky nebo je matný místo lesklého</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Nejčastější příčina u nového profilu:</strong> Pokud zkopírujete profil od jiného filamentu a jen ho přejmenujete bez úpravy teploty, ale nový filament ve skutečnosti potřebuje vyšší teplotu, než zkopírovaný profil nabízí — vede to přesně k nedostatečnému roztavení a ucpání. <strong>Co zkontrolovat nejdřív:</strong> zda teplota trysky v profilu (05c.02 — Nozzle Temperature) odpovídá doporučení na cívce, ne hodnotě zkopírované z jiného profilu.</div>
-      </div>
-
-      <h3 id="jak-bezpecne-postupovat-pri-tvorbe-noveho-profilu-shrnuti">Jak bezpečně postupovat při tvorbě nového profilu (shrnutí)</h3>
-
-      <ol class="steps">
-        <li><strong>Zjistěte doporučenou teplotu z cívky/datasheetu výrobce</strong> — vždy ji nastavte přesně podle výrobce, ne podle podobného materiálu jiné značky</li>
-        <li><strong>Nechte Flow ratio (poměr průtoku) na výchozí hodnotě</strong> (obvykle 0,95–1,00) při prvním testovacím tisku — kalibrujte až po úspěšném prvním tisku</li>
-        <li><strong>Nechte retrakci na hodnotách zkopírovaných ze stejné kategorie materiálu</strong> (PLA→PLA, PETG→PETG) — retrakce se mezi podobnými materiály obvykle nemusí výrazně lišit</li>
-        <li><strong>Vytiskněte malý testovací model</strong> (kalibrační krychle, jednoduchý tvar) před plnohodnotným tiskem — pokud se objeví problém, zjistíte to na malém modelu, ne uprostřed hodinového tisku</li>
-        <li><strong>Sledujte zvuk extruderu během prvních minut tisku</strong> — pravidelné cvakání/skřípání je jasný signál, že je potřeba okamžitě zastavit a zkontrolovat teplotu</li>
-      </ol>
-
-      <h3 id="co-delat-kdyz-se-tryska-ucpe">Co dělat, když se tryska ucpe</h3>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>Detailní postup pro odstranění ucpané trysky (cold pull, čisticí jehla, demontáž hotendu) je popsán v kapitole <a href="13_3D_troubleshooting.html">13 — Troubleshooting</a> a v kapitole <a href="11_3D_udrzba.html">11 — Údržba & spotřební materiál</a>. Pro akutní řešení: zastavte tisk, zahřejte trysku na pracovní teplotu materiálu, zkuste manuálně protlačit/vytáhnout filament. Pokud se materiál ani po zahřátí neposunuje, bude nutná demontáž a mechanické vyčištění.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+printer+nozzle+clog+cause+fix+temperature&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: 3D printer nozzle clog cause fix temperature ucpaná tryska</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 7 — ODKAZ NA HLOUBKOVÝ NÁVOD KALIBRACE
-    ════════════════════════════════════════════ -->
-    <div class="section" id="hloubkova-kalibrace">
-      <div class="section-header">
-        <h2>Chcete jít ještě hlouběji?</h2>
-      </div>
-
-      <div class="card card-accent">
-        <div class="card-icon">🎯</div>
-        <h4>Optimalizace a kalibrace profilů — kompletní postup</h4>
-        <p>Samostatná podrobná příloha věnovaná přesnému sekvenčnímu postupu kalibrace nového filamentu na Kobře X: Teplota → Průtok (YOLO) → Předstih tlaku → Retrakce → Tolerance Test → Max. objemový průtok → VFA. Obsahuje doporučené pořadí testů, vzorce pro přepočet výsledků a praktické tipy specifické pro Direct Drive extruder a ACE Gen 2 systém Kobry X.</p>
-        <a href="08b_3D_kalibrace_filamentu.html" class="link-pill link-pill--solid">Otevřít kompletní návod kalibrace →</a>
-      </div>
-    </div>
-
-    <div id="pn"></div>
-
-  </div><!-- /wrapper -->
+<header class="page-header page-header-plain">
+<span class="page-header-label">DETAILNÍ PARAMETRY</span>
+<h1>Parametry filamentu</h1>
+<p class="lead">Kompletní rozpis okna Filament Settings (nastavení filamentu) v Anycubic Slicer Next — pole po poli, přesně tak, jak je vidíte na obrazovce v zapnutém režimu Advanced (pokročilé). Plus návod, jak si vytvořit vlastní profil pro filament, který v programu chybí.</p>
+</header>
+
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Jak je tahle kapitola udělaná:</strong> Místo obecné teorie sliceru jdeme pole po poli přesně podle okna <strong>Filament Settings</strong> (nastavení filamentu) v Anycubic Slicer Next, tak jak ho vidíte na obrazovce v zapnutém režimu Advanced (pokročilé). Hlavní název je vždy <strong>anglický</strong> (přesně jak v programu — čeština v Anycubic Slicer Next nefunguje spolehlivě), český překlad je v malé poznámce pod ním. Anycubic Slicer Next je postavený na OrcaSlicer, takže anglické názvy najdete identické i tam.</div></div>
+<p>Propojení s ostatními kapitolami:
+      <a class="link-tag" href="05a_3D_slicer_tisk.html">→ 05a Parametry tisku</a>
+<a class="link-tag" href="05b_3D_slicer_rychlost.html">→ 05b Parametry rychlosti</a>
+<a class="link-tag" href="08a_3D_filamenty.html">→ 08 Filamenty (přehled materiálů)</a>
+</p>
+
+<div class="section">
+
+<h2 id="profily-workflow">Jak vybrat, vytvořit a uložit profil filamentu</h2>
+
+<p>Než se pustíme do jednotlivých polí, je třeba pochopit, jak profily filamentu v programu vůbec fungují — kde je vybrat, jak vytvořit vlastní (např. pro filament, který v programu není), a co se s profilem stane po slicování.</p>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Nejdůležitější věc na pochopení: profil žije jen v PC programu.</strong> Tiskárna sama o sobě si <strong>neukládá</strong> žádný "profil filamentu" se jménem jako "Anycubic PLA+". Když slicujete, program vezme všechny hodnoty z profilu (teploty, retrakci, rychlosti...) a zapíše je přímo do G-code souboru jako konkrétní příkazy (např. <code>M104 S210</code> = nastav teplotu trysky na 210 °C). Tiskárna pak jen čte a provádí tyto příkazy řádek po řádku — neví, že "profil" vůbec existoval. Profil je tedy nástroj <strong>pro vás v programu</strong>, ne nastavení uložené v tiskárně.</div></div>
+<h3 id="kde-profil-filamentu-vybrat">Kde profil filamentu vybrat</h3>
+<p>V hlavním okně programu (ne v dialogu Filament Settings) je rozbalovací seznam filamentu — v horní části panelu vpravo, kde vidíte aktuálně vybraný profil (např. "Anycubic PLA+"). Kliknutím na tento seznam se rozbalí nabídka rozdělená na dvě skupiny:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Skupina v seznamu</th><th>Co obsahuje</th></tr></thead>
+<tbody>
+<tr><td>User Presets<br/><small>uživatelská přednastavení</small></td><td>Vaše vlastní vytvořené nebo upravené profily (např. "[Výrobce] PLA+ @Anycubic Kobra X 0.4 nozzle")</td></tr>
+<tr><td>System Presets<br/><small>systémová přednastavení</small></td><td>Předpřipravené profily od Anycubic — Anycubic PLA, PLA+, PLA Glow, PLA High Speed, PLA Matte, PLA Silk, PLA Translucent, ABS, ASA, PETG, PVA, TPU 95A, TPU for ACE</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Praktický tip pro filament, který v seznamu není:</strong> Než vytváříte úplně nový profil od nuly, zkuste nejdřív vybrat nejbližší systémový profil stejného typu materiálu — např. pro PLA+ od jiné značky to bude <strong>Anycubic PLA+</strong>. Vytisknete s ním zkušební vzorek, a pak hodnoty doladíte (hlavně teplotu trysky podle toho, co je napsáno na cívce) a uložíte jako svůj vlastní profil. Je to rychlejší a bezpečnější než hádat všechny hodnoty od začátku.</div></div>
+<h3 id="jak-vytvorit-novy-vlastni-profil-krok-za-krokem">Jak vytvořit nový vlastní profil — krok za krokem</h3>
+<ol>
+<li><strong>Vyberte nejbližší existující profil</strong> (např. "Anycubic PLA+"), který bude základem pro úpravu</li>
+<li>Otevřete dialog <strong>Filament Settings</strong> (nastavení filamentu) (ikona tužky/úprav vedle rozbalovacího seznamu filamentu, nebo přes menu)</li>
+<li>Upravte hodnoty, které se u nového filamentu liší — nejčastěji <strong>Doporučená teplota trysky</strong> (podle údaje na cívce), případně <strong>Teplota podložky</strong></li>
+<li>V horní liště dialogu klikněte na ikonu <strong>uložit (disketa)</strong> — tlačítko <strong>Save current filament</strong> (uložit stávající filament)</li>
+<li>Zadejte vlastní název, např. <strong>„[Výrobce] PLA+ @Anycubic Kobra X 0.4 nozzle"</strong> — doporučujeme dodržet stejný formát názvu jako u systémových profilů (název materiálu + tiskárna + tryska), ať se v seznamu dobře hledá</li>
+<li>Profil se uloží do skupiny <strong>User Presets</strong> (uživatelská přednastavení) a od teď je vždy dostupný v rozbalovacím seznamu</li>
+</ol>
+<h3 id="vytvorit-uplne-novy-filament-ne-jen-upraveny-profil">Vytvořit úplně nový filament (ne jen upravený profil)</h3>
+<p>Pokud chcete přidat nový materiál se zachováním vlastní karty výrobce (ne jen upravit existující profil), použijte dialog <strong>Create Filament</strong> (vytvořit filament) — typicky dostupný přes tlačítko „+" u seznamu filamentu nebo přes menu Filament. Otevře se formulář:</p>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="vyrobce">Manufacturer<br/><small>Výrobce</small></h3>
+<p>Vyberte ze seznamu, nebo zaškrtněte <strong>„Can't find vendor I want"</strong> (nemohu najít požadovaného výrobce), pokud výrobce vašeho filamentu v nabídce není — pak zadáte název ručně.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="typ">Type<br/><small>Typ materiálu</small></h3>
+<p>Vyberte základní typ materiálu — PLA, PETG, ABS, ASA, TPU atd. Toto určuje, který výchozí teplotní rozsah a sadu parametrů program nabídne jako startovní bod.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="seriove-cislo">Serial / Variant name<br/><small>Sériové číslo</small></h3>
+<p>Volné textové pole pro rozlišení varianty — např. "Basic", "Matte", "Silk", "Marble" (jak program sám napovídá). Pro PLA+ sem můžete napsat třeba "Plus".</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="pridat-prednastaveni-filamentu-pod-tento-filament">Add filament preset under this filament<br/><small>přidat přednastavení filamentu pod tento filament</small></h3>
+<p><strong>Create based on current filament</strong> (vytvořit na základě aktuálního filamentu) — nový profil zdědí všechny hodnoty z profilu, který jste měli vybraný před otevřením dialogu (doporučeno — ušetří přepisování). <strong>Copy Current Filament Preset</strong> (kopírovat aktuální filamentový přednastavený profil) — vytvoří přesnou kopii bez vazby na originál.</p>
+</div>
+</div>
+<h3 id="systemove-vs-samostatne-materialy-co-je-rozdil">System vs Custom Materials (systémové vs samostatné materiály) — co je rozdíl</h3>
+<p>V dialogu pro výběr/filtrování materiálů (ikona se dvěma tlačítky v záhlaví okna Filament) najdete dvě záložky:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Záložka</th><th>Co obsahuje</th></tr></thead>
+<tbody>
+<tr><td>System materials<br/><small>systémové materiály</small></td><td>Filtrovací seznam všech předpřipravených profilů — můžete zaškrtnutím/odškrtnutím vybrat, které se zobrazují v hlavním rozbalovacím seznamu (podle tiskárny, typu filamentu — PLA/ABS/TPU/ASA/PETG/PETG-CF/PLA-CF/PVA, a dodavatele — Generic/Anycubic)</td></tr>
+<tr><td>User/Custom materials<br/><small>samostatné materiály</small></td><td>Zde se zobrazují vaše vlastní vytvořené profily (přes tlačítko <strong>Create New</strong> — nové). Profil vytvořený postupem výše by se objevil zde</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Proč filtrovat seznam materiálů:</strong> Pokud nepoužíváte ABS ani TPU, odškrtnutím těchto typů ve filtru zkrátíte rozbalovací seznam jen na materiály, které skutečně máte — usnadní to výběr a snižuje riziko, že omylem vyberete nesprávný profil.</div></div>
+<h3 id="hledat-v-prednastaveni-a-pokrocile">Search in Preset (hledat v přednastavení) a Advanced (pokročilé)</h3>
+<p>V horní liště dialogu Filament Settings jsou dvě další důležité ikony/ovládací prvky:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Ovládací prvek</th><th>Funkce</th></tr></thead>
+<tbody>
+<tr><td>🔍 Search in preset<br/><small>hledat v přednastavení</small></td><td>Rychlé vyhledávání konkrétního pole/parametru v rámci celého dialogu, pokud nevíte, na které záložce se nachází</td></tr>
+<tr><td>Advanced (přepínač)<br/><small>pokročilé</small></td><td>Zapnutím se zobrazí <strong>všechna</strong> dostupná pole, včetně pokročilých/expertních, která jsou ve výchozím (jednoduchém) zobrazení skryta. Pro běžné používání může zůstat vypnuto, pro detailní ladění (jako v této kapitole) doporučujeme zapnout</td></tr>
+</tbody>
+</table></div>
+<h3 id="cistici-objem-pro-vymenu-filamentu-co-to-je-a-kdy-se-to-tyka">Flushing Volumes (čisticí objem) pro výměnu filamentu — co to je a kdy se to týká vás</h3>
+<p>Tlačítko <strong>Flushing Volumes</strong> (čisticí objem) otevře matici hodnot, kolik materiálu (v mm³) se musí propláchnout při přechodu mezi jednotlivými filamentovými sloty (1–4) — relevantní jen pokud máte připojený <strong>ACE Pro</strong> (multi-cívkový systém) a tisknete s více barvami/materiály najednou.</p>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="multiplikator">Flushing volume multiplier<br/><small>Multiplikátor</small></h3><div class="card-tags"><span class="tag tag-accent">0,70 (rozsah 0,00–3,00)</span></div>
+<p>Globální násobič, kterým se vynásobí všechny hodnoty v matici. Nižší multiplikátor = méně proplachovacího materiálu = méně odpadu, ale riziko zbytkové barvy v novém filamentu. Tlačítko <strong>Recalculate</strong> (přepočítat) hodnoty matice znovu vygeneruje na základě barevné odlišnosti mezi jednotlivými sloty.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="synchronize-filament-list-from-ace-pro">Synchronize filament list from ACE Pro<br/><small>synchronizovat seznam filamentů z ACE Pro</small></h3>
+<p>Tlačítko (ikona vedle Čisticího objemu) stáhne aktuální obsazení slotů 1–4 přímo z připojeného ACE Pro do sliceru — program se "zeptá" tiskárny/ACE Pro, jaký materiál je fyzicky vložený v každém portu, a podle toho předvyplní filament sloty v projektu. <strong>Toto je jediný případ, kdy je profil filamentu skutečně synchronizován s tiskárnou</strong> — ale jde jen o informaci "co je v jakém slotu", ne o přenos celého teplotního profilu.</p>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Pokud nemáte ACE Pro a tisknete jen z jedné cívky:</strong> Čisticí objem ani Synchronize tlačítko pro vás nejsou relevantní — týkají se jen multi-material tisku. Ignorujte tuto sekci, pokud máte standardní jednocívkové nastavení Kobry X.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+create+custom+filament+profile&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: Anycubic Slicer Next create custom filament profile</a>
+</div>
+
+<div class="section">
+
+<h2 id="zalozka-filament">Záložka Filament (základní vlastnosti materiálu)</h2>
+
+<div class="mockup mockup-tabs"><div class="mockup-tab-list"><span class="mockup-tab is-active">Filament</span><span class="mockup-tab">Cooling</span><span class="mockup-tab">Override</span><span class="mockup-tab">Filament G-code</span><span class="mockup-tab">Notes</span></div></div>
+<p>Toto je první a nejdůležitější záložka okna Filament Settings. Obsahuje čtyři skupiny polí: Basic Information, Flow Ratio and Pressure Advance, Chamber Temperature, Nozzle Temperature a Bed Temperature, a Volumetric Speed Limit.</p>
+<h3 id="zakladni-informace">Basic Information (základní informace)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="typ-2">Filament type<br/><small>Typ</small></h3><div class="card-tags"><span class="tag tag-accent">PLA</span></div>
+<p>Základní kategorie materiálu (PLA, PETG, ABS, ASA, TPU...). Toto pole je obvykle <strong>zašedlé/needitovatelné</strong>, pokud profil vychází ze systémového přednastavení — typ se nastaví už při vytváření profilu (viz <a href="#profily-workflow">Sekce 1</a>) a později se nemění, protože ovlivňuje, jaké další výchozí hodnoty program nabízí.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="vyrobce-2">Vendor / Manufacturer<br/><small>Výrobce</small></h3><div class="card-tags"><span class="tag tag-accent">Anycubic</span></div>
+<p>Informační údaj o výrobci — u vlastního profilu by zde po vytvoření stál výrobce zadaný v dialogu Create Filament. Nemá vliv na slicování, jen organizační/přehledová informace.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="prumer">Filament diameter<br/><small>Průměr</small></h3><div class="card-tags"><span class="tag tag-accent">1,75 mm</span></div>
+<p>Průměr struny filamentu. Kobra X i naprostá většina spotřebitelských tiskárn používá standard <strong>1,75 mm</strong>. Neměňte, pokud nemáte explicitně filament jiného průměru (vzácné, hlavně u průmyslových tiskáren s 2,85 mm).</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Riziko při špatné hodnotě:</strong> Pokud je zde jiná hodnota než skutečný průměr vašeho filamentu, program nesprávně vypočítá množství extrudovaného materiálu → over/under-extrusion v celém tisku.</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="hustota">Filament density<br/><small>Hustota</small></h3><div class="card-tags"><span class="tag tag-accent">1,24 g/cm³ (PLA)</span></div>
+<p>Hustota materiálu — používá se jen pro výpočet hmotnosti a odhadu spotřeby, nemá vliv na samotné slicování ani kvalitu tisku. PLA ≈ 1,24 g/cm³, PETG ≈ 1,27 g/cm³, ABS ≈ 1,05 g/cm³, TPU ≈ 1,20 g/cm³. Nechte hodnotu podle typu materiálu (u PLA+ hodnotu PLA), případně upravte podle datasheetu výrobce, pokud ho má k dispozici.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="srazeni-xy">Shrinkage (XY) / Horizontal size compensation<br/><small>Srážení (XY)</small></h3><div class="card-tags"><span class="tag tag-accent">100 % (výchozí, bez kompenzace)</span></div>
+<p>Procentuální přizpůsobení rozměrů modelu v rovině XY pro kompenzaci smršťování materiálu po vychladnutí. Hodnota <strong>100 %</strong> znamená žádnou kompenzaci — model se vytiskne v přesných rozměrech, jak je navržen. Hodnota nad 100 % (např. 101–102 %) model mírně zvětší, aby výsledný (smrštěný) rozměr odpovídal požadovanému — typicky potřeba u ABS/ASA, které se smršťují výrazněji než PLA.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="srazeni-z">Shrinkage (Z)<br/><small>Srážení (Z)</small></h3><div class="card-tags"><span class="tag tag-accent">100 %</span></div>
+<p>Stejný princip jako Srážení (XY), ale pro svislý rozměr (výšku) modelu. Materiály se obvykle smršťují v Z ose jinak (často méně) než v rovině XY, proto je toto oddělené pole.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="filament-ramming-length">Filament ramming length<br/><small>filament change length (délka rammingu)</small></h3><div class="card-tags"><span class="tag tag-accent">10 mm</span></div>
+<p><strong>Ramming</strong> je rychlé vytlačení malého množství filamentu těsně před výměnou nástroje/filamentu (jen u multi-material tisku s ACE Pro) — má za cíl "vyčistit" tvar konce filamentu a omezit oozing (prosakování) při výměně. Tato hodnota je <strong>relevantní jen pro multi-material tisk</strong> — pokud tisknete z jedné cívky, toto pole je při slicování fakticky nevyužito a nemusíte se jím zabývat.</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Riziko:</strong> U single-filament (jednocívkového) tisku tato hodnota nehraje roli. U multi-material tisku ji neměňte bez důvodu — vyšší hodnota zbytečně prodlužuje a prodražuje každou výměnu barvy bez přínosu ke kvalitě.</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="cena">Cost<br/><small>Cena</small></h3><div class="card-tags"><span class="tag tag-accent">Kč/kg (volitelné)</span></div>
+<p>Cena za kilogram filamentu — čistě informační údaj pro odhad cenu výtisku v Preview (náhled). Nemá žádný vliv na slicování. Zadejte skutečnou cenu, za kterou jste cívku koupili.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="teplota-meknuti">Softening temperature / Glass transition temperature (Tg)<br/><small>Teplota měknutí</small></h3><div class="card-tags"><span class="tag tag-accent">54–60 °C (PLA)</span></div>
+<p>Teplota, při které materiál začíná měknout (přechází ze sklovité do pružné/měknoucí fáze) — odborně <strong>teplota skelného přechodu (Tg)</strong>. U PLA je to typicky 54–60 °C. Program tuto hodnotu používá hlavně jako bezpečný horní limit pro teplotu podložky a teplotu v komoře — pokud by byla teplota podložky vyšší než Teplota měknutí, spodní vrstvy výtisku by se mohly nežádoucně deformovat (boulit, měknout).</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Riziko při příliš vysoké teplotě podložky vůči této hodnotě:</strong> Spodní vrstvy modelu měknou, mohou se zdeformovat nebo způsobit "elephant foot" efekt (rozšířenou základnu modelu).</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="teplota-pri-necinnosti">Idle temperature / Standby temperature offset<br/><small>Teplota při nečinnosti</small></h3><div class="card-tags"><span class="tag tag-accent">0 °C (jednocívkový tisk)</span></div>
+<p>Teplota, na kterou se tryska sníží, když je <strong>nečinná</strong> (nepoužívá se) — relevantní hlavně u multi-material tisku, kde jedna tryska čeká, zatímco druhá tiskne. Hodnota <strong>0 °C zde fakticky znamená "nepřepisovat", tedy zachovat běžnou pracovní teplotu</strong> u jednocívkového tisku, kde k nečinnosti trysky během tisku nedochází.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="doporucena-teplota-trysky-min-max">Recommended nozzle temperature range<br/><small>Doporučená teplota trysky — Min / Max</small></h3><div class="card-tags"><span class="tag tag-accent">190–230 °C (PLA)</span></div>
+<p>Bezpečný rozsah teplot, ve kterém by se měla pohybovat skutečná pracovní teplota trysky (viz Teplota tisku níže). Toto pole slouží primárně jako <strong>orientační/varovný rozsah</strong> — pokud nastavíte teplotu tisku mimo tento rozsah, program vás na to může upozornit. Zadejte rozsah uvedený výrobcem na cívce nebo v datasheetu (typicky bývá širší nebo užší než výchozí Anycubic rozsah).</p>
+</div>
+</div>
+<h3 id="pomer-prutoku-a-pressure-advance">Flow Ratio and Pressure Advance (poměr průtoku a předstih tlaku)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="pomer-prutoku">Flow ratio<br/><small>Poměr průtoku</small></h3><div class="card-tags"><span class="tag tag-accent">0,96–0,98 (typicky)</span></div>
+<p>Globální korekce množství extrudovaného materiálu vzhledem k teoretickému výpočtu. Hodnota <strong>1,00</strong> by znamenala přesně teoretické množství; v praxi bývá lehce pod 1 (0,95–0,98), protože skutečná extruze je téměř vždy o trochu vyšší než ideální výpočet. Kalibruje se vytištěním jednostěnné krychle a změřením tloušťky stěny posuvným měřítkem — pokud je stěna silnější než nastavená šířka linie, snižte tento poměr.</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Riziko při příliš vysoké hodnotě:</strong> Over-extrusion — přebytečný plast, vyboulené stěny, zalepené malé otvory, nepřesné rozměry. <strong>Riziko při příliš nízké hodnotě:</strong> Under-extrusion — mezery mezi liniemi, slabé spoje vrstev, křehký model.</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="povolit-predstih-tlaku">Enable Pressure Advance<br/><small>Povolit předstih tlaku</small></h3><div class="card-tags"><span class="tag tag-accent">zapnuto (zaškrtnuto)</span></div>
+<p>Hlavní vypínač funkce Pressure Advance (viz níže). Pro běžné používání doporučujeme nechat zapnuto — bez této kompenzace budou rohy modelu méně přesné (buď s kapkami přebytečného plastu, nebo propadlé).</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="predstih-tlaku">Pressure Advance value<br/><small>Předstih tlaku</small></h3><div class="card-tags"><span class="tag tag-accent">0,036–0,05 (direct drive PLA)</span></div>
+<p>Hodnota, jak agresivně firmware predikuje a kompenzuje změny tlaku taveniny v hotendu při zrychlení/zpomalení trysky. Kobra X má <strong>direct drive</strong> extruder (filament jde přímo do hotendu, bez dlouhé Bowden trubice) — proto jsou hodnoty pro Kobru X nižší (cca 0,03–0,06) než byste našli v tutoriálech pro Bowden tiskárny (tam bývá 0,4–0,8). Vyšší hodnota = výraznější kompenzace.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Jak kalibrovat:</strong> Program nabízí v menu Calibration (kalibrace) test Pressure Advance — vytiskne testovací vzorek s postupně narůstající hodnotou, vy vizuálně vyberete segment s nejostřejšími a nejrovnoměrnějšími rohy a tuto hodnotu zadáte sem.</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="povolit-adaptivni-pressure-advance-beta">Enable Adaptive Pressure Advance (beta)<br/><small>Povolit adaptivní pressure advance (beta)</small></h3><div class="card-tags"><span class="tag tag-accent">vypnuto (experimentální)</span></div>
+<p>Experimentální funkce, která by měla automaticky upravovat Pressure Advance v reálném čase podle aktuální rychlosti tisku, místo jedné fixní hodnoty. Je oznacena jako <strong>beta</strong> (nedokončená/testovací) — pro běžné používání doporučujeme nechat vypnuto, dokud nebude funkce plně stabilní.</p>
+</div>
+</div>
+<h3 id="teplota-v-tiskove-komore">Chamber Temperature (teplota v tiskové komoře)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="teplota-v-komore">Chamber temperature<br/><small>Teplota v komoře</small></h3><div class="card-tags"><span class="tag tag-accent">0 °C (Kobra X nemá vyhřívanou komoru)</span></div>
+<p>Cílová teplota uzavřeného tiskového prostoru. <strong>Kobra X nemá aktivně vyhřívanou ani zcela uzavřenou komoru</strong> z výroby, takže toto pole zůstává na 0 (nepoužito), pokud si nepořídíte vlastní improvizovanou skříň s vyhříváním. Pro materiály jako ABS/ASA je vyhřívaná komora velkým přínosem pro omezení warpingu — ale jde o doplňkový hardware nad rámec standardní výbavy Kobry X.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="aktivovat-rizeni-teploty">Activate temperature control / Support control chamber temperature<br/><small>Aktivovat řízení teploty</small></h3><div class="card-tags"><span class="tag tag-accent">vypnuto (bez hardwarové podpory)</span></div>
+<p>Zapnutím by program do G-code vložil příkaz, který čeká, až komora dosáhne cílové teploty, než začne tisknout. Toto nastavení má smysl pouze pokud má tiskárna fyzicky instalovaný a firmwarem podporovaný ohřev komory — pro standardní Kobru X nechte vypnuto.</p>
+</div>
+</div>
+<h3 id="teplota-tisku">Nozzle Temperature (teplota tisku)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="tryska-kalena-ocel-prvni-vrstva">Nozzle temperature, first layer<br/><small>Tryska (Kalená ocel) — První vrstva</small></h3><div class="card-tags"><span class="tag tag-accent">220 °C (PLA/PLA+)</span></div>
+<p>Teplota trysky při tisku úplně první vrstvy. Bývá o 5–10 °C vyšší než pracovní teplota ostatních vrstev — teplejší plast lépe "přivaří" první vrstvu k podložce. Popisek <strong>„Hardened steel"</strong> (kalená ocel) odkazuje na materiál trysky — pokud byste měli jinou trysku (např. mosaznou nebo s rubínovým hrotem), program by zde mohl zobrazit samostatný řádek s jinými hodnotami pro daný typ trysky.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="tryska-kalena-ocel-ostatni-vrstvy">Nozzle temperature, other layers<br/><small>Tryska (Kalená ocel) — Ostatní vrstvy</small></h3><div class="card-tags"><span class="tag tag-accent">210 °C (PLA+) / 220 °C (PLA Anycubic vzorový profil)</span></div>
+<p>Pracovní teplota trysky pro všechny vrstvy po první. Zde zadejte teplotu doporučenou výrobcem na cívce — pokud výrobce udává rozsah (např. 200–220 °C), začněte uprostřed a doluďte podle kvality výtisku (vyšší teplota = lepší spojení vrstev, ale víc stringing; nižší = méně stringing, ale riziko špatné přilnavosti).</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Toto je nejčastější příčina ucpané trysky:</strong> Pokud nastavíte teplotu výrazně níž, než materiál potřebuje (např. PLA+ potřebuje 215 °C a vy nastavíte 195 °C, protože jste zkopírovali profil od jiného PLA), plast se nerozteče dostatečně a může se "zaseknout" v heatbreak (hrdlo hotendu) — to je pravděpodobně to, co se stalo při vašem prvním pokusu.</div></div>
+</div>
+</div>
+<h3 id="teplota-podlozky-tri-typy-desek">Bed Temperature (teplota podložky) — tři typy desek</h3>
+<p>Program zobrazuje <strong>tři samostatné řádky teploty podložky</strong> — pro každý typ tiskové desky, kterou lze na Kobru X nasadit, jinou hodnotu. Program podle vybrané desky v profilu tiskárny automaticky použije odpovídající řádek.</p>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="textured-pei-podlozka">Textured PEI plate<br/><small>Textured PEI Podložka</small></h3><div class="card-tags"><span class="tag tag-accent">60 °C (1. vrstva i ostatní)</span></div>
+<p>Standardní textury povrch s PEI vrstvou — dodávaná s Kobrou X z výroby. Drsnější struktura zlepšuje přilnavost první vrstvy.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="smooth-plate">Smooth Plate<br/><small>hladká podložka</small></h3><div class="card-tags"><span class="tag tag-accent">60 °C (1. vrstva i ostatní)</span></div>
+<p>Hladká varianta desky (pokud ji vlastníte jako příslušenství/upgrade) — dává hladší spodní povrch modelu, ale obvykle vyžaduje pečlivější kalibraci Z-offsetu pro správnou přilnavost.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="cool-podlozka">Cool plate<br/><small>Cool Podložka</small></h3><div class="card-tags"><span class="tag tag-accent">35 °C (1. vrstva i ostatní)</span></div>
+<p>Deska optimalizovaná pro materiály, které vyžadují nízkou teplotu podložky (typicky TPU nebo speciální flexibilní materiály) — nižší teplota zabraňuje přílišnému "lepení" měkkého materiálu k povrchu.</p>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Teplota podložky podle typu desky:</strong> Vyplňte řádek pro každou desku, kterou používáte — <strong>Textured PEI plate</strong> (Textured PEI podložka, výchozí na Kobře X), Smooth Plate i Cool plate — teplotou dle doporučení výrobce na cívce (typicky 55–65 °C pro PLA+). Program použije vždy jen ten řádek, který odpovídá typu desky vybranému v profilu tiskárny.</div></div>
+<h3 id="omezeni-objemove-rychlosti">Volumetric Speed Limit (omezení objemové rychlosti)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="maximalni-objemova-rychlost">Max volumetric speed<br/><small>Maximální objemová rychlost</small></h3><div class="card-tags"><span class="tag tag-accent">13–18 mm³/s (PLA/PLA+, tryska 0,4 mm)</span></div>
+<p>Maximální objem taveniny, který tryska/hotend dokáže zpracovat za sekundu (mm³/s). Pokud by zvolená kombinace rychlosti tisku, šířky linie a výšky vrstvy vyžadovala vyšší průtok, program <strong>automaticky zpomalí</strong> tisk, aby tuto hranici nepřekročil. Vyšší hodnota umožňuje rychlejší tisk bez automatického omezení, ale pokud nastavíte víc, než hotend skutečně zvládne, dojde k under-extrusion.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Jak kalibrovat:</strong> Program nabízí v menu Calibration (kalibrace) test Max Volumetric Speed (Flow Rate) — vytiskne pyramidu/věž se zrychlujícím se průtokem, vy najdete bod, kde se kvalita začne zhoršovat (lesklý/matný přechod, slabší vrstvy), a tuto hraniční hodnotu zadáte sem, případně o 10–20 % nižší pro rezervu.</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="ramming-volumetric-speed">Ramming volumetric speed<br/><small>objemová rychlost rammingu</small></h3><div class="card-tags"><span class="tag tag-accent">-1 (= nepřepisovat, použít výchozí)</span></div>
+<p>Objemová rychlost extruze konkrétně během procesu rammingu (viz Filament ramming length výše) — relevantní jen pro multi-material tisk. Hodnota <strong>-1</strong> je speciální "vypnuto/výchozí" stav — program použije svou interní výchozí hodnotu místo vlastní. Pro jednocívkový tisk toto pole nemá praktický dopad.</p>
+</div>
+</div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+filament+settings+temperature+explained&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: Anycubic Slicer Next filament settings temperature explained</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Záložka chlazení" id="zalozka-chlazeni">Záložka Cooling (chlazení)</h2>
+
+<div class="mockup mockup-tabs"><div class="mockup-tab-list"><span class="mockup-tab">Filament</span><span class="mockup-tab is-active">Cooling</span><span class="mockup-tab">Override</span><span class="mockup-tab">Filament G-code</span><span class="mockup-tab">Notes</span></div></div>
+<p>Tato záložka řídí všechny ventilátory tiskárny — hlavní part-cooling ventilátor (chladí čerstvě vytištěný plast), případný přídavný ventilátor a box fan (pokud máte Kobru X v uzavřené skříni s cirkulací vzduchu). Čtyři skupiny polí: Layer Cooling, Part Cooling Fan, Auxiliary Fan P2, Box fan P3.</p>
+<h3 id="chlazeni-pro-konkretni-vrstvu">Layer Cooling (chlazení pro konkrétní vrstvu)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="special-layers-first-layer">Close fan for the first X layers<br/><small>Special layers — vypnout ventilátor pro prvních X vrstev</small></h3><div class="card-tags"><span class="tag tag-accent">1 vrstva, 0 % rychlost ventilátoru</span></div>
+<p>Definuje, že od vrstvy 1 do zadaného čísla (zde "1 Vrstva" = jen první vrstva) bude ventilátor nastaven na zadanou rychlost — v tomto případě <strong>0 %</strong>. Větrák je při první vrstvě vždy vypnutý bez ohledu na materiál — chlazení by ochlazovalo podložku a rušilo přilnavost čerstvě nanesené první vrstvy.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="remaining-layers-after-layer">Full speed at layer<br/><small>Remaining layers — zbývající vrstvy od zadané vrstvy dál</small></h3><div class="card-tags"><span class="tag tag-accent">0 vrstva, 100 % rychlost ventilátoru</span></div>
+<p>Od jaké vrstvy dál (po "Special layers" bloku výše) se ventilátor rozjede na zadanou rychlost — zde 100 %. Kombinace obou řádků: vrstva 1 = 0 % větrák, od vrstvy 2 dál = 100 % (nebo lineární přechod mezi nimi, podle konkrétní logiky verze programu).</p>
+</div>
+</div>
+<h3 id="ventilator-chlazeni-casti-part-cooling-fan">Part Cooling Fan (ventilátor chlazení části)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="min-rychlosti-ventilatoru-kalena-ocel">Min fan speed<br/><small>Min rychlosti ventilátoru (Kalená ocel)</small></h3><div class="card-tags"><span class="tag tag-accent">60 %</span></div>
+<p>Spodní hranice, na kterou program nikdy nepůjde níž (mimo první vrstvu, kde je vždy 0 %) — i při pomalém tisku zůstane ventilátor alespoň na této rychlosti. Vázáno na typ trysky ("Kalená ocel" = Hardened steel, viz <a href="#zalozka-filament">Sekce 2</a>) — pokud máte jinou trysku, program by mohl nabídnout samostatný řádek.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="max-rychlosti-ventilatoru-kalena-ocel">Max fan speed<br/><small>Max rychlosti ventilátoru (Kalená ocel)</small></h3><div class="card-tags"><span class="tag tag-accent">90 %</span></div>
+<p>Horní hranice rychlosti ventilátoru. Program se mezi Min a Max plynule pohybuje podle toho, jak rychle se tiskne aktuální vrstva (viz Čas vrstvy níže) — pomalejší/menší vrstvy = ventilátor blíž k Max, rychlejší/velké vrstvy = blíž k Min.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="cas-vrstvy-pro-min-max-rychlosti">Layer time<br/><small>Čas vrstvy — pro Min/Max rychlosti</small></h3><div class="card-tags"><span class="tag tag-accent">Min: 80 s · Max: 8 s</span></div>
+<p>Tyto dvě hodnoty čas vrstvy definují prahy pro výpočet rychlosti ventilátoru: pokud vrstva trvá <strong>80 s nebo déle</strong>, použije se Min rychlost ventilátoru (60 %) — vrstva má dost času vychladnout přirozeně, není třeba agresivní chlazení. Pokud vrstva trvá <strong>8 s nebo méně</strong>, použije se Max rychlost (90 %) — vrstva je tištěna rychle a potřebuje aktivní chlazení, aby ztuhla včas. Mezi těmito hodnotami program lineárně interpoluje.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="ventilator-vzdy-zapnuty">Keep fan always on<br/><small>Ventilátor vždy zapnutý</small></h3><div class="card-tags"><span class="tag tag-accent">zapnuto</span></div>
+<p>Větrák nikdy neklesne na 0 % (kromě výslovného nastavení pro první vrstvu) — nikdy se nevypíná a znovu nerozjíždí od nuly, což je šetrnější k motoru ventilátoru a dává konzistentnější chlazení.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="zpomalte-tisk-pro-lepsi-chlazeni-vrstvy">Slow down for layer cooling / Slow printing down for better layer cooling<br/><small>Zpomalte tisk pro lepší chlazení vrstvy</small></h3><div class="card-tags"><span class="tag tag-accent">zapnuto</span></div>
+<p>Hlavní vypínač funkce, která automaticky zpomalí tisk malých/rychlých vrstev (viz Minimální rychlost tisku níže), aby plast stihl ztuhnout. Klíčové pro úspěšný tisk malých detailů a tenkých věžiček.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="nesnizovat-rychlost-vnejsich-sten">Don't slow down outer walls<br/><small>Nesnižovat rychlost vnějších stěn</small></h3><div class="card-tags"><span class="tag tag-accent">vypnuto</span></div>
+<p>Pokud zaškrtnuto, funkce "Zpomalte tisk pro lepší chlazení vrstvy" se <strong>nebude</strong> aplikovat na vnější stěny modelu — vnější stěna si zachová svou nastavenou rychlost i v případě, že ostatní úseky vrstvy se zpomalují. Užitečné, pokud chcete maximální vizuální kvalitu vnějšího povrchu za každou cenu, i za cenu mírně horšího chlazení malých detailů.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="minimalni-rychlost-tisku">Min print speed<br/><small>Minimální rychlost tisku</small></h3><div class="card-tags"><span class="tag tag-accent">20 mm/s</span></div>
+<p>Spodní limit, na který program zpomalí při snaze dosáhnout minimálního času vrstvy. Zabraňuje extrémnímu zpomalení (např. na 1–2 mm/s), které by způsobilo přehřátí plastu na jednom místě, protože by tam tryska "postála" déle.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="vynutit-chlazeni-pro-previsy-a-mosty">Force cooling for overhangs and bridges<br/><small>Vynutit chlazení pro převisy a mosty</small></h3><div class="card-tags"><span class="tag tag-accent">zapnuto</span></div>
+<p>I u materiálů, kde je běžné chlazení nízké (např. PETG nebo ABS), se při tisku převisů a mostů dočasně <strong>vynutí</strong> zvýšené chlazení — rychlé ztuhnutí je v těchto krátkých kritických úsecích důležitější než riziko delaminace, protože jde o krátký úsek tisku, ne celý model.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="prahova-hodnota-aktivace-chlazeni-previsu">Overhang fan threshold<br/><small>Prahová hodnota aktivace chlazení převisů</small></h3><div class="card-tags"><span class="tag tag-accent">50 %</span></div>
+<p>Od jak velkého procenta "převisu" (jak málo je daný úsek podepřen materiálem pod ním) se aktivuje vynucené chlazení z řádku výše. Při 50 % se vynucené chlazení spustí, jakmile je úsek alespoň z poloviny nepodepřený.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="rychlost-ventilatoru-pro-previsy-a-vnejsi-mosty">Overhang / external bridge fan speed<br/><small>Rychlost ventilátoru pro převisy a vnější mosty</small></h3><div class="card-tags"><span class="tag tag-accent">100 %</span></div>
+<p>Konkrétní rychlost ventilátoru použitá při vynuceném chlazení převisů a vnějších (viditelných) mostů — typicky maximum pro nejrychlejší možné tuhnutí.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="rychlost-ventilatoru-pro-vnitrni-mosty">Internal bridge fan speed<br/><small>Rychlost ventilátoru pro vnitřní mosty</small></h3><div class="card-tags"><span class="tag tag-accent">-1 (= nepřepisovat, použít obecné chlazení)</span></div>
+<p>Stejné jako výše, ale pro mosty <strong>uvnitř</strong> modelu (nejsou vidět zvenčí). Hodnota -1 znamená "nepoužívat speciální hodnotu", tedy ponechat normální chlazení dané vrstvy/úseku.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="rychlost-ventilatoru-kontaktnich-vrstev-podper">Support interface fan speed<br/><small>Rychlost ventilátoru kontaktních vrstev podpěr</small></h3><div class="card-tags"><span class="tag tag-accent">-1 (= nepřepisovat)</span></div>
+<p>Speciální rychlost chlazení pro interface (kontaktní) vrstvy podpěr — místo, kde se podpěra dotýká samotného modelu. Hodnota -1 znamená opět "použít výchozí/obecné nastavení".</p>
+</div>
+</div>
+<h3 id="pridavny-ventilator-chlazeni-p2-external-circulation">External Circulation — Auxiliary Fan P2 (přídavný ventilátor chlazení)</h3>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">Tato skupina polí (Special layers, Remaining layers se stejnou logikou jako u hlavního part-cooling ventilátoru výše) se týká <strong>druhého, přídavného ventilátoru</strong> — pokud má vaše konfigurace Kobry X instalovaný doplňkový externí ventilátor (např. pro lepší chlazení u širších modelů nebo speciální úpravy chladicí soustavy). Pro standardní Kobru X bez úprav zůstávají tyto hodnoty na 0 (nepoužito).</div></div>
+<h3 id="box-fan-internal-circulation-vnitrni-cirkulace-v-krytu">Box fan — Internal circulation (vnitřní cirkulace ve skříni)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="aktivovat-filtrovani-vzduchu">Activate air filtration<br/><small>Aktivovat filtrování vzduchu</small></h3><div class="card-tags"><span class="tag tag-accent">vypnuto (bez instalovaného filtru)</span></div>
+<p>Zapíná řízení doplňkového ventilátoru pro filtraci vzduchu (odsávání výparů, relevantní hlavně u ABS/ASA). Vyžaduje fyzicky instalovaný box fan/filtr — pro standardní Kobru X bez tohoto příslušenství nechte vypnuto.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="filtration-fan-speed-p3-behem-tisku-dokoncit-tisk">Filtration fan speed — during print / at finish<br/><small>P3 — během tisku / dokončit tisk</small></h3><div class="card-tags"><span class="tag tag-accent">60 % / 80 %</span></div>
+<p>Pokud je filtrace aktivována, určuje rychlost odsávacího ventilátoru během tisku (60 %) a po jeho dokončení (80 % — vyšší rychlost na konci pomáhá rychleji odvětrat zbytkové výpary z uzavřeného prostoru).</p>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Co na této záložce upravit nejčastěji:</strong> <strong>Min/Max fan speed</strong> (min/max rychlost ventilátoru) podle typu materiálu — 60–100 % je rozumný rozsah pro PLA materiály, u ostatních vyjděte ze systémového profilu daného typu — a případně <strong>Min print speed</strong> (minimální rychlost tisku), pokud tisknete hodně drobných detailů. Přídavný ventilátor, box fan a vnitřní mosty nastavte podle vybavení tiskárny a materiálu — nejvíc se uplatní u materiálů jako ABS/ASA/PETG.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+print+cooling+fan+settings+PLA+explained&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: 3D print cooling fan settings PLA explained</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Přepsání nastavení — retrakce" id="zalozka-prepsani">Záložka Override (přepsání) — retrakce pro tento filament</h2>
+
+<div class="mockup mockup-tabs"><div class="mockup-tab-list"><span class="mockup-tab">Filament</span><span class="mockup-tab">Cooling</span><span class="mockup-tab is-active">Override</span><span class="mockup-tab">Filament G-code</span><span class="mockup-tab">Notes</span></div></div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Co znamená „Override" (přepsání):</strong> Retrakce má svou <strong>globální</strong> hodnotu nastavenou v Printer Settings (nastavení tiskárny). Tato záložka umožňuje pro konkrétní filament <strong>override (přepsání)</strong> této globální hodnoty — proto je u každého řádku zaškrtávací pole vlevo. Pokud je zaškrtnuto, hodnota z tohoto filament profilu "vyhraje" nad globálním nastavením tiskárny. Pokud není zaškrtnuto, řádek je zašedlý a použije se globální hodnota z profilu tiskárny.</div></div>
+<p>Příklad: když je zaškrtnuto jen <strong>Retraction length</strong> (vzdálenost, 0,8 mm) a <strong>Wipe distance</strong> (vzdálenost čištění, 2 mm), všechny ostatní řádky retrakce jsou nezaškrtnuté, tedy se použije globální nastavení z profilu tiskárny Anycubic Kobra X.</p>
+<h3 id="retrakce">Retraction (retrakce)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="vzdalenost">Retraction length<br/><small>Vzdálenost</small></h3><div class="card-tags"><span class="tag tag-accent">0,8 mm (zaškrtnuto/přepsáno)</span></div>
+<p>Kolik milimetrů filamentu se stáhne zpět při přesunu trysky bez tisku. Kobra X má <strong>direct drive</strong> extruder (filament jde přímo do hotendu) — proto je tato hodnota výrazně nižší než byste viděli v tutoriálech pro Bowden tiskárny (tam 4–7 mm). Pro direct drive je rozumný rozsah <strong>0,5–2 mm</strong>; hodnota 0,8 mm je v tomto rozsahu zcela v pořádku.</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Riziko při použití Bowden hodnot (4–7 mm) na Kobře X:</strong> Tato délka je na direct drive extruderu zbytečně velká — při každé retrakci by se filament stahoval hluboko zpět a znovu natahoval, což zvyšuje grinding (omlení struny) a riziko, že se filament v hrdle hotendu nesprávně zasekne. Pravděpodobně NE toto byla příčina vašeho ucpání (0,8 mm je bezpečná hodnota), ale je důležité vědět, že kopírování Bowden hodnot na Kobru X je častá chyba.</div></div>
+</div>
+<div class="card">
+<h3 class="card-title" id="vyska-z-hopu">Z-hop height / Z lift<br/><small>Výška Z-hopu</small></h3><div class="card-tags"><span class="tag tag-accent">0,4 mm (nezaškrtnuto = použít globální)</span></div>
+<p>O kolik milimetrů se tryska nadzvedne v ose Z při přesunu bez tisku, aby se nezachytila o hrany již vytištěného modelu. Nezaškrtnuto = bere se hodnota z profilu tiskárny.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="typ-z-hopu">Z-hop type<br/><small>Typ Z-hopu</small></h3><div class="card-tags"><span class="tag tag-accent">Slope (sklon) / jiné: Normal, Spiral</span></div>
+<p>Způsob, jakým se provádí pohyb nahoru/dolů při Z-hopu. <strong>Slope</strong> (sklon) — tryska stoupá postupně po šikmé dráze současně s pohybem do strany (rychlejší, méně ostrých zastavení). <strong>Normal</strong> — čisté svislé zvednutí, pak teprve pohyb do strany. <strong>Spiral</strong> — spirálovitý pohyb nahoru, který může lépe zabránit zachycení o tenké svislé prvky.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="zvednout-z-pouze-pod-pouze-nad">Only lift Z below / above<br/><small>Zvednout Z pouze pod / pouze nad</small></h3><div class="card-tags"><span class="tag tag-accent">259 mm / 0 mm</span></div>
+<p>Omezuje, v jakém rozsahu výšky Z se Z-hop vůbec aplikuje. „Zvednout Z pouze pod 259 mm" by znamenalo, že nad touto výškou se Z-hop nepoužije (užitečné třeba u vysokých tenkých modelů, kde nadbytečné Z-hopy nad určitou výškou už nejsou potřeba nebo by způsobily problém s prostorem nad modelem).</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="na-povrsich">On surfaces<br/><small>Na površích</small></h3><div class="card-tags"><span class="tag tag-accent">Všechny povrchy / jiné možnosti</span></div>
+<p>Na jakém typu povrchu se Z-hop provádí — typicky volba mezi "Všechny povrchy" (Z-hop při každém travel pohybu) nebo omezení jen na určité situace (např. jen při křížení perimetrů).</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="rychlost-retrakce">Retraction speed<br/><small>Rychlost Retrakce</small></h3><div class="card-tags"><span class="tag tag-accent">30 mm/s</span></div>
+<p>Jak rychle se filament stahuje zpět při retrakci. Příliš pomalá rychlost = tavenina stihne vytékat i během stahování. Příliš rychlá = riziko grinding (ozubené kolečko extruderu prokluzuje a obrušuje filament). 30 mm/s je bezpečná střední hodnota pro PLA na direct drive.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="rychlost-deretrakce">Deretraction speed<br/><small>Rychlost Deretrakce</small></h3><div class="card-tags"><span class="tag tag-accent">30 mm/s</span></div>
+<p>Rychlost, jakou se filament posune zpět (deretrakce) před pokračováním v tisku po přesunu. Často nastavena stejně jako rychlost retrakce, ale lze i odlišit — pomalejší deretrakce může pomoct s drobnými "blob" artefakty na začátku linie po retrakci.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="extra-vzdalenost-pri-navratu">Extra restart distance / Extra length on restart<br/><small>Extra vzdálenost při návratu</small></h3><div class="card-tags"><span class="tag tag-accent">0 mm</span></div>
+<p>Po retrakci a přesunu, kolik filamentu navíc (oproti přesnému množství, které bylo staženo) se vytlačí při obnovení tisku. Kladná hodnota kompenzuje ztrátu tlaku v tavenině po retrakci — pomáhá, pokud vidíte mezery/slabý začátek linie po každém přesunu. Hodnota 0 je bezpečný výchozí start.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="hranice-cestovni-vzdalenosti">Retract when crossing perimeters / Minimum travel for retraction<br/><small>Hranice cestovní vzdálenosti</small></h3><div class="card-tags"><span class="tag tag-accent">1 mm</span></div>
+<p>Pokud je travel pohyb (přesun bez tisku) kratší než tato hodnota, retrakce se vůbec nevykoná — u velmi krátkých přesunů (pod 1 mm) je riziko vytečení minimální, takže retrakce by jen zpomalovala tisk a zbytečně opotřebovávala extruder.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="retrakce-pri-zmene-vrstvy">Retract on layer change<br/><small>Retrakce při změně vrstvy</small></h3><div class="card-tags"><span class="tag tag-accent">zapnuto</span></div>
+<p>Provede retrakci při každém přechodu na novou vrstvu (Z pohyb nahoru). Zabraňuje vzniku malé kapky plastu na hraně mezi vrstvami. Doporučeno mít zapnuté.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="ocistit-pri-retrakci">Wipe while retracting<br/><small>Očistit při retrakci</small></h3><div class="card-tags"><span class="tag tag-accent">zapnuto</span></div>
+<p>Tryska se při retrakci pohybuje krátce podél poslední vytištěné linie — "otírá" případnou kapku taveniny o povrch modelu (kde je méně vidět) místo do vzduchu. Zlepšuje vzhled povrchu v místě švu/retrakce.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="vzdalenost-cisteni">Wipe distance<br/><small>Vzdálenost čištění</small></h3><div class="card-tags"><span class="tag tag-accent">2 mm (zaškrtnuto/přepsáno)</span></div>
+<p>Délka dráhy, po které se tryska pohybuje při procesu "Očistit při retrakci". Hodnota 2 mm je standardní, dostatečná délka pro efektivní otření bez zbytečného prodloužení trasy.</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="delka-retrakce-pred-ocistenim">Retract before wipe<br/><small>Délka retrakce před očištěním</small></h3><div class="card-tags"><span class="tag tag-accent">0 % (nezaškrtnuto)</span></div>
+<p>Procentuální část celkové retrakce, která se provede <strong>ještě před</strong> pohybem wipe (čištění), zbytek až po něm. Pomáhá minimalizovat oozing rozdělením retrakce na dvě fáze kolem wipe pohybu.</p>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Výchozí bod retrakce na Kobře X:</strong> Pro PLA je na direct drive Kobře X bezpečným startem vzdálenost kolem 0,8 mm a rychlost kolem 30 mm/s. U jiných materiálů začněte hodnotami ze systémového profilu daného typu a u každého nového filamentu je ověřte zkušebním tiskem. Pokud uvidíte stringing (nitkování), zvyšte <strong>Retraction length</strong> (vzdálenost) po krocích 0,2 mm. Pokud vidíte mezery na začátku linií, zkuste přidat malou kladnou hodnotu do "Extra vzdálenost při návratu".</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+retraction+settings+direct+drive&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: Anycubic Slicer Next retraction settings direct drive</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Záložky G-code filamentu a poznámky" id="zalozka-gcode">Záložky Filament G-code a Notes (poznámky)</h2>
+
+<div class="mockup mockup-tabs"><div class="mockup-tab-list"><span class="mockup-tab">Filament</span><span class="mockup-tab">Cooling</span><span class="mockup-tab">Override</span><span class="mockup-tab is-active">Filament G-code</span><span class="mockup-tab">Notes</span></div></div>
+<h3 id="filament-zacatek-g-kod-filament-konec-g-kod">Filament Start G-code / Filament End G-code (filament začátek/konec g-kód)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="filament-zacatek-g-kod">Filament start G-code<br/><small>Filament Začátek G-kód</small></h3><div class="card-tags"><span class="tag tag-accent">; filament start gcode (výchozí prázdné)</span></div>
+<p>Vlastní G-code příkazy, které se vloží <strong>při každém přechodu na tento filament</strong> — tedy buď na úplném začátku tisku, nebo (u multi-material) při každé výměně na tento konkrétní materiál. Liší se od Start G-code v profilu tiskárny (ten se vykoná jen jednou na úplném začátku celého tisku, bez ohledu na filament).</p>
+</div>
+<div class="card">
+<h3 class="card-title" id="filament-konec-g-kod">Filament end G-code<br/><small>Filament Konec G-kód</small></h3><div class="card-tags"><span class="tag tag-accent">; filament end gcode (výchozí prázdné)</span></div>
+<p>Stejný princip, ale příkazy se vykonají při opuštění tohoto filamentu (konec tisku s ním, nebo výměna na jiný materiál u multi-material tisku).</p>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Pro běžné používání nezasahujte do těchto polí.</strong> Vkládání vlastních G-code příkazů vyžaduje přesnou znalost syntaxe a může způsobit neočekávané chování tiskárny (např. příkaz, který očekává parametr, ale nedostane ho, nebo příkaz nekompatibilní s firmwarem Kobry X). Pro 99 % uživatelů — včetně vytvoření vlastního profilu filamentu — zůstávají tato pole prázdná/výchozí.</div></div>
+<h3 id="poznamky">Notes (poznámky)</h3>
+<div class="card-stack">
+<div class="card">
+<h3 class="card-title" id="poznamky-2">Filament notes<br/><small>Poznámky</small></h3><div class="card-tags"><span class="tag tag-accent">volné textové pole</span></div>
+<p>Čistě informační textové pole bez vlivu na slicování — místo, kam si můžete zapsat cokoliv užitečného o tomto konkrétním profilu/filamentu. Sem se vyplatí zapsat třeba datum nákupu, číslo batch (šarže), nebo poznámku typu "potřebuje sušení po 2 týdnech na vzduchu" — cokoliv, co byste si jinak nezapamatovali.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+
+<h2 id="ucpana-tryska">Proč se ucpe tryska a jak tomu předejít</h2>
+
+<p>Ucpaná tryska je nejčastější důsledek špatně nastaveného nebo nedotaženého filament profilu. Tady jsou konkrétní kombinace nastavení, které k tomu vedou — a jak je poznat dřív, než se to stane.</p>
+<h3 id="hlavni-priciny-ucpani-spojene-s-filament-profilem">Hlavní příčiny ucpání spojené s filament profilem</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Příčina</th><th>Co se stane</th><th>Jak to poznat včas</th></tr></thead>
+<tbody>
+<tr>
+<td>Teplota trysky nastavena příliš nízko pro daný materiál</td>
+<td>Plast se nerozteče dostatečně, hromadí se v heatbreak (hrdlo hotendu) a postupně blokuje průchod</td>
+<td>Extruder "cvaká" nebo přeskakuje (klikání kroků), tisk najednou přestane extrudovat plast i když se hlava pohybuje</td>
+</tr>
+<tr>
+<td>Flow ratio (poměr průtoku) nastaven příliš vysoko v kombinaci s nízkou teplotou</td>
+<td>Program žádá víc materiálu, než kolik hotend při dané teplotě stihne roztavit a protlačit</td>
+<td>Extruder vydává zvuk skřípání/cvakání, na výtisku vidíte přerušovanou extruzi</td>
+</tr>
+<tr>
+<td>Max volumetric speed (maximální objemová rychlost) nastavena vyšší, než hotend skutečně zvládá</td>
+<td>Program nezpomalí tisk tam, kde by měl — žádá rychlejší průtok, než je fyzicky možný</td>
+<td>Postupné zhoršování kvality při rychlejších úsecích tisku (např. výplň), nedostatečná extruze</td>
+</tr>
+<tr>
+<td>Zkopírování retrakčních hodnot pro Bowden extruder (4–7 mm) na Kobru X (direct drive)</td>
+<td>Příliš dlouhá retrakce může zatáhnout konec filamentu nad bod, kde je ještě měkký, a způsobit zaseknutí při dalším posunu</td>
+<td>Extruder dělá nezvyklý zvuk při každé retrakci, postupné zhoršování extruze v průběhu tisku</td>
+</tr>
+<tr>
+<td>Vlhký filament (zejména po dlouhém skladování PLA+/PETG na vzduchu)</td>
+<td>Voda v materiálu se při tavení odpařuje, způsobuje praskání/syčení a nerovnoměrnou extruzi, což zhoršuje ucpávání</td>
+<td>Slyšitelné praskání/syčení při tisku, povrch výtisku má drobné bublinky nebo je matný místo lesklého</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Nejčastější příčina u nového profilu:</strong> Pokud zkopírujete profil od jiného filamentu a jen ho přejmenujete bez úpravy teploty, ale nový filament ve skutečnosti potřebuje vyšší teplotu, než zkopírovaný profil nabízí — vede to přesně k nedostatečnému roztavení a ucpání. <strong>Co zkontrolovat nejdřív:</strong> zda teplota trysky v profilu (<a href="#tryska-kalena-ocel-prvni-vrstva">05c.02 — Nozzle Temperature</a>) odpovídá doporučení na cívce, ne hodnotě zkopírované z jiného profilu.</div></div>
+<h3 id="jak-bezpecne-postupovat-pri-tvorbe-noveho-profilu-shrnuti">Jak bezpečně postupovat při tvorbě nového profilu (shrnutí)</h3>
+<ol>
+<li><strong>Zjistěte doporučenou teplotu z cívky/datasheetu výrobce</strong> — vždy ji nastavte přesně podle výrobce, ne podle podobného materiálu jiné značky</li>
+<li><strong>Nechte Flow ratio (poměr průtoku) na výchozí hodnotě</strong> (obvykle 0,95–1,00) při prvním testovacím tisku — kalibrujte až po úspěšném prvním tisku</li>
+<li><strong>Nechte retrakci na hodnotách zkopírovaných ze stejné kategorie materiálu</strong> (PLA→PLA, PETG→PETG) — retrakce se mezi podobnými materiály obvykle nemusí výrazně lišit</li>
+<li><strong>Vytiskněte malý testovací model</strong> (kalibrační krychle, jednoduchý tvar) před plnohodnotným tiskem — pokud se objeví problém, zjistíte to na malém modelu, ne uprostřed hodinového tisku</li>
+<li><strong>Sledujte zvuk extruderu během prvních minut tisku</strong> — pravidelné cvakání/skřípání je jasný signál, že je potřeba okamžitě zastavit a zkontrolovat teplotu</li>
+</ol>
+<h3 id="co-delat-kdyz-se-tryska-ucpe">Co dělat, když se tryska ucpe</h3>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">Detailní postup pro odstranění ucpané trysky (cold pull, čisticí jehla, demontáž hotendu) je popsán v kapitole <a href="13_3D_troubleshooting.html">13 — Troubleshooting</a> a v kapitole <a href="11_3D_udrzba.html">11 — Údržba &amp; spotřební materiál</a>. Pro akutní řešení: zastavte tisk, zahřejte trysku na pracovní teplotu materiálu, zkuste manuálně protlačit/vytáhnout filament. Pokud se materiál ani po zahřátí neposunuje, bude nutná demontáž a mechanické vyčištění.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+printer+nozzle+clog+cause+fix+temperature&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: 3D printer nozzle clog cause fix temperature ucpaná tryska</a>
+</div>
+
+<div class="section">
+
+<h2 id="hloubkova-kalibrace">Chcete jít ještě hlouběji?</h2>
+
+<div class="card">
+<span aria-hidden="true" class="card-icon">🎯</span>
+<h4 id="optimalizace-a-kalibrace-profilu-kompletni-postup" class="card-title">Optimalizace a kalibrace profilů — kompletní postup</h4>
+<p>Samostatná podrobná příloha věnovaná přesnému sekvenčnímu postupu kalibrace nového filamentu na Kobře X: Teplota → Průtok (YOLO) → Předstih tlaku → Retrakce → Tolerance Test → Max. objemový průtok → VFA. Obsahuje doporučené pořadí testů, vzorce pro přepočet výsledků a praktické tipy specifické pro Direct Drive extruder a ACE Gen 2 systém Kobry X.</p>
+<div class="card-actions"><a class="button button-solid" href="08b_3D_kalibrace_filamentu.html">Otevřít kompletní návod kalibrace →</a></div>
+</div>
+</div>
+<div id="sidebar-pager"></div>
 </main>
-
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

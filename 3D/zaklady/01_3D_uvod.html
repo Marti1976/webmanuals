@@ -1,269 +1,230 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>01 Úvod do FDM tisku — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="01">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "co-je-to-fdm-technologie",
-      "num": "01.01",
-      "name": "Co je to FDM technologie?"
-    },
-    {
-      "id": "velky-slovnicek-3d-tiskare",
-      "num": "01.02",
-      "name": "Velký slovníček 3D tiskaře"
-    }
-  ]
-}
-</script>
-
 <main class="main-content">
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 01</span>
-        <span class="ver-badge">ZÁKLADY</span>
-      </div>
-      <h1>Úvod do <span>FDM tisku</span></h1>
-    </div>
-  </div>
+<header class="page-header page-header-plain">
+<span class="page-header-label">ZÁKLADY</span>
+<h1>Úvod do FDM tisku</h1>
+</header>
 
-  <div class="wrapper">
-    
-    <div class="section" id="co-je-to-fdm-technologie">
-      <div class="section-header">
-        <h2>Co je to FDM technologie?</h2>
-      </div>
-      <p>FDM (Fused Deposition Modeling) nebo také FFF (Fused Filament Fabrication) je aktuálně nejrozšířenější metoda domácího 3D tisku. Představte si to jako velmi přesnou a roboticky řízenou tavnou pistoli.</p>
-      <p>Tiskárna odebírá plastovou strunu (<strong>filament</strong>), roztaví ji v horké trysce a následně vytlačuje tenkou housenku plastu na podložku. Jakmile je jedna vrstva hotová, tryska se nepatrně zvedne (nebo podložka klesne) a nanáší se další vrstva přímo na tu předchozí. Tímto postupným skládáním "plátků" na sebe vzniká 3D objekt.</p>
-      
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>
-          <strong>Věděli jste?</strong> Protože se model skládá z vrstev, nikdy nebude dokonale hladký. Při detailním pohledu vždy ucítíte jemné rýhy – takzvané vrstvy (layer lines). Jde o přirozenou vlastnost této technologie, kterou se sice učíme minimalizovat, ale nikdy nezmizí úplně.
-        </div>
-      </div>
-    </div>
+<div class="section">
 
-    <div class="section" id="velky-slovnicek-3d-tiskare">
-      <div class="section-header">
-        <h2>Velký slovníček 3D tiskaře</h2>
-      </div>
-      <p>Když vstoupíte do světa 3D tisku, budete zavaleni anglickými výrazy a zkratkami. Nepanikařte! Zde je přehledný slovníček těch absolutně nejdůležitějších pojmů, rozdělený do logických kategorií. Pokud v následujících kapitolách narazíte na slovo, kterému nerozumíte, tento slovníček vás zachrání.</p>
-      
-      <h3 id="hardware-a-mechanika">Hardware a mechanika</h3>
-      <div class="card-grid">
-        <div class="card" id="extruder-podavac">
-          <h4>Extruder (podavač)</h4>
-          <p>Motor s ozubeným kolečkem, který uchopí plastovou strunu a tlačí ji směrem do rozehřáté trysky.</p>
-        </div>
-        <div class="card" id="hotend-tavna-hlava">
-          <h4>Hotend (tavná hlava)</h4>
-          <p>Celá horká část tiskárny, která roztaví plast. Skládá se z topného bloku, chladiče a trysky.</p>
-        </div>
-        <div class="card" id="nozzle-tryska">
-          <h4>Nozzle (tryska)</h4>
-          <p>Kovová špička, ze které teče plast. Kobra X má z výroby trysku z tvrzené oceli (hardened steel) 0,4 mm — odolnější než mosaz, zvládne i abrazivní materiály.</p>
-        </div>
-        <div class="card" id="heat-break-tepelna-bariera">
-          <h4>Heat Break (tepelná bariéra)</h4>
-          <p>Tenká kovová trubička mezi horkým blokem a chladičem. Zabraňuje teplu prostupovat nahoru a tát filament příliš brzy (heat creep).</p>
-        </div>
-        <div class="card" id="heat-creep">
-          <h4>Heat Creep</h4>
-          <p>Nežádoucí šíření tepla nahoru do chladné zóny hotendu. Filament se roztaví příliš brzy a zasekne. Příznak: tiskárna přestane podávat materiál po 15–30 minutách.</p>
-        </div>
-        <div class="card" id="hardened-steel-tvrzena-ocel">
-          <h4>Hardened Steel (tvrzená ocel)</h4>
-          <p>Materiál trysky odolný vůči abrazivním filamentům (CF, plněné kompozity). Kobra X ji má standardně — výhoda oproti tiskárnám s mosaznou tryskou.</p>
-        </div>
-        <div class="card" id="stepper-motor-krokovy-motor">
-          <h4>Stepper Motor (krokový motor)</h4>
-          <p>Speciální motory, které hýbou tiskárnou po jednotlivých extrémně přesných "krocích".</p>
-        </div>
-        <div class="card" id="endstop-limit-switch">
-          <h4>Endstop / Limit Switch (koncový spínač)</h4>
-          <p>Koncový doraz. Tlačítko, do kterého tiskárna narazí, aby zjistila, kde je její výchozí pozice (bod nula).</p>
-        </div>
-      </div>
+<h2 id="co-je-to-fdm-technologie">Co je to FDM technologie?</h2>
 
-      <h3 id="software-a-soubory">Software a soubory</h3>
-      <div class="card-grid">
-        <div class="card" id="slicer">
-          <h4>Slicer</h4>
-          <p>Program v počítači, který váš 3D model doslova "rozřeže" na vodorovné vrstvy a spočítá dráhu pro trysku.</p>
-        </div>
-        <div class="card" id="g-code">
-          <h4>G-Code</h4>
-          <p>Textový soubor, který vznikne ze Sliceru. Obsahuje samotné příkazy pro tiskárnu (např. "posuň se sem a zapni topení na 200°C").</p>
-        </div>
-        <div class="card" id="stl-obj-3mf">
-          <h4>STL / OBJ / 3MF</h4>
-          <p>Formáty souborů s 3D modelem, které stahujete a vkládáte je do Sliceru. Dnes se nejvíce preferuje chytrý formát 3MF.</p>
-        </div>
-        <div class="card" id="firmware">
-          <h4>Firmware</h4>
-          <p>Operační systém nahraný přímo na základní desce tiskárny. Řídí displej a samotný chod stroje.</p>
-        </div>
-        <div class="card" id="ota-update">
-          <h4>OTA Update (aktualizace přes Wi-Fi)</h4>
-          <p>Over The Air — aktualizace firmwaru bezdrátově přes Wi-Fi. Kobra X se takto aktualizuje bez kabelu přes menu Settings → Printer Information.</p>
-        </div>
-        <div class="card" id="input-shaping">
-          <h4>Input Shaping (rezonanční kompenzace)</h4>
-          <p>Algoritmus ve firmwaru, který měří vibrace rámu a kompenzuje je pohybem — eliminuje ghosting bez zpomalení tisku. Kobra X to dělá automaticky při inicializaci.</p>
-        </div>
-      </div>
+<p>FDM (Fused Deposition Modeling) nebo také FFF (Fused Filament Fabrication) je aktuálně nejrozšířenější metoda domácího 3D tisku. Představte si to jako velmi přesnou a roboticky řízenou tavnou pistoli.</p>
+<p>Tiskárna odebírá plastovou strunu (<strong>filament</strong>), roztaví ji v horké trysce a následně vytlačuje tenkou housenku plastu na podložku. Jakmile je jedna vrstva hotová, tryska se nepatrně zvedne (nebo podložka klesne) a nanáší se další vrstva přímo na tu předchozí. Tímto postupným skládáním "plátků" na sebe vzniká 3D objekt.</p>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">
+<strong>Věděli jste?</strong> Protože se model skládá z vrstev, nikdy nebude dokonale hladký. Při detailním pohledu vždy ucítíte jemné rýhy – takzvané layer lines (vrstvy). Jde o přirozenou vlastnost této technologie, kterou se sice učíme minimalizovat, ale nikdy nezmizí úplně.
+        </div></div>
+</div>
+<div class="section">
 
-      <h3 id="nastaveni-ve-sliceru">Nastavení ve Sliceru</h3>
-      <div class="card-grid">
-        <div class="card" id="layer-height-vyska-vrstvy">
-          <h4>Layer Height (výška vrstvy)</h4>
-          <p>Určuje kvalitu tisku. Čím je vrstva tenčí (např. 0.12 mm), tím je model hezčí a detailnější, ale tiskne se déle. Standard je 0.20 mm. Max. = 80 % průměru trysky.</p>
-        </div>
-        <div class="card" id="infill-vypln">
-          <h4>Infill (výplň)</h4>
-          <p>Modely nejsou uvnitř plné plastu. Výplň je vnitřní mřížka. Běžně se tiskne pouze s 15% hustotou výplně pro ušetření času i materiálu.</p>
-        </div>
-        <div class="card" id="perimeter-shell">
-          <h4>Perimeter / Shell (vnější stěna)</h4>
-          <p>Vnější stěna modelu. Standardně 2–3 obrysy. Více perimetrů = pevnější díl — účinnější než zvyšování výplně.</p>
-        </div>
-        <div class="card" id="support-podpery">
-          <h4>Support (podpěry)</h4>
-          <p>Tiskárna neumí tisknout do vzduchu. Pokud má model převis, slicer pod něj automaticky vygeneruje tenké lešení (podpěry), které po tisku odlomíte.</p>
-        </div>
-        <div class="card" id="brim">
-          <h4>Brim</h4>
-          <p>Tenký "límec" kolem první vrstvy modelu. Rozšíří styčnou plochu a zabraňuje odlepení z podložky. Po tisku odstraníte nožem nebo kleštěmi.</p>
-        </div>
-        <div class="card" id="skirt">
-          <h4>Skirt</h4>
-          <p>Obrys vytištěný kousek kolem modelu, nijak se ho nedotýká. Slouží jen k pročištění trysky před začátkem samotného tisku a k optické kontrole.</p>
-        </div>
-        <div class="card" id="retraction-retrakce">
-          <h4>Retraction (retrakce)</h4>
-          <p>Rychlé zatažení struny zpět při přesunu hlavy. Zabraňuje kapání plastu. U Direct Drive (Kobra X) stačí 0,5–2 mm — ne 5–7 mm jako u Bowdenu.</p>
-        </div>
-        <div class="card" id="seam-sev">
-          <h4>Seam (šev)</h4>
-          <p>Drobné "zjizvení" v místě, kde tryska začíná a končí každou novou vrstvu na vnějším plášti modelu.</p>
-        </div>
-        <div class="card" id="flow-rate-extrusion-m">
-          <h4>Flow Rate / Extrusion M.</h4>
-          <p>Procentuální úprava toho, kolik plastu má motor reálně vytlačovat. Slouží k jemné kalibraci tloušťky a překrývání linek.</p>
-        </div>
-        <div class="card" id="ironing-zehleni">
-          <h4>Ironing (žehlení)</h4>
-          <p>Speciální krok, kdy tryska bez přidávání nového plastu jen přejede po vrchní plošce modelu a svou teplotou ji krásně uhladí do zrcadlova.</p>
-        </div>
-        <div class="card" id="z-offset">
-          <h4>Z-Offset (výškové doladění trysky)</h4>
-          <p>Jemné manuální doladění výšky trysky nad podložkou. Záporná hodnota = tryska blíž (linky zploštělejší). Kladná = tryska dál. Nastavit: Tune → Z-Offset.</p>
-        </div>
-        <div class="card" id="purge-tower">
-          <h4>Purge Tower (čisticí věž)</h4>
-          <p>Sloupek plastu tisknutý vedle modelu při vícebarevném tisku. Slouží k pročištění trysky při změně barvy. Automaticky generuje slicer.</p>
-        </div>
-        <div class="card" id="annealing-vyzihani">
-          <h4>Annealing (vyžíhání)</h4>
-          <p>Tepelná úprava výtisku v troubě. U PLA HT zvýší tepelnou odolnost z 60 °C na 150 °C. Postup: 90–110 °C / 30–60 min, volně vychladnout v troubě.</p>
-        </div>
-      </div>
+<h2 id="velky-slovnicek-3d-tiskare">Velký slovníček 3D tiskaře</h2>
 
-      <h3 id="problemy-pri-tisku">Problémy při tisku</h3>
-      <div class="card-grid">
-        <div class="card" id="stringing-pavuciny">
-          <h4>Stringing (pavučiny)</h4>
-          <p>Chloupky a tenoučké nitě plastu táhnoucí se mezi dvěma oddělenými částmi modelu. Vzniká nejčastěji špatnou retrakcí nebo moc velkým teplem.</p>
-        </div>
-        <div class="card" id="bridging-premostovani">
-          <h4>Bridging (přemosťování)</h4>
-          <p>Schopnost tiskárny natáhnout rovnou linku plastu vzduchem mezi dvěma pilíři bez podpěr. Vypadá to, jako by stavěla most volně v prostoru.</p>
-        </div>
-        <div class="card" id="overhang-previs">
-          <h4>Overhang (převis)</h4>
-          <p>Místo na modelu, které se rozšiřuje do strany více než 45°. Vyžaduje podpěry, jinak vytlačovaný plast nemá na čem držet a spadne dolů.</p>
-        </div>
-        <div class="card" id="warping-krouceni">
-          <h4>Warping (kroucení)</h4>
-          <p>Odlepování a zvedání rohů modelu z podložky v průběhu tisku, způsobené příliš rychlým chladnutím a smršťováním plastu.</p>
-        </div>
-        <div class="card" id="ghosting-ringing">
-          <h4>Ghosting / Ringing (vlnění povrchu)</h4>
-          <p>Vizuální vada — obrysy hran se opakují na rovných stěnách jako "ozvěna". Vzniká vibracemi rámu. Kobra X to řeší automaticky přes Input Shaping.</p>
-        </div>
-        <div class="card" id="elephant-foot-sloni-patka">
-          <h4>Elephant foot (sloní patka)</h4>
-          <p>Rozšíření první vrstvy u podložky. Vzniká, pokud je tryska příliš blízko podložce a plast je rozmáčknut do stran. Oprava: zvýšit Z-Offset.</p>
-        </div>
-        <div class="card" id="clogging-jam-ucpani">
-          <h4>Clogging / Jam (ucpání)</h4>
-          <p>Ucpaná tryska — filament zatuhnul, motor kliká a nic nevychází. Řešení: Cold Pull nebo výměna trysky. Detailní postup: kap. 13 Troubleshooting.</p>
-        </div>
-        <div class="card" id="layer-shift-posunuti-vrstev">
-          <h4>Layer Shift (posunutí vrstev)</h4>
-          <p>Vrstvy modelu jsou posunuté do strany — model vypadá jako roztřesená věž. Příčina: povolený řemen, přeskočený motor nebo příliš rychlý tisk.</p>
-        </div>
-        <div class="card" id="cold-pull-studeny-tah">
-          <h4>Cold Pull (studený tah)</h4>
-          <p>Technika čištění ucpané trysky: zahřát na 200 °C, zavést filament, ochladit na 90 °C a prudce vytáhnout. Filament vytáhne nečistoty s sebou.</p>
-        </div>
-        <div class="card" id="grinding-omleni-struny">
-          <h4>Grinding (omlení struny)</h4>
-          <p>Ozubené kolečko extruderu omelí filament místo jeho pohybu. Vzniká při ucpání nebo příliš velké retrakcí. Příznak: plastový prach u extruderu.</p>
-        </div>
-      </div>
-
-      <h3 id="kobra-x-specificke-pojmy">Kobra X — specifické pojmy</h3>
-      <div class="card-grid">
-        <div class="card" id="ace-hub-selektor">
-          <h4>ACE Hub (selektor)</h4>
-          <p>Automatický Color Engine — selektor Kobry X, který přepíná mezi 4 cívkami filamentu. Každá cívka má svůj extruder a teflonovou trubici číslovanou 1–4.</p>
-        </div>
-        <div class="card" id="filament-backup">
-          <h4>Filament Backup (záložní filament)</h4>
-          <p>Funkce Kobry X — při dopnutí jedné cívky automaticky přepne na záložní cívku se stejným materiálem a barvou. Aktivovat v: Printing → Print Settings → Filament Backup.</p>
-        </div>
-        <div class="card" id="purge-wiper-cistici-sterka">
-          <h4>Purge Wiper (čistící stěrka)</h4>
-          <p>Silikonová stěrka vlevo na rámu. Tiskárna o ni automaticky otírá trysku před tiskem i při změně barvy. Udržujte čistou — zbytky plastu způsobují defekty tisku.</p>
-        </div>
-        <div class="card" id="quick-release-hotend">
-          <h4>Quick-Release Hotend (rychloupínací hotend)</h4>
-          <p>Rychloupínací systém pro výměnu trysky bez nástrojů. Stačí odjistit mechanismus a vyměnit celý hotend nebo jen trysku. Výměna trvá minuty místo hodin.</p>
-        </div>
-        <div class="card" id="spaghetti-detection">
-          <h4>Spaghetti Detection (detekce špaget)</h4>
-          <p>Kamera Kobry X sleduje průběh tisku. Pokud se model odlepí a tryska táhne vlákna vzduchem, firmware automaticky pozastaví tisk a upozorní vás přes aplikaci.</p>
-        </div>
-        <div class="card" id="smart-sensor-hall-sensor">
-          <h4>Smart Sensor (Hall Sensor)</h4>
-          <p>Hallův senzor u každého extruderu detekuje průchod filamentu. Při dopnutí cívky automaticky pozastaví tisk. Lze deaktivovat v: Settings → Printer → Filament Sensor.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ODKAZY NA DALŠÍ STRÁNKY -->
-    <div id="pn"></div>
-
-  </div>
+<p>Když vstoupíte do světa 3D tisku, budete zavaleni anglickými výrazy a zkratkami. Nepanikařte! Zde je přehledný slovníček těch absolutně nejdůležitějších pojmů, rozdělený do logických kategorií. Pokud v následujících kapitolách narazíte na slovo, kterému nerozumíte, tento slovníček vás zachrání.</p>
+<h3 id="hardware-a-mechanika">Hardware a mechanika</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="extruder-podavac">Extruder (podavač)</h4>
+<p>Motor s ozubeným kolečkem, který uchopí plastovou strunu a tlačí ji směrem do rozehřáté trysky.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="hotend-tavna-hlava">Hotend (tavná hlava)</h4>
+<p>Celá horká část tiskárny, která roztaví plast. Skládá se z topného bloku, chladiče a trysky.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nozzle-tryska">Nozzle (tryska)</h4>
+<p>Kovová špička, ze které teče plast. Kobra X má z výroby trysku hardened steel (tvrzená ocel) 0,4 mm — odolnější než mosaz, zvládne i abrazivní materiály.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="heat-break-tepelna-bariera">Heat Break (tepelná bariéra)</h4>
+<p>Tenká kovová trubička mezi horkým blokem a chladičem. Zabraňuje teplu prostupovat nahoru a tát filament příliš brzy (heat creep).</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="heat-creep">Heat Creep</h4>
+<p>Nežádoucí šíření tepla nahoru do chladné zóny hotendu. Filament se roztaví příliš brzy a zasekne. Příznak: tiskárna přestane podávat materiál po 15–30 minutách.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="hardened-steel-tvrzena-ocel">Hardened Steel (tvrzená ocel)</h4>
+<p>Materiál trysky odolný vůči abrazivním filamentům (CF, plněné kompozity). Kobra X ji má standardně — výhoda oproti tiskárnám s mosaznou tryskou.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="stepper-motor-krokovy-motor">Stepper Motor (krokový motor)</h4>
+<p>Speciální motory, které hýbou tiskárnou po jednotlivých extrémně přesných "krocích".</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="endstop-limit-switch">Endstop / Limit Switch (koncový spínač)</h4>
+<p>Koncový doraz. Tlačítko, do kterého tiskárna narazí, aby zjistila, kde je její výchozí pozice (bod nula).</p>
+</div>
+</div>
+<h3 id="software-a-soubory">Software a soubory</h3>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="slicer">Slicer</h4>
+<p>Program v počítači, který váš 3D model doslova "rozřeže" na vodorovné vrstvy a spočítá dráhu pro trysku.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="g-code">G-Code</h4>
+<p>Textový soubor, který vznikne ze Sliceru. Obsahuje samotné příkazy pro tiskárnu (např. "posuň se sem a zapni topení na 200°C").</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="stl-obj-3mf">STL / OBJ / 3MF</h4>
+<p>Formáty souborů s 3D modelem, které stahujete a vkládáte je do Sliceru. Dnes se nejvíce preferuje chytrý formát 3MF.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="firmware">Firmware</h4>
+<p>Operační systém nahraný přímo na základní desce tiskárny. Řídí displej a samotný chod stroje.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="ota-update">OTA Update (aktualizace firmwaru)</h4>
+<p>Over The Air — aktualizace firmwaru bezdrátově přes Wi-Fi. Kobra X se takto aktualizuje bez kabelu přes menu Settings → Printer Information.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="input-shaping">Input Shaping (rezonanční kompenzace)</h4>
+<p>Algoritmus ve firmwaru, který měří vibrace rámu a kompenzuje je pohybem — eliminuje ghosting bez zpomalení tisku. Kobra X to dělá automaticky při inicializaci.</p>
+</div>
+</div>
+<h3 id="nastaveni-ve-sliceru">Nastavení ve Sliceru</h3>
+<div class="card-grid cards-per-row-5 cards-medium-3">
+<div class="card">
+<h4 class="card-title" id="layer-height-vyska-vrstvy">Layer Height (výška vrstvy)</h4>
+<p>Určuje kvalitu tisku. Čím je vrstva tenčí (např. 0.12 mm), tím je model hezčí a detailnější, ale tiskne se déle. Standard je 0.20 mm. Max. = 80 % průměru trysky.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="infill-vypln">Infill (výplň)</h4>
+<p>Modely nejsou uvnitř plné plastu. Výplň je vnitřní mřížka. Běžně se tiskne pouze s 15% hustotou výplně pro ušetření času i materiálu.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="perimeter-shell">Perimeter / Shell (vnější stěna)</h4>
+<p>Vnější stěna modelu. Standardně 2–3 obrysy. Více perimetrů = pevnější díl — účinnější než zvyšování výplně.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="support-podpery">Support (podpěry)</h4>
+<p>Tiskárna neumí tisknout do vzduchu. Pokud má model převis, slicer pod něj automaticky vygeneruje tenké lešení (podpěry), které po tisku odlomíte.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="brim">Brim</h4>
+<p>Tenký "límec" kolem první vrstvy modelu. Rozšíří styčnou plochu a zabraňuje odlepení z podložky. Po tisku odstraníte nožem nebo kleštěmi.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="skirt">Skirt</h4>
+<p>Obrys vytištěný kousek kolem modelu, nijak se ho nedotýká. Slouží jen k pročištění trysky před začátkem samotného tisku a k optické kontrole.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="retraction-retrakce">Retraction (retrakce)</h4>
+<p>Rychlé zatažení struny zpět při přesunu hlavy. Zabraňuje kapání plastu. U Direct Drive (Kobra X) stačí 0,5–2 mm — ne 5–7 mm jako u Bowdenu.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="seam-sev">Seam (šev)</h4>
+<p>Drobné "zjizvení" v místě, kde tryska začíná a končí každou novou vrstvu na vnějším plášti modelu.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="flow-rate-extrusion-m">Flow Rate / Extrusion M.</h4>
+<p>Procentuální úprava toho, kolik plastu má motor reálně vytlačovat. Slouží k jemné kalibraci tloušťky a překrývání linek.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="ironing-zehleni">Ironing (žehlení)</h4>
+<p>Speciální krok, kdy tryska bez přidávání nového plastu jen přejede po vrchní plošce modelu a svou teplotou ji krásně uhladí do zrcadlova.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="z-offset">Z-Offset (výškové doladění trysky)</h4>
+<p>Jemné manuální doladění výšky trysky nad podložkou. Záporná hodnota = tryska blíž (linky zploštělejší). Kladná = tryska dál. Nastavit: Tune → Z-Offset.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="purge-tower">Purge Tower (čisticí věž)</h4>
+<p>Sloupek plastu tisknutý vedle modelu při vícebarevném tisku. Slouží k pročištění trysky při změně barvy. Automaticky generuje slicer.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="annealing-vyzihani">Annealing (vyžíhání)</h4>
+<p>Tepelná úprava výtisku v troubě. U PLA HT zvýší tepelnou odolnost z 60 °C na 150 °C. Postup: 90–110 °C / 30–60 min, volně vychladnout v troubě.</p>
+</div>
+</div>
+<h3 id="problemy-pri-tisku">Problémy při tisku</h3>
+<div class="card-grid cards-per-row-5 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="stringing-pavuciny">Stringing (nitkování)</h4>
+<p>Chloupky a tenoučké nitě plastu táhnoucí se mezi dvěma oddělenými částmi modelu. Vzniká nejčastěji špatnou retrakcí nebo moc velkým teplem.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="bridging-premostovani">Bridging (přemostění)</h4>
+<p>Schopnost tiskárny natáhnout rovnou linku plastu vzduchem mezi dvěma pilíři bez podpěr. Vypadá to, jako by stavěla most volně v prostoru.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="overhang-previs">Overhang (převis)</h4>
+<p>Místo na modelu, které se rozšiřuje do strany více než 45°. Vyžaduje podpěry, jinak vytlačovaný plast nemá na čem držet a spadne dolů.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="warping-krouceni">Warping (kroucení)</h4>
+<p>Odlepování a zvedání rohů modelu z podložky v průběhu tisku, způsobené příliš rychlým chladnutím a smršťováním plastu.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="ghosting-ringing">Ghosting / Ringing (vlnění povrchu)</h4>
+<p>Vizuální vada — obrysy hran se opakují na rovných stěnách jako "ozvěna". Vzniká vibracemi rámu. Kobra X to řeší automaticky přes Input Shaping.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="elephant-foot-sloni-patka">Elephant foot (sloní patka)</h4>
+<p>Rozšíření první vrstvy u podložky. Vzniká, pokud je tryska příliš blízko podložce a plast je rozmáčknut do stran. Oprava: zvýšit Z-Offset.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="clogging-jam-ucpani">Clogging / Jam (ucpání)</h4>
+<p>Ucpaná tryska — filament zatuhnul, motor kliká a nic nevychází. Řešení: Cold Pull nebo výměna trysky. Detailní postup: <a href="13_3D_troubleshooting.html">kap. 13 Troubleshooting</a>.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="layer-shift-posunuti-vrstev">Layer Shift (posunuté vrstvy)</h4>
+<p>Vrstvy modelu jsou posunuté do strany — model vypadá jako roztřesená věž. Příčina: povolený řemen, přeskočený motor nebo příliš rychlý tisk.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="cold-pull-studeny-tah">Cold Pull (studený tah)</h4>
+<p>Technika čištění ucpané trysky: zahřát na 200 °C, zavést filament, ochladit na 90 °C a prudce vytáhnout. Filament vytáhne nečistoty s sebou.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="grinding-omleni-struny">Grinding (omlení struny)</h4>
+<p>Ozubené kolečko extruderu omelí filament místo jeho pohybu. Vzniká při ucpání nebo příliš velké retrakci. Příznak: plastový prach u extruderu.</p>
+</div>
+</div>
+<h3 id="kobra-x-specificke-pojmy">Kobra X — specifické pojmy</h3>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="ace-hub-selektor">ACE Hub (selektor)</h4>
+<p>Automatický Color Engine — selektor Kobry X, který přepíná mezi 4 cívkami filamentu. Každá cívka má svůj extruder a teflonovou trubici číslovanou 1–4.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="filament-backup">Filament Backup (záložní filament)</h4>
+<p>Funkce Kobry X — při dopnutí jedné cívky automaticky přepne na záložní cívku se stejným materiálem a barvou. Aktivovat v: Printing → Print Settings → Filament Backup.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="purge-wiper-cistici-sterka">Purge Wiper (čisticí stěrka)</h4>
+<p>Silikonová stěrka vlevo na rámu. Tiskárna o ni automaticky otírá trysku před tiskem i při změně barvy. Udržujte čistou — zbytky plastu způsobují defekty tisku.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="quick-release-hotend">Quick-Release Hotend (rychloupínací hotend)</h4>
+<p>Rychloupínací systém pro výměnu trysky bez nástrojů. Stačí odjistit mechanismus a vyměnit celý hotend nebo jen trysku. Výměna trvá minuty místo hodin.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="spaghetti-detection">Spaghetti Detection (detekce špaget)</h4>
+<p>Kamera Kobry X sleduje průběh tisku. Pokud se model odlepí a tryska táhne vlákna vzduchem, firmware automaticky pozastaví tisk a upozorní vás přes aplikaci.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="smart-sensor-hall-sensor">Smart Sensor (Hall Sensor)</h4>
+<p>Hallův senzor u každého extruderu detekuje průchod filamentu. Při dopnutí cívky automaticky pozastaví tisk. Lze deaktivovat v: Settings → Printer → Filament Sensor.</p>
+</div>
+</div>
+</div>
+<div id="sidebar-pager"></div>
 </main>
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

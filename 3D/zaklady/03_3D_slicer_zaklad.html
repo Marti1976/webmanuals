@@ -1,599 +1,428 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>03 Slicer — základy — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="03">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "co-je-slicer",
-      "num": "03.01",
-      "name": "Co je slicer a proč ho potřebujete"
-    },
-    {
-      "id": "instalace",
-      "num": "03.02",
-      "name": "Instalace a nastavení programu"
-    },
-    {
-      "id": "rozhrani",
-      "num": "03.03",
-      "name": "Rozhraní programu a horní lišta"
-    },
-    {
-      "id": "tri-panely",
-      "num": "03.04",
-      "name": "Tři panely vpravo: Printer (tiskárna), Filament, Process (proces)"
-    },
-    {
-      "id": "zakladni-view-procesu",
-      "num": "03.05",
-      "name": "Okno Process (proces) bez přepínače Advanced (pokročilé)"
-    },
-    {
-      "id": "kalibrace",
-      "num": "03.06",
-      "name": "Calibration (kalibrace) — menu v horní liště"
-    },
-    {
-      "id": "vymena-filamentu",
-      "num": "03.07",
-      "name": "Výměna filamentu a přepnutí profilu"
-    },
-    {
-      "id": "nahled-export",
-      "num": "03.08",
-      "name": "Preview (náhled vrstev) a export G-code"
-    }
-  ]
-}
-</script>
-
-<!-- ── MAIN ── -->
 <main class="main-content">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 03</span>
-        <span class="ver-badge">SOFTWARE · ZÁKLADY</span>
-      </div>
-      <h1>Slicer — <span>základy</span></h1>
-      <p>Co je slicer, jak vypadá Anycubic Slicer Next, jak nastavit tiskárnu, vybrat filament, zkalibrovat profil a dostat G-code do tiskárny. Vše bez přepínání do režimu Advanced (pokročilé).</p>
-    </div>
-  </div>
-
-  <div class="wrapper">
-
-    <div class="alert alert-info">
-      <div class="alert-icon">📖</div>
-      <div><strong>Tato kapitola popisuje Anycubic Slicer Next ve výchozím zobrazení</strong> — bez zapnutého přepínače „Advanced" (pokročilé). Pokud chcete vidět <strong>všechna</strong> dostupná pole (včetně pokročilých), přepněte přepínač v horní liště okna Process (proces) nebo Filament do polohy Advanced a přejděte do kapitol <a href="05a_3D_slicer_tisk.html">05a</a>, <a href="05b_3D_slicer_rychlost.html">05b</a> a <a href="05c_3D_slicer_filament.html">05c</a>.</div>
-    </div>
-
-    <!-- SEKCE 1 — CO JE SLICER -->
-    <div class="section" id="co-je-slicer">
-      <div class="section-header"><h2>Co je slicer a proč ho potřebujete</h2></div>
-
-      <p>Tiskárna sama o sobě neumí číst 3D modely (soubory .STL, .OBJ nebo .3MF). Potřebuje přesný seznam instrukcí — tzv. <strong>G-code</strong> — který říká: posuň se na souřadnice X/Y/Z, zahřej trysku na teplotu T, extruduj E milimetrů filamentu. Slicer je software, který tento převod provádí: rozřeže 3D model na tenké horizontální vrstvy (odtud název slicer — "kráječ") a pro každou vrstvu vypočítá optimální trajektorii trysky.</p>
-
-      <div class="card-grid">
-        <div class="card" id="vstup"><h4>Vstup</h4><p>3D model (.STL, .OBJ, .3MF) — jen geometrie povrchu bez informací o tisku</p></div>
-        <div class="card" id="slicer"><h4>Slicer</h4><p>Rozřeže model na vrstvy, vypočítá trajektorie, aplikuje parametry teploty, rychlosti, výplně...</p></div>
-        <div class="card" id="vystup"><h4>Výstup</h4><p>G-code soubor — textový seznam instrukcí, který tiskárna provede řádek po řádku</p></div>
-      </div>
-
-      <h3 id="anycubic-slicer-next-vs-orcaslicer">Anycubic Slicer Next vs OrcaSlicer</h3>
-      <p><strong>Anycubic Slicer Next</strong> je oficiální slicer od Anycubic postavený na open-source projektu OrcaSlicer. Má předpřipravené profily pro Kobru X, přímou integraci s Anycubic účtem (Workbench, vzdálené odesílání tisku, synchronizace s ACE Pro) a menu v češtině. <strong>OrcaSlicer</strong> je původní komunitní verze — o něco frecuentovanější aktualizace, ale bez přednastaveného profilu Kobry X. Pro výhradní práci s Kobrou X doporučujeme Anycubic Slicer Next.</p>
-    </div>
-
-    <!-- SEKCE 2 — INSTALACE A NASTAVENÍ -->
-    <div class="section" id="instalace">
-      <div class="section-header"><h2>Instalace a nastavení programu</h2></div>
-
-      <ol class="steps">
-        <li><strong>Stáhněte</strong> instalátor z webu Anycubic (sekce Software / Support) — Windows a macOS</li>
-        <li><strong>Spusťte</strong> instalátor a projděte průvodcem (Next → Next → Install)</li>
-        <li><strong>Při prvním spuštění</strong> vás program přivítá úvodní obrazovkou — klikněte na tiskárnu nebo přejděte přímo do hlavního okna</li>
-        <li><strong>Přidejte tiskárnu</strong> v panelu Tiskárna vpravo (viz Sekce 4) — Kobra X je v předpřipravených profilech</li>
-        <li><strong>Přihlaste se</strong> Anycubic účtem pro funkci Workbench a vzdálené odesílání tisku (nepovinné, ale doporučeno)</li>
-      </ol>
-
-      <h3 id="nastaveni-programu-dialog">Preferences (nastavení programu)</h3>
-      <p>Otevřete přes hamburger menu → <strong>Preferences</strong> (nastavení programu) — nebo <kbd class="kbd">Ctrl+P</kbd>. Klíčové volby:</p>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Language<small>Jazyk</small></h3><span class="card-num card-num--accent">English</span></div>
-        <p>Nastaví celé uživatelské rozhraní do angličtiny. Doporučujeme ponechat anglicky — čeština v Anycubic Slicer Next nefunguje spolehlivě (chybějící/nekonzistentní překlady), a s angličtinou navíc snadno dohledáte cokoliv v oficiální dokumentaci, tutoriálech nebo na fórech. Tento průvodce proto všude uvádí anglický název jako hlavní, s českým vysvětlením v závorce.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Region<small>Region</small></h3><span class="card-num card-num--accent">Global (globální)</span></div>
-        <p>Oblast pro stahování filament profilů a online obsahu — Globální zahrnuje veškerý dostupný obsah.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Units<small>Jednotky</small></h3><span class="card-num card-num--accent">Metric (mm, g)</span></div>
-        <p>Pro Českou republiku vždy metrické jednotky — milimetry a gramy. Změna na palce/unce by způsobila zmatek ve všech rozměrových polích.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Default page<small>Výchozí stránka</small></h3><span class="card-num card-num--accent">Home (domů)</span></div>
-        <p>Co se zobrazí při spuštění programu — Domů ukáže úvodní obrazovku s posledními projekty, alternativa je přímé otevření pracovní plochy.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Show startup screen<small>Zobrazovat úvodní obrazovku</small></h3></div>
-        <p>Pokud chcete program co nejrychleji dostat do pracovní plochy, odškrtněte tuto volbu — program vás bude vítát přímo s prázdnou deskou.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Flushing volumes auto-calculate<small>Flushing volumes — automatický výpočet</small></h3></div>
-        <p>Tři zaškrtávací políčka řídí, kdy program automaticky přepočítá objemy proplachu při vícebarevném tisku (při každé změně filamentu, barvy). Pro jednobarevný tisk (jedna cívka) tyto volby nijak nezasahují do práce — jsou relevantní jen pokud máte ACE Pro systém a tisknete více barev. Detailně viz <a href="05c_3D_slicer_filament.html">05c — Sekce 1</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Associate files<small>Přiřazení souborů</small></h3></div>
-        <p>Tři volby přiřadí soubory .3MF, .STL a .STEP/STP přímo k Anycubic Slicer Next — dvojklik na takový soubor ve Průzkumníku Windows ho automaticky otevře v programu. Doporučujeme mít zaškrtnuto.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Auto-backup<small>Automatické zálohování</small></h3><span class="card-num card-num--accent">každých 60 s</span></div>
-        <p>Program automaticky ukládá zálohu projektu — interval 60 sekund je rozumný kompromis. Zálohu najdete ve složce specifikované v poli Stahování.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Download path<small>Cesta stahování</small></h3></div>
-        <p>Složka, kam program ukládá stažené profily a zálohy. Tlačítkem <strong>Browse</strong> (procházet) ji změňte na místo, kde máte své 3D projekty.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Dark mode<small>Tmavý režim</small></h3></div>
-        <p>Zapnutím aktivujete tmavé rozhraní — výchozí a doporučené pro práci u monitoru v horších světelných podmínkách.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Sync User Preset to Cloud<small>Synchronizace uživatelských profilů do cloudu</small></h3></div>
-        <p>Pokud jste přihlášeni Anycubic účtem, vaše vlastní profily (uložené přes "Uložit stávající Filament" nebo podobné tlačítko) se synchronizují do cloudu. Výhodou je dostupnost profilů na jiném PC bez ruční exportu.</p>
-      </div>
-      </div>
-
-      <h3 id="vyber-rezimu">Mode Selection (výběr režimu) — Personal / Print Farm Mode</h3>
-      <p>Hamburger menu → <strong>Mode Selection</strong> (výběr režimu) nabízí <strong>Personal Mode</strong> (osobní režim — výchozí, pro domácí a hobby tisk, plná sada nástrojů) a <strong>Print Farm Mode</strong> (režim farmy — pro provozovatele tiskových farem — přidané nástroje pro hromadný management, fronty úkolů a vzdálené monitorování více tiskáren najednou).</p>
-    </div>
-
-    <!-- SEKCE 3 — ROZHRANÍ A MENU -->
-    <div class="section" id="rozhrani">
-      <div class="section-header"><h2>Rozhraní programu a horní lišta</h2></div>
-
-      <p>Hlavní okno se skládá ze tří oblastí: <strong>horní lišta</strong> s menu a tlačítky, <strong>3D viewport</strong> uprostřed (kde vidíte model na virtuální podložce) a <strong>pravý panel</strong> s Tiskárna/Filament/Proces.</p>
-
-      <h3 id="menu-soubor">Menu File (soubor)</h3>
-      <div class="ui-menu">
-        <div class="ui-menu-item">New Project <small>(nový projekt)</small> <span class="kbd">Ctrl+N</span></div>
-        <div class="ui-menu-item">Open Project... <small>(otevřít projekt)</small> <span class="kbd">Ctrl+O</span></div>
-        <div class="ui-menu-item">Recent Projects <small>(nedávné projekty)</small></div>
-        <div class="ui-menu-item">Save Project <small>(uložit projekt)</small> <span class="kbd">Ctrl+S</span></div>
-        <div class="ui-menu-item">Save Project As... <small>(uložit projekt jako)</small> <span class="kbd">Ctrl+Shift+S</span></div>
-        <div class="ui-menu-item">Import <small>(importovat)</small> → (STL, OBJ, 3MF, STEP...)</div>
-        <div class="ui-menu-item">Export <small>(exportovat)</small> → (G-code, 3MF, STL...)</div>
-        <div class="ui-menu-item">Exit <small>(ukončit)</small></div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Formáty souborů:</strong> <strong>STL</strong> je nejběžnější (jen geometrie, žádné barvy). <strong>3MF</strong> je modernější — ukládá i barvy, více objektů, slicovací nastavení v jednom souboru. <strong>STEP/STP</strong> jsou přesné strojní formáty z CAD programů — Anycubic Slicer Next je umí přímo importovat.</div>
-      </div>
-
-      <h3 id="menu-upravit-hamburger-upravit">Menu Edit (upravit) — hamburger → Edit</h3>
-      <div class="ui-menu">
-        <div class="ui-menu-item">Undo <small>(zpět)</small> <span class="kbd">Ctrl+Z</span></div>
-        <div class="ui-menu-item">Redo <small>(vpřed)</small> <span class="kbd">Ctrl+Y</span></div>
-        <div class="ui-menu-item">Cut / Copy / Paste <small>(řezat / kopírovat / vložit)</small> <span class="kbd">Ctrl+X / C / V</span></div>
-        <div class="ui-menu-item">Delete Selected / Delete All <small>(smazat vybrané / smazat vše)</small> <span class="kbd">Del / Ctrl+D</span></div>
-        <div class="ui-menu-item">Duplicate Current Plate <small>(duplikovat aktuální desku)</small></div>
-        <div class="ui-menu-item">Select All / Deselect All <small>(vybrat vše / odznačit vše)</small> <span class="kbd">Ctrl+A / Esc</span></div>
-      </div>
-
-      <h3 id="menu-zobrazeni-hamburger-zobrazeni">Menu View (zobrazení) — hamburger → View</h3>
-      <div class="ui-menu">
-        <div class="ui-menu-item">Default View <small>(výchozí zobrazení)</small> <span class="kbd">Ctrl+0</span></div>
-        <div class="ui-menu-item">Top / Bottom / Front / Back / Left / Right <small>(horní / spodní / zepředu / zezadu / zleva / zprava)</small> <span class="kbd">Ctrl+1–6</span></div>
-        <div class="ui-menu-item">Use Perspective View (default) <small>(použít perspektivní pohled — výchozí)</small></div>
-        <div class="ui-menu-item">Use Orthogonal View <small>(použít ortogonální zobrazení)</small></div>
-        <div class="ui-menu-item">Auto Perspective <small>(automatická perspektiva)</small></div>
-        <div class="ui-menu-item">Show G-code Window <span class="kbd">C</span></div>
-        <div class="ui-menu-item">Show 3D Navigator <small>(zobrazit 3D navigátor)</small></div>
-        <div class="ui-menu-item">Reset Window Layout <small>(obnovit rozložení oken)</small></div>
-        <div class="ui-menu-item">Show Labels <small>(zobrazit popisky)</small> <span class="kbd">Ctrl+E</span></div>
-        <div class="ui-menu-item">Show Overhang <small>(zobrazit převis)</small></div>
-        <div class="ui-menu-item">Show Selected Outline (beta) <small>(zobrazit vybraný obrys)</small></div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Zobrazit Převis</strong> je velmi užitečná funkce při přípravě modelu — barevně zvýrazní všechna místa, kde hrozí problémy s tiskem bez podpěr (převisy nad prahovým úhlem). Zapněte před slicováním, pokud si nejste jistí, zda model potřebuje podpěry.</div>
-      </div>
-
-      <h3 id="tlacitko-nahled-pracovni-stul">Tlačítko Preview / Prepare (náhled / pracovní stůl)</h3>
-      <p>V horní liště jsou dvě základní obrazovky programu. <strong>Prepare</strong> (pracovní stůl) je přípravný pohled, kde importujete modely, upravujete jejich polohu a nastavujete parametry. <strong>Preview</strong> (náhled) se aktivuje automaticky po dokončení slicování a zobrazuje výsledný G-code vrstvu po vrstvě — viz Sekce 8.</p>
-
-      <h3 id="tlacitko-kalibrace">Tlačítko Calibration (kalibrace)</h3>
-      <p>Přímý přístup ke všem kalibračním testům — viz Sekce 6 této kapitoly.</p>
-    </div>
-
-    <!-- SEKCE 4 — TŘI PANELY VPRAVO -->
-    <div class="section" id="tri-panely">
-      <div class="section-header"><h2>Tři panely vpravo: Printer (tiskárna), Filament, Process (proces)</h2></div>
-
-      <p>Celé nastavení tisku je organizováno do tří nezávislých profilů v pravém panelu. Každý lze nastavit a uložit zvlášť — jejich kombinace pak definuje, jak bude výsledný G-code vypadat.</p>
-
-      <table>
-        <thead><tr><th>Panel</th><th>Co obsahuje</th><th>Příklad profilu</th></tr></thead>
-        <tbody>
-          <tr><td>Printer (tiskárna)</td><td>Rozměry podložky, typ extruderu, průměr trysky, G-code start/end skripty</td><td>Anycubic Kobra X 0.4 nozzle</td></tr>
-          <tr><td>Filament</td><td>Teploty, chlazení, retrakce, průtok — vlastnosti konkrétního materiálu</td><td>Anycubic PLA+</td></tr>
-          <tr><td>Process (proces)</td><td>Vrstvy, stěny, výplň, podpěry, rychlost — geometrie tisku</td><td>0.20mm High Quality @AC KX</td></tr>
-        </tbody>
-      </table>
-
-      <h3 id="panel-tiskarna-vyber-a-pridani">Panel Printer (tiskárna) — výběr a přidání</h3>
-
-      <p>Kliknutím na rozbalovací seznam v panelu Tiskárna zobrazíte dostupné profily. Sekce obsahuje <strong>System Presets</strong> (systémová přednastavení — dodaná Anycubic, Kobra X je tu přednastavenou), dále možnost <strong>Select/Remove printers (system presets)</strong> pro správu zobrazených tiskáren a <strong>Create Printer</strong> (vytvořit tiskárnu) pro přidání vlastní/neoficiální tiskárny ručně.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Kobra X je v seznamu jako "Anycubic Kobra X 0.4 nozzle"</strong> — vyberte tento profil. Vedle rozbalovacího seznamu je ikona tužky/editace pro otevření detailního nastavení tiskárny (G-code skripty, rozměry) — pro běžné použití není nutné upravovat.</div>
-      </div>
-
-      <h3 id="panel-filament-vyber-profilu-materialu">Panel Filament — výběr profilu materiálu</h3>
-
-      <p>Rozbalovací seznam filamentu zobrazuje dvě skupiny:</p>
-      <table>
-        <thead><tr><th>Skupina</th><th>Co obsahuje</th></tr></thead>
-        <tbody>
-          <tr><td>User Presets (uživatelská přednastavení)</td><td>Vaše vlastní uložené nebo upravené profily (např. "Elagoo PLA PRO @Anycubic Kobra X 0.4 nozzle")</td></tr>
-          <tr><td>System Presets (systémová přednastavení)</td><td>Dodané Anycubic: PLA, PLA+, PLA Glow, PLA High Speed, PLA Matte, PLA Silk, PLA Translucent, ABS, ASA, PETG, PVA, TPU 95A, TPU for ACE</td></tr>
-        </tbody>
-      </table>
-
-      <p>Tlačítko <strong>Flushing Volumes</strong> (čisticí objem) a ikona Synchronize from ACE Pro jsou relevantní jen pro multi-material tisk s ACE Pro systémem — pro jednobarevný tisk je ignorujte. Detailní popis panelu Filament (jak vytvořit vlastní profil pro C-Tech PLA+) je v kapitole <a href="05c_3D_slicer_filament.html">05c — Parametry filamentu</a>.</p>
-
-      <h3 id="panel-proces-vyber-profilu-tisku">Panel Process (proces) — výběr profilu tisku</h3>
-
-      <p>Rozbalovací seznam nabízí profily pojmenované podle výšky vrstvy a kvality. Systémová přednastavení pro Kobru X (0.4 mm tryska):</p>
-
-      <table>
-        <thead><tr><th>Profil</th><th>Výška vrstvy</th><th>Typické použití</th></tr></thead>
-        <tbody>
-          <tr><td>0.08mm Standard @AC KX</td><td>0,08 mm</td><td>Extrémní detail, velmi dlouhý tisk</td></tr>
-          <tr><td>0.12mm High Quality @AC KX</td><td>0,12 mm</td><td>Vysoká kvalita — figurky, detailní modely</td></tr>
-          <tr><td>0.12mm Standard @AC KX</td><td>0,12 mm</td><td>Střední kvalita se sníženou vrstvou</td></tr>
-          <tr><td>0.16mm High Quality @AC KX</td><td>0,16 mm</td><td>Dobrá kvalita, přijatelný čas</td></tr>
-          <tr><td>0.20mm High Quality @AC KX</td><td>0,20 mm</td><td>Zlatý standard — dobrý kompromis kvality a rychlosti</td></tr>
-          <tr><td>0.20mm Standard @AC KX</td><td>0,20 mm</td><td>Rychlejší varianta standardní vrstvy</td></tr>
-          <tr><td>0.24mm Standard @AC KX</td><td>0,24 mm</td><td>Rychlejší tisk, méně detailu</td></tr>
-          <tr><td>0.28mm Standard @AC KX</td><td>0,28 mm</td><td>Hrubý rychlý tisk, prototypy</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Pro začátek používejte "0.20mm High Quality @AC KX"</strong> — je to výchozí profil vyladěný Anycubic přímo pro Kobru X a poskytuje dobrý základ pro drtivou většinu tisků.</div>
-      </div>
-    </div>
-
-    <!-- SEKCE 5 — ZÁKLADNÍ VIEW PROCESU (BEZ POKROČILÉ) -->
-    <div class="section" id="zakladni-view-procesu">
-      <div class="section-header"><h2>Okno Process (proces) bez přepínače Advanced (pokročilé)</h2></div>
-
-      <p>Když je přepínač <strong>Advanced</strong> v okně Process vypnutý, vidíte zkrácenou sadu záložek a polí — jen to nejdůležitější. Záložka <strong>Speed</strong> (rychlost) je v základním view skrytá úplně. Je to záměr: začátečník rychlosti nepotřebuje ladit, výchozí hodnoty z profilu jsou vhodné pro většinu tisků.</p>
-
-      <div class="ui-tabs">
-        <span class="active">Quality</span>
-        <span>Strength</span>
-        <span class="hidden">Speed (hidden)</span>
-        <span>Support</span>
-        <span>Multimaterial</span>
-        <span>Others</span>
-      </div>
-
-      <h3 id="zalozka-kvalita-zakladni-view">Záložka Quality (kvalita) — základní view</h3>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Layer height<small>Výška vrstvy</small></h3><span class="card-num card-num--accent">0,2 mm</span></div>
-        <p>Tloušťka jedné vrstvy — základní volba kvality vs. rychlost. Nižší = více detailu, delší tisk. Pro trysku 0,4 mm platí maximum cca 0,3 mm. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Vrstvy</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>First layer height<small>Výška první vrstvy</small></h3><span class="card-num card-num--accent">0,2 mm</span></div>
-        <p>Výška úplně první vrstvy — lze nastavit vyšší než zbytek tisku pro lepší přilnavost k podložce.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Seam position<small>Pozice švu</small></h3><span class="card-num card-num--accent">Aligned (zarovnaný)</span></div>
-        <p>Kde bude viditelný šev (místo, kde tryska začíná/končí každý perimetr). Zarovnaný = švy v jedné svislé linii. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Šev</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Precise wall<small>Přesná stěna</small></h3></div>
-        <p>Upřesní výslednou tloušťku stěny na přesnou zadanou hodnotu. Pro funkční mechanické díly zapněte, pro dekorativní modely nechte vypnuto.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Only one wall on top surfaces<small>Pouze jedna stěna na horních plochách</small></h3></div>
-        <p>Na horních plochách použije jen jeden perimetr místo plného počtu — zrychluje tisk bez ztráty vizuální kvality horní plochy.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Only one wall on first layer<small>Pouze jedna stěna v první vrstvě</small></h3></div>
-        <p>Stejný princip pro první vrstvu — obvykle nechte vypnuto.</p>
-      </div>
-      </div>
-
-      <h3 id="zalozka-pevnost-zakladni-view">Záložka Strength (pevnost) — základní view</h3>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Wall count<small>Počet perimetrů/stěn</small></h3><span class="card-num card-num--accent">2</span></div>
-        <p>Kolik obvodových linií tvoří stěny modelu. 2 = minimum pro dekorativní modely, 3–4 pro funkční/namáhané díly. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Stěny</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Top shell layers<small>Vrchní vrstvy skořepiny</small></h3><span class="card-num card-num--accent">5</span></div>
-        <p>Kolik plných vrstev uzavírá model nahoře. Pro 0,2 mm Layer Height je 5 vrstev (1 mm celkem) standardní hodnota.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Top shell thickness<small>Tloušťka horní skořepiny</small></h3><span class="card-num card-num--accent">1 mm</span></div>
-        <p>Alternativní zadání tloušťky horní skořepiny v milimetrech místo počtu vrstev.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Top surface pattern<small>Vzor horního povrchu</small></h3><span class="card-num card-num--accent">Monotonic (monotónní)</span></div>
-        <p>Vzor linií na viditelné horní ploše. Monotónní (všechny linie stejným směrem) dává nejrovnoměrnější vzhled.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Bottom shell layers<small>Spodní vrstvy skořepiny</small></h3><span class="card-num card-num--accent">3</span></div>
-        <p>Počet plných vrstev uzavírajících model zdola.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Infill density<small>Hustota vnitřní výplně</small></h3><span class="card-num card-num--accent">15 %</span></div>
-        <p>Procento vnitřního objemu vyplněného materiálem. 15 % je standardní pro dekorativní modely, 25–40 % pro funkční díly. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Výplň</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Infill pattern<small>Vzor vnitřní výplně</small></h3><span class="card-num card-num--accent">Gyroid</span></div>
-        <p>Geometrický vzor výplně. Gyroid je dobrá univerzální volba — rovnoměrná pevnost ve všech směrech.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Solid infill pattern<small>Vzor vnitřní plné výplně</small></h3><span class="card-num card-num--accent">Přímočarý</span></div>
-        <p>Vzor pro 100% plnou výplň v místech, kde ji program generuje automaticky (okolí otvorů, podpěrné body).</p>
-      </div>
-      </div>
-
-      <h3 id="zalozka-podpery-zakladni-view">Záložka Support (podpěry) — základní view</h3>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Enable support<small>Povolit podpěry</small></h3></div>
-        <p>Zapne/vypne generování podpěrných struktur. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Podpěry</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Support type<small>Typ podpěr</small></h3><span class="card-num card-num--accent">Tree (auto) (strom)</span></div>
-        <p>Stromové podpěry jsou výchozí — méně materiálu, snazší odstranění, vhodné pro většinu modelů.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Threshold angle<small>Hraniční úhel</small></h3><span class="card-num card-num--accent">30°</span></div>
-        <p>Od jakého úhlu převisu program generuje podpěru. Nižší = agresivnější generování.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Support on build plate only<small>Pouze na podložce</small></h3></div>
-        <p>Podpěry jen tam, kde mohou stát na tiskové podložce. Zjednodušuje strukturu a snadnost odstranění.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Support filament<small>Filament na podpěry</small></h3><span class="card-num card-num--accent">Výchozí</span></div>
-        <p>Při multi-material tisku lze zvolit jiný materiál (např. PVA) pro podpěry — pro jednobarevný tisk nechte Výchozí.</p>
-      </div>
-      </div>
-
-      <h3 id="zalozka-multimaterial-zakladni-view">Záložka Multimaterial (multimateriál) — základní view</h3>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Prime tower enable<small>Čistící věž — Zapnout</small></h3></div>
-        <p>Věžička pro proplach trysky při výměně barvy — relevantní jen pro vícebarevný tisk s ACE Pro.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Tower width / Base volume<small>Šířka věže / Základní objem</small></h3><span class="card-num card-num--accent">30 mm / 30 mm³</span></div>
-        <p>Rozměry čistící věže. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Multimateriál</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Flush into supports<small>Čištění do podpěr objektů</small></h3></div>
-        <p>Čisticí materiál se vytlačí do podpěr místo samostatné věže — šetří materiál.</p>
-      </div>
-      </div>
-
-      <h3 id="zalozka-ostatni-zakladni-view">Záložka Others (ostatní) — základní view</h3>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Skirt loops<small>Obrysové smyčky</small></h3><span class="card-num card-num--accent">0 (vypnuto)</span></div>
-        <p>Obrys (Skirt) — obvodové linie kolem modelu pro ustálení toku plastu. 0 = bez obrysu.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Skirt height<small>Výška obrysu</small></h3><span class="card-num card-num--accent">1 vrstva</span></div>
-        <p>Na kolik vrstev se obrys tiskne.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Brim type<small>Typ límce</small></h3><span class="card-num card-num--accent">Auto (automaticky)</span></div>
-        <p>Límec (Brim) — přídavné "křídla" kolem základny modelu pro lepší přilnavost. Automaticky = program rozhodne sám.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Brim width<small>Šířka límce</small></h3><span class="card-num card-num--accent">5 mm</span></div>
-        <p>Jak daleko límec sahá od modelu. Zvyšte na 8–10 mm pro materiály náchylné na warping (ABS, ASA).</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Print sequence<small>Tisková sekvence</small></h3><span class="card-num card-num--accent">By Layer (podle vrstvy)</span></div>
-        <p>Pořadí tisku objektů na podložce — Podle vrstvy (všechny najednou, střídají se) vs. Podle objektu (jeden objekt celý, pak druhý).</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Spiral vase<small>Spirálová váza</small></h3></div>
-        <p>Speciální jednostěnný spirálový tisk bez výplně — jen pro duté dekorativní předměty.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Timelapse<small>Časosběr</small></h3><span class="card-num card-num--accent">Tradiční</span></div>
-        <p>Nastavení pro kamerový timelapse tisku — Tradiční = snímek po každé vrstvě.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Fuzzy skin<small>Členitý povrch</small></h3><span class="card-num card-num--accent">Žádné</span></div>
-        <p>Texturovaný matný povrch záměrnými odchylkami trysky. Skrývá viditelnost vrstev a švu. Detailně viz <a href="04_3D_slicer_pokrocily.html">04 — Fuzzy Skin</a>.</p>
-      </div>
-      </div>
-
-      <h3 id="nastaveni-podlozky-proces-objekty-kliknutim-na-nazev-podlozk">Plate Settings (nastavení podložky) — Process (proces) → Objects (objekty), kliknutím na název podložky</h3>
-
-      <div class="card-stack">
-      <div class="card">
-        <div class="card-head"><h3>Plate type<small>Typ podložky</small></h3><span class="card-num card-num--accent">Smooth Plate</span></div>
-        <p>Jaký typ tiskové desky máte nasazený — program podle toho použije správné teploty podložky z filament profilu. Kobra X standardně dodává Textured PEI podložku.</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Print sequence (plate)<small>Tisková sekvence</small></h3><span class="card-num card-num--accent">By Layer (podle vrstvy)</span></div>
-        <p>Stejné nastavení jako v záložce Ostatní, ale na úrovni konkrétní podložky (pokud máte víc podložek/dávek v projektu).</p>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>First layer / other layers filament sequence<small>Sekvence filamentu první vrstvy / ostatních vrstev</small></h3><span class="card-num card-num--accent">Auto (automaticky)</span></div>
-        <p>Pořadí, ve kterém se přistupuje k jednotlivým filamentovým slotům při multi-material tisku. Pro jednobarevný tisk nechte Automaticky.</p>
-      </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Nezapomeňte na přepínač Advanced</strong> — základní view schválně skrývá Extrusion Width (šířku extruze), Precision (přesnost), Ironing (žehlení), Bridging (mostování), Overhangs (převisy), záložku Speed (rychlost) a mnoho dalších polí. Jakmile budete chtít ladit tisk do detailu, přepněte Advanced a přejděte do kapitol 05a/05b/05c kde jsou všechna pole popsána pole po poli.</div>
-      </div>
-    </div>
-
-    <!-- SEKCE 6 — KALIBRACE -->
-    <div class="section" id="kalibrace">
-      <div class="section-header"><h2>Calibration (kalibrace) — menu v horní liště</h2></div>
-
-      <p>Po přidání nového filamentu (a vždy při přechodu na jiný materiál nebo značku) je doporučeno provést kalibraci. Program nabízí přímou sadu testů přístupných přes tlačítko <strong>Calibration</strong> (kalibrace) v horní liště. Výsledky kalibrace se zapíší do profilu filamentu — po kalibraci musíte vždy profil uložit.</p>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Po dokončení kalibrace a uložení hodnot vždy otevřete nový projekt</strong> (Soubor → Nový Projekt). Pokud byste pokračovali ve stejném projektu, slicer by stále aplikoval kalibrační modifikátory G-kódu, které jsou určeny jen pro testovací tisky — výsledný model by byl znehodnocen.</div>
-      </div>
-
-      <table>
-        <thead><tr><th>Test v menu Calibration (kalibrace)</th><th>Co testuje</th><th>Výsledek zapíšete do...</th></tr></thead>
-        <tbody>
-          <tr><td>Temperature (teplota)</td><td>Optimální teplota trysky pro daný filament (Tower s 5 segmenty od 230 do 190 °C)</td><td>Tryska — Ostatní vrstvy (záložka Filament v 05c)</td></tr>
-          <tr><td>Flow Rate (průtok) → YOLO (doporučeno)</td><td>Korekce množství extrudovaného materiálu — Archimedova spirála s 11 vzorky</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
-          <tr><td>Flow Rate (průtok) → YOLO (Perfectionist)</td><td>Jemnější doladění průtoku po standardní YOLO kalibraci</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
-          <tr><td>Flow Rate (průtok) → Pass 1 (postup 1)</td><td>Tradiční metoda s 9 obdélníkovými bloky</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
-          <tr><td>Flow Rate (průtok) → Pass 2 (postup 2)</td><td>Jemné doladění po Postupu 1</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
-          <tr><td>Pressure Advance (předstih tlaku)</td><td>Kompenzace tlaku taveniny při zrychlení/zpomalení — ostrost rohů</td><td>Předstih tlaku (záložka Filament v 05c)</td></tr>
-          <tr><td>Retraction Test (test retrakce)</td><td>Délka zpětného tahu pro minimalizaci pavučin (stringing)</td><td>Přepsání nastavení → Vzdálenost retrakce (05c)</td></tr>
-          <tr><td>Tolerance Test (test tolerance)</td><td>Rozměrová přesnost — lícování díry a kolíku</td><td>XY Kompenzace otvoru (05a) nebo Srážení (05c)</td></tr>
-          <tr><td>More (více...) → Max Volumetric Speed (max. průtok)</td><td>Maximální objemová rychlost, kterou hotend zvládne</td><td>Maximální objemová rychlost (záložka Filament v 05c)</td></tr>
-          <tr><td>More (více...) → VFA</td><td>Rezonanční artefakty — ideální rychlost vnější stěny</td><td>Rychlost vnější stěny (05b)</td></tr>
-          <tr><td>Tutorial (výukový program)</td><td>Interaktivní průvodce přímo v programu (CZ)</td><td>—</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Doporučené pořadí kalibrace:</strong> Temperature → Flow Rate → Pressure Advance → Retraction → Max Volumetric Speed → VFA. Teplota musí být první, protože ovlivňuje výsledky všech ostatních testů. Kompletní technický popis každého testu s konkrétními vzorci a vizualizacemi najdete v příloze: <a href="08b_3D_kalibrace_filamentu.html">→ Optimalizace a kalibrace profilů (kompletní postup v dílu 08B)</a>.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+calibration+tutorial+YOLO+flow&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: Anycubic Slicer Next calibration tutorial YOLO flow</a>
-    </div>
-
-    <!-- SEKCE 7 — VÝMĚNA FILAMENTU -->
-    <div class="section" id="vymena-filamentu">
-      <div class="section-header"><h2>Výměna filamentu a přepnutí profilu</h2></div>
-
-      <p>Při výměně fyzické cívky filamentu (nová barva, nový materiál) je potřeba v programu také přepnout filament profil, aby teploty, chlazení a retrakce odpovídaly novému materiálu.</p>
-
-      <h3 id="vymena-profilu-filamentu-v-programu">Výměna profilu filamentu v programu</h3>
-      <ol class="steps">
-        <li><strong>Klikněte</strong> na rozbalovací seznam v panelu Filament (vpravo) — zobrazí se seznam dostupných profilů</li>
-        <li><strong>Vyberte</strong> odpovídající profil (např. Anycubic PLA+ pro cívku PLA+) — program automaticky načte teploty, chlazení a retrakci z tohoto profilu</li>
-        <li><strong>Pokud profil pro váš filament neexistuje:</strong> vyberte nejbližší (např. Generic PLA pro neznačkový PLA), zkopírujte ho a upravte teplotu dle údaje na cívce — postup viz <a href="05c_3D_slicer_filament.html">05c — Sekce 1 (Workflow profilů)</a></li>
-      </ol>
-
-      <h3 id="fyzicka-vymena-filamentu-na-tiskarne">Fyzická výměna filamentu na tiskárně</h3>
-      <ol class="steps">
-        <li><strong>Zahřejte trysku</strong> na pracovní teplotu stávajícího materiálu (přes displej tiskárny — menu Prepare → Preheat, nebo Workbench panel)</li>
-        <li><strong>Vytáhněte</strong> stávající filament z extruderu (tlačítko Unload — vytáhnout — na displeji, nebo manuálně, až tryska dosáhne teploty)</li>
-        <li><strong>Vložte</strong> nový filament do otvoru extruderu a zatlačte, až se z trysky začne vytlačovat nová barva — počkejte, až vytékající plast bude mít čistou, neznečištěnou barvu nového filamentu</li>
-        <li><strong>Nastavte</strong> správnou teplotu pro nový materiál (pokud se liší od předchozího)</li>
-        <li><strong>V programu</strong> přepněte profil filamentu dle kroku výše, reslicujte model a odešlete tisk</li>
-      </ol>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Při přechodu z vyšší teploty na nižší</strong> (např. z ABS 250 °C na PLA 210 °C) vždy nechte trysku vychladnout na teplotu nového materiálu a teprve pak vytahujte/vkládejte filament. Vkládání PLA do trysky zahřáté na 250 °C může způsobit přepálení a ucpání.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=Anycubic+Kobra+X+filament+change+swap&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: Anycubic Kobra X filament change swap výměna filamentu</a>
-    </div>
-
-    <!-- SEKCE 8 — NÁHLED A EXPORT -->
-    <div class="section" id="nahled-export">
-      <div class="section-header"><h2>Preview (náhled vrstev) a export G-code</h2></div>
-
-      <h3 id="jak-slicovat">Jak slicovat</h3>
-      <p>Po nastavení všech parametrů (Tiskárna, Filament, Proces) klikněte na tlačítko <strong>Slicovat</strong> (nebo klávesová zkratka). Program vypočítá G-code — u jednoduchých modelů to trvá sekundy, u komplexních modelů se stromovými podpěrami může výpočet trvat i minuty. Po dokončení se automaticky otevře záložka <strong>Náhled</strong>.</p>
-
-      <h3 id="co-vidite-v-nahledu">Co vidíte v náhledu</h3>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="posuvnik-vrstev">
-          <h4>Layer slider (posuvník vrstev)</h4>
-          <p>Posuvník na pravé straně umožňuje procházet model vrstvu po vrstvě — zkontrolujete, jak bude tisk postupovat, kde jsou podpěry, kde začíná výplň.</p>
-        </div>
-        <div class="card" id="barevne-zobrazeni">
-          <h4>Feature type (barevné zobrazení)</h4>
-          <p>Různé typy úseků jsou barevně odlišeny — vnější stěna, vnitřní stěna, výplň, podpěry, travel pohyby. Snadno odhalíte problém v struktuře ještě před tiskem.</p>
-        </div>
-        <div class="card" id="zobrazeni-dle-rychlosti">
-          <h4>Speed (zobrazení dle rychlosti)</h4>
-          <p>Alternativní barevné zobrazení podle rychlosti tisku v každém úseku — vidíte, kde program zpomaluje (převisy, malé detaily).</p>
-        </div>
-        <div class="card" id="odhad-casu-a-materialu">
-          <h4>Odhad času a materiálu</h4>
-          <p>Program zobrazí odhadovaný čas tisku, délku filamentu a hmotnost spotřebovaného materiálu pro celou tiskovou dávku.</p>
-        </div>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>Feature type a Speed jsou konkrétní volby v rozbalovacím seznamu nad náhledem (View mode) — přepínáte mezi nimi přímo tam. Odhad času a materiálu nemá vlastní název v UI, je to jen zobrazená statistika (žádné tlačítko/volbu tedy nehledejte).</div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Vždy zkontrolujte náhled před tiskem.</strong> Zaměřte se na: správnou polohu podpěr (jsou tam, kde je potřeba?), první vrstvu (je celý model v kontaktu s podložkou?), viditelné anomálie v trajektorii. Pár minut kontroly ušetří hodiny zničeného tisku.</div>
-      </div>
-
-      <h3 id="export-a-odeslani-do-tiskarny">Export a odeslání do tiskárny</h3>
-
-      <table>
-        <thead><tr><th>Způsob</th><th>Postup</th><th>Kdy použít</th></tr></thead>
-        <tbody>
-          <tr><td>SD karta / USB</td><td>Exportovat → G-code → uložit na kartu → vložit do tiskárny → vybrat na displeji</td><td>Univerzální, funguje vždy bez sítě</td></tr>
-          <tr><td>Workbench (Wi-Fi)</td><td>Tlačítko Send to Printer v záložce Workbench — vyžaduje přihlášení a Wi-Fi připojení tiskárny</td><td>Nejrychlejší, bez fyzického přenosu souboru</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Pro první tisky doporučujeme SD kartu</strong> — budete fyzicky u tiskárny a můžete sledovat první vrstvu. Workbench je pohodlný pro rutinní tisky, ale při prvním tisku nového modelu je lepší být přítomen a moci okamžitě zasáhnout, pokud se první vrstva nevydaří.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+slice+export+gcode+preview&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: Anycubic Slicer Next slice export gcode preview</a>
-    </div>
-
-    <!-- ── PAGE NAV ── -->
-    <div id="pn"></div>
-
-  </div>
+<header class="page-header page-header-plain">
+<span class="page-header-label">SOFTWARE · ZÁKLADY</span>
+<h1>Slicer — základy</h1>
+<p class="lead">Co je slicer, jak vypadá Anycubic Slicer Next, jak nastavit tiskárnu, vybrat filament, zkalibrovat profil a dostat G-code do tiskárny. Vše bez přepínání do režimu Advanced (pokročilé).</p>
+</header>
+
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>Tato kapitola popisuje Anycubic Slicer Next ve výchozím zobrazení</strong> — bez zapnutého přepínače „Advanced" (pokročilé). Pokud chcete vidět <strong>všechna</strong> dostupná pole (včetně pokročilých), přepněte přepínač v horní liště okna Process (proces) nebo Filament do polohy Advanced a přejděte do kapitol <a href="05a_3D_slicer_tisk.html">05a</a>, <a href="05b_3D_slicer_rychlost.html">05b</a> a <a href="05c_3D_slicer_filament.html">05c</a>.</div></div>
+
+<div class="section">
+<h2 id="co-je-slicer">Co je slicer a proč ho potřebujete</h2>
+<p>Tiskárna sama o sobě neumí číst 3D modely (soubory .STL, .OBJ nebo .3MF). Potřebuje přesný seznam instrukcí — tzv. <strong>G-code</strong> — který říká: posuň se na souřadnice X/Y/Z, zahřej trysku na teplotu T, extruduj E milimetrů filamentu. Slicer je software, který tento převod provádí: rozřeže 3D model na tenké horizontální vrstvy (odtud název slicer — "kráječ") a pro každou vrstvu vypočítá optimální trajektorii trysky.</p>
+<div class="card-grid cards-per-row-3">
+<div class="card"><h4 class="card-title" id="vstup">Vstup</h4><p>3D model (.STL, .OBJ, .3MF) — jen geometrie povrchu bez informací o tisku</p></div>
+<div class="card"><h4 class="card-title" id="slicer">Slicer</h4><p>Rozřeže model na vrstvy, vypočítá trajektorie, aplikuje parametry teploty, rychlosti, výplně...</p></div>
+<div class="card"><h4 class="card-title" id="vystup">Výstup</h4><p>G-code soubor — textový seznam instrukcí, který tiskárna provede řádek po řádku</p></div>
+</div>
+<h3 id="anycubic-slicer-next-vs-orcaslicer">Anycubic Slicer Next vs OrcaSlicer</h3>
+<p><strong>Anycubic Slicer Next</strong> je oficiální slicer od Anycubic postavený na open-source projektu OrcaSlicer. Má předpřipravené profily pro Kobru X, přímou integraci s Anycubic účtem (Workbench, vzdálené odesílání tisku, synchronizace s ACE Pro) a menu v češtině. <strong>OrcaSlicer</strong> je původní komunitní verze — o něco častější aktualizace a profil Kobry X v něm už také je. Pro výhradní práci s Kobrou X doporučujeme Anycubic Slicer Next.</p>
+</div>
+
+<div class="section">
+<h2 id="instalace">Instalace a nastavení programu</h2>
+<ol>
+<li><strong>Stáhněte</strong> instalátor z webu Anycubic (sekce Software / Support) — Windows a macOS</li>
+<li><strong>Spusťte</strong> instalátor a projděte průvodcem (Next → Next → Install)</li>
+<li><strong>Při prvním spuštění</strong> vás program přivítá úvodní obrazovkou — klikněte na tiskárnu nebo přejděte přímo do hlavního okna</li>
+<li><strong>Přidejte tiskárnu</strong> v panelu Tiskárna vpravo (viz <a href="#tri-panely">Sekce 4</a>) — Kobra X je v předpřipravených profilech</li>
+<li><strong>Přihlaste se</strong> Anycubic účtem pro funkci Workbench a vzdálené odesílání tisku (nepovinné, ale doporučeno)</li>
+</ol>
+<h3 id="nastaveni-programu-dialog">Preferences (nastavení programu)</h3>
+<p>Otevřete přes hamburger menu → <strong>Preferences</strong> (nastavení programu) — nebo <kbd>Ctrl+P</kbd>. Klíčové volby:</p>
+<div class="card-stack">
+<div class="card">
+<h3 id="language-jazyk" class="card-title">Language<br/><small>Jazyk</small></h3><div class="card-tags"><span class="tag tag-accent">English</span></div>
+<p>Nastaví celé uživatelské rozhraní do angličtiny. Doporučujeme ponechat anglicky — čeština v Anycubic Slicer Next nefunguje spolehlivě (chybějící/nekonzistentní překlady), a s angličtinou navíc snadno dohledáte cokoliv v oficiální dokumentaci, tutoriálech nebo na fórech. Tento průvodce proto všude uvádí anglický název jako hlavní, s českým vysvětlením v závorce.</p>
+</div>
+<div class="card">
+<h3 id="region-region" class="card-title">Region<br/><small>Region</small></h3><div class="card-tags"><span class="tag tag-accent">Global (globální)</span></div>
+<p>Oblast pro stahování filament profilů a online obsahu — Globální zahrnuje veškerý dostupný obsah.</p>
+</div>
+<div class="card">
+<h3 id="units-jednotky" class="card-title">Units<br/><small>Jednotky</small></h3><div class="card-tags"><span class="tag tag-accent">Metric (mm, g)</span></div>
+<p>Pro Českou republiku vždy metrické jednotky — milimetry a gramy. Změna na palce/unce by způsobila zmatek ve všech rozměrových polích.</p>
+</div>
+<div class="card">
+<h3 id="default-page-vychozi-stranka" class="card-title">Default page<br/><small>Výchozí stránka</small></h3><div class="card-tags"><span class="tag tag-accent">Home (domů)</span></div>
+<p>Co se zobrazí při spuštění programu — Domů ukáže úvodní obrazovku s posledními projekty, alternativa je přímé otevření pracovní plochy.</p>
+</div>
+<div class="card">
+<h3 id="show-startup-screen-zobrazovat-uvodni-obrazovku" class="card-title">Show startup screen<br/><small>Zobrazovat úvodní obrazovku</small></h3>
+<p>Pokud chcete program co nejrychleji dostat do pracovní plochy, odškrtněte tuto volbu — program vás bude vítat přímo s prázdnou deskou.</p>
+</div>
+<div class="card">
+<h3 id="flushing-volumes-auto-calculate-flushing-volumes-automaticky" class="card-title">Flushing volumes auto-calculate<br/><small>Flushing volumes — automatický výpočet</small></h3>
+<p>Tři zaškrtávací políčka řídí, kdy program automaticky přepočítá objemy proplachu při vícebarevném tisku (při každé změně filamentu, barvy). Pro jednobarevný tisk (jedna cívka) tyto volby nijak nezasahují do práce — jsou relevantní jen pokud máte ACE Pro systém a tisknete více barev. Detailně viz <a href="05c_3D_slicer_filament.html">05c — Sekce 1</a>.</p>
+</div>
+<div class="card">
+<h3 id="associate-files-prirazeni-souboru" class="card-title">Associate files<br/><small>Přiřazení souborů</small></h3>
+<p>Tři volby přiřadí soubory .3MF, .STL a .STEP/STP přímo k Anycubic Slicer Next — dvojklik na takový soubor ve Průzkumníku Windows ho automaticky otevře v programu. Doporučujeme mít zaškrtnuto.</p>
+</div>
+<div class="card">
+<h3 id="auto-backup-automaticke-zalohovani" class="card-title">Auto-backup<br/><small>Automatické zálohování</small></h3><div class="card-tags"><span class="tag tag-accent">každých 60 s</span></div>
+<p>Program automaticky ukládá zálohu projektu — interval 60 sekund je rozumný kompromis. Zálohu najdete ve složce specifikované v poli Stahování.</p>
+</div>
+<div class="card">
+<h3 id="download-path-cesta-stahovani" class="card-title">Download path<br/><small>Cesta stahování</small></h3>
+<p>Složka, kam program ukládá stažené profily a zálohy. Tlačítkem <strong>Browse</strong> (procházet) ji změňte na místo, kde máte své 3D projekty.</p>
+</div>
+<div class="card">
+<h3 id="dark-mode-tmavy-rezim" class="card-title">Dark mode<br/><small>Tmavý režim</small></h3>
+<p>Zapnutím aktivujete tmavé rozhraní — výchozí a doporučené pro práci u monitoru v horších světelných podmínkách.</p>
+</div>
+<div class="card">
+<h3 id="sync-user-preset-to-cloud-synchronizace-uzivatelskych-profil" class="card-title">Sync User Preset to Cloud<br/><small>Synchronizace uživatelských profilů do cloudu</small></h3>
+<p>Pokud jste přihlášeni Anycubic účtem, vaše vlastní profily (uložené přes "Uložit stávající Filament" nebo podobné tlačítko) se synchronizují do cloudu. Výhodou je dostupnost profilů na jiném PC bez ruční exportu.</p>
+</div>
+</div>
+<h3 id="vyber-rezimu">Mode Selection (výběr režimu) — Personal / Print Farm Mode</h3>
+<p>Hamburger menu → <strong>Mode Selection</strong> (výběr režimu) nabízí <strong>Personal Mode</strong> (osobní režim — výchozí, pro domácí a hobby tisk, plná sada nástrojů) a <strong>Print Farm Mode</strong> (režim farmy — pro provozovatele tiskových farem — přidané nástroje pro hromadný management, fronty úkolů a vzdálené monitorování více tiskáren najednou).</p>
+</div>
+
+<div class="section">
+<h2 id="rozhrani">Rozhraní programu a horní lišta</h2>
+<p>Hlavní okno se skládá ze tří oblastí: <strong>horní lišta</strong> s menu a tlačítky, <strong>3D viewport</strong> uprostřed (kde vidíte model na virtuální podložce) a <strong>pravý panel</strong> s Tiskárna/Filament/Proces.</p>
+<h3 id="menu-soubor">Menu File (soubor)</h3>
+<div class="mockup mockup-menu"><ul>
+<li class="mockup-item"><span>New Project <small>(nový projekt)</small></span> <span class="mockup-value"><kbd>Ctrl+N</kbd></span></li>
+<li class="mockup-item"><span>Open Project... <small>(otevřít projekt)</small></span> <span class="mockup-value"><kbd>Ctrl+O</kbd></span></li>
+<li class="mockup-item">Recent Projects <small>(nedávné projekty)</small></li>
+<li class="mockup-item"><span>Save Project <small>(uložit projekt)</small></span> <span class="mockup-value"><kbd>Ctrl+S</kbd></span></li>
+<li class="mockup-item"><span>Save Project As... <small>(uložit projekt jako)</small></span> <span class="mockup-value"><kbd>Ctrl+Shift+S</kbd></span></li>
+<li class="mockup-item">Import <small>(importovat)</small> → (STL, OBJ, 3MF, STEP...)</li>
+<li class="mockup-item">Export <small>(exportovat)</small> → (G-code, 3MF, STL...)</li>
+<li class="mockup-item">Exit <small>(ukončit)</small></li>
+</ul></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Formáty souborů:</strong> <strong>STL</strong> je nejběžnější (jen geometrie, žádné barvy). <strong>3MF</strong> je modernější — ukládá i barvy, více objektů, slicovací nastavení v jednom souboru. <strong>STEP/STP</strong> jsou přesné strojní formáty z CAD programů — Anycubic Slicer Next je umí přímo importovat.</div></div>
+<h3 id="menu-upravit-hamburger-upravit">Menu Edit (upravit) — hamburger → Edit</h3>
+<div class="mockup mockup-menu"><ul>
+<li class="mockup-item"><span>Undo <small>(zpět)</small></span> <span class="mockup-value"><kbd>Ctrl+Z</kbd></span></li>
+<li class="mockup-item"><span>Redo <small>(vpřed)</small></span> <span class="mockup-value"><kbd>Ctrl+Y</kbd></span></li>
+<li class="mockup-item"><span>Cut / Copy / Paste <small>(řezat / kopírovat / vložit)</small></span> <span class="mockup-value"><kbd>Ctrl+X / C / V</kbd></span></li>
+<li class="mockup-item"><span>Delete Selected / Delete All <small>(smazat vybrané / smazat vše)</small></span> <span class="mockup-value"><kbd>Del / Ctrl+D</kbd></span></li>
+<li class="mockup-item">Duplicate Current Plate <small>(duplikovat aktuální desku)</small></li>
+<li class="mockup-item"><span>Select All / Deselect All <small>(vybrat vše / odznačit vše)</small></span> <span class="mockup-value"><kbd>Ctrl+A / Esc</kbd></span></li>
+</ul></div>
+<h3 id="menu-zobrazeni-hamburger-zobrazeni">Menu View (zobrazení) — hamburger → View</h3>
+<div class="mockup mockup-menu"><ul>
+<li class="mockup-item"><span>Default View <small>(výchozí zobrazení)</small></span> <span class="mockup-value"><kbd>Ctrl+0</kbd></span></li>
+<li class="mockup-item"><span>Top / Bottom / Front / Back / Left / Right <small>(horní / spodní / zepředu / zezadu / zleva / zprava)</small></span> <span class="mockup-value"><kbd>Ctrl+1–6</kbd></span></li>
+<li class="mockup-item">Use Perspective View (default) <small>(použít perspektivní pohled — výchozí)</small></li>
+<li class="mockup-item">Use Orthogonal View <small>(použít ortogonální zobrazení)</small></li>
+<li class="mockup-item">Auto Perspective <small>(automatická perspektiva)</small></li>
+<li class="mockup-item"><span>Show G-code Window</span> <span class="mockup-value"><kbd>C</kbd></span></li>
+<li class="mockup-item">Show 3D Navigator <small>(zobrazit 3D navigátor)</small></li>
+<li class="mockup-item">Reset Window Layout <small>(obnovit rozložení oken)</small></li>
+<li class="mockup-item"><span>Show Labels <small>(zobrazit popisky)</small></span> <span class="mockup-value"><kbd>Ctrl+E</kbd></span></li>
+<li class="mockup-item">Show Overhang <small>(zobrazit převis)</small></li>
+<li class="mockup-item">Show Selected Outline (beta) <small>(zobrazit vybraný obrys)</small></li>
+</ul></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Zobrazit Převis</strong> je velmi užitečná funkce při přípravě modelu — barevně zvýrazní všechna místa, kde hrozí problémy s tiskem bez podpěr (převisy nad prahovým úhlem). Zapněte před slicováním, pokud si nejste jistí, zda model potřebuje podpěry.</div></div>
+<h3 id="tlacitko-nahled-pracovni-stul">Tlačítko Preview / Prepare (náhled / pracovní stůl)</h3>
+<p>V horní liště jsou dvě základní obrazovky programu. <strong>Prepare</strong> (pracovní stůl) je přípravný pohled, kde importujete modely, upravujete jejich polohu a nastavujete parametry. <strong>Preview</strong> (náhled) se aktivuje automaticky po dokončení slicování a zobrazuje výsledný G-code vrstvu po vrstvě — viz <a href="#nahled-export">Sekce 8</a>.</p>
+<h3 id="tlacitko-kalibrace">Tlačítko Calibration (kalibrace)</h3>
+<p>Přímý přístup ke všem kalibračním testům — viz <a href="#kalibrace">Sekce 6</a> této kapitoly.</p>
+</div>
+
+<div class="section">
+<h2 data-sidebar-label="Tři panely vpravo: tiskárna, filament, proces" id="tri-panely">Tři panely vpravo: Printer (tiskárna), Filament, Process (proces)</h2>
+<p>Celé nastavení tisku je organizováno do tří nezávislých profilů v pravém panelu. Každý lze nastavit a uložit zvlášť — jejich kombinace pak definuje, jak bude výsledný G-code vypadat.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Panel</th><th>Co obsahuje</th><th>Příklad profilu</th></tr></thead>
+<tbody>
+<tr><td>Printer (tiskárna)</td><td>Rozměry podložky, typ extruderu, průměr trysky, G-code start/end skripty</td><td>Anycubic Kobra X 0.4 nozzle</td></tr>
+<tr><td>Filament</td><td>Teploty, chlazení, retrakce, průtok — vlastnosti konkrétního materiálu</td><td>Anycubic PLA+</td></tr>
+<tr><td>Process (proces)</td><td>Vrstvy, stěny, výplň, podpěry, rychlost — geometrie tisku</td><td>0.20mm High Quality @AC KX</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-tiskarna-vyber-a-pridani">Panel Printer (tiskárna) — výběr a přidání</h3>
+<p>Kliknutím na rozbalovací seznam v panelu Tiskárna zobrazíte dostupné profily. Sekce obsahuje <strong>System Presets</strong> (systémová přednastavení — dodaná Anycubic, Kobra X je tu přednastavenou), dále možnost <strong>Select/Remove printers (system presets)</strong> pro správu zobrazených tiskáren a <strong>Create Printer</strong> (vytvořit tiskárnu) pro přidání vlastní/neoficiální tiskárny ručně.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Kobra X je v seznamu jako "Anycubic Kobra X 0.4 nozzle"</strong> — vyberte tento profil. Vedle rozbalovacího seznamu je ikona tužky/editace pro otevření detailního nastavení tiskárny (G-code skripty, rozměry) — pro běžné použití není nutné upravovat.</div></div>
+<h3 id="panel-filament-vyber-profilu-materialu">Panel Filament — výběr profilu materiálu</h3>
+<p>Rozbalovací seznam filamentu zobrazuje dvě skupiny:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Skupina</th><th>Co obsahuje</th></tr></thead>
+<tbody>
+<tr><td>User Presets (uživatelská přednastavení)</td><td>Vaše vlastní uložené nebo upravené profily (např. "Elagoo PLA PRO @Anycubic Kobra X 0.4 nozzle")</td></tr>
+<tr><td>System Presets (systémová přednastavení)</td><td>Dodané Anycubic: PLA, PLA+, PLA Glow, PLA High Speed, PLA Matte, PLA Silk, PLA Translucent, ABS, ASA, PETG, PVA, TPU 95A, TPU for ACE</td></tr>
+</tbody>
+</table></div>
+<p>Tlačítko <strong>Flushing Volumes</strong> (čisticí objem) a ikona Synchronize from ACE Pro jsou relevantní jen pro multi-material tisk s ACE Pro systémem — pro jednobarevný tisk je ignorujte. Detailní popis panelu Filament (jak vytvořit vlastní profil pro C-Tech PLA+) je v kapitole <a href="05c_3D_slicer_filament.html">05c — Parametry filamentu</a>.</p>
+<h3 id="panel-proces-vyber-profilu-tisku">Panel Process (proces) — výběr profilu tisku</h3>
+<p>Rozbalovací seznam nabízí profily pojmenované podle výšky vrstvy a kvality. Systémová přednastavení pro Kobru X (0.4 mm tryska):</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Profil</th><th>Výška vrstvy</th><th>Typické použití</th></tr></thead>
+<tbody>
+<tr><td>0.08mm Standard @AC KX</td><td>0,08 mm</td><td>Extrémní detail, velmi dlouhý tisk</td></tr>
+<tr><td>0.12mm High Quality @AC KX</td><td>0,12 mm</td><td>Vysoká kvalita — figurky, detailní modely</td></tr>
+<tr><td>0.12mm Standard @AC KX</td><td>0,12 mm</td><td>Střední kvalita se sníženou vrstvou</td></tr>
+<tr><td>0.16mm High Quality @AC KX</td><td>0,16 mm</td><td>Dobrá kvalita, přijatelný čas</td></tr>
+<tr><td>0.20mm High Quality @AC KX</td><td>0,20 mm</td><td>Zlatý standard — dobrý kompromis kvality a rychlosti</td></tr>
+<tr><td>0.20mm Standard @AC KX</td><td>0,20 mm</td><td>Rychlejší varianta standardní vrstvy</td></tr>
+<tr><td>0.24mm Standard @AC KX</td><td>0,24 mm</td><td>Rychlejší tisk, méně detailu</td></tr>
+<tr><td>0.28mm Standard @AC KX</td><td>0,28 mm</td><td>Hrubý rychlý tisk, prototypy</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Pro začátek používejte "0.20mm High Quality @AC KX"</strong> — je to výchozí profil vyladěný Anycubic přímo pro Kobru X a poskytuje dobrý základ pro drtivou většinu tisků.</div></div>
+</div>
+
+<div class="section">
+<h2 data-sidebar-label="Okno procesu bez pokročilých voleb" id="zakladni-view-procesu">Okno Process (proces) bez přepínače Advanced (pokročilé)</h2>
+<p>Když je přepínač <strong>Advanced</strong> v okně Process vypnutý, vidíte zkrácenou sadu záložek a polí — jen to nejdůležitější. Záložka <strong>Speed</strong> (rychlost) je v základním view skrytá úplně. Je to záměr: začátečník rychlosti nepotřebuje ladit, výchozí hodnoty z profilu jsou vhodné pro většinu tisků.</p>
+<div class="mockup mockup-tabs"><div class="mockup-tab-list"><span class="mockup-tab is-active">Quality</span><span class="mockup-tab">Strength</span><span class="mockup-tab">Speed (hidden)</span><span class="mockup-tab">Support</span><span class="mockup-tab">Multimaterial</span><span class="mockup-tab">Others</span></div></div>
+<h3 id="zalozka-kvalita-zakladni-view">Záložka Quality (kvalita) — základní view</h3>
+<div class="card-stack">
+<div class="card">
+<h3 id="layer-height-vyska-vrstvy" class="card-title">Layer height<br/><small>Výška vrstvy</small></h3><div class="card-tags"><span class="tag tag-accent">0,2 mm</span></div>
+<p>Tloušťka jedné vrstvy — základní volba kvality vs. rychlost. Nižší = více detailu, delší tisk. Pro trysku 0,4 mm platí maximum cca 0,32 mm. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Vrstvy</a>.</p>
+</div>
+<div class="card">
+<h3 id="first-layer-height-vyska-prvni-vrstvy" class="card-title">First layer height<br/><small>Výška první vrstvy</small></h3><div class="card-tags"><span class="tag tag-accent">0,2 mm</span></div>
+<p>Výška úplně první vrstvy — lze nastavit vyšší než zbytek tisku pro lepší přilnavost k podložce.</p>
+</div>
+<div class="card">
+<h3 id="seam-position-pozice-svu" class="card-title">Seam position<br/><small>Pozice švu</small></h3><div class="card-tags"><span class="tag tag-accent">Aligned (zarovnaný)</span></div>
+<p>Kde bude viditelný šev (místo, kde tryska začíná/končí každý perimetr). Zarovnaný = švy v jedné svislé linii. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Šev</a>.</p>
+</div>
+<div class="card">
+<h3 id="precise-wall-presna-stena" class="card-title">Precise wall<br/><small>Přesná stěna</small></h3>
+<p>Upřesní výslednou tloušťku stěny na přesnou zadanou hodnotu. Pro funkční mechanické díly zapněte, pro dekorativní modely nechte vypnuto.</p>
+</div>
+<div class="card">
+<h3 id="only-one-wall-on-top-surfaces-pouze-jedna-stena-na-hornich-p" class="card-title">Only one wall on top surfaces<br/><small>Pouze jedna stěna na horních plochách</small></h3>
+<p>Na horních plochách použije jen jeden perimetr místo plného počtu — zrychluje tisk bez ztráty vizuální kvality horní plochy.</p>
+</div>
+<div class="card">
+<h3 id="only-one-wall-on-first-layer-pouze-jedna-stena-v-prvni-vrstv" class="card-title">Only one wall on first layer<br/><small>Pouze jedna stěna v první vrstvě</small></h3>
+<p>Stejný princip pro první vrstvu — obvykle nechte vypnuto.</p>
+</div>
+</div>
+<h3 id="zalozka-pevnost-zakladni-view">Záložka Strength (pevnost) — základní view</h3>
+<div class="card-stack">
+<div class="card">
+<h3 id="wall-count-pocet-perimetru-sten" class="card-title">Wall count<br/><small>Počet perimetrů/stěn</small></h3><div class="card-tags"><span class="tag tag-accent tag-number">2</span></div>
+<p>Kolik obvodových linií tvoří stěny modelu. 2 = minimum pro dekorativní modely, 3–4 pro funkční/namáhané díly. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Stěny</a>.</p>
+</div>
+<div class="card">
+<h3 id="top-shell-layers-vrchni-vrstvy-skorepiny" class="card-title">Top shell layers<br/><small>Vrchní vrstvy skořepiny</small></h3><div class="card-tags"><span class="tag tag-accent tag-number">5</span></div>
+<p>Kolik plných vrstev uzavírá model nahoře. Pro 0,2 mm Layer Height je 5 vrstev (1 mm celkem) standardní hodnota.</p>
+</div>
+<div class="card">
+<h3 id="top-shell-thickness-tloustka-horni-skorepiny" class="card-title">Top shell thickness<br/><small>Tloušťka horní skořepiny</small></h3><div class="card-tags"><span class="tag tag-accent">1 mm</span></div>
+<p>Alternativní zadání tloušťky horní skořepiny v milimetrech místo počtu vrstev.</p>
+</div>
+<div class="card">
+<h3 id="top-surface-pattern-vzor-horniho-povrchu" class="card-title">Top surface pattern<br/><small>Vzor horního povrchu</small></h3><div class="card-tags"><span class="tag tag-accent">Monotonic (monotónní)</span></div>
+<p>Vzor linií na viditelné horní ploše. Monotónní (všechny linie stejným směrem) dává nejrovnoměrnější vzhled.</p>
+</div>
+<div class="card">
+<h3 id="bottom-shell-layers-spodni-vrstvy-skorepiny" class="card-title">Bottom shell layers<br/><small>Spodní vrstvy skořepiny</small></h3><div class="card-tags"><span class="tag tag-accent tag-number">3</span></div>
+<p>Počet plných vrstev uzavírajících model zdola.</p>
+</div>
+<div class="card">
+<h3 id="infill-density-hustota-vnitrni-vyplne" class="card-title">Infill density<br/><small>Hustota vnitřní výplně</small></h3><div class="card-tags"><span class="tag tag-accent">15 %</span></div>
+<p>Procento vnitřního objemu vyplněného materiálem. 15 % je standardní pro dekorativní modely, 25–40 % pro funkční díly. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Výplň</a>.</p>
+</div>
+<div class="card">
+<h3 id="infill-pattern-vzor-vnitrni-vyplne" class="card-title">Infill pattern<br/><small>Vzor vnitřní výplně</small></h3><div class="card-tags"><span class="tag tag-accent">Gyroid</span></div>
+<p>Geometrický vzor výplně. Gyroid je dobrá univerzální volba — rovnoměrná pevnost ve všech směrech.</p>
+</div>
+<div class="card">
+<h3 id="solid-infill-pattern-vzor-vnitrni-plne-vyplne" class="card-title">Solid infill pattern<br/><small>Vzor vnitřní plné výplně</small></h3><div class="card-tags"><span class="tag tag-accent">Přímočarý</span></div>
+<p>Vzor pro 100% plnou výplň v místech, kde ji program generuje automaticky (okolí otvorů, podpěrné body).</p>
+</div>
+</div>
+<h3 id="zalozka-podpery-zakladni-view">Záložka Support (podpěry) — základní view</h3>
+<div class="card-stack">
+<div class="card">
+<h3 id="enable-support-povolit-podpery" class="card-title">Enable support<br/><small>Povolit podpěry</small></h3>
+<p>Zapne/vypne generování podpěrných struktur. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Podpěry</a>.</p>
+</div>
+<div class="card">
+<h3 id="support-type-typ-podper" class="card-title">Support type<br/><small>Typ podpěr</small></h3><div class="card-tags"><span class="tag tag-accent">Tree (auto) (strom)</span></div>
+<p>Stromové podpěry jsou výchozí — méně materiálu, snazší odstranění, vhodné pro většinu modelů.</p>
+</div>
+<div class="card">
+<h3 id="threshold-angle-hranicni-uhel" class="card-title">Threshold angle<br/><small>Hraniční úhel</small></h3><div class="card-tags"><span class="tag tag-accent">30°</span></div>
+<p>Od jakého úhlu převisu program generuje podpěru. Nižší = agresivnější generování.</p>
+</div>
+<div class="card">
+<h3 id="support-on-build-plate-only-pouze-na-podlozce" class="card-title">Support on build plate only<br/><small>Pouze na podložce</small></h3>
+<p>Podpěry jen tam, kde mohou stát na tiskové podložce. Zjednodušuje strukturu a snadnost odstranění.</p>
+</div>
+<div class="card">
+<h3 id="support-filament-filament-na-podpery" class="card-title">Support filament<br/><small>Filament na podpěry</small></h3><div class="card-tags"><span class="tag tag-accent">Výchozí</span></div>
+<p>Při multi-material tisku lze zvolit jiný materiál (např. PVA) pro podpěry — pro jednobarevný tisk nechte Výchozí.</p>
+</div>
+</div>
+<h3 id="zalozka-multimaterial-zakladni-view">Záložka Multimaterial (multimateriál) — základní view</h3>
+<div class="card-stack">
+<div class="card">
+<h3 id="prime-tower-enable-cistici-vez-zapnout" class="card-title">Prime tower enable<br/><small>Čisticí věž — Zapnout</small></h3>
+<p>Věžička pro proplach trysky při výměně barvy — relevantní jen pro vícebarevný tisk s ACE Pro.</p>
+</div>
+<div class="card">
+<h3 id="tower-width-base-volume-sirka-veze-zakladni-objem" class="card-title">Tower width / Base volume<br/><small>Šířka věže / Základní objem</small></h3><div class="card-tags"><span class="tag tag-accent">30 mm / 30 mm³</span></div>
+<p>Rozměry čisticí věže. Detailně viz <a href="05a_3D_slicer_tisk.html">05a — Multimateriál</a>.</p>
+</div>
+<div class="card">
+<h3 id="flush-into-supports-cisteni-do-podper-objektu" class="card-title">Flush into supports<br/><small>Čištění do podpěr objektů</small></h3>
+<p>Čisticí materiál se vytlačí do podpěr místo samostatné věže — šetří materiál.</p>
+</div>
+</div>
+<h3 id="zalozka-ostatni-zakladni-view">Záložka Others (ostatní) — základní view</h3>
+<div class="card-stack">
+<div class="card">
+<h3 id="skirt-loops-obrysove-smycky" class="card-title">Skirt loops<br/><small>Obrysové smyčky</small></h3><div class="card-tags"><span class="tag tag-accent">0 (vypnuto)</span></div>
+<p>Skirt (obrys) — obvodové linie kolem modelu pro ustálení toku plastu. 0 = bez obrysu.</p>
+</div>
+<div class="card">
+<h3 id="skirt-height-vyska-obrysu" class="card-title">Skirt height<br/><small>Výška obrysu</small></h3><div class="card-tags"><span class="tag tag-accent">1 vrstva</span></div>
+<p>Na kolik vrstev se obrys tiskne.</p>
+</div>
+<div class="card">
+<h3 id="brim-type-typ-limce" class="card-title">Brim type<br/><small>Typ límce</small></h3><div class="card-tags"><span class="tag tag-accent">Auto (automaticky)</span></div>
+<p>Brim (límec) — přídavné "křídla" kolem základny modelu pro lepší přilnavost. Automaticky = program rozhodne sám.</p>
+</div>
+<div class="card">
+<h3 id="brim-width-sirka-limce" class="card-title">Brim width<br/><small>Šířka límce</small></h3><div class="card-tags"><span class="tag tag-accent">5 mm</span></div>
+<p>Jak daleko límec sahá od modelu. Zvyšte na 8–10 mm pro materiály náchylné na warping (ABS, ASA).</p>
+</div>
+<div class="card">
+<h3 id="print-sequence-tiskova-sekvence" class="card-title">Print sequence<br/><small>Tisková sekvence</small></h3><div class="card-tags"><span class="tag tag-accent">By Layer (podle vrstvy)</span></div>
+<p>Pořadí tisku objektů na podložce — Podle vrstvy (všechny najednou, střídají se) vs. Podle objektu (jeden objekt celý, pak druhý).</p>
+</div>
+<div class="card">
+<h3 id="spiral-vase-spiralova-vaza" class="card-title">Spiral vase<br/><small>Spirálová váza</small></h3>
+<p>Speciální jednostěnný spirálový tisk bez výplně — jen pro duté dekorativní předměty.</p>
+</div>
+<div class="card">
+<h3 id="timelapse-casosber" class="card-title">Timelapse<br/><small>Časosběr</small></h3><div class="card-tags"><span class="tag tag-accent">Tradiční</span></div>
+<p>Nastavení pro kamerový timelapse tisku — Tradiční = snímek po každé vrstvě.</p>
+</div>
+<div class="card">
+<h3 id="fuzzy-skin-clenity-povrch" class="card-title">Fuzzy skin<br/><small>Členitý povrch</small></h3><div class="card-tags"><span class="tag tag-accent">Žádné</span></div>
+<p>Texturovaný matný povrch záměrnými odchylkami trysky. Skrývá viditelnost vrstev a švu. Detailně viz <a href="05a_3D_slicer_tisk.html#clenity-povrch">05a — Fuzzy Skin</a>.</p>
+</div>
+</div>
+<h3 id="nastaveni-podlozky-proces-objekty-kliknutim-na-nazev-podlozk">Plate Settings (nastavení podložky) — Process (proces) → Objects (objekty), kliknutím na název podložky</h3>
+<div class="card-stack">
+<div class="card">
+<h3 id="plate-type-typ-podlozky" class="card-title">Plate type<br/><small>Typ podložky</small></h3><div class="card-tags"><span class="tag tag-accent">Smooth Plate</span></div>
+<p>Jaký typ tiskové desky máte nasazený — program podle toho použije správné teploty podložky z filament profilu. Kobra X standardně dodává Textured PEI podložku.</p>
+</div>
+<div class="card">
+<h3 id="print-sequence-plate-tiskova-sekvence" class="card-title">Print sequence (plate)<br/><small>Tisková sekvence</small></h3><div class="card-tags"><span class="tag tag-accent">By Layer (podle vrstvy)</span></div>
+<p>Stejné nastavení jako v záložce Ostatní, ale na úrovni konkrétní podložky (pokud máte víc podložek/dávek v projektu).</p>
+</div>
+<div class="card">
+<h3 id="first-layer-other-layers-filament-sequence-sekvence-filament" class="card-title">First layer / other layers filament sequence<br/><small>Sekvence filamentu první vrstvy / ostatních vrstev</small></h3><div class="card-tags"><span class="tag tag-accent">Auto (automaticky)</span></div>
+<p>Pořadí, ve kterém se přistupuje k jednotlivým filamentovým slotům při multi-material tisku. Pro jednobarevný tisk nechte Automaticky.</p>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Nezapomeňte na přepínač Advanced</strong> — základní view schválně skrývá Extrusion Width (šířku extruze), Precision (přesnost), Ironing (žehlení), Bridging (přemostění), Overhangs (převisy), záložku Speed (rychlost) a mnoho dalších polí. Jakmile budete chtít ladit tisk do detailu, přepněte Advanced a přejděte do kapitol 05a/05b/05c kde jsou všechna pole popsána pole po poli.</div></div>
+</div>
+
+<div class="section">
+<h2 data-sidebar-label="Kalibrace — menu v horní liště" id="kalibrace">Calibration (kalibrace) — menu v horní liště</h2>
+<p>Po přidání nového filamentu (a vždy při přechodu na jiný materiál nebo značku) je doporučeno provést kalibraci. Program nabízí přímou sadu testů přístupných přes tlačítko <strong>Calibration</strong> (kalibrace) v horní liště. Výsledky kalibrace se zapíší do profilu filamentu — po kalibraci musíte vždy profil uložit.</p>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Po dokončení kalibrace a uložení hodnot vždy otevřete nový projekt</strong> (Soubor → Nový Projekt). Pokud byste pokračovali ve stejném projektu, slicer by stále aplikoval kalibrační modifikátory G-kódu, které jsou určeny jen pro testovací tisky — výsledný model by byl znehodnocen.</div></div>
+<div class="table-scroll"><table>
+<thead><tr><th>Test v menu Calibration (kalibrace)</th><th>Co testuje</th><th>Výsledek zapíšete do...</th></tr></thead>
+<tbody>
+<tr><td>Temperature (teplota)</td><td>Optimální teplota trysky pro daný filament (Tower s 5 segmenty od 230 do 190 °C)</td><td>Tryska — Ostatní vrstvy (záložka Filament v 05c)</td></tr>
+<tr><td>Flow Rate (průtok) → YOLO (doporučeno)</td><td>Korekce množství extrudovaného materiálu — Archimedova spirála s 11 vzorky</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
+<tr><td>Flow Rate (průtok) → YOLO (Perfectionist)</td><td>Jemnější doladění průtoku po standardní YOLO kalibraci</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
+<tr><td>Flow Rate (průtok) → Pass 1 (postup 1)</td><td>Tradiční metoda s 9 obdélníkovými bloky</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
+<tr><td>Flow Rate (průtok) → Pass 2 (průchod 2)</td><td>Jemné doladění po Postupu 1</td><td>Poměr průtoku (záložka Filament v 05c)</td></tr>
+<tr><td>Pressure Advance (předstih tlaku)</td><td>Kompenzace tlaku taveniny při zrychlení/zpomalení — ostrost rohů</td><td>Předstih tlaku (záložka Filament v 05c)</td></tr>
+<tr><td>Retraction Test (test retrakce)</td><td>Délka zpětného tahu, která omezí stringing (nitkování)</td><td>Přepsání nastavení → Vzdálenost retrakce (05c)</td></tr>
+<tr><td>Tolerance Test (test tolerance)</td><td>Rozměrová přesnost — lícování díry a kolíku</td><td>XY Kompenzace otvoru (05a) nebo Srážení (05c)</td></tr>
+<tr><td>More (více...) → Max Volumetric Speed (max. průtok)</td><td>Maximální objemová rychlost, kterou hotend zvládne</td><td>Maximální objemová rychlost (záložka Filament v 05c)</td></tr>
+<tr><td>More (více...) → VFA</td><td>Rezonanční artefakty — ideální rychlost vnější stěny</td><td>Rychlost vnější stěny (05b)</td></tr>
+<tr><td>Tutorial (výukový program)</td><td>Interaktivní průvodce přímo v programu (CZ)</td><td>—</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Doporučené pořadí kalibrace:</strong> Temperature → Flow Rate → Pressure Advance → Retraction → Max Volumetric Speed → VFA. Teplota musí být první, protože ovlivňuje výsledky všech ostatních testů. Kompletní technický popis každého testu s konkrétními vzorci a vizualizacemi najdete v příloze: <a href="08b_3D_kalibrace_filamentu.html">→ Optimalizace a kalibrace profilů (kompletní postup v dílu 08B)</a>.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+calibration+tutorial+YOLO+flow&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: Anycubic Slicer Next calibration tutorial YOLO flow</a>
+</div>
+
+<div class="section">
+<h2 id="vymena-filamentu">Výměna filamentu a přepnutí profilu</h2>
+<p>Při výměně fyzické cívky filamentu (nová barva, nový materiál) je potřeba v programu také přepnout filament profil, aby teploty, chlazení a retrakce odpovídaly novému materiálu.</p>
+<h3 id="vymena-profilu-filamentu-v-programu">Výměna profilu filamentu v programu</h3>
+<ol>
+<li><strong>Klikněte</strong> na rozbalovací seznam v panelu Filament (vpravo) — zobrazí se seznam dostupných profilů</li>
+<li><strong>Vyberte</strong> odpovídající profil (např. Anycubic PLA+ pro cívku PLA+) — program automaticky načte teploty, chlazení a retrakci z tohoto profilu</li>
+<li><strong>Pokud profil pro váš filament neexistuje:</strong> vyberte nejbližší (např. Generic PLA pro neznačkový PLA), zkopírujte ho a upravte teplotu dle údaje na cívce — postup viz <a href="05c_3D_slicer_filament.html">05c — Sekce 1 (Workflow profilů)</a></li>
+</ol>
+<h3 id="fyzicka-vymena-filamentu-na-tiskarne">Fyzická výměna filamentu na tiskárně</h3>
+<ol>
+<li><strong>Zahřejte trysku</strong> na pracovní teplotu stávajícího materiálu (přes displej tiskárny — menu Prepare → Preheat, nebo Workbench panel)</li>
+<li><strong>Vytáhněte</strong> stávající filament z extruderu (tlačítko Unload — vytáhnout — na displeji, nebo manuálně, až tryska dosáhne teploty)</li>
+<li><strong>Vložte</strong> nový filament do otvoru extruderu a zatlačte, až se z trysky začne vytlačovat nová barva — počkejte, až vytékající plast bude mít čistou, neznečištěnou barvu nového filamentu</li>
+<li><strong>Nastavte</strong> správnou teplotu pro nový materiál (pokud se liší od předchozího)</li>
+<li><strong>V programu</strong> přepněte profil filamentu dle kroku výše, reslicujte model a odešlete tisk</li>
+</ol>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Při přechodu z vyšší teploty na nižší</strong> (např. z ABS 250 °C na PLA 210 °C) vždy nechte trysku vychladnout na teplotu nového materiálu a teprve pak vytahujte/vkládejte filament. Vkládání PLA do trysky zahřáté na 250 °C může způsobit přepálení a ucpání.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=Anycubic+Kobra+X+filament+change+swap&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: Anycubic Kobra X filament change swap výměna filamentu</a>
+</div>
+
+<div class="section">
+<h2 data-sidebar-label="Náhled vrstev a export G-code" id="nahled-export">Preview (náhled vrstev) a export G-code</h2>
+<h3 id="jak-slicovat">Jak slicovat</h3>
+<p>Po nastavení všech parametrů (Tiskárna, Filament, Proces) klikněte na tlačítko <strong>Slicovat</strong> (nebo klávesová zkratka). Program vypočítá G-code — u jednoduchých modelů to trvá sekundy, u komplexních modelů se stromovými podpěrami může výpočet trvat i minuty. Po dokončení se automaticky otevře záložka <strong>Náhled</strong>.</p>
+<h3 id="co-vidite-v-nahledu">Co vidíte v náhledu</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="posuvnik-vrstev">Layer slider (posuvník vrstev)</h4>
+<p>Posuvník na pravé straně umožňuje procházet model vrstvu po vrstvě — zkontrolujete, jak bude tisk postupovat, kde jsou podpěry, kde začíná výplň.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="barevne-zobrazeni">Feature type (barevné zobrazení)</h4>
+<p>Různé typy úseků jsou barevně odlišeny — vnější stěna, vnitřní stěna, výplň, podpěry, travel pohyby. Snadno odhalíte problém v struktuře ještě před tiskem.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="zobrazeni-dle-rychlosti">Speed (zobrazení dle rychlosti)</h4>
+<p>Alternativní barevné zobrazení podle rychlosti tisku v každém úseku — vidíte, kde program zpomaluje (převisy, malé detaily).</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="odhad-casu-a-materialu">Odhad času a materiálu</h4>
+<p>Program zobrazí odhadovaný čas tisku, délku filamentu a hmotnost spotřebovaného materiálu pro celou tiskovou dávku.</p>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">Feature type a Speed jsou konkrétní volby v rozbalovacím seznamu View mode (režim zobrazení) nad náhledem — přepínáte mezi nimi přímo tam. Odhad času a materiálu nemá vlastní název v UI, je to jen zobrazená statistika (žádné tlačítko/volbu tedy nehledejte).</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Vždy zkontrolujte náhled před tiskem.</strong> Zaměřte se na: správnou polohu podpěr (jsou tam, kde je potřeba?), první vrstvu (je celý model v kontaktu s podložkou?), viditelné anomálie v trajektorii. Pár minut kontroly ušetří hodiny zničeného tisku.</div></div>
+<h3 id="export-a-odeslani-do-tiskarny">Export a odeslání do tiskárny</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Způsob</th><th>Postup</th><th>Kdy použít</th></tr></thead>
+<tbody>
+<tr><td>SD karta / USB</td><td>Exportovat → G-code → uložit na kartu → vložit do tiskárny → vybrat na displeji</td><td>Univerzální, funguje vždy bez sítě</td></tr>
+<tr><td>Workbench (Wi-Fi)</td><td>Tlačítko Send to Printer v záložce Workbench — vyžaduje přihlášení a Wi-Fi připojení tiskárny</td><td>Nejrychlejší, bez fyzického přenosu souboru</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Pro první tisky doporučujeme SD kartu</strong> — budete fyzicky u tiskárny a můžete sledovat první vrstvu. Workbench je pohodlný pro rutinní tisky, ale při prvním tisku nového modelu je lepší být přítomen a moci okamžitě zasáhnout, pokud se první vrstva nevydaří.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=Anycubic+Slicer+Next+slice+export+gcode+preview&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: Anycubic Slicer Next slice export gcode preview</a>
+</div>
+<div id="sidebar-pager"></div>
 </main>
-
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>

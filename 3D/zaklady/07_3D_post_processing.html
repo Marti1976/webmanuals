@@ -1,831 +1,668 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>07 Post-processing — 3D Tisk průvodce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Průvodce 3D tiskem</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="07">
-
-<!-- ── SIDEBAR (generuje sidebar-init.js z sidebar-config.js) ── -->
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div id="sidebar"></div>
-
-<script type="application/json" id="page-chapters">
-{
-  "chapters": [
-    {
-      "id": "odstraneni-podpor",
-      "num": "07.01",
-      "name": "Odstranění podpor"
-    },
-    {
-      "id": "brouseni-a-uprava-povrchu",
-      "num": "07.02",
-      "name": "Broušení a úprava povrchu"
-    },
-    {
-      "id": "lepeni-dilu-k-sobe",
-      "num": "07.03",
-      "name": "Lepení dílů k sobě"
-    },
-    {
-      "id": "zavitove-tepelne-vlozky",
-      "num": "07.04",
-      "name": "Závitové (tepelné) vložky"
-    },
-    {
-      "id": "lakovani-a-povrchova-uprava",
-      "num": "07.05",
-      "name": "Lakování a povrchová úprava"
-    },
-    {
-      "id": "aceton-smoothing-abs-asa",
-      "num": "07.06",
-      "name": "Acetón smoothing (ABS / ASA)"
-    },
-    {
-      "id": "opaleni-odstraneni-stringing-pavucin",
-      "num": "07.07",
-      "name": "Opálení — odstranění stringing pavučin"
-    },
-    {
-      "id": "annealing-tepelna-uprava-pro-vyssi-odolnost",
-      "num": "07.08",
-      "name": "Annealing — tepelná úprava pro vyšší odolnost"
-    },
-    {
-      "id": "potravinarska-epoxidova-pryskyrice-food-safe",
-      "num": "07.09",
-      "name": "Potravinářská epoxidová pryskyřice (FOOD SAFE)"
-    },
-    {
-      "id": "potravinarsky-nater-food-safe",
-      "num": "07.10",
-      "name": "Potravinářský nátěr (FOOD SAFE)"
-    },
-    {
-      "id": "tepelne-zataveni-povrchu-food-safe",
-      "num": "07.11",
-      "name": "Tepelné zatavení povrchu (FOOD SAFE)"
-    }
-  ]
-}
-</script>
-
-<!-- ── MAIN ── -->
 <main class="main-content">
-
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="logo-row">
-        <span class="tuf-badge">KAPITOLA 07</span>
-        <span class="ver-badge">DOKONČENÍ</span>
-      </div>
-      <h1>Post-<span>processing</span></h1>
-      <p>Jak modely zbavit podpor bez poškození, vybrousit je do hladka, bezpečně slepit nebo do nich vložit kovové závitové vložky.</p>
-    </div>
-  </div>
-
-  <div class="wrapper">
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 1 — ODSTRANĚNÍ PODPOR
-    ════════════════════════════════════════════ -->
-    <div class="section" id="odstraneni-podpor">
-      <div class="section-header">
-        <h2>Odstranění podpor</h2>
-      </div>
-      <p>Supports (podpěry) jsou nezbytné pro tisk převisů a mostů, ale jejich odstraňování je jednou z nejnáročnějších fází post-processingu. Špatný postup zanechá ošklivé jizvy nebo poškodí model. Správný nástroj a správná chvíle jsou klíč.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Zlaté pravidlo:</strong> Podpěry odstraňujte vždy po úplném vychladnutí modelu. Za tepla je plast stále lehce pružný a podpěry se trhají místo lámání — zanechávají delší jizvy a hrozí deformace okolí.</div>
-      </div>
-
-      <h3 id="spravne-nastroje">Správné nástroje</h3>
-      <div class="card-grid cols-narrow">
-        <div class="card" id="kombinovane-kleste">
-          <div class="card-icon">🔧</div>
-          <h4>Kombinované kleště</h4>
-          <p>Nejuniverzálnější nástroj. Uchopte podporu co nejblíže modelu a odlomte pomalým, rovnoměrným tlakem — ne trhnutím.</p>
-        </div>
-        <div class="card" id="skalpel-x-acto-nuz">
-          <div class="card-icon">🔪</div>
-          <h4>Skalpel / X-Acto nůž</h4>
-          <p>Pro detailní práci u jemných spojů. Podřízněte základnu podpěry u modelu a pak odlomte kleštěmi. Nezbytný pro figurky a detailní díly.</p>
-        </div>
-        <div class="card" id="plocha-spachtle">
-          <div class="card-icon">🪚</div>
-          <h4>Plochá špachtle</h4>
-          <p>Pro ploché podpěry na spodní straně modelu. Zasuňte pod podpěru a jemně páčte podél plochy, ne bodově.</p>
-        </div>
-        <div class="card" id="bocni-stipaci-kleste">
-          <div class="card-icon">✂️</div>
-          <h4>Boční štípací kleště</h4>
-          <p>Přesné štípání tenkých podpěrových sloupků těsně u modelu. Výborné pro tree supports a jemné struktury.</p>
-        </div>
-        <div class="card" id="zubni-spatle-jehla">
-          <div class="card-icon">🦷</div>
-          <h4>Zubní špátle / jehla</h4>
-          <p>Pro záludná místa kde se jiný nástroj nevejde — dutiny, otvory, mezery v mechanických dílech.</p>
-        </div>
-        <div class="card" id="horkovzdusna-pistole">
-          <div class="card-icon">💨</div>
-          <h4>Horkovzdušná pistole</h4>
-          <p>Krátký závan teplého vzduchu (50–60 °C) změkčí jizvy po podporách a usnadní jejich dobroušení. Používejte opatrně a krátce.</p>
-        </div>
-      </div>
-
-      <h3 id="jak-minimalizovat-jizvy-po-podporach">Jak minimalizovat jizvy po podporách</h3>
-      <div class="card-grid cols-2">
-        <div class="card" id="spravne-nastaveni-v-sliceru">
-          <h4>Správné nastavení v sliceru</h4>
-          <p>Klíč je <strong>Z Distance</strong> (vzdálenost podpěry od modelu). Větší vzdálenost = snadnější odstranění, horší povrch pod podporou. Rozsah 0,1–0,2 mm pro PLA je dobrý kompromis.</p>
-        </div>
-        <div class="card" id="interface-vrstvy">
-          <h4>Interface vrstvy</h4>
-          <p>Zapnuté <strong>Support Interface</strong> vrstvy (2–3 vrstvy) vytvoří hladkou kontaktní plochu mezi podporou a modelem — jizvy jsou výrazně menší a povrch hladší.</p>
-        </div>
-        <div class="card" id="prebrouseni-jizev">
-          <h4>Přebroušení jizev</h4>
-          <p>Zbytky podpěrových kontaktů odstraňte brusným papírem 220 zrno. Pohybujte rovnoměrně v jednom směru, nebruste krouživě — tím vznikají viditelné šmouhy.</p>
-        </div>
-        <div class="card" id="tepelne-zahlazeni">
-          <h4>Tepelné zahlazení</h4>
-          <p>Krátký přelet horkovzdušnou pistolí (2–3 sekundy z 10 cm) jemně roztaví povrch jizvy a vizuálně ji smaže. Funguje dobře pro PLA, velmi opatrně pro PETG.</p>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Pozor na detaily a tenké stěny:</strong> U modelů s tenkými výstupky, jemnými reliéfy nebo miniaturními detaily buďte velmi opatrní. Podpěry odstraňujte malými kroky od okraje — agresivní trhnutí může ulomit kus modelu, který chcete zachovat.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+tisk+odstraneni+podpor+support+removal&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: odstranění podpor 3D tisk</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 2 — BROUŠENÍ A ÚPRAVA POVRCHU
-    ════════════════════════════════════════════ -->
-    <div class="section" id="brouseni-a-uprava-povrchu">
-      <div class="section-header">
-        <h2>Broušení a úprava povrchu</h2>
-      </div>
-      <p>Vrstvové linie jsou charakteristickým znakem FDM tisku. Pokud vám vadí, broušením je lze výrazně potlačit nebo zcela odstranit. Jde o trpělivou práci — nesnažte se přeskočit hrubší zrna a přejít rovnou na jemné.</p>
-
-      <h3 id="postup-brouseni-od-hrubeho-k-jemnemu">Postup broušení — od hrubého k jemnému</h3>
-
-      <div class="card-grid cols-narrow">
-        <div class="card" id="zrno-120-hrube">
-          <span class="card-num card-num--accent">120</span>
-          <h4>Hrubé</h4>
-          <p>Odstranění viditelných přesahů, jizev po podporách a velkých nerovností. Agresivní — brusit krátce a rovnoměrně.</p>
-        </div>
-        <div class="card" id="zrno-220-stredni">
-          <span class="card-num card-num--accent">220</span>
-          <h4>Střední</h4>
-          <p>Vyhlazení rýh po 120. Vrstvové linie začínají mizet. Největší část práce probíhá na tomto zrnu.</p>
-        </div>
-        <div class="card" id="zrno-400-jemne">
-          <span class="card-num card-num--accent">400</span>
-          <h4>Jemné</h4>
-          <p>Povrch se stává matně hladkým. Vrstvy jsou jen lehce znatelné hmatem. Vhodná chvíle pro základ (primer).</p>
-        </div>
-        <div class="card" id="zrno-800-ultra-jemne">
-          <span class="card-num card-num--accent">800+</span>
-          <h4>Ultra jemné</h4>
-          <p>Povrch je hladký na pohled i na dotek. Pro lakování nebo lesklý finish. Pokračovat lze až na 2000 pro zrcadlový efekt.</p>
-        </div>
-      </div>
-
-      <h3 id="mokre-brouseni-wet-sanding">Wet sanding (mokré broušení)</h3>
-      <p>Mokré broušení znamená namočit brusný papír ve vodě (nebo IPA) před broušením. Voda odvádí prach a zbytky plastu, zabraňuje zanášení papíru a výsledek je výrazně hladší než suchým broušením. Používejte od zrna 400 výše. Brusný papír namočte, přebytečnou vodu setřete a bruste krátkými rovnoměrnými tahy.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Tip:</strong> Po každém zrnu otřete model vlhkým hadříkem a nechte zaschnout, než přejdete na jemnější papír. Zbytky brusiva z hrubšího papíru by poškrábaly práci jemnějšího.</div>
-      </div>
-
-      <h3 id="tepelne-zahlazeni-heat-gun">Heat Gun (tepelné zahlazení)</h3>
-      <div class="card-grid cols-2">
-        <div class="card" id="jak-to-funguje">
-          <h4>Jak to funguje</h4>
-          <p>Horkovzdušná pistole (50–80 °C) jemně roztaví povrchovou vrstvu plastu. Povrchové napětí roztavené vrstvy vyplní mikroskopické mezery mezi vrstvovými liniemi a po zatuhnutí je povrch hladší.</p>
-        </div>
-        <div class="card" id="kdy-a-pro-co">
-          <h4>Kdy a pro co</h4>
-          <p><strong>PLA</strong> — funguje dobře, ale je třeba pracovat rychle (teplota tuhnutí je nízká). <strong>PETG</strong> — velmi opatrně, snadno se deformuje. <strong>ABS/ASA</strong> — raději acetón smoothing (viz sekce 6). Nikdy na TPU.</p>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Pozor:</strong> Nikdy nezastavujte horkovzdušnou pistoli na jednom místě — model se deformuje nebo se roztaví díra. Pohybujte pistolí plynule, s odstupem alespoň 8–10 cm. Výsledek zkontrolujte až po úplném vychladnutí.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+print+sanding+smoothing+postprocessing&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: 3D print sanding and smoothing</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 3 — LEPENÍ
-    ════════════════════════════════════════════ -->
-    <div class="section" id="lepeni-dilu-k-sobe">
-      <div class="section-header">
-        <h2>Lepení dílů k sobě</h2>
-      </div>
-      <p>Velké modely se často tisknou po částech a pak lepí dohromady — buď kvůli velikosti (přesahují tiskový objem), nebo pro snadnější tisk bez podpor. Výběr správného lepidla závisí na materiálu a požadované pevnosti spoje.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="sekundin-ca-glue-rychle-spoje">
-          <h4>CA Glue (sekundin) — rychlé spoje</h4>
-          <p>Kyanoakrylátové lepidlo — schnout začne okamžitě, plná pevnost za 60 sekund. Výborné pro PLA, PETG. Spoj je pevný, ale křehký při rázu. Tip: gel varianta dává více času na ustavení polohy.</p>
-        </div>
-        <div class="card" id="epoxy-dvouslozkove-silove-spoje">
-          <h4>Epoxy (dvousložkové) — silové spoje</h4>
-          <p>Míchaná pryskyřice s tvrdidlem. Schne 5–60 minut (dle typu). Výsledný spoj je houževnatý a odolný vůči rázům. Vhodné pro díly nesoucí zatížení. Nevýhoda: viditelná spára pokud díly přesně nepasují.</p>
-        </div>
-        <div class="card" id="plastove-svareci-lepidlo-plastic-weld">
-          <h4>Plastic Weld (plastové svářecí lepidlo)</h4>
-          <p>Speciální lepidlo chemicky spojující ABS a HIPS — roztaví povrch obou dílů a po zatuhnutí vytvoří monolitický spoj. Výsledek je téměř neviditelný a velmi pevný.</p>
-        </div>
-        <div class="card" id="horky-tmel-hot-glue">
-          <h4>Hot Glue (horký tmel)</h4>
-          <p>Rychlé, netrvalé spoje nebo dočasné přichycení. Nevhodné pro funkční díly (nízká pevnost, tepelná odolnost). Dobré pro prototypy a dekorace kde nezáleží na přesnosti.</p>
-        </div>
-      </div>
-
-      <h3 id="jak-pripravit-povrch-pro-lepeni">Jak připravit povrch pro lepení</h3>
-      <div class="step-rows">
-        <div class="step-row" id="odmasteni-ipa">
-          <div class="step-dot">1</div>
-          <div class="step-content">
-            <strong>Odmaštění IPA</strong>
-            <p>Otřete lepené plochy hadříkem namočeným v izopropylalkoholu. Zbytky mastnoty, prachu a brusiva brání správnému přilnutí lepidla.</p>
-          </div>
-        </div>
-        <div class="step-row" id="zdrsnete-povrch-brusnym-papirem-120220">
-          <div class="step-dot">2</div>
-          <div class="step-content">
-            <strong>Zdrsněte povrch brusným papírem (120–220)</strong>
-            <p>Lehce nabruste lepené plochy — hladký povrch FDM tisku má nízkou přilnavost. Drsnější povrch dá lepidlu více plochy k zachycení a pevnost spoje se znásobí.</p>
-          </div>
-        </div>
-        <div class="step-row" id="zkuste-nanecisto-dry-fit">
-          <div class="step-dot">3</div>
-          <div class="step-content">
-            <strong>Zkuste dry fit (nanečisto)</strong>
-            <p>Před nanesením lepidla vždy zkuste díly spojit bez lepidla. Zkontrolujte že lícují správně — po nanesení sekundinu máte jen 5–10 sekund na ustavení polohy.</p>
-          </div>
-        </div>
-        <div class="step-row" id="naneste-lepidlo-tenkce-a-rovnomerne">
-          <div class="step-dot">4</div>
-          <div class="step-content">
-            <strong>Naneste lepidlo tence a rovnoměrně</strong>
-            <p>Méně je více — přebytek lepidla vyteče na strany a způsobí nežádoucí šmouhy. U sekundinu stačí kapka na cm² plochy.</p>
-          </div>
-        </div>
-        <div class="step-row" id="pridrzte-nebo-upnete-do-doby-zatuhnuti">
-          <div class="step-dot">5</div>
-          <div class="step-content">
-            <strong>Přidržte nebo upněte do doby zatuhnutí</strong>
-            <p>Sekundin: 30–60 sekund přidržet. Epoxy: upnout svorkami nebo gumičkami na dobu schnutí (viz pokyny výrobce). Při schnutí díly nepohybujte.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Tip — kolíky a piny:</strong> Pro přesné ustavení a silnější spoj vytiskněte na styčné ploše dílů odpovídající <strong>kolíkové spoje</strong> (pin + otvor). Kolíky zabraňují posunutí při lepení a dramaticky zvyšují pevnost i u běžného sekundinu.</div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Acetón — POUZE pro ABS a ASA, nikdy pro PLA!</strong> Acetón rozkládá ABS a vytváří velmi silné spoje (chemické svaření). Na PLA nefunguje — PLA acetón nerozpouští. Záměna způsobí jen rozlitou kaluž bez efektu.</div>
-      </div>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 4 — ZÁVITOVÉ VLOŽKY
-    ════════════════════════════════════════════ -->
-    <div class="section" id="zavitove-tepelne-vlozky">
-      <div class="section-header">
-        <h2>Závitové (tepelné) vložky</h2>
-      </div>
-      <p>Pokud chcete do 3D tisknutého dílu šroubovat kovové šrouby opakovaně — například pro kryt elektroniky, mechanické sestavy nebo připevnění k jinému dílu — tištěný závit nestačí. Po 2–3 zatažení se plast vytrhne. Řešením jsou <strong>heat-set inserts</strong> (tepelné závitové vložky).</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Standardní praxe:</strong> Tepelné vložky jsou standardem u všech seriózních funkčních dílů — přístrojových krytů, držáků, mechanických sestav, dílů pro robotiku. Jakmile je jednou použijete, nebudete chtít tisknout závity jinak.</div>
-      </div>
-
-      <h3 id="jak-funguji-a-jak-se-vsazuji">Jak fungují a jak se vsazují</h3>
-      <div class="card-grid cols-2">
-        <div class="card" id="co-to-je">
-          <h4>Co to je</h4>
-          <p>Malý mosazný váleček s vnitřním závitem a vroubkovaným vnějším povrchem. Vsazuje se do předtisknutého otvoru pomocí páječky — teplo roztaví plast a vložka se zaryje do materiálu. Po zatuhnutí drží pevněji než samotný plast.</p>
-        </div>
-        <div class="card" id="vyhody-oproti-tistenemu-zavitu">
-          <h4>Výhody oproti tištěnému závitu</h4>
-          <p>Kovový závit vydrží desítky zatažení bez opotřebení. Rovnoměrné rozložení síly díky vroubkování. Možnost velmi pevného dotažení. Snadná výměna pokud se závit poškodí.</p>
-        </div>
-      </div>
-
-      <h3 id="postup-vsazeni-pajeckou">Postup vsazení páječkou</h3>
-      <div class="step-rows">
-        <div class="step-row" id="vytisknete-dil-s-otvorem-spravneho-prumeru">
-          <div class="step-dot">1</div>
-          <div class="step-content">
-            <strong>Vytiskněte díl s otvorem správného průměru</strong>
-            <p>Průměr otvoru = vnější průměr vložky − 0,2 mm. Pro M3 vložku (vnější průměr ~4,5 mm) tiskněte otvor 4,3 mm. Hloubka otvoru = délka vložky + 0,5 mm pro zapuštění pod povrch.</p>
-          </div>
-        </div>
-        <div class="step-row" id="zahrejte-pajecku-na-180220-c">
-          <div class="step-dot">2</div>
-          <div class="step-content">
-            <strong>Zahřejte páječku na 180–220 °C</strong>
-            <p>Pro PLA stačí 180–200 °C. Pro PETG a ABS 200–220 °C. Speciální vsazovací hrot (trychtýřový tvar) usnadní práci, ale standardní hrot funguje také.</p>
-          </div>
-        </div>
-        <div class="step-row" id="polozte-vlozku-na-otvor-a-prilozte-hrot-pajecky">
-          <div class="step-dot">3</div>
-          <div class="step-content">
-            <strong>Položte vložku na otvor a přiložte hrot páječky</strong>
-            <p>Vložka se začne sama zanořovat do roztaveného plastu pod vlastní vahou + tlakem. Přidržujte hrot kolmo — šikmá vložka bude mít šikmý závit.</p>
-          </div>
-        </div>
-        <div class="step-row" id="zatlacte-do-hloubky-a-odstrante-pajecku">
-          <div class="step-dot">4</div>
-          <div class="step-content">
-            <strong>Zatlačte do hloubky a odstraňte páječku</strong>
-            <p>Vložka má být 0,2–0,5 mm pod povrchem (mírně zapuštěná). Odstraňte páječku a okamžitě přitlačte plochou kovovou předmět (šroubovák) pro vyrovnání — plast je ještě roztavený.</p>
-          </div>
-        </div>
-        <div class="step-row" id="nechte-60-sekund-vychladnout">
-          <div class="step-dot">5</div>
-          <div class="step-content">
-            <strong>Nechte 60 sekund vychladnout</strong>
-            <p>Nedotýkejte se vložky ani dílu. Plast zatuhne kolem vroubkování a vložka bude pevně zajištěna. Pak zkuste šroub — měl by jít hladce a pevně.</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 id="doporucene-velikosti">Doporučené velikosti</h3>
-      <div class="card-grid cols-narrow">
-        <div class="card" id="m2-miniaturni">
-          <h4>M2 — miniaturní</h4>
-          <p>Pro drobnou elektroniku, PCB desky a miniaturní díly. Vyžaduje přesný tisk otvoru.</p>
-        </div>
-        <div class="card" id="m3-standard">
-          <h4>M3 — standard ★</h4>
-          <p>Nejpoužívanější velikost. Vhodné pro většinu dílů — kryty, robotické části, montážní díly. Šrouby M3 jsou všude.</p>
-        </div>
-        <div class="card" id="m4-silove-aplikace">
-          <h4>M4 — silové aplikace</h4>
-          <p>Pro díly nesoucí větší zatížení. Širší kontaktní plocha = vyšší síla vytrhnutí.</p>
-        </div>
-        <div class="card" id="m5-m6-tezka-zatez">
-          <h4>M5 / M6 — těžká zátěž</h4>
-          <p>Průmyslové aplikace, rámy strojů, nosné konstrukce. V běžném hobby tisku méně časté.</p>
-        </div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=heat+set+inserts+3D+print+tutorial&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: heat set inserts 3D print</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 5 — LAKOVÁNÍ A POVRCHOVÁ ÚPRAVA
-    ════════════════════════════════════════════ -->
-    <div class="section" id="lakovani-a-povrchova-uprava">
-      <div class="section-header">
-        <h2>Lakování a povrchová úprava</h2>
-      </div>
-      <p>Vybroušený a zbavený podpor model je připravený k lakování. Správný postup — základ, barva, lak — dramaticky změní výsledný vizuální dojem a ochrání povrch před oděrem a UV zářením.</p>
-
-      <div class="step-rows">
-        <div class="step-row" id="zaklad-primer">
-          <div class="step-dot">1</div>
-          <div class="step-content">
-            <strong>Primer (základ)</strong>
-            <p>Základní sprej vytvoří rovnoměrný povrch a odhalí zbývající nedokonalosti (škrábance, díry), které by přes barvu vynikly. Nastříkejte tenkou rovnoměrnou vrstvu ze vzdálenosti 20–25 cm. Nechte 30–60 minut schnout. Pak prolehce probrusit 400 zrnem a opakovat pro dokonalý základ. Doporučené produkty: Tamiya Surface Primer, Vallejo Surface Primer, Mr. Surfacer.</p>
-          </div>
-        </div>
-        <div class="step-row" id="akrylove-barvy">
-          <div class="step-dot">2</div>
-          <div class="step-content">
-            <strong>Akrylové barvy</strong>
-            <p>Vodou ředitelné akrylové barvy jsou nejpohodlnější volba — bez silného zápachu, rychle schnou, snadno se mísí a čistí vodou. Nanášejte více tenkých vrstev místo jedné silné. Na drobnější detaily a přechody používejte štětce (Vallejo, Citadel), na velké plochy airbrush nebo sprej.</p>
-          </div>
-        </div>
-        <div class="step-row" id="transparentni-lak-clear-coat">
-          <div class="step-dot">3</div>
-          <div class="step-content">
-            <strong>Clear Coat (transparentní lak)</strong>
-            <p>Závěrečná ochranná vrstva chrání barvu před oděrem, vlhkostí a UV zářením. Dostupný v matné, pololesklé a lesklé variantě — vyberte dle požadovaného výsledku. Doporučené produkty: Vallejo Matte Varnish, Tamiya Clear, Rust-Oleum 2X.</p>
-          </div>
-        </div>
-        <div class="step-row" id="epoxy-resin-coating-zrcadlovy-povrch">
-          <div class="step-dot">4</div>
-          <div class="step-content">
-            <strong>Epoxy Resin Coating — zrcadlový povrch</strong>
-            <p>Dvousložková pryskyřice (např. XTC-3D, ArtResin) se nanese štětcem na povrch modelu a vytvoří po vytvrzení tvrdou, průhlednou a dokonale hladkou vrstvu. Skryje vrstvové linie bez broušení. Výsledek je lesklý jako plast. Vytvrzení 12–24 hodin. Vhodné pro exponáty a modely kde záleží na vizuálním efektu.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Pro figurky a cosplay — Vallejo akryl:</strong> Vallejo Model Color a Game Color jsou průmyslovým standardem pro ručně malované figurky. Výborné krytí, obrovský výběr barev, prémiová kvalita. Koupit v hobby shopech nebo online.</div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Tip — lakujte zavěšené:</strong> Propíchněte model v nenápadném místě drátkem a zavěste ho při lakování. Sprej se rovnoměrně dostane na všechny strany a model neleží na papíru kde by se povrch poškodil.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+print+painting+primer+acrylic&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: 3D print painting and primer</a>
-    </div>
-
-    <!-- ═══════════════════════════════════════════
-         SEKCE 6 — ACETÓN SMOOTHING
-    ════════════════════════════════════════════ -->
-    <div class="section" id="aceton-smoothing-abs-asa">
-      <div class="section-header">
-        <h2>Acetón smoothing (ABS / ASA)</h2>
-      </div>
-      <p>Acetón smoothing je technika, která využívá chemické vlastnosti acetónu — rozpouštění ABS a ASA — k dosažení téměř injekčně hladkého povrchu bez broušení. Výsledek je dramatický: viditelné vrstvové linie zcela zmizí a model vypadá jako odlitek.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="jak-to-funguje-2">
-          <h4>Jak to funguje</h4>
-          <p>Páry acetónu pomalu roztaví tenkou vnější vrstvu ABS/ASA. Povrchové napětí roztavené vrstvy vyhlazuje nerovnosti a vrstvové linie. Po odpaření acetónu povrch zase zatuhne — dokonale hladký.</p>
-        </div>
-        <div class="card" id="vysledek">
-          <h4>Výsledek</h4>
-          <p>Téměř zrcadlový matný povrch bez vrstvových linií. Model si zachovává přesné rozměry (shrnutí je minimální — desetiny mm). Povrch je pevnější a méně pórovitý.</p>
-        </div>
-      </div>
-
-      <h3 id="postup-metoda-uzavrene-nadoby">Postup — metoda uzavřené nádoby</h3>
-      <div class="step-rows">
-        <div class="step-row" id="vyjdete-ven-nebo-do-dobre-vetrane-mistnosti">
-          <div class="step-dot">1</div>
-          <div class="step-content">
-            <strong>Vyjděte ven nebo do dobře větrané místnosti</strong>
-            <p>Acetón je vysoce těkavý a hořlavý. Nikdy neprovádějte tento postup v uzavřeném prostoru, v blízkosti otevřeného ohně, cigaret nebo elektrických spotřebičů jiskřících.</p>
-          </div>
-        </div>
-        <div class="step-row" id="pripravte-nadobu-s-vikem">
-          <div class="step-dot">2</div>
-          <div class="step-content">
-            <strong>Připravte nádobu s víkem</strong>
-            <p>Velká skleněná nebo kovová nádoba s víkem. Plastové nádoby acetón naruší. Na dno dejte kousek papírové kuchyňské utěrky namočené v acetónu — ne příliš mnoho, stačí 5–10 ml.</p>
-          </div>
-        </div>
-        <div class="step-row" id="vlozte-model-na-kovovou-mrizku-nad-aceton">
-          <div class="step-dot">3</div>
-          <div class="step-content">
-            <strong>Vložte model na kovovou mřížku nad acetón</strong>
-            <p>Model nesmí ležet přímo v acetónu — jen v parách. Improvizovaná mřížka ze silného drátu nebo kovové mřížky na pečení poslouží výborně.</p>
-          </div>
-        </div>
-        <div class="step-row" id="uzavrete-nadobu-a-cekejte-1030-minut">
-          <div class="step-dot">4</div>
-          <div class="step-content">
-            <strong>Uzavřete nádobu a čekejte 10–30 minut</strong>
-            <p>Kontrolujte průběh každých 5 minut. Čím déle, tím hladší povrch — ale tím více se model smršťuje a ztrácí ostré hrany. 15–20 minut je obvykle ideální.</p>
-          </div>
-        </div>
-        <div class="step-row" id="vyjmete-model-a-nechte-24-hodiny-schnout">
-          <div class="step-dot">5</div>
-          <div class="step-content">
-            <strong>Vyjměte model a nechte 2–4 hodiny schnout</strong>
-            <p>Model je po vyjmutí povrchově měkký — nedotýkejte se ho. Položte na rovný povrch (nebo zavěste) a nechte zaschnout na vzduchu. Povrch zatuhne za 2–4 hodiny, plná pevnost za 24 hodin.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Bezpečnostní pravidla — acetón</strong>
-        <ul>
-          <li><strong>Pouze venku nebo v silně větrané místnosti</strong> — páry acetónu jsou výbušné při koncentraci 2,5–12,8 % ve vzduchu</li>
-          <li><strong>Žádný otevřený oheň</strong> — cigarety, svíčky, plynové hořáky, jiskry</li>
-          <li><strong>Žádné elektrické spotřebiče</strong> v blízkosti — spínače, elektromotory a ventilátory jiskří</li>
-          <li><strong>Pouze sklo nebo kov</strong> — acetón rozpouští většinu plastů, včetně nádoby z PET nebo polystyrénu</li>
-          <li><strong>Ochranné rukavice</strong> (nitrylové) — acetón se vstřebává kůží a způsobuje dermatitidu při opakovaném kontaktu</li>
-          <li><strong>Pouze pro ABS a ASA</strong> — na PLA nefunguje, na PETG funguje omezeně, na TPU vůbec</li>
-        </ul>
-        </div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=acetone+smoothing+ABS+3D+print+tutorial&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: acetone smoothing ABS 3D print</a>
-    </div>
-
-    <!-- ─── OPÁLENÍ ─── -->
-    <div class="section" id="opaleni-odstraneni-stringing-pavucin">
-      <div class="section-header">
-        <h2>Opálení — odstranění stringing pavučin</h2>
-      </div>
-      <p>Rychlé přejití plamenem nad povrchem modelu spálí tenká vlákna (stringing) zanechaná při přesunech trysky. Výsledek je čistý povrch bez zásahu do geometrie modelu — trvá jen pár sekund.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="kdy-pouzit">
-          <h4>Kdy použít</h4>
-          <p>Výhradně pro odstranění tenkých stringing pavučin po tisku. Nefunguje jako náhrada broušení nebo vyhlazování vrstev — plamen povrch nevyrovná, jen spálí tenká vlákna.</p>
-        </div>
-        <div class="card" id="nastroje">
-          <h4>Nástroje</h4>
-          <p>Malý butanový nebo propanový hořák (zlatnický, kuchyňský). Zapalovač pro jemné detaily a malé modely. Horkovzdušná pistole na nejnižší výkon jako alternativa.</p>
-        </div>
-        <div class="card" id="funguje-u">
-          <h4>Funguje u</h4>
-          <p>PLA, PLA+, PETG, ABS, ASA — prakticky všechny běžné materiály. Stringing mizí okamžitě při prvním průchodu plamene.</p>
-        </div>
-        <div class="card" id="nefunguje-u">
-          <h4>Nefunguje u</h4>
-          <p>TPU a jiné flexibilní materiály — vzplanou nebo se deformují teplem. Nedoporučeno pro tenké stěny a detailní modely kde hrozí poškození geometrie.</p>
-        </div>
-      </div>
-
-      <h3 id="technika">Technika</h3>
-      <div class="step-rows">
-        <div class="step-row" id="pripravte-model">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Připravte model</strong><p>Model musí být kompletně vychladlý a suchý. Pracujte nad nehořlavou podložkou — stůl, keramická dlaždice nebo kov.</p></div>
-        </div>
-        <div class="step-row" id="rychly-pohyb-nikdy-nezastavovat">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Rychlý pohyb — nikdy nezastavovat</strong><p>Plamen pohybujte rychle (cca 10–15 cm/s) ve vzdálenosti 3–5 cm od povrchu. <strong>Nikdy nezastavujte</strong> na jednom místě — plastik se okamžitě roztaví nebo připálí. Jeden průchod stačí.</p></div>
-        </div>
-        <div class="step-row" id="zkontrolujte-vysledek">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Zkontrolujte výsledek</strong><p>Pavučiny zmizí. Pokud zůstaly silnější nitě, udělejte druhý průchod — stále rychlý. Pro odolnější vlákna je lepší odříznutí nůžkami nebo skalpelem.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Bezpečnost:</strong> Pracujte v dobře větrané místnosti nebo venku. Mějte po ruce sklenici s vodou. Nikdy neohýbejte hlavu nad model při opálení — uvolňují se plastické výpary.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=3D+print+stringing+remove+flame+torch&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: 3D print stringing remove flame</a>
-    </div>
-
-    <!-- ─── ANNEALING ─── -->
-    <div class="section" id="annealing-tepelna-uprava-pro-vyssi-odolnost">
-      <div class="section-header">
-        <h2>Annealing — tepelná úprava pro vyšší odolnost</h2>
-      </div>
-      <p>Annealing (vyžíhání) je tepelná úprava výtisku v troubě, která výrazně zvýší jeho tepelnou odolnost a mechanické vlastnosti. Klíčová technika zejména pro <strong>PLA HT</strong> — po annealingu odolá model teplotám až 150 °C místo standardních ~60 °C.</p>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div>
-          <strong>Praktické využití — co vytvořit z PLA HT po annealingu:</strong>
-          <ul>
-            <li><strong>Kelímky a tácky pro regeneraci silicagelu</strong> — sušení v troubě při 120 °C</li>
-            <li><strong>Díly sušičky potravin</strong> — mřížky, záchyty, separátory vystavené teplému vzduchu</li>
-            <li><strong>Kryty osvětlení</strong> — blízko žárovek nebo výkonných LED</li>
-            <li><strong>Kuchyňské pomůcky</strong> — stojánky, formy (s food safe certifikátem)</li>
-            <li><strong>Díly tiskáren</strong> — kryty, držáky v blízkosti hotendu</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 id="postup-annealingu">Postup annealingu</h3>
-      <div class="step-rows">
-        <div class="step-row" id="pripravte-model-i-troubu">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Připravte model i troubu</strong><p>Vložte model na kovový tácek nebo plech s papírem na pečení. Model musí ležet rovně — pro zachování geometrie položte na rovnou podložku nebo do sádrové formy pokud je tvar složitý.</p></div>
-        </div>
-        <div class="step-row" id="studena-trouba-zahrivejte-pomalu">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Studená trouba — zahřívejte pomalu</strong><p>Vkládejte model do <strong>studené</strong> trouby. Zapněte troubu a nastavte cílovou teplotu. Pomalý ohřev s modelem minimalizuje tepelné napětí a deformace.</p></div>
-        </div>
-        <div class="step-row" id="teplota-a-cas-dle-materialu">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Teplota a čas dle materiálu</strong>
-            <table class="table-spec">
-              <thead><tr><th>Materiál</th><th>Teplota</th><th>Čas</th><th>Výsledná odolnost</th></tr></thead>
-              <tbody>
-                <tr><td>PLA HT (Polymaker)</td><td>90–110 °C</td><td>30–60 min</td><td>až 150 °C</td></tr>
-                <tr><td>PLA+ (některé značky)</td><td>70–80 °C</td><td>30 min</td><td>~80–90 °C</td></tr>
-                <tr><td>PETG</td><td>70–80 °C</td><td>60 min</td><td>~90 °C</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="step-row" id="vychladnuti-v-troube-nevytahovat-hned">
-          <div class="step-dot">4</div>
-          <div class="step-content"><strong>Vychladnutí v troubě — nevytahovat hned</strong><p>Po uplynutí času vypněte troubu a nechte model vychladnout <strong>uvnitř se zavřenými dvířky</strong>. Pomalé vychladnutí zabrání praskání a deformacím. Trvá 30–60 minut.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div>
-          <strong>Smrštění ~0,5 % — počítejte s tolerancí:</strong> Při annealingu dochází k mírnému smrštění modelu přibližně o 0,5 %. Pro díly kde záleží na přesných rozměrech navrhněte model s tolerancí +0,5 %. Pro ozdobné předměty nebo funkční díly bez přesných tolerancí to nevadí.<br><br>
-          <strong>Standardní PLA NEPOUŽÍVEJTE:</strong> Běžné PLA při annealingu deformuje — nekrystalizuje správně a změkne dříve než zpevní. Annealing funguje spolehlivě pouze s PLA HT (Polymaker PolyMide nebo PolyTerra HT) nebo speciálními krystalizujícími variantami PLA.
-        </div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=PLA+HT+annealing+3D+print+oven+tutorial&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: PLA HT annealing oven tutorial</a>
-    </div>
-
-    <!-- ─── FOOD SAFE: EPOXIDOVÁ PRYSKYŘICE ─── -->
-    <div class="section" id="potravinarska-epoxidova-pryskyrice-food-safe">
-      <div class="section-header">
-        <h2>Potravinářská epoxidová pryskyřice (FOOD SAFE)</h2>
-      </div>
-      <p>Dvousložková epoxidová pryskyřice s certifikací pro styk s potravinami (food grade, FDA compliant) vytvoří na výtisku souvislou hladkou vrstvu, která uzavře rýhy mezi vrstvami. Je to nejspolehlivější způsob, jak z výtisku z FOOD SAFE filamentu udělat předmět, který jde opakovaně umývat. Postup je podobný jako Epoxy Resin Coating v kapitole <a href="#lakovani-a-povrchova-uprava">Lakování a povrchová úprava</a> — rozdíl je v certifikované pryskyřici a v tom, že se nanáší přímo na čistý výtisk bez barvy.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="jak-to-funguje-pryskyrice">
-          <h4>Jak to funguje</h4>
-          <p>Řídká pryskyřice zateče do rýh mezi vrstvami a po vytvrzení vytvoří tvrdý, neporézní povrch. Zbytky jídla a bakterie se pak nemají kde zachytit a povrch jde umýt jako běžné nádobí.</p>
-        </div>
-        <div class="card" id="kdy-pouzit-pryskyrice">
-          <h4>Kdy použít</h4>
-          <p>Předměty, které se jídla dotýkají opakovaně nebo déle — misky, formy, podnosy, nádoby na sypké potraviny. U předmětů na jedno krátké použití je přínos menší.</p>
-        </div>
-        <div class="card" id="funguje-u-pryskyrice">
-          <h4>Funguje u</h4>
-          <p>Filamenty s certifikátem pro styk s potravinami (PLA, PETG a další) — po obroušení a odmaštění na nich pryskyřice dobře drží.</p>
-        </div>
-        <div class="card" id="nefunguje-u-pryskyrice">
-          <h4>Nefunguje u</h4>
-          <p><strong>PP (polypropylen)</strong> bez úpravy — pryskyřice na něm nedrží a stahuje se do kapek; povrch se musí nejdřív aktivovat plamenem (viz varování níže). <strong>TPU</strong> a jiné flexibilní materiály — tvrdá vrstva při ohybu praská.</p>
-        </div>
-      </div>
-
-      <h3 id="postup-epoxidove-pryskyrice">Postup</h3>
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Obruste a očistěte povrch</strong><p>Lehce přebruste zrnem 220–400 (viz <a href="#postup-brouseni-od-hrubeho-k-jemnemu">Postup broušení</a>) a odmastěte izopropylalkoholem (IPA). Na matném a čistém povrchu pryskyřice drží lépe.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Namíchejte pryskyřici přesně podle výrobce</strong><p>Dodržte poměr složek a míchejte pomalu, aby nevznikly bubliny. Při nepřesném poměru pryskyřice úplně nevytvrdne a nesmí přijít do styku s jídlem.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Naneste tenkou vrstvu</strong><p>Štětcem nebo namáčením (dip coating). Pryskyřice zateče do rýh, přebytek nechte odkapat. Bublinky odstraňte krátkým přejetím horkovzdušnou pistolí z větší vzdálenosti.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">4</div>
-          <div class="step-content"><strong>Nechte plně vytvrdit</strong><p>Dobu vytvrzení určuje výrobce — plné vytvrzení může trvat i několik dní. Do té doby předmět s jídlem nepoužívejte.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">5</div>
-          <div class="step-content"><strong>Zkontrolujte povrch</strong><p>Vrstva musí být souvislá, bez nezalitých míst — hlavně v rozích a dutinách. Kde jsou vrstvy stále cítit, naneste druhou tenkou vrstvu.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div><strong>PP (polypropylen) — nátěr není nutný:</strong> PP je jako materiál pro styk s potravinami vhodný sám o sobě a snese mytí v horké vodě i v myčce. Rýhy mezi vrstvami ale má jako každý výtisk. Pokud ho přesto chcete natřít, povrch nejdřív krátce přejeďte vnějším okrajem plamene (aktivace povrchu, flame treatment) — rychlým pohybem jako při <a href="#opaleni-odstraneni-stringing-pavucin">opálení</a>. Bez toho se nátěr na PP nerozlije a nedrží. Účinek časem slábne, nátěr proto naneste do 24–48 hodin.</div>
-      </div>
-
-      <div class="alert alert-tip">
-        <div class="alert-icon">💡</div>
-        <div><strong>Údržba:</strong> Nátěr se mytím a používáním postupně obrušuje. Myjte ručně ve vlažné vodě, nedávejte do myčky a povrch pravidelně kontrolujte. Poškrábaný nebo odloupnutý nátěr obnovte, nebo předmět vyřaďte.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=food+safe+epoxy+coating+3D+print&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: food safe epoxy coating 3D print</a>
-    </div>
-
-    <!-- ─── FOOD SAFE: POTRAVINÁŘSKÝ NÁTĚR ─── -->
-    <div class="section" id="potravinarsky-nater-food-safe">
-      <div class="section-header">
-        <h2>Potravinářský nátěr (FOOD SAFE)</h2>
-      </div>
-      <p>Kromě epoxidové pryskyřice existují i jiné nátěry certifikované pro styk s potravinami — například potravinářský silikonový nátěr nebo lak určený pro kuchyňské předměty. Povrch uzavřou podobně jako pryskyřice, vrstva je ale tenčí nebo pružnější. Vybírejte jen nátěr, u kterého výrobce výslovně uvádí vhodnost pro styk s potravinami (food safe, food grade).</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="jak-to-funguje-nater">
-          <h4>Jak to funguje</h4>
-          <p>Nátěr vytvoří tenkou souvislou vrstvu přes rýhy mezi vrstvami. Bývá tenčí než epoxid, proto obvykle potřebuje více vrstev.</p>
-        </div>
-        <div class="card" id="kdy-pouzit-nater">
-          <h4>Kdy použít</h4>
-          <p>Když nechcete silnou tvrdou vrstvu epoxidu — tvarově členité předměty a tenké stěny. Silikonový nátěr zůstane pružný.</p>
-        </div>
-        <div class="card" id="funguje-u-nater">
-          <h4>Funguje u</h4>
-          <p>Filamenty s certifikátem pro styk s potravinami po obroušení a odmaštění. Pružný silikonový nátěr i u dílů, které se mírně ohýbají.</p>
-        </div>
-        <div class="card" id="nefunguje-u-nater">
-          <h4>Nefunguje u</h4>
-          <p>Běžné barvy a laky z kapitoly <a href="#lakovani-a-povrchova-uprava">Lakování a povrchová úprava</a> — pro styk s jídlem nejsou. <strong>PP</strong> bez aktivace povrchu plamenem (stejně jako u epoxidu).</p>
-        </div>
-      </div>
-
-      <h3 id="postup-potravinarskeho-nateru">Postup</h3>
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Připravte povrch</strong><p>Stejně jako u epoxidu: lehce obrousit a odmastit izopropylalkoholem (IPA). U PP nejdřív aktivace povrchu plamenem.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Naneste více tenkých vrstev</strong><p>Několik tenkých vrstev místo jedné silné. Mezi vrstvami nechte zaschnout podle pokynů výrobce.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Nechte plně vytvrdit</strong><p>Před prvním použitím s jídlem dodržte dobu vytvrzení podle výrobce.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">4</div>
-          <div class="step-content"><strong>Zkontrolujte souvislost vrstvy</strong><p>Žádná nezakrytá místa, hlavně v rozích, dutinách a na hranách.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Jen s certifikátem pro potraviny:</strong> Označení „netoxický“ nebo „bezpečný pro hračky“ neznamená, že je nátěr vhodný pro styk s jídlem. Hledejte výslovné uvedení food safe / food grade.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=food+safe+coating+3D+print&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: food safe coating 3D print</a>
-    </div>
-
-    <!-- ─── FOOD SAFE: TEPELNÉ ZATAVENÍ ─── -->
-    <div class="section" id="tepelne-zataveni-povrchu-food-safe">
-      <div class="section-header">
-        <h2>Tepelné zatavení povrchu (FOOD SAFE)</h2>
-      </div>
-      <p>Horký vzduch krátce roztaví samotný povrch výtisku a rýhy mezi vrstvami se částečně slijí. Na rozdíl od <a href="#annealing-tepelna-uprava-pro-vyssi-odolnost">annealingu</a>, který prohřeje celý model a zvyšuje jeho odolnost proti teplu, mění zatavení jen povrch. Rýhy tím zmenší, ale úplně je neuzavře — pro předměty na opakovaný styk s jídlem proto slouží hlavně jako příprava před nátěrem.</p>
-
-      <div class="card-grid cols-2">
-        <div class="card" id="jak-to-funguje-zataveni">
-          <h4>Jak to funguje</h4>
-          <p>Stejný princip jako <a href="#tepelne-zahlazeni-heat-gun">Heat Gun (tepelné zahlazení)</a> — roztavená povrchová vrstva se vyrovná a po zatuhnutí je hladší a méně pórovitá.</p>
-        </div>
-        <div class="card" id="kdy-pouzit-zataveni">
-          <h4>Kdy použít</h4>
-          <p>Před nátěrem — pryskyřice nebo nátěr pak lépe zatečou a spotřebuje se jich méně. Samostatně jen u předmětů na krátký styk se suchými potravinami.</p>
-        </div>
-        <div class="card" id="funguje-u-zataveni">
-          <h4>Funguje u</h4>
-          <p>PLA a PETG s certifikátem pro styk s potravinami (PETG velmi opatrně, snadno se deformuje). PP — povrch se zataví, pro nátěr ale stejně potřebuje aktivaci plamenem.</p>
-        </div>
-        <div class="card" id="nefunguje-u-zataveni">
-          <h4>Nefunguje u</h4>
-          <p>Tenké stěny a jemné detaily — teplem se deformují. TPU a jiné flexibilní materiály.</p>
-        </div>
-      </div>
-
-      <h3 id="postup-tepelneho-zataveni">Postup</h3>
-      <div class="step-rows">
-        <div class="step-row">
-          <div class="step-dot">1</div>
-          <div class="step-content"><strong>Připravte model</strong><p>Model musí být čistý, suchý a úplně vychladlý. Pracujte nad nehořlavou podložkou.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">2</div>
-          <div class="step-content"><strong>Plynulý pohyb horkovzdušnou pistolí</strong><p>Pohybujte plynule s odstupem alespoň 8–10 cm. Nikdy nezastavujte na jednom místě.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">3</div>
-          <div class="step-content"><strong>Zahřívejte jen do lesku</strong><p>Jakmile povrch krátce zlesklne, přejděte dál. Delší ohřev model deformuje.</p></div>
-        </div>
-        <div class="step-row">
-          <div class="step-dot">4</div>
-          <div class="step-content"><strong>Nechte vychladnout a zkontrolujte</strong><p>Povrch je hladší, rýhy menší, ale stále patrné. Pro opakované použití s jídlem pokračujte nátěrem.</p></div>
-        </div>
-      </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">🔥</div>
-        <div><strong>Zatavení samo nestačí:</strong> Rýhy mezi vrstvami se zmenší, ale neuzavřou. Pro předměty na opakovaný styk s jídlem vždy použijte <a href="#potravinarska-epoxidova-pryskyrice-food-safe">epoxidovou pryskyřici</a> nebo <a href="#potravinarsky-nater-food-safe">potravinářský nátěr</a>.</div>
-      </div>
-
-      <a href="https://www.youtube.com/results?search_query=heat+gun+smoothing+3D+print&hl=cs" target="_blank" class="link-mono link-mono--yt">▶ Hledat na YouTube: heat gun smoothing 3D print</a>
-
-      <div class="alert alert-info">
-        <div class="alert-icon">📖</div>
-        <div>
-          <strong>FOOD SAFE — shrnutí:</strong>
-          <ul>
-            <li><strong>O co jde</strong> — předmět, který se dotýká jídla, nesmí do jídla nic uvolňovat a musí jít dobře umýt.</li>
-            <li><strong>Proč to není jednoduché</strong> — certifikát pro styk s potravinami platí pro materiál filamentu, ne pro hotový výtisk. Rýhy mezi vrstvami zachytávají zbytky jídla a bakterie a běžným mytím se nevyčistí.</li>
-            <li><strong>Materiál</strong> — začněte filamentem, který FOOD SAFE už je: <a href="08a_3D_filamenty.html#potravinarsky-bezpecne-filamenty">Potravinářsky bezpečné filamenty</a>.</li>
-            <li><strong>Úprava tisku</strong> — menší rýhy už při tisku: <a href="05a_3D_slicer_tisk.html#vyska-vrstvy">nižší výška vrstvy (Layer Height)</a>, <a href="05a_3D_slicer_tisk.html#steny">více stěn (Walls)</a>, <a href="05a_3D_slicer_tisk.html#zehleni">žehlení vrchní plochy (Ironing)</a>, <a href="05c_3D_slicer_filament.html#teplota-tisku">teplota trysky (Nozzle Temperature)</a> a <a href="05c_3D_slicer_filament.html#pomer-prutoku-a-pressure-advance">průtok (Flow Ratio)</a>; tryska bez olova — <a href="02_3D_tiskarna.html#nerezova-ocel-stainless">nerezová tryska (Stainless)</a>.</li>
-            <li><strong>Úprava po tisku</strong> — <a href="#potravinarska-epoxidova-pryskyrice-food-safe">epoxidová pryskyřice</a> (nejspolehlivější), <a href="#potravinarsky-nater-food-safe">potravinářský nátěr</a>, <a href="#tepelne-zataveni-povrchu-food-safe">tepelné zatavení</a> (jen příprava). Barvy a laky z kapitoly <a href="#lakovani-a-povrchova-uprava">Lakování</a> pro jídlo nejsou; <a href="#annealing-tepelna-uprava-pro-vyssi-odolnost">annealing</a> zvyšuje odolnost proti teplu, rýhy neuzavře.</li>
-            <li><strong>Používání</strong> — myjte ručně, kontrolujte opotřebení, poškozený nátěr obnovte nebo předmět vyřaďte.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div id="pn"></div>
-
-  </div>
+<header class="page-header page-header-plain">
+<span class="page-header-label">DOKONČENÍ</span>
+<h1>Post-processing (dokončování výtisků)</h1>
+<p class="lead">Jak modely zbavit podpor bez poškození, vybrousit je do hladka, bezpečně slepit nebo do nich vložit kovové závitové vložky.</p>
+</header>
+
+<div class="section">
+
+<h2 id="odstraneni-podpor">Odstranění podpor</h2>
+
+<p>Supports (podpěry) jsou nezbytné pro tisk převisů a mostů, ale jejich odstraňování je jednou z nejnáročnějších fází post-processingu. Špatný postup zanechá ošklivé jizvy nebo poškodí model. Správný nástroj a správná chvíle jsou klíč.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Zlaté pravidlo:</strong> Podpěry odstraňujte vždy po úplném vychladnutí modelu. Za tepla je plast stále lehce pružný a podpěry se trhají místo lámání — zanechávají delší jizvy a hrozí deformace okolí.</div></div>
+<h3 id="spravne-nastroje">Správné nástroje</h3>
+<div class="card-grid cards-per-row-3 cards-medium-2">
+<div class="card">
+<span aria-hidden="true" class="card-icon">🔧</span>
+<h4 class="card-title" id="kombinovane-kleste">Kombinované kleště</h4>
+<p>Nejuniverzálnější nástroj. Uchopte podporu co nejblíže modelu a odlomte pomalým, rovnoměrným tlakem — ne trhnutím.</p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🔪</span>
+<h4 class="card-title" id="skalpel-x-acto-nuz">Skalpel / X-Acto nůž</h4>
+<p>Pro detailní práci u jemných spojů. Podřízněte základnu podpěry u modelu a pak odlomte kleštěmi. Nezbytný pro figurky a detailní díly.</p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🪚</span>
+<h4 class="card-title" id="plocha-spachtle">Plochá špachtle</h4>
+<p>Pro ploché podpěry na spodní straně modelu. Zasuňte pod podpěru a jemně páčte podél plochy, ne bodově.</p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">✂️</span>
+<h4 class="card-title" id="bocni-stipaci-kleste">Boční štípací kleště</h4>
+<p>Přesné štípání tenkých podpěrových sloupků těsně u modelu. Výborné pro tree supports a jemné struktury.</p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">🦷</span>
+<h4 class="card-title" id="zubni-spatle-jehla">Zubní špátle / jehla</h4>
+<p>Pro záludná místa kde se jiný nástroj nevejde — dutiny, otvory, mezery v mechanických dílech.</p>
+</div>
+<div class="card">
+<span aria-hidden="true" class="card-icon">💨</span>
+<h4 class="card-title" id="horkovzdusna-pistole">Horkovzdušná pistole</h4>
+<p>Krátký závan teplého vzduchu (50–60 °C) změkčí jizvy po podporách a usnadní jejich dobroušení. Používejte opatrně a krátce.</p>
+</div>
+</div>
+<h3 id="jak-minimalizovat-jizvy-po-podporach">Jak minimalizovat jizvy po podporách</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="spravne-nastaveni-v-sliceru">Správné nastavení v sliceru</h4>
+<p>Klíč je <strong>Z Distance</strong> (vzdálenost podpěry od modelu). Větší vzdálenost = snadnější odstranění, horší povrch pod podporou. Rozsah 0,1–0,2 mm pro PLA je dobrý kompromis.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="interface-vrstvy">Interface vrstvy</h4>
+<p>Zapnuté <strong>Support Interface</strong> vrstvy (2–3 vrstvy) vytvoří hladkou kontaktní plochu mezi podporou a modelem — jizvy jsou výrazně menší a povrch hladší.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="prebrouseni-jizev">Přebroušení jizev</h4>
+<p>Zbytky podpěrových kontaktů odstraňte brusným papírem 220 zrno. Pohybujte rovnoměrně v jednom směru, nebruste krouživě — tím vznikají viditelné šmouhy.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="tepelne-zahlazeni">Tepelné zahlazení</h4>
+<p>Krátký přelet horkovzdušnou pistolí (2–3 sekundy z 10 cm) jemně roztaví povrch jizvy a vizuálně ji smaže. Funguje dobře pro PLA, velmi opatrně pro PETG.</p>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Pozor na detaily a tenké stěny:</strong> U modelů s tenkými výstupky, jemnými reliéfy nebo miniaturními detaily buďte velmi opatrní. Podpěry odstraňujte malými kroky od okraje — agresivní trhnutí může ulomit kus modelu, který chcete zachovat.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+tisk+odstraneni+podpor+support+removal&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: odstranění podpor 3D tisk</a>
+</div>
+
+<div class="section">
+
+<h2 id="brouseni-a-uprava-povrchu">Broušení a úprava povrchu</h2>
+
+<p>Vrstvové linie jsou charakteristickým znakem FDM tisku. Pokud vám vadí, broušením je lze výrazně potlačit nebo zcela odstranit. Jde o trpělivou práci — nesnažte se přeskočit hrubší zrna a přejít rovnou na jemné.</p>
+<h3 id="postup-brouseni-od-hrubeho-k-jemnemu">Postup broušení — od hrubého k jemnému</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent tag-number">120</span></span>
+<h4 class="card-title" id="zrno-120-hrube">Hrubé</h4>
+<p>Odstranění viditelných přesahů, jizev po podporách a velkých nerovností. Agresivní — brusit krátce a rovnoměrně.</p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent tag-number">220</span></span>
+<h4 class="card-title" id="zrno-220-stredni">Střední</h4>
+<p>Vyhlazení rýh po 120. Vrstvové linie začínají mizet. Největší část práce probíhá na tomto zrnu.</p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent tag-number">400</span></span>
+<h4 class="card-title" id="zrno-400-jemne">Jemné</h4>
+<p>Povrch se stává matně hladkým. Vrstvy jsou jen lehce znatelné hmatem. Vhodná chvíle pro primer (základ).</p>
+</div>
+<div class="card">
+<span class="card-tags"><span class="tag tag-accent">800+</span></span>
+<h4 class="card-title" id="zrno-800-ultra-jemne">Ultra jemné</h4>
+<p>Povrch je hladký na pohled i na dotek. Pro lakování nebo lesklý finish. Pokračovat lze až na 2000 pro zrcadlový efekt.</p>
+</div>
+</div>
+<h3 id="mokre-brouseni-wet-sanding">Wet sanding (mokré broušení)</h3>
+<p>Mokré broušení znamená namočit brusný papír ve vodě (nebo IPA) před broušením. Voda odvádí prach a zbytky plastu, zabraňuje zanášení papíru a výsledek je výrazně hladší než suchým broušením. Používejte od zrna 400 výše. Brusný papír namočte, přebytečnou vodu setřete a bruste krátkými rovnoměrnými tahy.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Tip:</strong> Po každém zrnu otřete model vlhkým hadříkem a nechte zaschnout, než přejdete na jemnější papír. Zbytky brusiva z hrubšího papíru by poškrábaly práci jemnějšího.</div></div>
+<h3 id="tepelne-zahlazeni-heat-gun">Heat Gun (tepelné zahlazení)</h3>
+<div class="card-grid cards-per-row-2">
+<div class="card">
+<h4 class="card-title" id="jak-to-funguje">Jak to funguje</h4>
+<p>Horkovzdušná pistole (50–80 °C) jemně roztaví povrchovou vrstvu plastu. Povrchové napětí roztavené vrstvy vyplní mikroskopické mezery mezi vrstvovými liniemi a po zatuhnutí je povrch hladší.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="kdy-a-pro-co">Kdy a pro co</h4>
+<p><strong>PLA</strong> — funguje dobře, ale je třeba pracovat rychle (teplota tuhnutí je nízká). <strong>PETG</strong> — velmi opatrně, snadno se deformuje. <strong>ABS/ASA</strong> — raději aceton smoothing (viz <a href="#aceton-smoothing-abs-asa">sekce 6</a>). Nikdy na TPU.</p>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Pozor:</strong> Nikdy nezastavujte horkovzdušnou pistoli na jednom místě — model se deformuje nebo se roztaví díra. Pohybujte pistolí plynule, s odstupem alespoň 8–10 cm. Výsledek zkontrolujte až po úplném vychladnutí.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+print+sanding+smoothing+postprocessing&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: 3D print sanding and smoothing</a>
+</div>
+
+<div class="section">
+
+<h2 id="lepeni-dilu-k-sobe">Lepení dílů k sobě</h2>
+
+<p>Velké modely se často tisknou po částech a pak lepí dohromady — buď kvůli velikosti (přesahují tiskový objem), nebo pro snadnější tisk bez podpor. Výběr správného lepidla závisí na materiálu a požadované pevnosti spoje.</p>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="sekundin-ca-glue-rychle-spoje">CA Glue (sekundin) — rychlé spoje</h4>
+<p>Kyanoakrylátové lepidlo — schnout začne okamžitě, plná pevnost za 60 sekund. Výborné pro PLA, PETG. Spoj je pevný, ale křehký při rázu. Tip: gel varianta dává více času na ustavení polohy.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="epoxy-dvouslozkove-silove-spoje">Epoxy (dvousložkové) — silové spoje</h4>
+<p>Míchaná pryskyřice s tvrdidlem. Schne 5–60 minut (dle typu). Výsledný spoj je houževnatý a odolný vůči rázům. Vhodné pro díly nesoucí zatížení. Nevýhoda: viditelná spára pokud díly přesně nepasují.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="plastove-svareci-lepidlo-plastic-weld">Plastic Weld (plastové svářecí lepidlo)</h4>
+<p>Speciální lepidlo chemicky spojující ABS a HIPS — roztaví povrch obou dílů a po zatuhnutí vytvoří monolitický spoj. Výsledek je téměř neviditelný a velmi pevný.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="horky-tmel-hot-glue">Hot Glue (horký tmel)</h4>
+<p>Rychlé, netrvalé spoje nebo dočasné přichycení. Nevhodné pro funkční díly (nízká pevnost, tepelná odolnost). Dobré pro prototypy a dekorace kde nezáleží na přesnosti.</p>
+</div>
+</div>
+<h3 id="jak-pripravit-povrch-pro-lepeni">Jak připravit povrch pro lepení</h3>
+<div class="steps">
+<div class="step" id="odmasteni-ipa">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Odmaštění IPA</span>
+<div class="step-text">
+
+<p>Otřete lepené plochy hadříkem namočeným v izopropylalkoholu. Zbytky mastnoty, prachu a brusiva brání správnému přilnutí lepidla.</p>
+</div>
+</div>
+<div class="step" id="zdrsnete-povrch-brusnym-papirem-120220">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Zdrsněte povrch brusným papírem (120–220)</span>
+<div class="step-text">
+
+<p>Lehce nabruste lepené plochy — hladký povrch FDM tisku má nízkou přilnavost. Drsnější povrch dá lepidlu více plochy k zachycení a pevnost spoje se znásobí.</p>
+</div>
+</div>
+<div class="step" id="zkuste-nanecisto-dry-fit">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Zkuste dry fit (nanečisto)</span>
+<div class="step-text">
+
+<p>Před nanesením lepidla vždy zkuste díly spojit bez lepidla. Zkontrolujte že lícují správně — po nanesení sekundinu máte jen 5–10 sekund na ustavení polohy.</p>
+</div>
+</div>
+<div class="step" id="naneste-lepidlo-tenkce-a-rovnomerne">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Naneste lepidlo tence a rovnoměrně</span>
+<div class="step-text">
+
+<p>Méně je více — přebytek lepidla vyteče na strany a způsobí nežádoucí šmouhy. U sekundinu stačí kapka na cm² plochy.</p>
+</div>
+</div>
+<div class="step" id="pridrzte-nebo-upnete-do-doby-zatuhnuti">
+<span class="step-number"><span>5</span></span>
+<span class="step-title">Přidržte nebo upněte do doby zatuhnutí</span>
+<div class="step-text">
+
+<p>Sekundin: 30–60 sekund přidržet. Epoxy: upnout svorkami nebo gumičkami na dobu schnutí (viz pokyny výrobce). Při schnutí díly nepohybujte.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Tip — kolíky a piny:</strong> Pro přesné ustavení a silnější spoj vytiskněte na styčné ploše dílů odpovídající <strong>kolíkové spoje</strong> (pin + otvor). Kolíky zabraňují posunutí při lepení a dramaticky zvyšují pevnost i u běžného sekundinu.</div></div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Aceton — POUZE pro ABS a ASA, nikdy pro PLA!</strong> Aceton rozkládá ABS a vytváří velmi silné spoje (chemické svaření). Na PLA nefunguje — PLA aceton nerozpouští. Záměna způsobí jen rozlitou kaluž bez efektu.</div></div>
+</div>
+
+<div class="section">
+
+<h2 id="zavitove-tepelne-vlozky">Závitové (tepelné) vložky</h2>
+
+<p>Pokud chcete do 3D tisknutého dílu šroubovat kovové šrouby opakovaně — například pro kryt elektroniky, mechanické sestavy nebo připevnění k jinému dílu — tištěný závit nestačí. Po 2–3 zatažení se plast vytrhne. Řešením jsou <strong>heat-set inserts</strong> (tepelné závitové vložky).</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Standardní praxe:</strong> Tepelné vložky jsou standardem u všech seriózních funkčních dílů — přístrojových krytů, držáků, mechanických sestav, dílů pro robotiku. Jakmile je jednou použijete, nebudete chtít tisknout závity jinak.</div></div>
+<h3 id="jak-funguji-a-jak-se-vsazuji">Jak fungují a jak se vsazují</h3>
+<div class="card-grid cards-per-row-2">
+<div class="card">
+<h4 class="card-title" id="co-to-je">Co to je</h4>
+<p>Malý mosazný váleček s vnitřním závitem a vroubkovaným vnějším povrchem. Vsazuje se do předtisknutého otvoru pomocí páječky — teplo roztaví plast a vložka se zaryje do materiálu. Po zatuhnutí drží pevněji než samotný plast.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="vyhody-oproti-tistenemu-zavitu">Výhody oproti tištěnému závitu</h4>
+<p>Kovový závit vydrží desítky zatažení bez opotřebení. Rovnoměrné rozložení síly díky vroubkování. Možnost velmi pevného dotažení. Snadná výměna pokud se závit poškodí.</p>
+</div>
+</div>
+<h3 id="postup-vsazeni-pajeckou">Postup vsazení páječkou</h3>
+<div class="steps">
+<div class="step" id="vytisknete-dil-s-otvorem-spravneho-prumeru">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Vytiskněte díl s otvorem správného průměru</span>
+<div class="step-text">
+
+<p>Průměr otvoru = vnější průměr vložky − 0,2 mm. Pro M3 vložku (vnější průměr ~4,5 mm) tiskněte otvor 4,3 mm. Hloubka otvoru = délka vložky + 0,5 mm pro zapuštění pod povrch.</p>
+</div>
+</div>
+<div class="step" id="zahrejte-pajecku-na-180220-c">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Zahřejte páječku na 180–220 °C</span>
+<div class="step-text">
+
+<p>Pro PLA stačí 180–200 °C. Pro PETG a ABS 200–220 °C. Speciální vsazovací hrot (trychtýřový tvar) usnadní práci, ale standardní hrot funguje také.</p>
+</div>
+</div>
+<div class="step" id="polozte-vlozku-na-otvor-a-prilozte-hrot-pajecky">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Položte vložku na otvor a přiložte hrot páječky</span>
+<div class="step-text">
+
+<p>Vložka se začne sama zanořovat do roztaveného plastu pod vlastní vahou + tlakem. Přidržujte hrot kolmo — šikmá vložka bude mít šikmý závit.</p>
+</div>
+</div>
+<div class="step" id="zatlacte-do-hloubky-a-odstrante-pajecku">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Zatlačte do hloubky a odstraňte páječku</span>
+<div class="step-text">
+
+<p>Vložka má být 0,2–0,5 mm pod povrchem (mírně zapuštěná). Odstraňte páječku a okamžitě přitlačte plochou kovovou předmět (šroubovák) pro vyrovnání — plast je ještě roztavený.</p>
+</div>
+</div>
+<div class="step" id="nechte-60-sekund-vychladnout">
+<span class="step-number"><span>5</span></span>
+<span class="step-title">Nechte 60 sekund vychladnout</span>
+<div class="step-text">
+
+<p>Nedotýkejte se vložky ani dílu. Plast zatuhne kolem vroubkování a vložka bude pevně zajištěna. Pak zkuste šroub — měl by jít hladce a pevně.</p>
+</div>
+</div>
+</div>
+<h3 id="doporucene-velikosti">Doporučené velikosti</h3>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="m2-miniaturni">M2 — miniaturní</h4>
+<p>Pro drobnou elektroniku, PCB desky a miniaturní díly. Vyžaduje přesný tisk otvoru.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="m3-standard">M3 — standard ★</h4>
+<p>Nejpoužívanější velikost. Vhodné pro většinu dílů — kryty, robotické části, montážní díly. Šrouby M3 jsou všude.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="m4-silove-aplikace">M4 — silové aplikace</h4>
+<p>Pro díly nesoucí větší zatížení. Širší kontaktní plocha = vyšší síla vytrhnutí.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="m5-m6-tezka-zatez">M5 / M6 — těžká zátěž</h4>
+<p>Průmyslové aplikace, rámy strojů, nosné konstrukce. V běžném hobby tisku méně časté.</p>
+</div>
+</div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=heat+set+inserts+3D+print+tutorial&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: heat set inserts 3D print</a>
+</div>
+
+<div class="section">
+
+<h2 id="lakovani-a-povrchova-uprava">Lakování a povrchová úprava</h2>
+
+<p>Vybroušený a zbavený podpor model je připravený k lakování. Správný postup — základ, barva, lak — dramaticky změní výsledný vizuální dojem a ochrání povrch před oděrem a UV zářením.</p>
+<div class="steps">
+<div class="step" id="zaklad-primer">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Primer (základ)</span>
+<div class="step-text">
+
+<p>Základní sprej vytvoří rovnoměrný povrch a odhalí zbývající nedokonalosti (škrábance, díry), které by přes barvu vynikly. Nastříkejte tenkou rovnoměrnou vrstvu ze vzdálenosti 20–25 cm. Nechte 30–60 minut schnout. Pak prolehce probrusit 400 zrnem a opakovat pro dokonalý základ. Doporučené produkty: Tamiya Surface Primer, Vallejo Surface Primer, Mr. Surfacer.</p>
+</div>
+</div>
+<div class="step" id="akrylove-barvy">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Akrylové barvy</span>
+<div class="step-text">
+
+<p>Vodou ředitelné akrylové barvy jsou nejpohodlnější volba — bez silného zápachu, rychle schnou, snadno se mísí a čistí vodou. Nanášejte více tenkých vrstev místo jedné silné. Na drobnější detaily a přechody používejte štětce (Vallejo, Citadel), na velké plochy airbrush nebo sprej.</p>
+</div>
+</div>
+<div class="step" id="transparentni-lak-clear-coat">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Clear Coat (transparentní lak)</span>
+<div class="step-text">
+
+<p>Závěrečná ochranná vrstva chrání barvu před oděrem, vlhkostí a UV zářením. Dostupný v matné, pololesklé a lesklé variantě — vyberte dle požadovaného výsledku. Doporučené produkty: Vallejo Matte Varnish, Tamiya Clear, Rust-Oleum 2X.</p>
+</div>
+</div>
+<div class="step" id="epoxy-resin-coating-zrcadlovy-povrch">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Epoxy Resin Coating — zrcadlový povrch</span>
+<div class="step-text">
+
+<p>Dvousložková pryskyřice (např. XTC-3D, ArtResin) se nanese štětcem na povrch modelu a vytvoří po vytvrzení tvrdou, průhlednou a dokonale hladkou vrstvu. Skryje vrstvové linie bez broušení. Výsledek je lesklý jako plast. Vytvrzení 12–24 hodin. Vhodné pro exponáty a modely kde záleží na vizuálním efektu.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Pro figurky a cosplay — Vallejo akryl:</strong> Vallejo Model Color a Game Color jsou průmyslovým standardem pro ručně malované figurky. Výborné krytí, obrovský výběr barev, prémiová kvalita. Koupit v hobby shopech nebo online.</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Tip — lakujte zavěšené:</strong> Propíchněte model v nenápadném místě drátkem a zavěste ho při lakování. Sprej se rovnoměrně dostane na všechny strany a model neleží na papíru kde by se povrch poškodil.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+print+painting+primer+acrylic&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: 3D print painting and primer</a>
+</div>
+
+<div class="section">
+
+<h2 id="aceton-smoothing-abs-asa">Aceton smoothing (ABS / ASA)</h2>
+
+<p>Aceton smoothing je technika, která využívá chemické vlastnosti acetonu — rozpouštění ABS a ASA — k dosažení téměř injekčně hladkého povrchu bez broušení. Výsledek je dramatický: viditelné vrstvové linie zcela zmizí a model vypadá jako odlitek.</p>
+<div class="card-grid cards-per-row-2">
+<div class="card">
+<h4 class="card-title" id="jak-to-funguje-2">Jak to funguje</h4>
+<p>Páry acetonu pomalu roztaví tenkou vnější vrstvu ABS/ASA. Povrchové napětí roztavené vrstvy vyhlazuje nerovnosti a vrstvové linie. Po odpaření acetonu povrch zase zatuhne — dokonale hladký.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="vysledek">Výsledek</h4>
+<p>Téměř zrcadlový matný povrch bez vrstvových linií. Model si zachovává přesné rozměry (shrnutí je minimální — desetiny mm). Povrch je pevnější a méně pórovitý.</p>
+</div>
+</div>
+<h3 id="postup-metoda-uzavrene-nadoby">Postup — metoda uzavřené nádoby</h3>
+<div class="steps">
+<div class="step" id="vyjdete-ven-nebo-do-dobre-vetrane-mistnosti">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Vyjděte ven nebo do dobře větrané místnosti</span>
+<div class="step-text">
+
+<p>Aceton je vysoce těkavý a hořlavý. Nikdy neprovádějte tento postup v uzavřeném prostoru, v blízkosti otevřeného ohně, cigaret nebo elektrických spotřebičů jiskřících.</p>
+</div>
+</div>
+<div class="step" id="pripravte-nadobu-s-vikem">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Připravte nádobu s víkem</span>
+<div class="step-text">
+
+<p>Velká skleněná nebo kovová nádoba s víkem. Plastové nádoby aceton naruší. Na dno dejte kousek papírové kuchyňské utěrky namočené v acetonu — ne příliš mnoho, stačí 5–10 ml.</p>
+</div>
+</div>
+<div class="step" id="vlozte-model-na-kovovou-mrizku-nad-aceton">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Vložte model na kovovou mřížku nad aceton</span>
+<div class="step-text">
+
+<p>Model nesmí ležet přímo v acetonu — jen v parách. Improvizovaná mřížka ze silného drátu nebo kovové mřížky na pečení poslouží výborně.</p>
+</div>
+</div>
+<div class="step" id="uzavrete-nadobu-a-cekejte-1030-minut">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Uzavřete nádobu a čekejte 10–30 minut</span>
+<div class="step-text">
+
+<p>Kontrolujte průběh každých 5 minut. Čím déle, tím hladší povrch — ale tím více se model smršťuje a ztrácí ostré hrany. 15–20 minut je obvykle ideální.</p>
+</div>
+</div>
+<div class="step" id="vyjmete-model-a-nechte-24-hodiny-schnout">
+<span class="step-number"><span>5</span></span>
+<span class="step-title">Vyjměte model a nechte 2–4 hodiny schnout</span>
+<div class="step-text">
+
+<p>Model je po vyjmutí povrchově měkký — nedotýkejte se ho. Položte na rovný povrch (nebo zavěste) a nechte zaschnout na vzduchu. Povrch zatuhne za 2–4 hodiny, plná pevnost za 24 hodin.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Bezpečnostní pravidla — aceton</strong>
+<ul>
+<li><strong>Pouze venku nebo v silně větrané místnosti</strong> — páry acetonu jsou výbušné při koncentraci 2,5–12,8 % ve vzduchu</li>
+<li><strong>Žádný otevřený oheň</strong> — cigarety, svíčky, plynové hořáky, jiskry</li>
+<li><strong>Žádné elektrické spotřebiče</strong> v blízkosti — spínače, elektromotory a ventilátory jiskří</li>
+<li><strong>Pouze sklo nebo kov</strong> — aceton rozpouští většinu plastů, včetně nádoby z PET nebo polystyrénu</li>
+<li><strong>Ochranné rukavice</strong> (nitrylové) — aceton se vstřebává kůží a způsobuje dermatitidu při opakovaném kontaktu</li>
+<li><strong>Pouze pro ABS a ASA</strong> — na PLA nefunguje, na PETG funguje omezeně, na TPU vůbec</li>
+</ul>
+</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=acetone+smoothing+ABS+3D+print+tutorial&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: acetone smoothing ABS 3D print</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Opálení — odstranění nitkování" id="opaleni-odstraneni-stringing-pavucin">Opálení — odstranění stringing (nitkování)</h2>
+
+<p>Rychlé přejití plamenem nad povrchem modelu spálí stringing (nitkování) zanechaný při přesunech trysky. Výsledek je čistý povrch bez zásahu do geometrie modelu — trvá jen pár sekund.</p>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="kdy-pouzit">Kdy použít</h4>
+<p>Výhradně pro odstranění tenkých nitek po stringing (nitkování). Nefunguje jako náhrada broušení nebo vyhlazování vrstev — plamen povrch nevyrovná, jen spálí tenká vlákna.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nastroje">Nástroje</h4>
+<p>Malý butanový nebo propanový hořák (zlatnický, kuchyňský). Zapalovač pro jemné detaily a malé modely. Horkovzdušná pistole na nejnižší výkon jako alternativa.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="funguje-u">Funguje u</h4>
+<p>PLA, PLA+, PETG, ABS, ASA — prakticky všechny běžné materiály. Stringing mizí okamžitě při prvním průchodu plamene.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nefunguje-u">Nefunguje u</h4>
+<p>TPU a jiné flexibilní materiály — vzplanou nebo se deformují teplem. Nedoporučeno pro tenké stěny a detailní modely kde hrozí poškození geometrie.</p>
+</div>
+</div>
+<h3 id="technika">Technika</h3>
+<div class="steps">
+<div class="step" id="pripravte-model">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Připravte model</span>
+<div class="step-text"><p>Model musí být kompletně vychladlý a suchý. Pracujte nad nehořlavou podložkou — stůl, keramická dlaždice nebo kov.</p></div>
+</div>
+<div class="step" id="rychly-pohyb-nikdy-nezastavovat">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Rychlý pohyb — nikdy nezastavovat</span>
+<div class="step-text"><p>Plamen pohybujte rychle (cca 10–15 cm/s) ve vzdálenosti 3–5 cm od povrchu. <strong>Nikdy nezastavujte</strong> na jednom místě — plastik se okamžitě roztaví nebo připálí. Jeden průchod stačí.</p></div>
+</div>
+<div class="step" id="zkontrolujte-vysledek">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Zkontrolujte výsledek</span>
+<div class="step-text"><p>Nitky zmizí. Pokud zůstaly silnější nitě, udělejte druhý průchod — stále rychlý. Pro odolnější vlákna je lepší odříznutí nůžkami nebo skalpelem.</p></div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Bezpečnost:</strong> Pracujte v dobře větrané místnosti nebo venku. Mějte po ruce sklenici s vodou. Nikdy neohýbejte hlavu nad model při opálení — uvolňují se plastické výpary.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=3D+print+stringing+remove+flame+torch&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: 3D print stringing remove flame</a>
+</div>
+
+<div class="section">
+
+<h2 id="annealing-tepelna-uprava-pro-vyssi-odolnost">Annealing — tepelná úprava pro vyšší odolnost</h2>
+
+<p>Annealing (vyžíhání) je tepelná úprava výtisku v troubě, která výrazně zvýší jeho tepelnou odolnost a mechanické vlastnosti. Klíčová technika zejména pro <strong>PLA HT</strong> — po annealingu odolá model teplotám až 150 °C místo standardních ~60 °C.</p>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body">
+<strong>Praktické využití — co vytvořit z PLA HT po annealingu:</strong>
+<ul>
+<li><strong>Kelímky a tácky pro regeneraci silicagelu</strong> — sušení v troubě při 120 °C</li>
+<li><strong>Díly sušičky potravin</strong> — mřížky, záchyty, separátory vystavené teplému vzduchu</li>
+<li><strong>Kryty osvětlení</strong> — blízko žárovek nebo výkonných LED</li>
+<li><strong>Kuchyňské pomůcky</strong> — stojánky, formy (s food safe certifikátem)</li>
+<li><strong>Díly tiskáren</strong> — kryty, držáky v blízkosti hotendu</li>
+</ul>
+</div></div>
+<h3 id="postup-annealingu">Postup annealingu</h3>
+<div class="steps">
+<div class="step" id="pripravte-model-i-troubu">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Připravte model i troubu</span>
+<div class="step-text"><p>Vložte model na kovový tácek nebo plech s papírem na pečení. Model musí ležet rovně — pro zachování geometrie položte na rovnou podložku nebo do sádrové formy pokud je tvar složitý.</p></div>
+</div>
+<div class="step" id="studena-trouba-zahrivejte-pomalu">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Studená trouba — zahřívejte pomalu</span>
+<div class="step-text"><p>Vkládejte model do <strong>studené</strong> trouby. Zapněte troubu a nastavte cílovou teplotu. Pomalý ohřev s modelem minimalizuje tepelné napětí a deformace.</p></div>
+</div>
+<div class="step" id="teplota-a-cas-dle-materialu">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Teplota a čas dle materiálu</span>
+<div class="step-text">
+<div class="table-scroll"><table>
+<thead><tr><th>Materiál</th><th>Teplota</th><th>Čas</th><th>Výsledná odolnost</th></tr></thead>
+<tbody>
+<tr><td>PLA HT (Polymaker)</td><td>90–110 °C</td><td>30–60 min</td><td>až 150 °C</td></tr>
+<tr><td>PLA+ (některé značky)</td><td>70–80 °C</td><td>30 min</td><td>~80–90 °C</td></tr>
+<tr><td>PETG</td><td>70–80 °C</td><td>60 min</td><td>~90 °C</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="step" id="vychladnuti-v-troube-nevytahovat-hned">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Vychladnutí v troubě — nevytahovat hned</span>
+<div class="step-text"><p>Po uplynutí času vypněte troubu a nechte model vychladnout <strong>uvnitř se zavřenými dvířky</strong>. Pomalé vychladnutí zabrání praskání a deformacím. Trvá 30–60 minut.</p></div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body">
+<strong>Smrštění ~0,5 % — počítejte s tolerancí:</strong> Při annealingu dochází k mírnému smrštění modelu přibližně o 0,5 %. Pro díly kde záleží na přesných rozměrech navrhněte model s tolerancí +0,5 %. Pro ozdobné předměty nebo funkční díly bez přesných tolerancí to nevadí.<br/><br/>
+<strong>Standardní PLA NEPOUŽÍVEJTE:</strong> Běžné PLA při annealingu deformuje — nekrystalizuje správně a změkne dříve než zpevní. Annealing funguje spolehlivě pouze s PLA HT (Polymaker PolyMide nebo PolyTerra HT) nebo speciálními krystalizujícími variantami PLA.
+        </div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=PLA+HT+annealing+3D+print+oven+tutorial&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: PLA HT annealing oven tutorial</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Potravinářská epoxidová pryskyřice" id="potravinarska-epoxidova-pryskyrice-food-safe">Potravinářská epoxidová pryskyřice (FOOD SAFE)</h2>
+
+<p>Dvousložková epoxidová pryskyřice s certifikací pro styk s potravinami (food grade, FDA compliant) vytvoří na výtisku souvislou hladkou vrstvu, která uzavře rýhy mezi vrstvami. Je to nejspolehlivější způsob, jak z výtisku z FOOD SAFE filamentu udělat předmět, který jde opakovaně umývat. Postup je podobný jako Epoxy Resin Coating v kapitole <a href="#lakovani-a-povrchova-uprava">Lakování a povrchová úprava</a> — rozdíl je v certifikované pryskyřici a v tom, že se nanáší přímo na čistý výtisk bez barvy.</p>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="jak-to-funguje-pryskyrice">Jak to funguje</h4>
+<p>Řídká pryskyřice zateče do rýh mezi vrstvami a po vytvrzení vytvoří tvrdý, neporézní povrch. Zbytky jídla a bakterie se pak nemají kde zachytit a povrch jde umýt jako běžné nádobí.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="kdy-pouzit-pryskyrice">Kdy použít</h4>
+<p>Předměty, které se jídla dotýkají opakovaně nebo déle — misky, formy, podnosy, nádoby na sypké potraviny. U předmětů na jedno krátké použití je přínos menší.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="funguje-u-pryskyrice">Funguje u</h4>
+<p>Filamenty s certifikátem pro styk s potravinami (PLA, PETG a další) — po obroušení a odmaštění na nich pryskyřice dobře drží.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nefunguje-u-pryskyrice">Nefunguje u</h4>
+<p><strong>PP (polypropylen)</strong> bez úpravy — pryskyřice na něm nedrží a stahuje se do kapek; povrch se musí nejdřív aktivovat plamenem (viz varování níže). <strong>TPU</strong> a jiné flexibilní materiály — tvrdá vrstva při ohybu praská.</p>
+</div>
+</div>
+<h3 id="postup-epoxidove-pryskyrice">Postup</h3>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Obruste a očistěte povrch</span>
+<div class="step-text"><p>Lehce přebruste zrnem 220–400 (viz <a href="#postup-brouseni-od-hrubeho-k-jemnemu">Postup broušení</a>) a odmastěte izopropylalkoholem (IPA). Na matném a čistém povrchu pryskyřice drží lépe.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Namíchejte pryskyřici přesně podle výrobce</span>
+<div class="step-text"><p>Dodržte poměr složek a míchejte pomalu, aby nevznikly bubliny. Při nepřesném poměru pryskyřice úplně nevytvrdne a nesmí přijít do styku s jídlem.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Naneste tenkou vrstvu</span>
+<div class="step-text"><p>Štětcem nebo metodou dip coating (namáčení). Pryskyřice zateče do rýh, přebytek nechte odkapat. Bublinky odstraňte krátkým přejetím horkovzdušnou pistolí z větší vzdálenosti.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Nechte plně vytvrdit</span>
+<div class="step-text"><p>Dobu vytvrzení určuje výrobce — plné vytvrzení může trvat i několik dní. Do té doby předmět s jídlem nepoužívejte.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>5</span></span>
+<span class="step-title">Zkontrolujte povrch</span>
+<div class="step-text"><p>Vrstva musí být souvislá, bez nezalitých míst — hlavně v rozích a dutinách. Kde jsou vrstvy stále cítit, naneste druhou tenkou vrstvu.</p></div>
+</div>
+</div>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body"><strong>PP (polypropylen) — nátěr není nutný:</strong> PP je jako materiál pro styk s potravinami vhodný sám o sobě a snese mytí v horké vodě i v myčce. Rýhy mezi vrstvami ale má jako každý výtisk. Pokud ho přesto chcete natřít, povrch nejdřív krátce přejeďte vnějším okrajem plamene (aktivace povrchu, flame treatment) — rychlým pohybem jako při <a href="#opaleni-odstraneni-stringing-pavucin">opálení</a>. Bez toho se nátěr na PP nerozlije a nedrží. Účinek časem slábne, nátěr proto naneste do 24–48 hodin.</div></div>
+<div class="callout callout-tip"><span aria-hidden="true" class="callout-icon">💡</span><div class="callout-body"><strong>Údržba:</strong> Nátěr se mytím a používáním postupně obrušuje. Myjte ručně ve vlažné vodě, nedávejte do myčky a povrch pravidelně kontrolujte. Poškrábaný nebo odloupnutý nátěr obnovte, nebo předmět vyřaďte.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=food+safe+epoxy+coating+3D+print&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: food safe epoxy coating 3D print</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Potravinářský nátěr" id="potravinarsky-nater-food-safe">Potravinářský nátěr (FOOD SAFE)</h2>
+
+<p>Kromě epoxidové pryskyřice existují i jiné nátěry certifikované pro styk s potravinami — například potravinářský silikonový nátěr nebo lak určený pro kuchyňské předměty. Povrch uzavřou podobně jako pryskyřice, vrstva je ale tenčí nebo pružnější. Vybírejte jen nátěr, u kterého výrobce výslovně uvádí vhodnost pro styk s potravinami (food safe, food grade).</p>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="jak-to-funguje-nater">Jak to funguje</h4>
+<p>Nátěr vytvoří tenkou souvislou vrstvu přes rýhy mezi vrstvami. Bývá tenčí než epoxid, proto obvykle potřebuje více vrstev.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="kdy-pouzit-nater">Kdy použít</h4>
+<p>Když nechcete silnou tvrdou vrstvu epoxidu — tvarově členité předměty a tenké stěny. Silikonový nátěr zůstane pružný.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="funguje-u-nater">Funguje u</h4>
+<p>Filamenty s certifikátem pro styk s potravinami po obroušení a odmaštění. Pružný silikonový nátěr i u dílů, které se mírně ohýbají.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nefunguje-u-nater">Nefunguje u</h4>
+<p>Běžné barvy a laky z kapitoly <a href="#lakovani-a-povrchova-uprava">Lakování a povrchová úprava</a> — pro styk s jídlem nejsou. <strong>PP</strong> bez aktivace povrchu plamenem (stejně jako u epoxidu).</p>
+</div>
+</div>
+<h3 id="postup-potravinarskeho-nateru">Postup</h3>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Připravte povrch</span>
+<div class="step-text"><p>Stejně jako u epoxidu: lehce obrousit a odmastit izopropylalkoholem (IPA). U PP nejdřív aktivace povrchu plamenem.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Naneste více tenkých vrstev</span>
+<div class="step-text"><p>Několik tenkých vrstev místo jedné silné. Mezi vrstvami nechte zaschnout podle pokynů výrobce.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Nechte plně vytvrdit</span>
+<div class="step-text"><p>Před prvním použitím s jídlem dodržte dobu vytvrzení podle výrobce.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Zkontrolujte souvislost vrstvy</span>
+<div class="step-text"><p>Žádná nezakrytá místa, hlavně v rozích, dutinách a na hranách.</p></div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Jen s certifikátem pro potraviny:</strong> Označení „netoxický“ nebo „bezpečný pro hračky“ neznamená, že je nátěr vhodný pro styk s jídlem. Hledejte výslovné uvedení food safe / food grade.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=food+safe+coating+3D+print&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: food safe coating 3D print</a>
+</div>
+
+<div class="section">
+
+<h2 data-sidebar-label="Tepelné zatavení povrchu" id="tepelne-zataveni-povrchu-food-safe">Tepelné zatavení povrchu (FOOD SAFE)</h2>
+
+<p>Horký vzduch krátce roztaví samotný povrch výtisku a rýhy mezi vrstvami se částečně slijí. Na rozdíl od <a href="#annealing-tepelna-uprava-pro-vyssi-odolnost">annealingu</a>, který prohřeje celý model a zvyšuje jeho odolnost proti teplu, mění zatavení jen povrch. Rýhy tím zmenší, ale úplně je neuzavře — pro předměty na opakovaný styk s jídlem proto slouží hlavně jako příprava před nátěrem.</p>
+<div class="card-grid cards-per-row-4 cards-medium-2">
+<div class="card">
+<h4 class="card-title" id="jak-to-funguje-zataveni">Jak to funguje</h4>
+<p>Stejný princip jako <a href="#tepelne-zahlazeni-heat-gun">Heat Gun (tepelné zahlazení)</a> — roztavená povrchová vrstva se vyrovná a po zatuhnutí je hladší a méně pórovitá.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="kdy-pouzit-zataveni">Kdy použít</h4>
+<p>Před nátěrem — pryskyřice nebo nátěr pak lépe zatečou a spotřebuje se jich méně. Samostatně jen u předmětů na krátký styk se suchými potravinami.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="funguje-u-zataveni">Funguje u</h4>
+<p>PLA a PETG s certifikátem pro styk s potravinami (PETG velmi opatrně, snadno se deformuje). PP — povrch se zataví, pro nátěr ale stejně potřebuje aktivaci plamenem.</p>
+</div>
+<div class="card">
+<h4 class="card-title" id="nefunguje-u-zataveni">Nefunguje u</h4>
+<p>Tenké stěny a jemné detaily — teplem se deformují. TPU a jiné flexibilní materiály.</p>
+</div>
+</div>
+<h3 id="postup-tepelneho-zataveni">Postup</h3>
+<div class="steps">
+<div class="step">
+<span class="step-number"><span>1</span></span>
+<span class="step-title">Připravte model</span>
+<div class="step-text"><p>Model musí být čistý, suchý a úplně vychladlý. Pracujte nad nehořlavou podložkou.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>2</span></span>
+<span class="step-title">Plynulý pohyb horkovzdušnou pistolí</span>
+<div class="step-text"><p>Pohybujte plynule s odstupem alespoň 8–10 cm. Nikdy nezastavujte na jednom místě.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>3</span></span>
+<span class="step-title">Zahřívejte jen do lesku</span>
+<div class="step-text"><p>Jakmile povrch krátce zlesklne, přejděte dál. Delší ohřev model deformuje.</p></div>
+</div>
+<div class="step">
+<span class="step-number"><span>4</span></span>
+<span class="step-title">Nechte vychladnout a zkontrolujte</span>
+<div class="step-text"><p>Povrch je hladší, rýhy menší, ale stále patrné. Pro opakované použití s jídlem pokračujte nátěrem.</p></div>
+</div>
+</div>
+<div class="callout callout-warning"><span aria-hidden="true" class="callout-icon">🔥</span><div class="callout-body"><strong>Zatavení samo nestačí:</strong> Rýhy mezi vrstvami se zmenší, ale neuzavřou. Pro předměty na opakovaný styk s jídlem vždy použijte <a href="#potravinarska-epoxidova-pryskyrice-food-safe">epoxidovou pryskyřici</a> nebo <a href="#potravinarsky-nater-food-safe">potravinářský nátěr</a>.</div></div>
+<a class="link-video" href="https://www.youtube.com/results?search_query=heat+gun+smoothing+3D+print&amp;hl=cs" rel="noopener" target="_blank">Hledat na YouTube: heat gun smoothing 3D print</a>
+<div class="callout callout-info"><span aria-hidden="true" class="callout-icon">📖</span><div class="callout-body">
+<strong>FOOD SAFE — shrnutí:</strong>
+<ul>
+<li><strong>O co jde</strong> — předmět, který se dotýká jídla, nesmí do jídla nic uvolňovat a musí jít dobře umýt.</li>
+<li><strong>Proč to není jednoduché</strong> — certifikát pro styk s potravinami platí pro materiál filamentu, ne pro hotový výtisk. Rýhy mezi vrstvami zachytávají zbytky jídla a bakterie a běžným mytím se nevyčistí.</li>
+<li><strong>Materiál</strong> — začněte filamentem, který FOOD SAFE už je: <a href="08a_3D_filamenty.html#potravinarsky-bezpecne-filamenty">Potravinářsky bezpečné filamenty</a>.</li>
+<li><strong>Úprava tisku</strong> — menší rýhy už při tisku: <a href="05a_3D_slicer_tisk.html#vyska-vrstvy">nižší Layer Height (výška vrstvy)</a>, <a href="05a_3D_slicer_tisk.html#steny">více Walls (stěny)</a>, <a href="05a_3D_slicer_tisk.html#zehleni">Ironing (žehlení vrchní plochy)</a>, <a href="05c_3D_slicer_filament.html#teplota-tisku">Nozzle Temperature (teplota trysky)</a> a <a href="05c_3D_slicer_filament.html#pomer-prutoku-a-pressure-advance">Flow Ratio (poměr průtoku)</a>; tryska bez olova — <a href="02_3D_tiskarna.html#nerezova-ocel-stainless">Stainless (nerezová tryska)</a>.</li>
+<li><strong>Úprava po tisku</strong> — <a href="#potravinarska-epoxidova-pryskyrice-food-safe">epoxidová pryskyřice</a> (nejspolehlivější), <a href="#potravinarsky-nater-food-safe">potravinářský nátěr</a>, <a href="#tepelne-zataveni-povrchu-food-safe">tepelné zatavení</a> (jen příprava). Barvy a laky z kapitoly <a href="#lakovani-a-povrchova-uprava">Lakování</a> pro jídlo nejsou; <a href="#annealing-tepelna-uprava-pro-vyssi-odolnost">annealing</a> zvyšuje odolnost proti teplu, rýhy neuzavře.</li>
+<li><strong>Používání</strong> — myjte ručně, kontrolujte opotřebení, poškozený nátěr obnovte nebo předmět vyřaďte.</li>
+</ul>
+</div></div>
+</div>
+<div id="sidebar-pager"></div>
 </main>
-
+<footer class="site-footer"></footer>
 <script src="sidebar-config.js"></script>
+<script src="search-data.js"></script>
 <script src="sidebar-init.js"></script>
+<script src="search-engine.js" data-search-mode="panel"></script>
+<script src="toolkit.js"></script>
 </body>
 </html>
